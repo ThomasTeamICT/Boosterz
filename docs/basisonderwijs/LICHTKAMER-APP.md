@@ -7,7 +7,7 @@ Ontwerp van 12 november 2026. Het hoort bij `docs/BASISONDERWIJS.md` (bouwstap 4
 | Wat | Stand | Op wie |
 |---|---|---|
 | Dit ontwerp | **Klaar en goedgekeurd** (12 november 2026): de eigenaar zei "ja op alles" op de acht vragen onderaan | eigenaar |
-| Beslissingen voor proefles 1 (LK-0, vragen 1 tot 5 onderaan) | **Beantwoord** (12 november 2026), zie "Antwoorden van de eigenaar" onderaan. Nog open: de datum van het bezoek met de ICT-coördinator; de proefleerkracht bevestigt de oefeningen en apart of duo na de droge les | eigenaar, met de proefleerkracht |
+| Beslissingen voor proefles 1 (LK-0, vragen 1 tot 5 onderaan) | **Beantwoord** (12 november 2026), zie "Antwoorden van de eigenaar" onderaan. Het bezoek met de ICT-coördinator vervalt (15 november 2026, zie de rij over de toestelproef hieronder); de proefleerkracht bevestigt de oefeningen en apart of duo vóór de proefles | eigenaar, met de proefleerkracht |
 | Lichtlogica van het schaduwtheater (LK-1) en bewijsmodel (LK-2) | **Klaar** (12 november 2026), nog in geen scherm gebruikt: `src/lib/basis/lichtkamer/` (zuiver, 38 816 vergelijkingen met het prototype zonder verschil; bij 30/15/10 cm wordt geen geldige aflezing afgekeurd; '12,5' en '12.5' geven 12,5) en `src/lib/basis/bewijs/` (bouwpakket 3, met manifest v1 voor de drie momenten en een GO!-sleutel). Nagekeken door een reviewer en een rechter per pakket | bouwer, kernbouwer |
 | 3D-proefpagina met het goedgekeurde prototype (LK-3) | **Klaar en online** (12 november 2026): `…/Boosterz/proef/lichtkamer-proef.html?meet`, niet geïndexeerd en nergens naar gelinkt. Het prototype met three r128 uit de eigen map (geen aanvraag buiten de eigen site), een meetpaneel met drie standen (`&stand=bord`, `gewoon`, `licht`), de drempels van de go of no-go (p95 hoogstens 50 ms, eerste beeld binnen 5 s) en een uitslag om over te nemen. Maken met `node tools/prototypes/lichtkamer/maak-proef.mjs` (een unittest bewaakt dat `public/proef/` gelijk loopt); rooktest `tools/prototypes/lichtkamer/rooktest-proef.mjs`; checklist voor het bezoek in `tools/prototypes/toestelproef/README.md`. Nagekeken door een reviewer; vier kleine fouten in de meting hersteld | bouwer |
 | Lamplicht voor kijkdoos en bord (LK-4) | **Klaar** (12 november 2026): tokens in `src/styles/basis.css` en `src/styles/basis-lichtkamer.css` (nog door geen scherm geladen), met contrastparen in `basisKleuren.test.ts` | bouwer |
@@ -17,10 +17,10 @@ Ontwerp van 12 november 2026. Het hoort bij `docs/BASISONDERWIJS.md` (bouwstap 4
 | Drie schermen en de lespagina (LK-8) | **Klaar en live** (12 november 2026): lespagina `#/basis/pakket/lichtkamer/einde-4de` (doelen letterlijk uit de set, stand per leerjaar met `?leerjaar=L3`, uitproberen, 'Op het bord', de kindlink met kopieerknop en QR-code, de spiekkaart met Afdrukken op twee bladzijden A4, meetblad en observatieblad elk apart afdrukbaar), bordscherm `#/basis/bord/lichtkamer/einde-4de` (kale schil, `html[data-bord]`), kindscherm `#/basis/oefen/lichtkamer/einde-4de` (eigen schil met het leesmenu, geen navigatie van de leerkracht). Bord en kind nemen `?scherm=<oefening>` en `?meet` aan. Register in `src/lib/basis/pakketten.ts`. De leerkracht vindt de les via de tegel op de startpagina van `#/basis` en via het blok 'Klaar om te geven' op de pagina van het 3de en 4de leerjaar (gewoon onderwijs). De gedeelde lichtkamercode zit in eigen chunks (`lichtkamer`, `lesmateriaal`); `checkKijkdoosChunks` in de build bewaakt dat de kijkdoos geen paginachunk meetrekt. Nagekeken door twee reviewers en een rechter; tien punten hersteld (onder meer: de klasvraag komt op het bord volledig in beeld, 'Op het bord' en de kindlink staan vóór de spiekkaart, één keer laden met 'Opnieuw proberen', geen dode knoppen onder een lege kijkdoos, een eigen melding voor het bord als er geen 3D is) | bouwer |
 | Rooktest (LK-9) | **Klaar** (12 november 2026): `tests/basis/lichtkamer.mjs` (248 checks, ±2 minuten), geschreven door een andere bouwer dan die van de schermen: de weg van de leerkracht, een volledige les op het kindscherm met alleen het toetsenbord, het bord (klasvraag, presentertoetsen), `localStorage` byte-gelijk na een les, contextverlies en herstel, tien keer openen en verlaten zonder lek, een toestel zonder WebGL, en three dat alleen op deze schermen laadt. `tests/safari14.mjs` opent nu ook de lespagina en het kindscherm | bouwer |
 | Review en uitrol (LK-10) | **Klaar** (12 november 2026), op één punt na: de eigenaar keurt het uitzicht van de kijkdoos goed. Voor na de proefles genoteerd: een foutgrens rond de luie delen van de lespagina, de focus bij 'Terug naar de lespagina', het observatieblad op twee bladzijden, minder herkenningspunten in de spiekkaart, en een eigen lichte route voor het kindscherm (het laadt nu ±60 kB gzip van het basisdeel mee; eerst meten op de Chromebook) | hoofdsessie |
-| Bezoek met de ICT-coördinator: toestelproef, 3D-proef en droge les (LK-11, bouwpakket 2) | **Wacht** op een datum (vraag 4) | eigenaar; de hoofdsessie verwerkt |
+| Toestelproef op de echte schooltoestellen (LK-11, bouwpakket 2) | **Geen bezoek of demo meer** (beslissing van de eigenaar, 15 november 2026: "We zijn zelf IT-coördinators, we kunnen dat gerust wel zelf"). De eigenaar test zelf, zonder afspraak en wanneer het hem past: de 3D-proefpagina met `?meet` op een Chromebook van het 3de leerjaar, de laptop en het bord (go of no-go), met de checklist in `tools/prototypes/toestelproef/README.md`. Er is dus geen datum meer om op te wachten. Waar dit document verder 'het bezoek' zegt, is dat deze eigen test | eigenaar; de hoofdsessie verwerkt de uitslag als hij die bezorgt |
 | Generale repetitie en proefles 1 (LK-12, LK-13) | **Wacht** | eigenaar |
 | Ingangen bij doel en leerjaar (LK-14) | **Wacht**, niet nodig voor de proef | bouwer |
-| Spoor 2: bewijs per kind met WB1 en proefles 2 (LK-20 tot LK-28) | **Na proefles 1**; de codes wachten ook op het bezoek (AB r. 259) | hoofdsessie, eigenaar |
+| Spoor 2: bewijs per kind met WB1 en proefles 2 (LK-20 tot LK-28) | **Na proefles 1**; de codes wachten ook op de toestelproef (AB r. 259) | hoofdsessie, eigenaar |
 | Verwijzing in `CLAUDE.md` en een regel in de Stand van zaken van `docs/BASISONDERWIJS.md` | **Klaar** (12 november 2026) | hoofdsessie |
 
 ## De keuze in het kort
@@ -147,12 +147,12 @@ Ontwerp van 12 november 2026. Het hoort bij `docs/BASISONDERWIJS.md` (bouwstap 4
 
 **Vooraf**
 
-- **Bezoek met de ICT-coördinator (LK-11).** We openen de 3D-proefpagina met de meetstand op een Chromebook van het 3de leerjaar, op de Windows-laptop en op het bordtoestel. We kijken na:
+- **Toestelproef (LK-11), door de eigenaar zelf.** Er komt geen bezoek of demo met een ICT-coördinator: de eigenaar is zelf ICT-coördinator (beslissing van 15 november 2026). Hij opent de 3D-proefpagina met de meetstand op een Chromebook van het 3de leerjaar, op de Windows-laptop en op het bordtoestel, en kijkt na:
   - of de link uit Smartschool opent;
   - of het schoolnetwerk github.io toelaat;
   - of de kinderen een eigen account hebben of een toestel uit de kar.
 
-  Daarna volgt een droge les van 30 minuten: de proefleerkracht speelt de schaduwles op het bord en kiest de oefeningen voor haar klas.
+  Een droge les van 30 minuten (de proefleerkracht speelt de schaduwles op het bord en kiest de oefeningen voor haar klas) hangt niet meer aan een bezoek; de eigenaar plant ze zelf als hij ze wil.
 - **Voorbereiden (±20 minuten).** De leerkracht opent de lespagina via de tegel 'Lichtkamer: schaduwtheater' en kiest de stand '3de leerjaar'.
   - Ze leest de drie doelen: 92767, 92775 en 92777, letterlijk uit de set ODS_3408, met de zin in kindertaal en 'zo zie je dat het lukt'.
   - Met 'Uitproberen' doet ze de oefeningen zelf. Er wordt niets bewaard.
@@ -218,7 +218,7 @@ Schrijven en controleren doen altijd twee verschillende agents. Agents committen
 | LK-8 | Drie schermen, twee schillen, lespagina met afdruk, kindlink met QR-code, tegel op de startpagina | bouwer | middel | LK-6, LK-7 | de rondgang in `basisRoutes.test.ts` is groen; BasisDeel-chunk onder 80 kB; spiekkaart precies één A4 |
 | LK-9 | Rooktest `tests/basis/lichtkamer.mjs`, door een andere bouwer | bouwer | middel | LK-8 | alle controles groen, samen met smoke en safari14 |
 | LK-10 | Review per invalshoek, rechter, goedkeuring van het uitzicht, integratie en uitrol | hoofdsessie | middel | LK-3, LK-5 tot LK-9 | de volledige poort is groen; de schaduwles staat live |
-| LK-11 | Bezoek met de ICT-coördinator, met de 3D-proef en een droge les (bouwpakket 2) | eigenaar | klein | LK-0, LK-3 | de checklist is per toestel ingevuld; go of no-go; standaardstand vastgelegd |
+| LK-11 | Toestelproef door de eigenaar zelf, met de 3D-proef (bouwpakket 2); geen bezoek of demo (15 november 2026) | eigenaar | klein | LK-0, LK-3 | de checklist is per toestel ingevuld; go of no-go; standaardstand vastgelegd |
 | LK-12 | Generale repetitie en uitrolstop van 48 uur | eigenaar | klein | LK-10, LK-11 | elke stap lukt op de echte toestellen |
 | LK-13 | Proefles 1 | eigenaar | klein | LK-12 | het observatieblad is ingevuld; de bevindingen staan in de Stand van zaken |
 | LK-14 | Ingangen bij het doel en het leerjaar (niet nodig voor de proef) | bouwer | klein | LK-8 | 92767, 92775 en 92777 tonen de Lichtkamer; geen leeg deel bij andere doelen |
@@ -253,7 +253,7 @@ Zolang het toestel nooit iets wist, is het ontvangstteken niet nodig. Elke 'Leve
   2. LK-6;
   3. LK-7, zodra LK-0, LK-1 en LK-2 er zijn;
   4. LK-8, LK-9 en LK-10.
-- **Het bezoek (LK-11):** kan zodra LK-3 online staat, en moet vóór de generale repetitie.
+- **De toestelproef (LK-11):** de eigenaar doet ze zelf, wanneer het hem past (LK-3 staat online); ze komt vóór de generale repetitie.
 - **Spoor 2:** begint na proefles 1. Alleen LK-20 kan eerder, want het hangt van niets af.
 
 ## Later
@@ -320,6 +320,10 @@ Zolang het toestel nooit iets wist, is het ontvangstteken niet nodig. Elke 'Leve
 6. three.js r162 in de eigen bundel; de eigenaar keurt het uitzicht goed naast het prototype vóór de proefles.
 7. Eerst een eigen scherm in `#/basis`, later een oefeningsoort.
 8. De leerplandoelen van het GO! staan 'ter info' op de spiekkaart, met de bron.
+
+## Beslissing van 15 november 2026: geen bezoek of demo met een ICT-coördinator
+
+De eigenaar: "Die demo voor die IT-coördinator, dat mag je schrappen. We zijn zelf IT-coördinators, we kunnen dat gerust wel zelf." Antwoord 4 hierboven vervalt dus: er is geen bezoek en geen datum. De toestelproef (go of no-go van de 3D op de Chromebook, de laptop en het bord) doet de eigenaar zelf met de proefpagina's. De hoofdsessie vraagt er niet meer naar en wacht er niet op met ander werk; ze verwerkt de uitslag (de standaardstand, de grenzen van de codes) zodra de eigenaar die bezorgt.
 
 ## Vragen na de review van LK-6 (12 november 2026)
 

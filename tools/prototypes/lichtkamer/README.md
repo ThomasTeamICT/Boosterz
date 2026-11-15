@@ -29,7 +29,7 @@ De voorbeeldklas is verzonnen. Resultaten blijven in de browser (localStorage) e
 
 ## De 3D-proefpagina (LK-3)
 
-`proef/lichtkamer-proef.html` is dit prototype als losse pagina voor de toestelproef met de ICT-coördinator, naast `proef/toestelproef.html` (`tools/prototypes/toestelproef/`, daar staat ook de checklist). Ze haalt niets van buiten: three.js en de voorbeeldscripts komen uit `vendor/three-r128/`, de lettertypes vallen terug op `Verdana` en `system-ui`, en de pagina is niet geïndexeerd (`noindex`). De voorbeeldklas is verzonnen; het script weigert een andere lijst. Resultaten van de voorbeeldklas staan onder de sleutel `lichtkamer-proef.v1`, niet onder die van het prototype.
+`proef/lichtkamer-proef.html` is dit prototype als losse pagina voor de toestelproef (de eigenaar doet ze zelf), naast `proef/toestelproef.html` (`tools/prototypes/toestelproef/`, daar staat ook de checklist). Ze haalt niets van buiten: three.js en de voorbeeldscripts komen uit `vendor/three-r128/`, de lettertypes vallen terug op `Verdana` en `system-ui`, en de pagina is niet geïndexeerd (`noindex`). De voorbeeldklas is verzonnen; het script weigert een andere lijst. Resultaten van de voorbeeldklas staan onder de sleutel `lichtkamer-proef.v1`, niet onder die van het prototype.
 
 ```bash
 node tools/prototypes/lichtkamer/maak-proef.mjs                  # schrijft public/proef/lichtkamer-proef.html en public/proef/lichtkamer/

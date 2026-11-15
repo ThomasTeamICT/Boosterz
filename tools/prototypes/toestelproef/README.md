@@ -31,7 +31,7 @@ De rooktest start Chromium met een nepcamera (`--use-file-for-fake-video-capture
 
 Het adres na uitrol is hetzelfde als dat van Boosterz, met `proef/toestelproef.html` erachter. Dat is bewust: zo gelden dezelfde opslag en dezelfde toelating voor de camera als voor de app.
 
-## Checklist voor de proef (pakket 2, met de ICT-coördinator)
+## Checklist voor de proef (pakket 2; de eigenaar doet ze zelf)
 
 Per toestel: de pagina openen, het toestel kiezen, de uitslag kopiëren en bij de andere uitslagen plakken. Geen namen van kinderen of leerkrachten.
 
