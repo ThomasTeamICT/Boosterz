@@ -5,3 +5,6 @@ export * from './kaartjes';
 export * from './meting';
 export * from './onderzoek';
 export * from './checks';
+// Poppenhuis (einde kleuter) en lichtlabo (einde 6de): LM-1.
+export * from './kleuter';
+export * from './zesde';

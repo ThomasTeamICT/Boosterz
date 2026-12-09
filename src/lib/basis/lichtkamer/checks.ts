@@ -13,8 +13,8 @@ export type CheckOptie = {
 };
 
 export type CheckVraag = {
-  id: '4c1' | '4c2' | '4c3';
-  /** Het doel in de Vlaamse minimumdoelen (92767: 'licht gaat rechtdoor'). */
+  id: '4c1' | '4c2' | '4c3' | 'kc1' | 'kc2' | 'kc3' | '6c1' | '6c2' | '6c3';
+  /** Het doel in de Vlaamse minimumdoelen (92767: 'licht gaat rechtdoor'; kleuter 92730 en 92734; 6de 92833 en 92849). */
   doel: string;
   vraag: string;
   uitleg?: string;
@@ -51,6 +51,73 @@ export const CHECKS_4: readonly CheckVraag[] = [
       { t: 'A', label: 'A: gaatje 1 hoog, gaatje 2 in het midden, gaatje 3 laag', juist: true },
       { t: 'B', label: 'B: de drie gaatjes zitten laag, even hoog', fout: 'zet de gaatjes even hoog, niet op één lijn met de lamp' },
       { t: 'C', label: 'C: gaatje 1 hoog, gaatje 2 laag, gaatje 3 hoog', fout: 'verwacht dat licht een bocht maakt' },
+    ],
+  },
+];
+
+// ─── Einde kleuter (kc1 tot kc3) en einde 6de leerjaar (6c1 tot 6c3), LM-1 ───
+// Letterlijk uit CHECKS.k en CHECKS[6] van het prototype (lk.html r. 855-869 en 882-886); de foutpatronen zijn die van het
+// manifest (src/lib/basis/bewijs/lichtkamerManifest.ts). De prenten bij de keuzes van de kleuters (svg) horen bij het
+// paneel (LM-6), net als bij het 4de; de keuzes van het 6de zijn tekst, zonder prent.
+
+export const CHECKS_K: readonly CheckVraag[] = [
+  {
+    id: 'kc1',
+    doel: '92730',
+    vraag: 'Welk ding maakt licht?',
+    opties: [
+      { t: 'De spiegel', fout: 'verwart glimmen met zelf licht maken' },
+      { t: 'De kaars', juist: true },
+      { t: 'De bal', fout: 'verwart glimmen met zelf licht maken' },
+    ],
+  },
+  {
+    id: 'kc2',
+    doel: '92734',
+    vraag: 'De lamp staat links van de boom. Waar komt de schaduw?',
+    opties: [{ t: 'Links', fout: 'schaduw aan de kant van de lamp' }, { t: 'Rechts', juist: true }],
+  },
+  {
+    id: 'kc3',
+    doel: '92730',
+    vraag: 'De zaklamp schijnt. De beer zit in het donker achter de kast. Waarmee breng je het licht bij de beer?',
+    opties: [
+      { t: 'Met een spiegel', juist: true },
+      { t: 'Met een bal', fout: 'kiest niet de spiegel om licht terug te kaatsen' },
+      { t: 'Met een boek', fout: 'kiest niet de spiegel om licht terug te kaatsen' },
+    ],
+  },
+];
+
+export const CHECKS_6: readonly CheckVraag[] = [
+  {
+    id: '6c1',
+    doel: '92833',
+    vraag: 'Je houdt een ruit van glas in de lichtstraal. Wat doet het glas vooral?',
+    opties: [
+      { t: 'Het laat licht door (doorlaten)', juist: true },
+      { t: 'Het reflecteert licht (kaatst het terug)', fout: 'verwacht dat glas vooral reflecteert' },
+      { t: 'Het absorbeert licht (slorpt het op)', fout: 'verwacht dat glas licht absorbeert' },
+    ],
+  },
+  {
+    id: '6c2',
+    doel: '92833',
+    vraag: 'Welke stof absorbeert het meeste licht (slorpt het meeste licht op)?',
+    opties: [
+      { t: 'Aluminiumfolie', fout: 'verwart reflecteren met absorberen' },
+      { t: 'Zwart karton', juist: true },
+      { t: 'Calqueerpapier', fout: 'verwart doorlaten met absorberen' },
+    ],
+  },
+  {
+    id: '6c3',
+    doel: '92849',
+    vraag: 'Lotte wil weten welk gordijn het meeste licht tegenhoudt. Welke proef is eerlijk?',
+    opties: [
+      { t: 'Twee gordijnen, dezelfde zaklamp, allebei op 30 cm', juist: true },
+      { t: 'Twee gordijnen, maar bij het tweede staat de zaklamp op 10 cm', fout: 'verandert meer dan één ding' },
+      { t: 'Hetzelfde gordijn, eerst op 30 cm en dan op 10 cm', fout: 'onderzoekt een andere vraag' },
     ],
   },
 ];
