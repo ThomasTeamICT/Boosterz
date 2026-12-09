@@ -250,6 +250,12 @@ export const WIDGET_ICONS_CHUNK = 'widget-icons';
 export const THREE_CHUNK = 'three';
 /** De nabewerking voor de gloed op het bord (EffectComposer, UnrealBloomPass, GammaCorrectionShader): importeert alleen 'three'. */
 export const THREE_GLOED_CHUNK = 'three-gloed';
+/**
+ * De chunks van three die 'three' statisch mogen importeren (en alleen dat). LM-2 voegde geen 'three-spiegel' toe: zo'n
+ * chunk zou namen uit 'three' importeren die nu niemand statisch importeert, en dan verandert de inhoud (en de
+ * bestandsnaam) van 'three'. De Reflector staat daarom in kijkdoos3d.ts (maakReflector, met three als parameter).
+ */
+const THREE_BIJCHUNKS: readonly string[] = [THREE_GLOED_CHUNK];
 
 /**
  * De chunk van een module van three, of undefined. Alles van three gaat in 'three', behalve de nabewerking en haar
@@ -281,19 +287,24 @@ export function lichtkamerChunkFor(p: string): string | undefined {
   const m = /\/src\/lib\/basis\/lichtkamer\/([^?]+)/.exec(p.replace(/\\/g, '/'));
   if (!m) return undefined;
   if (/\.test\.[jt]sx?$/.test(m[1]) || m[1].startsWith('les/')) return undefined;
-  return m[1] === 'lesmateriaal.ts' ? LESMATERIAAL_CHUNK : LICHTKAMER_CHUNK;
+  // lesmateriaal.ts en de spiekkaarten van de andere momenten (lesmateriaalKleuter.ts, lesmateriaal6de.ts, LM-5)
+  return /^lesmateriaal[\w-]*\.ts$/.test(m[1]) ? LESMATERIAAL_CHUNK : LICHTKAMER_CHUNK;
 }
 
+/** De decors van kleuter en 6de (LM-2): eigen luie chunks, alleen geladen door kijkdoos3d met import(). */
+export const DECOR_CHUNKS: readonly string[] = ['poppenhuis', 'labo'];
+
 /**
- * Buildcontrole voor de kijkdoos (LK-8): 'kijkdoos3d' importeert statisch alleen de hoofdbundel, 'vendor' en 'lichtkamer';
- * 'lichtkamer' en 'lesmateriaal' alleen de hoofdbundel en 'vendor'. Nooit een paginachunk, ook geen bare import voor de
- * volgorde van uitvoering. Geeft de fouten terug; leeg is goed.
+ * Buildcontrole voor de kijkdoos (LK-8): 'kijkdoos3d' en de decors ('poppenhuis', 'labo', LM-2) importeren statisch alleen
+ * de hoofdbundel, 'vendor' en 'lichtkamer'; 'lichtkamer' en 'lesmateriaal' alleen de hoofdbundel en 'vendor'. Nooit een
+ * paginachunk, ook geen bare import voor de volgorde van uitvoering. Geeft de fouten terug; leeg is goed.
  */
 export function checkKijkdoosChunks(chunks: readonly BudgetChunk[]): string[] {
   const fouten: string[] = [];
   const naam = new Map(chunks.map((c) => [c.fileName, c]));
   const MAG: Readonly<Record<string, readonly string[]>> = {
     kijkdoos3d: [LICHTKAMER_CHUNK],
+    ...Object.fromEntries(DECOR_CHUNKS.map((d) => [d, [LICHTKAMER_CHUNK]])),
     [LICHTKAMER_CHUNK]: [],
     [LESMATERIAAL_CHUNK]: [],
   };
@@ -313,31 +324,35 @@ export function checkKijkdoosChunks(chunks: readonly BudgetChunk[]): string[] {
  * Buildcontrole voor three (docs/basisonderwijs/LICHTKAMER-APP.md, 'three.js r162 in de eigen bundel'):
  *  - de chunk 'three' bestaat en importeert zelf niets (zo blijft haar naam gelijk na een uitrol);
  *  - alleen 'three-gloed' importeert 'three' statisch; al de rest laadt three met import();
- *  - 'three-gloed' importeert alleen 'three';
- *  - geen van beide zit in de statische sluiting van de hoofdbundel (`closure`).
+ *  - 'three-gloed' importeert alleen 'three', en bestaat hoogstens één keer;
+ *  - geen van allen zit in de statische sluiting van de hoofdbundel (`closure`).
  * Geeft de fouten terug; leeg is goed.
  */
 export function checkThreeChunks(chunks: readonly BudgetChunk[], closure: readonly string[]): string[] {
   const fouten: string[] = [];
   const three = chunks.filter((c) => c.name === THREE_CHUNK);
-  const gloed = chunks.filter((c) => c.name === THREE_GLOED_CHUNK);
   if (three.length !== 1) fouten.push(`verwachtte precies één chunk '${THREE_CHUNK}', vond er ${three.length}`);
-  if (gloed.length > 1) fouten.push(`verwachtte hoogstens één chunk '${THREE_GLOED_CHUNK}', vond er ${gloed.length}`);
   const threeFile = three[0]?.fileName;
-  const gloedFile = gloed[0]?.fileName;
+  const bij = THREE_BIJCHUNKS.map((naam) => ({ naam, lijst: chunks.filter((c) => c.name === naam) }));
+  for (const b of bij) {
+    if (b.lijst.length > 1) fouten.push(`verwachtte hoogstens één chunk '${b.naam}', vond er ${b.lijst.length}`);
+  }
+  const bijFiles = bij.map((b) => b.lijst[0]?.fileName).filter((f): f is string => !!f);
   for (const c of three) {
     if (c.imports.length > 0) fouten.push(`${c.fileName} (chunk '${THREE_CHUNK}') importeert ${c.imports.join(', ')}; die chunk mag niets importeren`);
   }
-  for (const c of gloed) {
-    const anders = c.imports.filter((f) => f !== threeFile);
-    if (anders.length > 0) fouten.push(`${c.fileName} (chunk '${THREE_GLOED_CHUNK}') importeert ${anders.join(', ')}; alleen '${THREE_CHUNK}' mag`);
+  for (const b of bij) {
+    for (const c of b.lijst) {
+      const anders = c.imports.filter((f) => f !== threeFile);
+      if (anders.length > 0) fouten.push(`${c.fileName} (chunk '${b.naam}') importeert ${anders.join(', ')}; alleen '${THREE_CHUNK}' mag`);
+    }
   }
   for (const c of chunks) {
-    if (c.name === THREE_GLOED_CHUNK || c.name === THREE_CHUNK) continue;
-    const statisch = c.imports.filter((f) => f === threeFile || f === gloedFile);
+    if (c.name === THREE_CHUNK || THREE_BIJCHUNKS.includes(c.name)) continue;
+    const statisch = c.imports.filter((f) => f === threeFile || bijFiles.includes(f));
     if (statisch.length > 0) fouten.push(`${c.fileName} importeert ${statisch.join(', ')} statisch; three laadt alleen met import()`);
   }
-  for (const f of [threeFile, gloedFile]) {
+  for (const f of [threeFile, ...bijFiles]) {
     if (f && closure.includes(f)) fouten.push(`${f} zit op het kritieke leerlingpad`);
   }
   return fouten;

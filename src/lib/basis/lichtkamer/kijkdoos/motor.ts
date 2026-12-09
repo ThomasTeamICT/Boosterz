@@ -14,7 +14,16 @@ export type MotorTerug = {
   contextVerloren(): void;
   /** De proefbeelden waren te traag: de gevel start opnieuw in 'laag'. */
   traag(): void;
+  /**
+   * Het kind tikte op een voorwerp in de kijkdoos (LM-2): een korte tik (binnen 6 pixels en 400 ms) op iets met
+   * `userData.pick`. Alleen de scènes van kleuter en 6de hebben zulke voorwerpen ('Wie maakt licht?': het id van het
+   * voorwerp, zie KLEUTER_VOORWERPEN). De motor verandert zelf niets: de lesmachine beslist.
+   */
+  tik?(id: string): void;
 };
+
+/** Wat de renderer nog in het grafische geheugen heeft (renderer.info.memory), voor de lekproef. */
+export type Geheugen = { geometrieen: number; texturen: number; programmas: number };
 
 export type MotorOpties = {
   stand: Stand;
@@ -42,6 +51,8 @@ export type Motor = {
   /** Een beeld van de kijkdoos als png (data-url), om te vergelijken; null als het niet lukt. */
   foto(): string | null;
   meting(): MeetVerslag;
+  /** renderer.info.memory en het aantal programma's: voor de lekproef (twintig keer openen en sluiten). */
+  geheugen(): Geheugen | null;
   /** Geeft alles vrij: renderer, context, texturen, schaduwkaarten, lussen, observers en luisteraars. */
   vernietig(): void;
 };

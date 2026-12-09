@@ -118,6 +118,11 @@ const BUDGETS: { test: RegExp; label: string; maxKb: number }[] = [
   // De kijkdoos van de Lichtkamer (LK-5): three r162 met RoundedBoxGeometry en RoomEnvironment, en apart de gloed van het bord.
   { test: /^assets\/three-(?!gloed-)[\w-]+\.js$/, label: 'three r162 (kijkdoos, lui geladen)', maxKb: 690 },
   { test: /^assets\/three-gloed-[\w-]+\.js$/, label: 'three-gloed (nabewerking op het bord, lui geladen)', maxKb: 25 },
+  // Kleuter en 6de (LM-2): de decors in eigen luie chunks, alleen geladen door kijkdoos3d. Geen 'three-spiegel': de
+  // Reflector zit in kijkdoos3d (maakReflector), zodat 'three' byte-gelijk blijft. poppenhuis: 48,6 kB gemeten (dec. 2026),
+  // budget ±5 % erboven; labo is in LM-2 nog een stub (3,3 kB): het budget is de schatting van het ontwerp voor LM-3.
+  { test: /^assets\/poppenhuis-[\w-]+\.js$/, label: 'poppenhuis (decor van de kleuters, lui geladen)', maxKb: 51 },
+  { test: /^assets\/labo-[\w-]+\.js$/, label: 'labo (decor van het 6de, lui geladen)', maxKb: 30 },
 ];
 /** Alle overige js-chunks: paginachunks en widgetmodules. */
 const DEFAULT_MAX_KB = 80;

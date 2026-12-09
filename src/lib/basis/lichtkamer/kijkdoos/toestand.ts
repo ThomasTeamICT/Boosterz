@@ -12,9 +12,11 @@ import {
   type KaartjesStand,
   type Voorwerp,
 } from '..';
+import { MOMENT_SCENES, isMomentScene, labelMoment, normaliseerMoment, zelfdeMoment, type MomentScene, type MomentSceneNaam } from './toestandMomenten';
 
-export type SceneNaam = 'voorspel' | 'kaartjes' | 'onderzoek';
-export const SCENES: readonly SceneNaam[] = ['voorspel', 'kaartjes', 'onderzoek'];
+/** De drie scènes van het 4de (het schaduwtheater) en de vijf van kleuter en 6de (toestandMomenten.ts, LM-2). */
+export type SceneNaam = 'voorspel' | 'kaartjes' | 'onderzoek' | MomentSceneNaam;
+export const SCENES: readonly SceneNaam[] = ['voorspel', 'kaartjes', 'onderzoek', ...MOMENT_SCENES];
 
 export type SceneToestand =
   /** 'Waar valt de schaduw?': ronde 0 tot 2; `getoond` toont de schaduw en de lichtstralen. */
@@ -22,7 +24,9 @@ export type SceneToestand =
   /** 'Drie kaartjes met een gaatje'. */
   | { scene: 'kaartjes'; stand: KaartjesStand }
   /** 'Onderzoek': de afstand tussen lens en voorwerp in cm (10 tot 30; slepen geeft ook tussenwaarden). */
-  | { scene: 'onderzoek'; afstandCm: number };
+  | { scene: 'onderzoek'; afstandCm: number }
+  /** Kleuter: 'Wie maakt licht?', 'Breng licht bij de beer', 'Grote en kleine schaduw'; 6de: 'Stoffen', 'Onderzoek gordijn'. */
+  | MomentScene;
 
 export type Zicht = 'voor' | 'schuin' | 'opzij' | 'boven';
 export const ZICHTEN: readonly Zicht[] = ['voor', 'schuin', 'opzij', 'boven'];
@@ -37,6 +41,7 @@ const geheel = (v: unknown, a: number, b: number, standaard: number) =>
 
 /** Een geldige toestand, wat er ook binnenkomt: rondes, gaatjes en afstanden binnen hun bereik. */
 export function normaliseer(t: SceneToestand): SceneToestand {
+  if (isMomentScene(t)) return normaliseerMoment(t);
   switch (t.scene) {
     case 'voorspel':
       return { scene: 'voorspel', ronde: geheel(t.ronde, 0, RONDES.length - 1, 0), getoond: t.getoond === true };
@@ -59,6 +64,7 @@ export function normaliseer(t: SceneToestand): SceneToestand {
 
 export function zelfdeToestand(a: SceneToestand, b: SceneToestand): boolean {
   if (a.scene !== b.scene) return false;
+  if (isMomentScene(a) && isMomentScene(b)) return zelfdeMoment(a, b);
   if (a.scene === 'voorspel' && b.scene === 'voorspel') return a.ronde === b.ronde && a.getoond === b.getoond;
   if (a.scene === 'kaartjes' && b.scene === 'kaartjes')
     return a.stand.lamp === b.stand.lamp && a.stand.gaten.every((g, i) => g === b.stand.gaten[i]);
@@ -86,6 +92,7 @@ export function volgendeAfstand(nu: number, richting: 'dichter' | 'verder', afst
 
 /** De toegankelijke naam van de kijkdoos per oefening (zoals canvasLabel in het prototype, met 30, 15 en 10 cm). */
 export function kijkdoosLabel(t: SceneToestand, voorwerp: Voorwerp): string {
+  if (isMomentScene(t)) return labelMoment(t, voorwerp);
   const naam = NAAM_VOORWERP[voorwerp];
   switch (t.scene) {
     case 'voorspel':

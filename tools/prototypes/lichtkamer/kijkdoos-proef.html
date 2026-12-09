@@ -1,0 +1,186 @@
+<!doctype html>
+<!--
+  Ontwikkelharnas voor de kijkdoos van de Lichtkamer (LM-2, Z17 in docs/basisonderwijs/LICHTKAMER-MOMENTEN.md).
+  Geen entry van de build: alleen voor de Vite-ontwikkelserver (npx vite, dan /tools/prototypes/lichtkamer/kijkdoos-proef.html).
+  Het opent de echte kijkdoos van de app (src/components/basis/kijkdoos) met elke scène, ook die van kleuter en 6de,
+  vóór er een scherm voor bestaat. kijkdoos-foto.mjs stuurt het aan en maakt schermafbeeldingen naast de proefpagina.
+
+  Met de hand: kies een scène en een stand; de knoppen zetten de toestand. In de console staat window.kijkdoos.
+  Na LM-9 mag dit harnas weg (Z17).
+-->
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kijkdoos-harnas</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #eef2fa; --ink: #16203a; --line: #d5dcec; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0d1322; --ink: #e9eefb; --line: #2b3757; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg: #0d1322; --ink: #e9eefb; --line: #2b3757; color-scheme: dark; }
+  body { margin: 0; padding: 12px 16px; background: var(--bg); color: var(--ink); font: 16px/1.4 Verdana, system-ui, sans-serif; }
+  main { display: grid; gap: 10px; max-width: 1320px; }
+  .balk { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select { font: inherit; min-height: 44px; padding: 4px 12px; }
+  #vak { position: relative; width: 960px; max-width: 100%; height: 600px; border: 1px solid var(--line); background: #1d2436; }
+  #vak canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  #zin { min-height: 2.8em; }
+  .b-lk-melding { position: absolute; inset: 0; display: grid; place-content: center; padding: 16px; background: #fff; color: #16203a; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Kijkdoos-harnas</h1>
+  <div class="balk">
+    <label>Scène
+      <select id="scene">
+        <option value="bronnen">Kleuter: Wie maakt licht?</option>
+        <option value="spiegel">Kleuter: Breng licht bij de beer</option>
+        <option value="groot-klein">Kleuter: Grote en kleine schaduw</option>
+        <option value="stoffen">6de: Stoffen in de lichtstraal</option>
+        <option value="gordijn">6de: Onderzoek gordijn</option>
+        <option value="voorspel">4de: Waar valt de schaduw?</option>
+        <option value="kaartjes">4de: Drie kaartjes</option>
+        <option value="onderzoek">4de: Onderzoek</option>
+      </select>
+    </label>
+    <label>Stand
+      <select id="stand"><option>midden</option><option>hoog</option><option>laag</option><option>auto</option></select>
+    </label>
+    <button type="button" id="open">Open</button>
+    <button type="button" id="sluit">Sluit</button>
+    <button type="button" id="prikkel" aria-pressed="false">Prikkelarm</button>
+    <button type="button" id="stralen" aria-pressed="false">Stralen</button>
+  </div>
+  <div class="balk" id="knoppen" aria-label="Toestand"></div>
+  <div id="vak"></div>
+  <p id="zin" aria-live="polite"></p>
+  <p id="status">gesloten</p>
+</main>
+<script type="module">
+import { openKijkdoos } from '/src/components/basis/kijkdoos/index.ts';
+import { SPIEGEL, volgendeHoek, grootKleinStap, STOFFEN } from '/src/lib/basis/lichtkamer/index.ts';
+
+const $ = (s) => document.querySelector(s);
+const vak = $('#vak');
+const BEGIN = {
+  bronnen: { scene: 'bronnen', aan: { lamp: false, kaars: false, zaklamp: false } },
+  spiegel: { scene: 'spiegel', hoek: SPIEGEL.beginHoek, ronde: 0 },
+  'groot-klein': { scene: 'groot-klein', lampZ: 3.4 },
+  stoffen: { scene: 'stoffen', stof: 'glas', gemeten: false },
+  gordijn: { scene: 'gordijn', gordijn: 'vitrage' },
+  voorspel: { scene: 'voorspel', ronde: 0, getoond: false },
+  kaartjes: { scene: 'kaartjes', stand: { lamp: 2, gaten: [0, 2, 1] } },
+  onderzoek: { scene: 'onderzoek', afstandCm: 30 },
+};
+
+/** Wat de pagina bijhoudt, voor kijkdoos-foto.mjs. */
+const log = { beschrijvingen: [], tikken: [], wijzigingen: [], statussen: [] };
+let doos = null;
+let prikkelarm = false;
+let stralen = false;
+
+function wachtOpStatus(d, ms = 60000) {
+  return new Promise((ok, nee) => {
+    const t0 = performance.now();
+    const kijk = () => {
+      if (d.status !== 'laden') return ok(d.status);
+      if (performance.now() - t0 > ms) return nee(new Error('de kijkdoos laadt niet'));
+      setTimeout(kijk, 50);
+    };
+    kijk();
+  });
+}
+const beeld = (n = 3) => new Promise((ok) => { const f = () => (n-- <= 0 ? ok() : requestAnimationFrame(f)); f(); });
+
+async function open(o = {}) {
+  sluit();
+  const toestand = o.toestand ?? BEGIN[o.scene ?? $('#scene').value];
+  doos = openKijkdoos(vak, {
+    toestand,
+    stand: o.stand ?? $('#stand').value,
+    bord: o.bord === true,
+    prikkelarm: o.prikkelarm ?? prikkelarm,
+    stralen: o.stralen ?? stralen,
+    voorwerp: o.voorwerp ?? 'boom',
+    meet: false,
+    opBeschrijving: (z) => { log.beschrijvingen.push(z); $('#zin').textContent = z; },
+    opWijziging: (t) => { log.wijzigingen.push(t); knoppen(); },
+    opTik: (id) => { log.tikken.push(id); tik(id); },
+    opStatus: (s) => { log.statussen.push(s); $('#status').textContent = s; },
+  });
+  const s = await wachtOpStatus(doos);
+  knoppen();
+  await beeld();
+  return s;
+}
+function sluit() {
+  if (doos) doos.sluit();
+  doos = null;
+  $('#status').textContent = 'gesloten';
+}
+function toon(t) { doos?.toon(t); knoppen(); }
+
+/** Zoals de lesmachine zou doen: een tik op een lichtbron zet ze aan of uit. */
+function tik(id) {
+  const t = doos?.toestand();
+  if (!t || t.scene !== 'bronnen' || !(id in t.aan)) return;
+  toon({ scene: 'bronnen', aan: { ...t.aan, [id]: !t.aan[id] } });
+}
+
+function knop(tekst, f) { const b = document.createElement('button'); b.type = 'button'; b.textContent = tekst; b.addEventListener('click', f); return b; }
+function knoppen() {
+  const k = $('#knoppen');
+  k.textContent = '';
+  const t = doos?.toestand();
+  if (!t) return;
+  if (t.scene === 'bronnen') for (const id of ['lamp', 'kaars', 'zaklamp']) k.append(knop(`${id}: ${t.aan[id] ? 'aan' : 'uit'}`, () => tik(id)));
+  if (t.scene === 'spiegel') {
+    k.append(knop('Draai links', () => { const h = volgendeHoek(t.hoek, 15); if (h !== null) toon({ ...t, hoek: h }); }));
+    k.append(knop('Draai rechts', () => { const h = volgendeHoek(t.hoek, -15); if (h !== null) toon({ ...t, hoek: h }); }));
+    k.append(knop(`Ronde ${t.ronde}`, () => toon({ ...t, ronde: t.ronde ? 0 : 1 })));
+  }
+  if (t.scene === 'groot-klein') {
+    k.append(knop('Dichterbij', () => toon({ scene: 'groot-klein', lampZ: grootKleinStap(t.lampZ, 'dichter') })));
+    k.append(knop('Verder weg', () => toon({ scene: 'groot-klein', lampZ: grootKleinStap(t.lampZ, 'verder') })));
+  }
+  if (t.scene === 'stoffen') {
+    for (const s of STOFFEN) k.append(knop(s.naam, () => toon({ ...t, stof: s.id })));
+    k.append(knop(t.gemeten ? 'Gemeten' : 'Meet', () => toon({ ...t, gemeten: !t.gemeten })));
+  }
+  if (t.scene === 'gordijn') for (const g of ['vitrage', 'katoen', 'verduister']) k.append(knop(g, () => toon({ scene: 'gordijn', gordijn: g })));
+}
+// pijltjes: zoals het les-onderdeel ze op het vak opvangt (Z12)
+vak.addEventListener('keydown', (e) => {
+  const t = doos?.toestand();
+  if (!t) return;
+  if (t.scene === 'spiegel' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+    const h = volgendeHoek(t.hoek, e.key === 'ArrowLeft' ? 15 : -15);
+    if (h !== null) toon({ ...t, hoek: h });
+    e.preventDefault();
+  } else if (t.scene === 'groot-klein' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+    toon({ scene: 'groot-klein', lampZ: grootKleinStap(t.lampZ, e.key === 'ArrowUp' ? 'dichter' : 'verder') });
+    e.preventDefault();
+  }
+});
+
+$('#open').addEventListener('click', () => void open());
+$('#sluit').addEventListener('click', sluit);
+$('#prikkel').addEventListener('click', (e) => { prikkelarm = !prikkelarm; e.currentTarget.setAttribute('aria-pressed', String(prikkelarm)); doos?.zetPrikkelarm(prikkelarm); });
+$('#stralen').addEventListener('click', (e) => { stralen = !stralen; e.currentTarget.setAttribute('aria-pressed', String(stralen)); doos?.zetStralen(stralen); });
+
+window.kijkdoos = {
+  open, sluit, toon, beeld, log,
+  zetMaat(b, h) { vak.style.width = `${b}px`; vak.style.height = `${h}px`; },
+  doos: () => doos,
+  status: () => doos?.status ?? 'gesloten',
+  geheugen: () => doos?.geheugen() ?? null,
+  stand: () => doos?.stand ?? null,
+  canvassen: () => document.querySelectorAll('canvas').length,
+};
+document.documentElement.dataset.klaar = '1';
+</script>
+</body>
+</html>

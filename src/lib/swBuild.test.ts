@@ -7,6 +7,7 @@ import {
   THREE_CHUNK,
   THREE_GLOED_CHUNK,
   checkKijkdoosChunks,
+  DECOR_CHUNKS,
   checkThreeChunks,
   lichtkamerChunkFor,
   threeChunkFor,
@@ -574,5 +575,64 @@ describe('lichtkamer: eigen chunk en buildcontrole', () => {
     // kijkdoos3d mag het lesmateriaal niet importeren, ook niet als bare import voor de volgorde (de fout van de eerste poging)
     const b3 = goed.map((x) => (x.name === 'kijkdoos3d' ? { ...x, imports: ['assets/index-a.js', 'assets/lesmateriaal-h.js'] } : x));
     expect(checkKijkdoosChunks(b3)).toHaveLength(1);
+  });
+
+  it('de spiekkaarten van kleuter en 6de gaan ook naar "lesmateriaal" (LM-2, voor LM-5)', () => {
+    for (const naam of ['lesmateriaalKleuter.ts', 'lesmateriaal6de.ts', 'lesmateriaal.ts']) {
+      expect(lichtkamerChunkFor(`/home/x/app/src/lib/basis/lichtkamer/${naam}`), naam).toBe(LESMATERIAAL_CHUNK);
+    }
+    expect(lichtkamerChunkFor('/home/x/app/src/lib/basis/lichtkamer/lesmateriaalMomenten.test.ts')).toBeUndefined();
+    expect(lichtkamerChunkFor('/home/x/app/src/lib/basis/lichtkamer/kleuter.ts')).toBe(LICHTKAMER_CHUNK);
+    expect(lichtkamerChunkFor('/home/x/app/src/lib/basis/lichtkamer/kijkdoos/toestandMomenten.ts')).toBe(LICHTKAMER_CHUNK);
+    expect(lichtkamerChunkFor('/home/x/app/src/lib/basis/lichtkamer/kijkdoos/decorStanden.ts')).toBe(LICHTKAMER_CHUNK);
+  });
+});
+
+// ── De decors van kleuter en 6de in eigen luie chunks (LM-2) ──────────────────
+
+describe('decors: poppenhuis en labo', () => {
+  const c = (fileName: string, name: string, imports: string[] = [], isEntry = false) => ({ fileName, name, isEntry, imports, bytes: 1 });
+  const goed = [
+    c('assets/index-a.js', 'index', ['assets/vendor-b.js'], true),
+    c('assets/vendor-b.js', 'vendor'),
+    c('assets/lichtkamer-f.js', 'lichtkamer', ['assets/index-a.js']),
+    c('assets/kijkdoos3d-e.js', 'kijkdoos3d', ['assets/index-a.js', 'assets/lichtkamer-f.js']),
+    c('assets/poppenhuis-p.js', 'poppenhuis', ['assets/lichtkamer-f.js']),
+    c('assets/labo-l.js', 'labo', ['assets/index-a.js', 'assets/vendor-b.js', 'assets/lichtkamer-f.js']),
+    c('assets/LichtkamerLes-g.js', 'LichtkamerLes', ['assets/index-a.js', 'assets/lichtkamer-f.js']),
+    c('assets/three-c.js', 'three'),
+  ];
+
+  it('de decors heten zo', () => {
+    expect(DECOR_CHUNKS).toEqual(['poppenhuis', 'labo']);
+  });
+
+  it('een decor dat alleen de hoofdbundel, vendor en lichtkamer importeert, is goed', () => {
+    expect(checkKijkdoosChunks(goed)).toEqual([]);
+  });
+
+  it('een decor dat een paginachunk of kijkdoos3d statisch importeert, faalt', () => {
+    for (const doel of ['assets/LichtkamerLes-g.js', 'assets/kijkdoos3d-e.js', 'assets/labo-l.js']) {
+      const b = goed.map((x) => (x.name === 'poppenhuis' ? { ...x, imports: ['assets/lichtkamer-f.js', doel] } : x));
+      expect(checkKijkdoosChunks(b).join('\n'), doel).toMatch(/poppenhuis-p\.js importeert/);
+    }
+    const b2 = goed.map((x) => (x.name === 'labo' ? { ...x, imports: ['assets/LichtkamerLes-g.js'] } : x));
+    expect(checkKijkdoosChunks(b2)).toHaveLength(1);
+  });
+
+  it('een decor dat three statisch importeert, faalt in checkThreeChunks', () => {
+    const b = goed.map((x) => (x.name === 'poppenhuis' ? { ...x, imports: ['assets/lichtkamer-f.js', 'assets/three-c.js'] } : x));
+    expect(checkThreeChunks(b, ['assets/index-a.js', 'assets/vendor-b.js']).join('\n')).toMatch(/poppenhuis-p\.js importeert assets\/three-c\.js statisch/);
+  });
+
+  it('de decors gaan niet in de voorcache: geen statische import van de hoofdbundel', () => {
+    const sluiting = staticClosure(goed, 'assets/index-a.js');
+    expect(sluiting).not.toContain('assets/poppenhuis-p.js');
+    expect(sluiting).not.toContain('assets/labo-l.js');
+  });
+
+  it('Reflector en andere voorbeeldmodules die three kent, blijven in "three" (geen "three-spiegel": dat veranderde three)', () => {
+    const nm = '/home/x/app/node_modules';
+    expect(threeChunkFor(`${nm}/three/examples/jsm/objects/Reflector.js`)).toBe(THREE_CHUNK);
   });
 });

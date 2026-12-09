@@ -78,6 +78,48 @@ describe('three komt nergens statisch binnen', () => {
     expect(verwijzingenNaarThree(gevel)).toEqual([]);
   });
 
+  it('alleen de bekende modules van three: een nieuwe voorbeeldmodule verandert het chunk three (LM-2)', () => {
+    // Een module uit three/examples die namen uit 'three' importeert die nog geen ander chunk statisch importeert, laat
+    // Rollup die namen uit het chunk 'three' uitvoeren: dan verandert three van inhoud en van bestandsnaam. Zo ging het
+    // met three/examples/jsm/objects/Reflector.js (de Reflector staat daarom in kijkdoos3d.ts, met three als parameter).
+    // Wie hier iets toevoegt, kijkt na de build of dist/assets/three-*.js dezelfde naam houdt.
+    const bronnen = new Set<string>();
+    for (const f of alle) for (const v of verwijzingenNaarThree(readFileSync(f, 'utf8'))) if (v.soort !== 'type') bronnen.add(v.bron);
+    expect([...bronnen].sort()).toEqual([
+      'three',
+      'three/examples/jsm/environments/RoomEnvironment.js',
+      'three/examples/jsm/geometries/RoundedBoxGeometry.js',
+      'three/examples/jsm/postprocessing/EffectComposer.js',
+      'three/examples/jsm/postprocessing/RenderPass.js',
+      'three/examples/jsm/postprocessing/ShaderPass.js',
+      'three/examples/jsm/postprocessing/UnrealBloomPass.js',
+      'three/examples/jsm/shaders/GammaCorrectionShader.js',
+    ]);
+  });
+
+  it('de decors (poppenhuis, labo) en hun SceneContext noemen three alleen als type, en laden geen code van de motor', () => {
+    for (const naam of ['poppenhuis.ts', 'labo.ts', 'sceneContext.ts']) {
+      const code = readFileSync(path.join(HIER, naam), 'utf8');
+      expect(verwijzingenNaarThree(code).filter((v) => v.soort !== 'type'), naam).toEqual([]);
+      // een waarde uit kijkdoos3d of wereld zou die modules in het chunk van het decor trekken (of omgekeerd)
+      for (const m of zonderCommentaar(code).matchAll(/\bimport\s+(type\s+)?[^'";]*?from\s*['"](\.\/[^'"]+)['"]/g)) {
+        expect(!!m[1], `${naam} importeert ${m[2]} niet alleen als type`).toBe(true);
+      }
+    }
+    // sceneContext.ts bevat alleen types
+    expect(zonderCommentaar(readFileSync(path.join(HIER, 'sceneContext.ts'), 'utf8'))).not.toMatch(/\b(?:function|const|let|class)\b/);
+  });
+
+  it('de decors laden alleen met import() in kijkdoos3d, nooit statisch', () => {
+    const plekken: string[] = [];
+    for (const f of alle) {
+      const t = zonderCommentaar(readFileSync(f, 'utf8'));
+      for (const m of t.matchAll(/\b(?:import|export)\s+(type\s+)?[^'";]*?from\s*['"]([^'"]*\/(?:poppenhuis|labo))['"]/g)) if (!m[1]) plekken.push(`statisch: ${path.relative(SRC, f)}`);
+      for (const m of t.matchAll(/\bimport\s*\(\s*['"]([^'"]*\/(?:poppenhuis|labo))['"]\s*\)/g)) plekken.push(`${path.relative(SRC, f)}: ${m[1]}`);
+    }
+    expect(plekken.sort()).toEqual([`${path.join('components', 'basis', 'kijkdoos', 'kijkdoos3d.ts')}: ./labo`, `${path.join('components', 'basis', 'kijkdoos', 'kijkdoos3d.ts')}: ./poppenhuis`]);
+  });
+
   it('de lezer herkent elke vorm', () => {
     expect(verwijzingenNaarThree("import * as THREE from 'three';")).toEqual([{ soort: 'statisch', bron: 'three' }]);
     expect(verwijzingenNaarThree("import { Mesh } from 'three';")).toEqual([{ soort: 'statisch', bron: 'three' }]);

@@ -13,16 +13,30 @@
 // wordt de status 'geen3d' en toont het vak een melding; de doelen en de check werken dan gewoon (zoals geen3D in het
 // prototype). Valt de WebGL-context weg, dan wordt de status 'contextverlies' en verschijnt 'Tik om de kijkdoos opnieuw
 // te laden'. Elke keer dat een scherm opent, komt er een nieuwe kijkdoos met een eigen toestand.
+//
+// Kleuter en 6de (LM-2): dezelfde gevel. Het moment volgt uit de scène (momentVanScene): voor 'bronnen', 'spiegel' en
+// 'groot-klein' laadt de motor ook het poppenhuis, voor 'stoffen' en 'gordijn' het labo. Een tik op een voorwerp in de
+// kijkdoos komt binnen als opTik(id). Pijltjes doet de kijkdoos in die scènes niet zelf: ze borrelen op naar het vak.
+//
+//   const doos = openKijkdoos(vak, {
+//     toestand: { scene: 'bronnen', aan: { lamp: false, kaars: false, zaklamp: false } },
+//     opTik: (id) => dispatch({ soort: 'tik', id }),          // 'lamp', 'kaars', 'spiegel', 'zaklamp' of 'bal'
+//     opBeschrijving: (zin) => zetLiveRegio(zin),
+//   });
+//   doos.toon({ scene: 'bronnen', aan: { lamp: true, kaars: false, zaklamp: false } });
 
 import { NAAM_VOORWERP, type Voorwerp } from '../../../lib/basis/lichtkamer';
 import { meetGevraagd, type MeetVerslag } from '../../../lib/basis/lichtkamer/kijkdoos/meet';
-import type { MaakMotor, Motor } from '../../../lib/basis/lichtkamer/kijkdoos/motor';
+import type { Geheugen, MaakMotor, Motor } from '../../../lib/basis/lichtkamer/kijkdoos/motor';
 import { isSoftwareRenderer, standVoorRenderer, type Stand, type StandKeuze } from '../../../lib/basis/lichtkamer/kijkdoos/standen';
 import { normaliseer, type SceneToestand, type Zicht } from '../../../lib/basis/lichtkamer/kijkdoos/toestand';
+import { momentVanScene } from '../../../lib/basis/lichtkamer/kijkdoos/toestandMomenten';
+import type { LichtkamerMomentNaam } from '../../../lib/basis/bewijs/lichtkamerManifest';
 
 export type { SceneToestand, SceneNaam, Zicht } from '../../../lib/basis/lichtkamer/kijkdoos/toestand';
 export type { Stand, StandKeuze } from '../../../lib/basis/lichtkamer/kijkdoos/standen';
 export type { MeetVerslag } from '../../../lib/basis/lichtkamer/kijkdoos/meet';
+export type { Geheugen } from '../../../lib/basis/lichtkamer/kijkdoos/motor';
 
 export type KijkdoosStatus = 'laden' | 'klaar' | 'geen3d' | 'contextverlies' | 'gesloten';
 
@@ -43,6 +57,11 @@ export type KijkdoosOpties = {
   /** Een zin voor wie het beeld niet ziet. Zonder deze functie houdt de kijkdoos zelf een verborgen live-regio bij. */
   opBeschrijving?: (tekst: string) => void;
   opStatus?: (s: KijkdoosStatus) => void;
+  /**
+   * Het kind tikte op een voorwerp in de kijkdoos (kleuter, 'Wie maakt licht?': 'lamp', 'kaars', 'spiegel', 'zaklamp' of
+   * 'bal'). De kijkdoos verandert zelf niets: het les-onderdeel beslist en roept toon() aan.
+   */
+  opTik?: (id: string) => void;
 };
 
 export interface Kijkdoos {
@@ -62,6 +81,8 @@ export interface Kijkdoos {
   foto(): string | null;
   /** De frametijden (ook zonder meetstand); null zolang er geen 3D is. */
   meting(): MeetVerslag | null;
+  /** Wat de renderer in het grafische geheugen heeft (voor de lekproef); null zolang er geen 3D is. */
+  geheugen(): Geheugen | null;
   /** Geeft alles vrij: renderer, WebGL-context, texturen, lussen, observers, luisteraars en wat in het vak kwam. */
   sluit(): void;
 }
@@ -95,18 +116,29 @@ export function peilWebGL(): Peiling {
   return uit;
 }
 
-let motorLader: Promise<MaakMotor> | null = null;
-function laadMotor(): Promise<MaakMotor> {
-  if (!motorLader) {
-    motorLader = import('./kijkdoos3d').then((m) => m.laadMotor());
+/** Eén lader per moment: het 4de laadt nooit het poppenhuis of het labo. */
+const motorLaders = new Map<LichtkamerMomentNaam, Promise<MaakMotor>>();
+function laadMotor(moment: LichtkamerMomentNaam): Promise<MaakMotor> {
+  let lader = motorLaders.get(moment);
+  if (!lader) {
+    // Zonder argument voor het 4de: zo blijft die aanroep precies zoals vóór LM-2.
+    lader = import('./kijkdoos3d').then((m) => (moment === 'einde-4de' ? m.laadMotor() : m.laadMotor(moment)));
+    motorLaders.set(moment, lader);
     // Mislukt het (geen netwerk), dan probeert een volgende kijkdoos het opnieuw. Voor een chunk die al mislukte, helpt
     // dat pas na het herladen van de pagina (de browser onthoudt de mislukte module).
-    motorLader.catch(() => {
-      motorLader = null;
+    const deze = lader;
+    lader.catch(() => {
+      if (motorLaders.get(moment) === deze) motorLaders.delete(moment);
     });
   }
-  return motorLader;
+  return lader;
 }
+
+/** Het echte materiaal per moment, voor de melding zonder 3D (LICHTKAMER-MOMENTEN.md, 'Herstellingen'). */
+const ECHT_MATERIAAL: Readonly<Record<'einde-kleuter' | 'einde-6de', string>> = {
+  'einde-kleuter': 'Werk met een echte zaklamp, een spiegel en een knuffelbeer.',
+  'einde-6de': 'Werk met echte stoffen, een zaklamp en een stuk gordijnstof.',
+};
 
 /** Wacht op Fredoka voor de labels op het canvas, maar nooit langer dan anderhalve seconde. */
 async function wachtOpLettertype(): Promise<void> {
@@ -126,6 +158,8 @@ class Gevel implements Kijkdoos {
   status: KijkdoosStatus = 'laden';
   stand: Stand | null = null;
   private motor: Motor | null = null;
+  /** Het moment van de motor die nu draait (of laadt): een scène van een ander moment vraagt een andere motor. */
+  private moment: LichtkamerMomentNaam;
   private beurt = 0;
   private gedwongen: Stand | null = null;
   private melding: HTMLElement | null = null;
@@ -157,6 +191,7 @@ class Gevel implements Kijkdoos {
       prikkelarm: opties.prikkelarm ?? false,
       zicht: null,
     };
+    this.moment = momentVanScene(this.wens.toestand.scene);
     if (!opties.opBeschrijving) {
       const p = document.createElement('p');
       p.className = 'sr-only';
@@ -190,7 +225,24 @@ class Gevel implements Kijkdoos {
       const naam = NAAM_VOORWERP[this.wens.voorwerp];
       const kop = document.createElement('p');
       kop.className = 'b-lk-melding-kop';
-      if (this.opties.bord === true) {
+      const moment = this.moment;
+      if (moment !== 'einde-4de') {
+        // kleuter en 6de: hetzelfde patroon, met het echte materiaal van dat moment
+        const echt = ECHT_MATERIAAL[moment];
+        if (this.opties.bord === true) {
+          kop.textContent = 'Dit toestel toont geen 3D';
+          const p = document.createElement('p');
+          p.textContent = echt;
+          m.append(kop, p);
+        } else {
+          kop.textContent = 'De kijkdoos kan hier niet openen';
+          const p1 = document.createElement('p');
+          p1.textContent = reden;
+          const p2 = document.createElement('p');
+          p2.textContent = `De check kan je wel doen. ${echt}`;
+          m.append(kop, p1, p2);
+        }
+      } else if (this.opties.bord === true) {
         // Op het bord leest de klas mee: geen 'zeg het aan je juf' en geen check, want het bord heeft er geen.
         kop.textContent = 'Dit toestel toont geen 3D';
         const p = document.createElement('p');
@@ -238,6 +290,7 @@ class Gevel implements Kijkdoos {
 
   private async laad(): Promise<void> {
     const beurt = ++this.beurt;
+    this.moment = momentVanScene(this.wens.toestand.scene);
     this.zetStatus('laden');
     const p = peilWebGL();
     if (!p.webgl) {
@@ -247,7 +300,7 @@ class Gevel implements Kijkdoos {
     }
     let maak: MaakMotor;
     try {
-      maak = await laadMotor();
+      maak = await laadMotor(this.moment);
     } catch (e) {
       if (beurt !== this.beurt) return;
       console.warn('Kijkdoos zonder 3D:', e);
@@ -307,6 +360,14 @@ class Gevel implements Kijkdoos {
             this.gedwongen = 'laag';
             this.herstart();
           },
+          tik: (id) => {
+            if (beurt !== this.beurt) return;
+            try {
+              this.opties.opTik?.(id);
+            } catch (e) {
+              console.error(e);
+            }
+          },
         },
       });
     } catch (e) {
@@ -343,6 +404,11 @@ class Gevel implements Kijkdoos {
     // Een andere oefening krijgt haar eigen vaste zicht; een gekozen zicht geldt alleen binnen de oefening.
     if (n.scene !== this.wens.toestand.scene) this.wens.zicht = null;
     this.wens.toestand = n;
+    // Een scène van een ander moment heeft een ander decor: de kijkdoos bouwt zich opnieuw op (zoals bij zetStand).
+    if (momentVanScene(n.scene) !== this.moment) {
+      this.herstart();
+      return;
+    }
     this.motor?.toon(n);
   }
   zetVoorwerp(v: Voorwerp): void {
@@ -379,6 +445,9 @@ class Gevel implements Kijkdoos {
   }
   meting(): MeetVerslag | null {
     return this.motor?.meting() ?? null;
+  }
+  geheugen(): Geheugen | null {
+    return this.motor?.geheugen() ?? null;
   }
   sluit(): void {
     if (this.status === 'gesloten') return;

@@ -8,10 +8,17 @@
 //
 // Elke motor heeft zijn eigen toestand en ruimt bij vernietig() alles op wat hij maakte. Hij rekent met de lichtlogica
 // van LK-1 (src/lib/basis/lichtkamer/) en heeft zelf geen formules voor schaduw, rondes of kaartjes.
+//
+// Kleuter en 6de (LM-2, docs/basisonderwijs/LICHTKAMER-MOMENTEN.md): laadMotor(moment) laadt ook het decor van dat
+// moment (poppenhuis.ts of labo.ts, elk een eigen lui chunk). Het spiegelbeeld (THREE.Reflector) maakt maakReflector
+// hieronder, met three als parameter: zo verandert het chunk 'three' niet (zie daar). De motor
+// geeft de vijf nieuwe scènes aan decor.bouw(ctx, toestand) met een SceneContext (sceneContext.ts). Een korte tik op een
+// voorwerp met userData.pick meldt hij als terug.tik(id). Voor het 4de laadt en doet hij niets extra.
 
 import type * as THREE from 'three';
 import type { EffectComposer as EffectComposerType } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import type { RoomEnvironment as RoomEnvironmentType } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import type { LichtkamerMomentNaam } from '../../../lib/basis/bewijs/lichtkamerManifest';
 import {
   LENS_AFSTAND,
   SIL_TOP,
@@ -30,9 +37,16 @@ import {
   LAMP_HOOGTE,
   LAMP_HOOGTES,
   zetLamp,
+  BRONNEN_BEGIN,
+  beschrijfBronnen,
+  beschrijfGordijn,
+  beschrijfSpiegel,
+  beschrijfStof,
   type Lamp,
   type Voorwerp,
 } from '../../../lib/basis/lichtkamer';
+import { decorInstellingenVoor } from '../../../lib/basis/lichtkamer/kijkdoos/decorStanden';
+import { isMomentScene, momentVanScene, type MomentScene } from '../../../lib/basis/lichtkamer/kijkdoos/toestandMomenten';
 import { Bak, luister } from '../../../lib/basis/lichtkamer/kijkdoos/bak';
 import { Meter, meetTekst } from '../../../lib/basis/lichtkamer/kijkdoos/meet';
 import type { MaakMotor, Motor, MotorOpties } from '../../../lib/basis/lichtkamer/kijkdoos/motor';
@@ -46,21 +60,177 @@ import {
   type SceneToestand,
   type Zicht,
 } from '../../../lib/basis/lichtkamer/kijkdoos/toestand';
+import type { DecorModule, Opstelling, SceneContext, Spiegelbeeld, SpiegelOpties } from './sceneContext';
 import { CANVAS_FONT, LICHT, maakWereld, type Extra, type Three, type Zaklamp } from './wereld';
 
 type Gloed = { composer: EffectComposerType; dispose(): void };
 
-/** Laadt three en de twee voorbeeldmodules die altijd nodig zijn; geeft de maker van een motor terug. */
-export async function laadMotor(): Promise<MaakMotor> {
-  const [T, rb, re] = await Promise.all([
+/** Wat een moment boven op three nodig heeft: het decor (null voor het 4de, of als het niet laadde). */
+type MomentDelen = { moment: LichtkamerMomentNaam; decor: DecorModule | null };
+
+/** Een decor dat niet laadt (geen netwerk), geeft de terugval van het prototype: een eenvoudige vloer en een scherm. */
+function laadDecor(moment: LichtkamerMomentNaam): Promise<DecorModule | null> {
+  const p: Promise<DecorModule> | null =
+    moment === 'einde-kleuter' ? import('./poppenhuis') : moment === 'einde-6de' ? import('./labo') : null;
+  if (!p) return Promise.resolve(null);
+  return p.catch((e) => {
+    console.warn('Kijkdoos zonder decor:', e);
+    return null;
+  });
+}
+
+/**
+ * Laadt three en de twee voorbeeldmodules die altijd nodig zijn, en voor kleuter en 6de ook hun decor; geeft de maker van
+ * een motor terug. Zonder moment: het 4de, zoals vóór LM-2.
+ */
+export async function laadMotor(moment: LichtkamerMomentNaam = 'einde-4de'): Promise<MaakMotor> {
+  const [T, rb, re, decor] = await Promise.all([
     import('three'),
     import('three/examples/jsm/geometries/RoundedBoxGeometry.js'),
     import('three/examples/jsm/environments/RoomEnvironment.js'),
+    laadDecor(moment),
   ]);
   // Zoals in r128: een kleur als #c9935a gaat zonder omzetting naar de shader. Zo blijft het beeld bij het prototype.
   T.ColorManagement.enabled = false;
-  return (houder, opties) => maakMotor(T, { RoundedBoxGeometry: rb.RoundedBoxGeometry }, re.RoomEnvironment, houder, opties);
+  const delen: MomentDelen = { moment, decor };
+  return (houder, opties) => maakMotor(T, { RoundedBoxGeometry: rb.RoundedBoxGeometry }, re.RoomEnvironment, houder, opties, delen);
 }
+
+/**
+ * THREE.Reflector van r162 (three/examples/jsm/objects/Reflector.js, MIT-licentie), overgezet met three als parameter.
+ *
+ * Waarom niet gewoon die module importeren (zoals het ontwerp voorstelde, een chunk 'three-spiegel')? Ze importeert
+ * namen uit 'three' die geen ander chunk statisch importeert (HalfFloatType, Vector4, UniformsUtils, ...). Rollup moet die
+ * dan uit het chunk 'three' uitvoeren, en dan krijgt 'three' een andere inhoud en een andere bestandsnaam: elke
+ * Chromebook haalt three dan opnieuw op (gemeten bij LM-2: three-DurNqsOC.js werd three-BxmlghlF.js). Hier komt alles
+ * via `T`, het namespace-object dat de kijkdoos al heeft, dus het chunk 'three' blijft byte-gelijk.
+ *
+ * Drie verschillen met het origineel: geen multisampling (zoals r128 in het prototype); op WebGL 1 (Safari 14, iPadOS 14)
+ * een doel van 8 bits in plaats van half-float, want dat kan daar niet altijd; en het doel tekent mét tone mapping
+ * (isXRRenderTarget, zoals de gloed van LK-5), zoals r128 dat deed: de spiegelshader van het prototype rekent daarop.
+ */
+function maakReflector(T: Three, geometry: THREE.BufferGeometry, o: SpiegelOpties): Spiegelbeeld {
+  const scope = new T.Mesh(geometry) as unknown as Spiegelbeeld & { isReflector: boolean };
+  scope.isReflector = true;
+  (scope as { type: string }).type = 'Reflector';
+  const virtualCamera = new T.PerspectiveCamera();
+  const color = new T.Color(o.color);
+  const clipBias = o.clipBias || 0;
+  const reflectorPlane = new T.Plane();
+  const normal = new T.Vector3();
+  const reflectorWorldPosition = new T.Vector3();
+  const cameraWorldPosition = new T.Vector3();
+  const rotationMatrix = new T.Matrix4();
+  const lookAtPosition = new T.Vector3(0, 0, -1);
+  const clipPlane = new T.Vector4();
+  const view = new T.Vector3();
+  const target = new T.Vector3();
+  const q = new T.Vector4();
+  const textureMatrix = new T.Matrix4();
+  let renderTarget: THREE.WebGLRenderTarget | null = null;
+  const material = new T.ShaderMaterial({
+    name: o.shader.name ?? 'unspecified',
+    uniforms: T.UniformsUtils.clone(o.shader.uniforms as unknown as Record<string, THREE.IUniform>),
+    fragmentShader: o.shader.fragmentShader,
+    vertexShader: o.shader.vertexShader,
+  });
+  material.uniforms.color.value = color;
+  material.uniforms.textureMatrix.value = textureMatrix;
+  scope.material = material;
+  /** Het doel pas bij de eerste tekenbeurt: dan weten we of de renderer WebGL 2 heeft. */
+  function doel(renderer: THREE.WebGLRenderer): THREE.WebGLRenderTarget {
+    if (!renderTarget) {
+      renderTarget = new T.WebGLRenderTarget(o.textureWidth, o.textureHeight, {
+        samples: 0,
+        type: renderer.capabilities.isWebGL2 ? T.HalfFloatType : T.UnsignedByteType,
+      });
+      (renderTarget as THREE.WebGLRenderTarget & { isXRRenderTarget?: boolean }).isXRRenderTarget = true;
+      renderTarget.texture.colorSpace = T.LinearSRGBColorSpace;
+      material.uniforms.tDiffuse.value = renderTarget.texture;
+    }
+    return renderTarget;
+  }
+  scope.onBeforeRender = function (renderer, scene, camera) {
+    const rt = doel(renderer);
+    reflectorWorldPosition.setFromMatrixPosition(scope.matrixWorld);
+    cameraWorldPosition.setFromMatrixPosition(camera.matrixWorld);
+    rotationMatrix.extractRotation(scope.matrixWorld);
+    normal.set(0, 0, 1);
+    normal.applyMatrix4(rotationMatrix);
+    view.subVectors(reflectorWorldPosition, cameraWorldPosition);
+    // niet tekenen als de spiegel van de camera weg kijkt
+    if (view.dot(normal) > 0) return;
+    view.reflect(normal).negate();
+    view.add(reflectorWorldPosition);
+    rotationMatrix.extractRotation(camera.matrixWorld);
+    lookAtPosition.set(0, 0, -1);
+    lookAtPosition.applyMatrix4(rotationMatrix);
+    lookAtPosition.add(cameraWorldPosition);
+    target.subVectors(reflectorWorldPosition, lookAtPosition);
+    target.reflect(normal).negate();
+    target.add(reflectorWorldPosition);
+    virtualCamera.position.copy(view);
+    virtualCamera.up.set(0, 1, 0);
+    virtualCamera.up.applyMatrix4(rotationMatrix);
+    virtualCamera.up.reflect(normal);
+    virtualCamera.lookAt(target);
+    virtualCamera.far = (camera as THREE.PerspectiveCamera).far;
+    virtualCamera.updateMatrixWorld();
+    virtualCamera.projectionMatrix.copy(camera.projectionMatrix);
+    textureMatrix.set(0.5, 0.0, 0.0, 0.5, 0.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.5, 0.5, 0.0, 0.0, 0.0, 1.0);
+    textureMatrix.multiply(virtualCamera.projectionMatrix);
+    textureMatrix.multiply(virtualCamera.matrixWorldInverse);
+    textureMatrix.multiply(scope.matrixWorld);
+    // het schuine snijvlak (http://www.terathon.com/code/oblique.html)
+    reflectorPlane.setFromNormalAndCoplanarPoint(normal, reflectorWorldPosition);
+    reflectorPlane.applyMatrix4(virtualCamera.matrixWorldInverse);
+    clipPlane.set(reflectorPlane.normal.x, reflectorPlane.normal.y, reflectorPlane.normal.z, reflectorPlane.constant);
+    const pm = virtualCamera.projectionMatrix;
+    q.x = (Math.sign(clipPlane.x) + pm.elements[8]) / pm.elements[0];
+    q.y = (Math.sign(clipPlane.y) + pm.elements[9]) / pm.elements[5];
+    q.z = -1.0;
+    q.w = (1.0 + pm.elements[10]) / pm.elements[14];
+    clipPlane.multiplyScalar(2.0 / clipPlane.dot(q));
+    pm.elements[2] = clipPlane.x;
+    pm.elements[6] = clipPlane.y;
+    pm.elements[10] = clipPlane.z + 1.0 - clipBias;
+    pm.elements[14] = clipPlane.w;
+    scope.visible = false;
+    const currentRenderTarget = renderer.getRenderTarget();
+    const currentXrEnabled = renderer.xr.enabled;
+    const currentShadowAutoUpdate = renderer.shadowMap.autoUpdate;
+    renderer.xr.enabled = false;
+    renderer.shadowMap.autoUpdate = false;
+    renderer.setRenderTarget(rt);
+    renderer.state.buffers.depth.setMask(true);
+    if (renderer.autoClear === false) renderer.clear();
+    renderer.render(scene, virtualCamera);
+    renderer.xr.enabled = currentXrEnabled;
+    renderer.shadowMap.autoUpdate = currentShadowAutoUpdate;
+    renderer.setRenderTarget(currentRenderTarget);
+    const viewport = (camera as THREE.Camera & { viewport?: THREE.Vector4 }).viewport;
+    if (viewport !== undefined) renderer.state.viewport(viewport);
+    scope.visible = true;
+  };
+  scope.getRenderTarget = () => renderTarget;
+  scope.dispose = () => {
+    renderTarget?.dispose();
+    renderTarget = null;
+    material.dispose();
+  };
+  return scope;
+}
+
+/** De tweede regel op het naamplaatje van de sokkel, zoals W.zetPlaatje(MOMENTEN[...].lang) in het prototype. */
+const PLAATJE: Readonly<Record<LichtkamerMomentNaam, string>> = {
+  'einde-kleuter': 'Einde derde kleuterklas',
+  'einde-4de': 'Einde 4de leerjaar',
+  'einde-6de': 'Einde 6de leerjaar',
+};
+
+/** Een tik: een pointerdown gevolgd door een pointerup binnen 6 pixels en 400 ms. */
+const TIK_PX = 6;
+const TIK_MS = 400;
 
 /**
  * De gloed (UnrealBloom): een apart chunk, alleen voor de stand 'hoog'. Dezelfde keten als het prototype in r128: de
@@ -119,8 +289,16 @@ const ONDERZOEK_ZICHT = { target: [0.35, 0.8, 0.9] as [number, number, number], 
 
 const klem = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentType, houder: HTMLElement, o: MotorOpties): Motor {
+function maakMotor(
+  T: Three,
+  X: Extra,
+  RoomEnvironment: typeof RoomEnvironmentType,
+  houder: HTMLElement,
+  o: MotorOpties,
+  delen: MomentDelen = { moment: 'einde-4de', decor: null },
+): Motor {
   const inst = instellingenVoor(o.stand);
+  const decorInst = decorInstellingenVoor(o.stand);
   const motorBak = new Bak(); // luisteraars, observers, lussen, DOM
   const wereldBak = new Bak(); // wat de hele tijd blijft: texturen, sokkel, omgeving
   const sceneBak = new Bak(); // wat bij één oefening hoort
@@ -194,7 +372,7 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
   w.mesh(sokkel, w.geo.rbox(8.0, 0.5, 6.0, 0.12, 4), w.mat.hout('#4a2e1c', { tex: { seed: 21 } }), [0, -0.37, 2.3], { cast: false });
   w.mesh(sokkel, w.geo.rbox(8.12, 0.06, 6.12, 0.03, 2), w.mat.metaal(0xd9a441, { roughness: 0.35 }), [0, -0.14, 2.3], { cast: false });
   const plaatjeMat = wereldBak.neem(
-    new T.MeshStandardMaterial({ map: w.tex.tekst(['Lichtkamer', 'Einde 4de leerjaar'], { groot: 50, klein: 30 }), roughness: 0.4, metalness: 0.3 }),
+    new T.MeshStandardMaterial({ map: w.tex.tekst(['Lichtkamer', PLAATJE[delen.moment]], { groot: 50, klein: 30 }), roughness: 0.4, metalness: 0.3 }),
   );
   w.mesh(sokkel, w.geo.g(new T.PlaneGeometry(1.9, 0.36)), plaatjeMat, [0, -0.37, 5.31], { cast: false });
 
@@ -204,7 +382,7 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
   let stralen = o.stralen;
   let prikkelarm = o.prikkelarm;
   const view: View = { yaw: 0, pitch: 0.3, dist: 7.2, target: new T.Vector3(0, 0.85, 1.8) };
-  let versiering: THREE.Group | null = null;
+  let versiering: THREE.Object3D | null = null;
   let actief: Opstelling | null = null;
 
   // ── tekenen: op vraag, of in een lus tijdens slepen, animatie en proefbeelden ──
@@ -477,14 +655,6 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
     actief = null;
   }
 
-  type Opstelling = {
-    werkBij(): void;
-    zaklamp: Zaklamp;
-    /** In het onderzoek: de lamp slepen langs z. */
-    sleepZ?: (z: number) => void;
-    lamp?: Lamp;
-  };
-
   function decor(): void {
     const d = w.decorSchaduwtheater(root);
     versiering = d.versiering;
@@ -642,10 +812,115 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
     return op;
   }
 
+  // ── de scènes van kleuter en 6de (LM-2): het decor bouwt, met de bouwstenen van de motor ──
+  const ctx: SceneContext = {
+    T,
+    w,
+    maakReflector: decorInst.spiegels === 'reflector' && delen.moment !== 'einde-4de' ? (geo, opties) => maakReflector(T, geo, opties) : null,
+    renderer: r,
+    scene,
+    root,
+    hemi,
+    LICHT,
+    wereldBak,
+    sceneBak,
+    vluchtigBak,
+    metBak,
+    voegToe,
+    wisVluchtig,
+    cilinder,
+    pijl,
+    label,
+    straalMat,
+    richtZaklamp,
+    schaduwStralen,
+    zetZicht,
+    view,
+    camUpdate,
+    vraagBeeld,
+    zetVersiering(g) {
+      versiering = g;
+      if (g) g.visible = !prikkelarm;
+    },
+    beschrijf: (tekst) => o.terug.beschrijving(tekst),
+    verander: (t) => verander(t),
+    get toestand() {
+      return toestand;
+    },
+    stand: o.stand,
+    instellingen: inst,
+    decorInstellingen: decorInst,
+    get voorwerp() {
+      return voorwerp;
+    },
+    get stralen() {
+      return stralen;
+    },
+    get prikkelarm() {
+      return prikkelarm;
+    },
+  };
+
+  /** De beschrijving zonder decor (de terugval): dezelfde zinnen, uit de lichtlogica. */
+  function beschrijfZonderDecor(t: MomentScene): string {
+    switch (t.scene) {
+      case 'bronnen': {
+        const n = [t.aan.lamp, t.aan.kaars, t.aan.zaklamp].filter(Boolean).length;
+        return n === 0 ? BRONNEN_BEGIN : beschrijfBronnen(n);
+      }
+      case 'spiegel':
+        return beschrijfSpiegel(t.hoek, t.ronde);
+      case 'groot-klein':
+        return beschrijfSchaduw({ x: 0, y: LAMP_HOOGTE, z: t.lampZ }, voorwerp, false);
+      case 'stoffen':
+        return beschrijfStof(t.stof, t.gemeten);
+      case 'gordijn':
+        return beschrijfGordijn(t.gordijn);
+    }
+  }
+
+  /** De terugval van het prototype als er geen decor is (lk.html r. 440): een eenvoudige vloer en een scherm. */
+  function bouwTerugval(): Opstelling {
+    hemi.intensity = 0.28 * LICHT;
+    const vloer = new T.Mesh(w.geo.g(new T.BoxGeometry(7.0, 0.14, 4.9)), w.mat.std(0xc9a77c));
+    vloer.position.set(0, -0.07, 2.35);
+    vloer.receiveShadow = true;
+    root.add(vloer);
+    const scherm = new T.Mesh(w.geo.g(new T.PlaneGeometry(6.3, 2.55)), w.mat.std(0xeeeae0, { roughness: 1 }));
+    scherm.position.set(0, 1.275, 0);
+    scherm.receiveShadow = true;
+    root.add(scherm);
+    zetZicht('schuin');
+    return {
+      werkBij() {
+        if (isMomentScene(toestand)) o.terug.beschrijving(beschrijfZonderDecor(toestand));
+      },
+    };
+  }
+
+  function bouwMoment(t: MomentScene): Opstelling {
+    const d = momentVanScene(t.scene) === delen.moment ? delen.decor : null;
+    if (d) {
+      try {
+        return d.bouw(ctx, t);
+      } catch (e) {
+        console.warn('Kijkdoos: decor mislukt, terugval', e);
+        // wat het decor al maakte, gaat weg; daarna de terugval
+        wisVluchtig();
+        while (root.children.length) root.remove(root.children[root.children.length - 1] as THREE.Object3D);
+        sceneBak.leeg();
+        w.staat.stof = [];
+        versiering = null;
+      }
+    }
+    return bouwTerugval();
+  }
+
   function bouw(): void {
     leegScene();
     metBak(sceneBak, () => {
-      if (toestand.scene === 'voorspel') actief = bouwVoorspel(toestand);
+      if (isMomentScene(toestand)) actief = bouwMoment(toestand);
+      else if (toestand.scene === 'voorspel') actief = bouwVoorspel(toestand);
       else if (toestand.scene === 'onderzoek') actief = bouwOnderzoek(toestand);
       else actief = bouwKaartjes();
     });
@@ -678,6 +953,8 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
   // ── bediening: slepen draait de kijkhoek (beperkt), of verplaatst de zaklamp (onderzoek) ──
   type Sleep = { soort: 'lamp'; vlak: THREE.Plane } | { soort: 'zicht'; x: number; y: number; yaw: number; pitch: number };
   let sleep: Sleep | null = null;
+  /** Waar en wanneer de laatste pointerdown was: een tik als de pointerup dichtbij en snel volgt. */
+  let tikBegin: { x: number; y: number; t: number; id: number } | null = null;
   const ray = new T.Raycaster();
   const ndc = new T.Vector2();
   const pick = (ev: PointerEvent) => {
@@ -705,7 +982,8 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
     } catch {
       canvas.focus();
     }
-    if (actief?.sleepZ && actief.lamp) {
+    tikBegin = { x: ev.clientX, y: ev.clientY, t: performance.now(), id: ev.pointerId };
+    if (actief?.sleepZ && actief.lamp && actief.zaklamp) {
       const hits = pick(ev).intersectObjects(root.children, true).filter((h) => vast(h.object));
       const eerste = hits[0];
       if (eerste && binnen(eerste.object, actief.zaklamp.groep)) {
@@ -741,8 +1019,40 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
     canvas.style.cursor = '';
     lus.slepen = false;
   };
-  luister(motorBak, canvas, 'pointerup', einde);
-  luister(motorBak, canvas, 'pointercancel', einde);
+  /** Het voorwerp met userData.pick (een id) onder de pointer, of null. Ook onzichtbare tikgebieden tellen. */
+  function getikt(ev: PointerEvent): string | null {
+    for (const h of pick(ev).intersectObjects(root.children, true)) {
+      for (let x: THREE.Object3D | null = h.object; x && x !== root; x = x.parent) {
+        const id = (x.userData as { pick?: unknown }).pick;
+        if (typeof id === 'string') return id;
+      }
+      // het eerste vaste voorwerp zonder pick houdt de tik tegen (zoals een muur voor een voorwerp)
+      if (vast(h.object) && (h.object as THREE.Mesh).visible !== false) {
+        const m = (h.object as THREE.Mesh).material as THREE.Material | undefined;
+        if (!m || Array.isArray(m) || m.visible !== false) return null;
+      }
+    }
+    return null;
+  }
+  luister(motorBak, canvas, 'pointerup', (e) => {
+    const ev = e as PointerEvent;
+    const b = tikBegin;
+    tikBegin = null;
+    einde();
+    if (!b || b.id !== ev.pointerId || !o.terug.tik || contextWeg) return;
+    if (Math.hypot(ev.clientX - b.x, ev.clientY - b.y) > TIK_PX || performance.now() - b.t > TIK_MS) return;
+    const id = getikt(ev);
+    if (id === null) return;
+    try {
+      o.terug.tik(id);
+    } catch (fout) {
+      console.error(fout);
+    }
+  });
+  luister(motorBak, canvas, 'pointercancel', () => {
+    tikBegin = null;
+    einde();
+  });
   luister(motorBak, canvas, 'lostpointercapture', einde);
   luister(motorBak, canvas, 'keydown', (e) => {
     const ev = e as KeyboardEvent;
@@ -813,6 +1123,11 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
       if (dood || aan === prikkelarm) return;
       prikkelarm = aan;
       zetKalm();
+      try {
+        actief?.zetPrikkelarm?.();
+      } catch (e) {
+        console.warn('Kijkdoos: prikkelarm in het decor mislukt', e);
+      }
       startLus();
       vraagBeeld();
     },
@@ -839,6 +1154,11 @@ function maakMotor(T: Three, X: Extra, RoomEnvironment: typeof RoomEnvironmentTy
     },
     meting() {
       return meter.verslag(o.stand, o.rendererNaam);
+    },
+    geheugen() {
+      if (dood) return null;
+      const programmas = (r.info as { programs?: unknown[] | null }).programs;
+      return { geometrieen: r.info.memory.geometries, texturen: r.info.memory.textures, programmas: programmas ? programmas.length : 0 };
     },
     vernietig() {
       if (dood) return;
