@@ -68,15 +68,15 @@ type Gloed = { composer: EffectComposerType; dispose(): void };
 /** Wat een moment boven op three nodig heeft: het decor (null voor het 4de, of als het niet laadde). */
 type MomentDelen = { moment: LichtkamerMomentNaam; decor: DecorModule | null };
 
-/** Een decor dat niet laadt (geen netwerk), geeft de terugval van het prototype: een eenvoudige vloer en een scherm. */
+/**
+ * Het decor van kleuter of 6de; null voor het 4de. Laadt het chunk niet (geen netwerk), dan verwerpt laadMotor: zonder
+ * decor zijn er geen voorwerpen om op te tikken en kan de oefening niet. De gevel toont dan 'geen3d' met het echte
+ * materiaal, en zijn lader probeert het bij een volgende opening opnieuw. (Een fout in decor.bouw geeft wel de terugval.)
+ */
 function laadDecor(moment: LichtkamerMomentNaam): Promise<DecorModule | null> {
-  const p: Promise<DecorModule> | null =
-    moment === 'einde-kleuter' ? import('./poppenhuis') : moment === 'einde-6de' ? import('./labo') : null;
-  if (!p) return Promise.resolve(null);
-  return p.catch((e) => {
-    console.warn('Kijkdoos zonder decor:', e);
-    return null;
-  });
+  if (moment === 'einde-kleuter') return import('./poppenhuis');
+  if (moment === 'einde-6de') return import('./labo');
+  return Promise.resolve(null);
 }
 
 /**
@@ -228,9 +228,11 @@ const PLAATJE: Readonly<Record<LichtkamerMomentNaam, string>> = {
   'einde-6de': 'Einde 6de leerjaar',
 };
 
-/** Een tik: een pointerdown gevolgd door een pointerup binnen 6 pixels en 400 ms. */
-const TIK_PX = 6;
-const TIK_MS = 400;
+/**
+ * Een tik: een pointerdown en een pointerup zonder dat de vinger tussendoor meer dan 10 pixels verschoof. Geen
+ * tijdsgrens: kleuters laten hun vinger lang liggen (het prototype telde al bij het indrukken).
+ */
+const TIK_PX = 10;
 
 /**
  * De gloed (UnrealBloom): een apart chunk, alleen voor de stand 'hoog'. Dezelfde keten als het prototype in r128: de
@@ -954,7 +956,7 @@ function maakMotor(
   type Sleep = { soort: 'lamp'; vlak: THREE.Plane } | { soort: 'zicht'; x: number; y: number; yaw: number; pitch: number };
   let sleep: Sleep | null = null;
   /** Waar en wanneer de laatste pointerdown was: een tik als de pointerup dichtbij en snel volgt. */
-  let tikBegin: { x: number; y: number; t: number; id: number } | null = null;
+  let tikBegin: { x: number; y: number; id: number; weg: boolean } | null = null;
   const ray = new T.Raycaster();
   const ndc = new T.Vector2();
   const pick = (ev: PointerEvent) => {
@@ -982,7 +984,7 @@ function maakMotor(
     } catch {
       canvas.focus();
     }
-    tikBegin = { x: ev.clientX, y: ev.clientY, t: performance.now(), id: ev.pointerId };
+    tikBegin = { x: ev.clientX, y: ev.clientY, id: ev.pointerId, weg: false };
     if (actief?.sleepZ && actief.lamp && actief.zaklamp) {
       const hits = pick(ev).intersectObjects(root.children, true).filter((h) => vast(h.object));
       const eerste = hits[0];
@@ -1003,6 +1005,8 @@ function maakMotor(
   });
   luister(motorBak, canvas, 'pointermove', (e) => {
     const ev = e as PointerEvent;
+    // verder dan TIK_PX geschoven (ook als de vinger daarna terugkomt): dat is slepen, geen tik
+    if (tikBegin && !tikBegin.weg && Math.hypot(ev.clientX - tikBegin.x, ev.clientY - tikBegin.y) > TIK_PX) tikBegin.weg = true;
     if (!sleep) return;
     if (sleep.soort === 'lamp') {
       const pt = new T.Vector3();
@@ -1040,7 +1044,7 @@ function maakMotor(
     tikBegin = null;
     einde();
     if (!b || b.id !== ev.pointerId || !o.terug.tik || contextWeg) return;
-    if (Math.hypot(ev.clientX - b.x, ev.clientY - b.y) > TIK_PX || performance.now() - b.t > TIK_MS) return;
+    if (b.weg || Math.hypot(ev.clientX - b.x, ev.clientY - b.y) > TIK_PX) return;
     const id = getikt(ev);
     if (id === null) return;
     try {

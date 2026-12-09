@@ -831,6 +831,10 @@ function maakPoppenhuis(ctx: SceneContext) {
         const clear = renderer.autoClear;
         const zicht = groep.visible;
         const omh = omhulsel && omhulsel.parent ? omhulsel : null;
+        // CubeCamera.update zet het doel zelf terug, maar niet als het halverwege faalt: dan doen wij het
+        const doel = renderer.getRenderTarget();
+        const vlak = renderer.getActiveCubeFace();
+        const mip = renderer.getActiveMipmapLevel();
         try {
           renderer.shadowMap.autoUpdate = false;
           renderer.autoClear = true;
@@ -850,6 +854,7 @@ function maakPoppenhuis(ctx: SceneContext) {
           gezien = hs;
         } catch {
           gezien = hs;
+          renderer.setRenderTarget(doel, vlak, mip);
         }
         if (omh) omh.visible = false;
         groep.visible = zicht;
