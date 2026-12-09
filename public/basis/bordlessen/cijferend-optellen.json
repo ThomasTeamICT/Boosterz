@@ -1,0 +1,4783 @@
+{
+  "soort": "bordles",
+  "titel": "Cijferend optellen: onthouden",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik tel getallen onder elkaar op, tot 10 000. Is een kolom 10 of meer, dan wissel ik in en onthoud ik.",
+    "woorden": [
+      {
+        "woord": "eenheden",
+        "uitleg": "Losse blokjes. Het cijfer helemaal rechts. In 347 zijn er 7 eenheden."
+      },
+      {
+        "woord": "tientallen",
+        "uitleg": "Groepjes van 10, zoals een staaf. In 347 zijn er 4 tientallen: dat is 40."
+      },
+      {
+        "woord": "honderdtallen",
+        "uitleg": "Groepjes van 100, zoals een plaat. In 347 zijn er 3 honderdtallen: dat is 300."
+      },
+      {
+        "woord": "duizendtallen",
+        "uitleg": "Groepjes van 1 000. In 2 736 zijn er 2 duizendtallen: dat is 2 000."
+      },
+      {
+        "woord": "kolom",
+        "uitleg": "De cijfers die onder elkaar staan. Elke kolom is één plaats: E, T, H of D."
+      },
+      {
+        "woord": "inwisselen",
+        "uitleg": "10 van één soort ruilen voor 1 van de volgende soort. 10 eenheden = 1 tiental. 10 tientallen = 1 honderdtal."
+      },
+      {
+        "woord": "onthouden",
+        "uitleg": "Wat je inwisselde, schrijf je klein boven de volgende kolom. Daar tel je het mee."
+      },
+      {
+        "woord": "cijferen",
+        "uitleg": "Rekenen met de getallen onder elkaar, kolom per kolom, van rechts naar links."
+      },
+      {
+        "woord": "schatten",
+        "uitleg": "Snel rekenen met ronde getallen. Zo weet je ongeveer hoeveel het wordt."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Reken ze op papier. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "teken": [
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            62
+          ],
+          "delen": [
+            {
+              "tekst": "H",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "midden",
+          "id": "i-kop-H"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            62
+          ],
+          "delen": [
+            {
+              "tekst": "T",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "midden",
+          "id": "i-kop-T"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            62
+          ],
+          "delen": [
+            {
+              "tekst": "E",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "midden",
+          "id": "i-kop-E"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            168
+          ],
+          "delen": [
+            {
+              "tekst": "2"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-a-H"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            168
+          ],
+          "delen": [
+            {
+              "tekst": "5"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-a-T"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            168
+          ],
+          "delen": [
+            {
+              "tekst": "6"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-a-E"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            230
+          ],
+          "delen": [
+            {
+              "tekst": "1"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-b-H"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            230
+          ],
+          "delen": [
+            {
+              "tekst": "7"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-b-T"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            230
+          ],
+          "delen": [
+            {
+              "tekst": "8"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-b-E"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            238,
+            230
+          ],
+          "delen": [
+            {
+              "tekst": "+"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "links",
+          "id": "i-plus"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            230,
+            252
+          ],
+          "naar": [
+            462,
+            252
+          ],
+          "dikte": 3,
+          "id": "i-streep"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            312
+          ],
+          "delen": [
+            {
+              "tekst": "4",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-uit-H",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            312
+          ],
+          "delen": [
+            {
+              "tekst": "3",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-uit-T",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            312
+          ],
+          "delen": [
+            {
+              "tekst": "4",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-uit-E",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        }
+      ],
+      "invul": {
+        "label": "256 + 178 =",
+        "antwoord": "434",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "blokjes",
+        "soort": "kijk",
+        "titel": "Kijk mee: blokjes",
+        "stappen": [
+          {
+            "id": "b1",
+            "deeldoel": "Leg de getallen",
+            "uitleg": "We rekenen 347 + 285. Eerst met blokjes. Een plaat is een honderdtal. Een staaf is een tiental. Een klein blokje is een eenheid. Bovenaan ligt 347: 3 platen, 4 staven en 7 blokjes. Daaronder ligt 285.",
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  185,
+                  25
+                ],
+                "naar": [
+                  185,
+                  400
+                ],
+                "dikte": 2,
+                "id": "sep1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  375,
+                  25
+                ],
+                "naar": [
+                  375,
+                  400
+                ],
+                "dikte": 2,
+                "id": "sep2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  50
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  50
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  482,
+                  50
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "kop-E"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    52,
+                    70
+                  ],
+                  [
+                    80,
+                    70
+                  ],
+                  [
+                    80,
+                    98
+                  ],
+                  [
+                    52,
+                    98
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "a-pl0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    88,
+                    70
+                  ],
+                  [
+                    116,
+                    70
+                  ],
+                  [
+                    116,
+                    98
+                  ],
+                  [
+                    88,
+                    98
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "a-pl1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    124,
+                    70
+                  ],
+                  [
+                    152,
+                    70
+                  ],
+                  [
+                    152,
+                    98
+                  ],
+                  [
+                    124,
+                    98
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "a-pl2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  66
+                ],
+                "naar": [
+                  200,
+                  106
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "a-st0"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  214,
+                  66
+                ],
+                "naar": [
+                  214,
+                  106
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "a-st1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  228,
+                  66
+                ],
+                "naar": [
+                  228,
+                  106
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "a-st2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  242,
+                  66
+                ],
+                "naar": [
+                  242,
+                  106
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "a-st3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    392,
+                    80
+                  ],
+                  [
+                    402,
+                    80
+                  ],
+                  [
+                    402,
+                    90
+                  ],
+                  [
+                    392,
+                    90
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a-bl0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    410,
+                    80
+                  ],
+                  [
+                    420,
+                    80
+                  ],
+                  [
+                    420,
+                    90
+                  ],
+                  [
+                    410,
+                    90
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a-bl1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    428,
+                    80
+                  ],
+                  [
+                    438,
+                    80
+                  ],
+                  [
+                    438,
+                    90
+                  ],
+                  [
+                    428,
+                    90
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a-bl2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    446,
+                    80
+                  ],
+                  [
+                    456,
+                    80
+                  ],
+                  [
+                    456,
+                    90
+                  ],
+                  [
+                    446,
+                    90
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a-bl3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    464,
+                    80
+                  ],
+                  [
+                    474,
+                    80
+                  ],
+                  [
+                    474,
+                    90
+                  ],
+                  [
+                    464,
+                    90
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a-bl4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    482,
+                    80
+                  ],
+                  [
+                    492,
+                    80
+                  ],
+                  [
+                    492,
+                    90
+                  ],
+                  [
+                    482,
+                    90
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a-bl5"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    500,
+                    80
+                  ],
+                  [
+                    510,
+                    80
+                  ],
+                  [
+                    510,
+                    90
+                  ],
+                  [
+                    500,
+                    90
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a-bl6"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    52,
+                    135
+                  ],
+                  [
+                    80,
+                    135
+                  ],
+                  [
+                    80,
+                    163
+                  ],
+                  [
+                    52,
+                    163
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "b-pl0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    88,
+                    135
+                  ],
+                  [
+                    116,
+                    135
+                  ],
+                  [
+                    116,
+                    163
+                  ],
+                  [
+                    88,
+                    163
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "b-pl1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  131
+                ],
+                "naar": [
+                  200,
+                  171
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "b-st0"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  214,
+                  131
+                ],
+                "naar": [
+                  214,
+                  171
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "b-st1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  228,
+                  131
+                ],
+                "naar": [
+                  228,
+                  171
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "b-st2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  242,
+                  131
+                ],
+                "naar": [
+                  242,
+                  171
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "b-st3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  256,
+                  131
+                ],
+                "naar": [
+                  256,
+                  171
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "b-st4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  270,
+                  131
+                ],
+                "naar": [
+                  270,
+                  171
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "b-st5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  284,
+                  131
+                ],
+                "naar": [
+                  284,
+                  171
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "b-st6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  298,
+                  131
+                ],
+                "naar": [
+                  298,
+                  171
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "b-st7"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    392,
+                    145
+                  ],
+                  [
+                    402,
+                    145
+                  ],
+                  [
+                    402,
+                    155
+                  ],
+                  [
+                    392,
+                    155
+                  ]
+                ],
+                "dikte": 3,
+                "id": "b-bl0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    410,
+                    145
+                  ],
+                  [
+                    420,
+                    145
+                  ],
+                  [
+                    420,
+                    155
+                  ],
+                  [
+                    410,
+                    155
+                  ]
+                ],
+                "dikte": 3,
+                "id": "b-bl1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    428,
+                    145
+                  ],
+                  [
+                    438,
+                    145
+                  ],
+                  [
+                    438,
+                    155
+                  ],
+                  [
+                    428,
+                    155
+                  ]
+                ],
+                "dikte": 3,
+                "id": "b-bl2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    446,
+                    145
+                  ],
+                  [
+                    456,
+                    145
+                  ],
+                  [
+                    456,
+                    155
+                  ],
+                  [
+                    446,
+                    155
+                  ]
+                ],
+                "dikte": 3,
+                "id": "b-bl3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    464,
+                    145
+                  ],
+                  [
+                    474,
+                    145
+                  ],
+                  [
+                    474,
+                    155
+                  ],
+                  [
+                    464,
+                    155
+                  ]
+                ],
+                "dikte": 3,
+                "id": "b-bl4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  14,
+                  160
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  10,
+                  188
+                ],
+                "naar": [
+                  590,
+                  188
+                ],
+                "dikte": 3,
+                "id": "streep"
+              }
+            ]
+          },
+          {
+            "id": "b2",
+            "deeldoel": "Tel de eenheden",
+            "uitleg": "Ik begin rechts, bij de eenheden. Ik leg alle blokjes samen. 7 blokjes en 5 blokjes: dat zijn er 12.",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    392,
+                    225
+                  ],
+                  [
+                    402,
+                    225
+                  ],
+                  [
+                    402,
+                    235
+                  ],
+                  [
+                    392,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    410,
+                    225
+                  ],
+                  [
+                    420,
+                    225
+                  ],
+                  [
+                    420,
+                    235
+                  ],
+                  [
+                    410,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    428,
+                    225
+                  ],
+                  [
+                    438,
+                    225
+                  ],
+                  [
+                    438,
+                    235
+                  ],
+                  [
+                    428,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    446,
+                    225
+                  ],
+                  [
+                    456,
+                    225
+                  ],
+                  [
+                    456,
+                    235
+                  ],
+                  [
+                    446,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    464,
+                    225
+                  ],
+                  [
+                    474,
+                    225
+                  ],
+                  [
+                    474,
+                    235
+                  ],
+                  [
+                    464,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    482,
+                    225
+                  ],
+                  [
+                    492,
+                    225
+                  ],
+                  [
+                    492,
+                    235
+                  ],
+                  [
+                    482,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-5"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    500,
+                    225
+                  ],
+                  [
+                    510,
+                    225
+                  ],
+                  [
+                    510,
+                    235
+                  ],
+                  [
+                    500,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-6"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    518,
+                    225
+                  ],
+                  [
+                    528,
+                    225
+                  ],
+                  [
+                    528,
+                    235
+                  ],
+                  [
+                    518,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-7"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    536,
+                    225
+                  ],
+                  [
+                    546,
+                    225
+                  ],
+                  [
+                    546,
+                    235
+                  ],
+                  [
+                    536,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-8"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    554,
+                    225
+                  ],
+                  [
+                    564,
+                    225
+                  ],
+                  [
+                    564,
+                    235
+                  ],
+                  [
+                    554,
+                    235
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e10-9"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    392,
+                    252
+                  ],
+                  [
+                    402,
+                    252
+                  ],
+                  [
+                    402,
+                    262
+                  ],
+                  [
+                    392,
+                    262
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e2-0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    410,
+                    252
+                  ],
+                  [
+                    420,
+                    252
+                  ],
+                  [
+                    420,
+                    262
+                  ],
+                  [
+                    410,
+                    262
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e2-1"
+              }
+            ],
+            "wijsNaar": [
+              480,
+              245
+            ]
+          },
+          {
+            "id": "b3",
+            "deeldoel": "Wissel in",
+            "uitleg": "In één kolom passen hoogstens 9 blokjes. 12 is te veel. 10 blokjes zijn even veel als 1 staaf, dus ruil ik 10 blokjes voor 1 staaf. Die staaf gaat naar de tientallen. Er blijven 2 blokjes over. Ik schrijf 2.",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    385,
+                    218
+                  ],
+                  [
+                    571,
+                    218
+                  ],
+                  [
+                    571,
+                    242
+                  ],
+                  [
+                    385,
+                    242
+                  ]
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "e-kader"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  386,
+                  248
+                ],
+                "naar": [
+                  350,
+                  286
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "e-pijl"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  340,
+                  292
+                ],
+                "naar": [
+                  340,
+                  332
+                ],
+                "kleur": "oranje",
+                "dikte": 5,
+                "id": "t-erbij"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  482,
+                  385
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "midden",
+                "id": "uit-E"
+              }
+            ]
+          },
+          {
+            "id": "b4",
+            "deeldoel": "Tel de tientallen",
+            "uitleg": "De 10 blokjes zijn weg: we ruilden ze. Nu de tientallen. 4 staven en 8 staven: dat zijn er 12. Met de staaf die we kregen, zijn het er 13.",
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  222
+                ],
+                "naar": [
+                  200,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-0",
+                "vervangt": [
+                  "e10-0",
+                  "e10-1",
+                  "e10-2",
+                  "e10-3",
+                  "e10-4",
+                  "e10-5",
+                  "e10-6",
+                  "e10-7",
+                  "e10-8",
+                  "e10-9",
+                  "e-kader",
+                  "e-pijl"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  211,
+                  222
+                ],
+                "naar": [
+                  211,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  222,
+                  222
+                ],
+                "naar": [
+                  222,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  233,
+                  222
+                ],
+                "naar": [
+                  233,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  244,
+                  222
+                ],
+                "naar": [
+                  244,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  255,
+                  222
+                ],
+                "naar": [
+                  255,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  266,
+                  222
+                ],
+                "naar": [
+                  266,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  277,
+                  222
+                ],
+                "naar": [
+                  277,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-7"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  288,
+                  222
+                ],
+                "naar": [
+                  288,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-8"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  299,
+                  222
+                ],
+                "naar": [
+                  299,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-9"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  310,
+                  222
+                ],
+                "naar": [
+                  310,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-10"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  321,
+                  222
+                ],
+                "naar": [
+                  321,
+                  262
+                ],
+                "kleur": "blauw",
+                "dikte": 5,
+                "id": "t12-11"
+              }
+            ],
+            "wijsNaar": [
+              280,
+              280
+            ]
+          },
+          {
+            "id": "b5",
+            "deeldoel": "Wissel weer in",
+            "uitleg": "10 staven zijn even veel als 1 plaat. Dus ruil ik 10 staven voor 1 plaat. Die plaat gaat naar de honderdtallen. Er blijven 3 staven over. Ik schrijf 3.",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    194,
+                    215
+                  ],
+                  [
+                    304,
+                    215
+                  ],
+                  [
+                    304,
+                    269
+                  ],
+                  [
+                    194,
+                    269
+                  ]
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "t-kader"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  198,
+                  274
+                ],
+                "naar": [
+                  166,
+                  294
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "t-pijl"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    136,
+                    298
+                  ],
+                  [
+                    162,
+                    298
+                  ],
+                  [
+                    162,
+                    324
+                  ],
+                  [
+                    136,
+                    324
+                  ]
+                ],
+                "kleur": "oranje",
+                "vulling": true,
+                "dikte": 3,
+                "id": "h-erbij"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  385
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "midden",
+                "id": "uit-T"
+              }
+            ]
+          },
+          {
+            "id": "b6",
+            "deeldoel": "Tel de honderdtallen",
+            "uitleg": "Nu de honderdtallen. 3 platen en 2 platen: dat zijn er 5. Met de plaat die we kregen, zijn het er 6. Ik schrijf 6. Dus 347 + 285 = 632.",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    48,
+                    222
+                  ],
+                  [
+                    70,
+                    222
+                  ],
+                  [
+                    70,
+                    244
+                  ],
+                  [
+                    48,
+                    244
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "h5-0",
+                "vervangt": [
+                  "t12-0",
+                  "t12-1",
+                  "t12-2",
+                  "t12-3",
+                  "t12-4",
+                  "t12-5",
+                  "t12-6",
+                  "t12-7",
+                  "t12-8",
+                  "t12-9",
+                  "t-kader",
+                  "t-pijl"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    74,
+                    222
+                  ],
+                  [
+                    96,
+                    222
+                  ],
+                  [
+                    96,
+                    244
+                  ],
+                  [
+                    74,
+                    244
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "h5-1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    100,
+                    222
+                  ],
+                  [
+                    122,
+                    222
+                  ],
+                  [
+                    122,
+                    244
+                  ],
+                  [
+                    100,
+                    244
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "h5-2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    126,
+                    222
+                  ],
+                  [
+                    148,
+                    222
+                  ],
+                  [
+                    148,
+                    244
+                  ],
+                  [
+                    126,
+                    244
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "h5-3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    152,
+                    222
+                  ],
+                  [
+                    174,
+                    222
+                  ],
+                  [
+                    174,
+                    244
+                  ],
+                  [
+                    152,
+                    244
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "h5-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  385
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "midden",
+                "id": "uit-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  455
+                ],
+                "delen": [
+                  {
+                    "tekst": "347 + 285 = 632"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "som"
+              }
+            ]
+          },
+          {
+            "id": "b7",
+            "uitleg": "Even nadenken voor we verder gaan.",
+            "teken": [],
+            "keuze": {
+              "vraag": "Waarom ruil je 10 blokjes voor 1 staaf?",
+              "opties": [
+                {
+                  "tekst": "Omdat 10 blokjes even veel zijn als 1 staaf. Onder één kolom schrijf je maar één cijfer.",
+                  "juist": true,
+                  "uitleg": "Juist. Een staaf is een tiental: 10 eenheden samen. Ruilen verandert niets aan hoeveel het is. Zo komt er in elke kolom hoogstens 9."
+                },
+                {
+                  "tekst": "Omdat de uitkomst dan kleiner wordt.",
+                  "uitleg": "Nee. 10 blokjes en 1 staaf zijn even veel. De uitkomst blijft dus even groot."
+                },
+                {
+                  "tekst": "Omdat je eenheden altijd naar de tientallen brengt.",
+                  "uitleg": "Nee. Je ruilt alleen als je 10 of meer eenheden hebt. Bij 3 + 4 = 7 eenheden ruil je niets."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: waarom ruil je? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk mee: onder elkaar",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Schat eerst",
+            "uitleg": "Nu rekenen we 347 + 285 met cijfers. Eerst schat ik. 347 is ongeveer 350. 285 is ongeveer 290. 350 + 290 = 640. De uitkomst is dus ongeveer 640.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  40
+                ],
+                "delen": [
+                  {
+                    "tekst": "347 + 285"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schatting: 350 + 290 = 640",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links"
+              }
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Schrijf onder elkaar",
+            "uitleg": "Ik schrijf de getallen onder elkaar. Eenheden onder eenheden. Tientallen onder tientallen. Honderdtallen onder honderdtallen. Het plusteken staat links. Eronder trek ik een streep.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-b-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  238,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "k-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  230,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "k-streep"
+              }
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Tel de eenheden",
+            "uitleg": "Ik begin rechts, bij de eenheden. 7 + 5 = 12. Twaalf past niet in één kolom. 12 is 1 tiental en 2 eenheden. Ik schrijf 2 onder de eenheden. Het tiental onthoud ik. Daarom schrijf ik een kleine 1 boven de tientallen.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "k-onth-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-uit-E"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              100
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Tel de tientallen",
+            "uitleg": "Nu de tientallen. 4 + 8 = 12. De 1 die ik onthield, tel ik erbij: 13. 13 tientallen is 1 honderdtal en 3 tientallen. Ik schrijf 3. Het honderdtal onthoud ik: een kleine 1 boven de honderdtallen.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "k-onth-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-uit-T"
+              }
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Tel de honderdtallen",
+            "uitleg": "Nu de honderdtallen. 3 + 2 = 5. De 1 die ik onthield, tel ik erbij: 6. Ik schrijf 6. De uitkomst is 632.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-uit-H"
+              }
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Controleer met je schatting",
+            "uitleg": "Ik schatte ongeveer 640. 632 ligt daar dicht bij. Mijn uitkomst kan dus kloppen. Kwam ik 532 of 1 232 uit, dan rekende ik opnieuw.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  460
+                ],
+                "delen": [
+                  {
+                    "tekst": "632 ligt dicht bij 640.",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links"
+              }
+            ]
+          },
+          {
+            "id": "k7",
+            "uitleg": "Kijk nog eens naar de kleine 1 boven de tientallen.",
+            "teken": [],
+            "wijsNaar": [
+              370,
+              100
+            ],
+            "keuze": {
+              "vraag": "Waarom schrijf je die 1 boven de tientallen?",
+              "opties": [
+                {
+                  "tekst": "Omdat 10 eenheden samen 1 tiental zijn.",
+                  "juist": true,
+                  "uitleg": "Juist. Het is de staaf die we kregen voor 10 blokjes. Je telt hem mee bij de tientallen."
+                },
+                {
+                  "tekst": "Omdat je altijd een 1 boven de middelste kolom schrijft.",
+                  "uitleg": "Nee. Je schrijft alleen iets als een kolom 10 of meer is. Bij de tientallen kwam er ook een 1 boven de honderdtallen."
+                },
+                {
+                  "tekst": "Omdat 12 eenheden 1 honderdtal zijn.",
+                  "uitleg": "Nee. Een honderdtal is 100. 12 eenheden zijn 1 tiental en 2 eenheden."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Schrijf onder elkaar",
+            "uitleg": "Een nieuwe som: 468 + 57. Let op: 57 heeft twee cijfers. De 7 is het cijfer van de eenheden, de 5 dat van de tientallen. Zet de 7 onder de 8 en de 5 onder de 6. Onderaan staat mijn schatting: 470 + 60 = 530.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  40
+                ],
+                "delen": [
+                  {
+                    "tekst": "468 + 57"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-opdr"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  238,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "d-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  230,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "d-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schatting: 470 + 60 = 530",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-schat"
+              }
+            ],
+            "wijsNaar": [
+              400,
+              215
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Tel de eenheden",
+            "uitleg": "De eenheden doe ik nog voor. 8 + 7 = 15. Ik schrijf 5 en onthoud 1 tiental. De kleine 1 staat boven de tientallen.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "d-onth-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-uit-E"
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Tel de tientallen",
+            "uitleg": "Nu jij. Tel de tientallen. Kijk ook naar de kleine 1 erboven.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-uit-T",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Welk cijfer schrijf je onder de tientallen?",
+              "antwoord": "2",
+              "hints": [
+                "Welke cijfers staan er in de kolom T? Kijk ook boven de streep.",
+                "Tel 6 + 5 + 1.",
+                "6 + 5 + 1 = 12. Onder de streep komt alleen het laatste cijfer. De 1 onthoud je."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "12",
+                  "uitleg": "Je schreef 12 onder de tientallen. Er is maar plaats voor één cijfer. 12 tientallen is 1 honderdtal en 2 tientallen: schrijf 2 en onthoud 1 honderdtal."
+                },
+                {
+                  "antwoord": "1",
+                  "uitleg": "Je schreef 1. Dat kan de 1 zijn die je onthoudt, of het laatste cijfer van 6 + 5 = 11. Tel 6 + 5 + 1 en schrijf alleen het laatste cijfer."
+                },
+                {
+                  "antwoord": "11",
+                  "uitleg": "Je telde 6 + 5 = 11. Tel ook de kleine 1 mee die je onthield. En schrijf maar één cijfer."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje welk cijfer onder de tientallen komt. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Tel de honderdtallen",
+            "uitleg": "Nu de honderdtallen. Bij de tientallen onthield je 1 honderdtal: ik schrijf de kleine 1 boven de honderdtallen. Onder de 4 staat niets: 57 heeft geen honderdtallen.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "d-onth-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-uit-H",
+                "verborgenTot": "d4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  460
+                ],
+                "delen": [
+                  {
+                    "tekst": "525 ligt dicht bij 530.",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-contr",
+                "verborgenTot": "d4",
+                "plaatshouder": "Klopt het met de schatting?"
+              }
+            ],
+            "invul": {
+              "label": "Welk cijfer schrijf je onder de honderdtallen?",
+              "antwoord": "5",
+              "hints": [
+                "Welke cijfers staan er in de kolom H? Kijk ook boven de streep.",
+                "Onder de 4 staat niets. Tel 4 + 1.",
+                "4 + 1 = 5."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "4",
+                  "uitleg": "Je vergat de kleine 1 boven de honderdtallen. Tel die mee."
+                },
+                {
+                  "antwoord": "9",
+                  "uitleg": "Je telde 4 + 5. Maar de 5 van 57 staat bij de tientallen. In de kolom H staat alleen de 4, en de 1 die je onthield."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Schat eerst",
+            "uitleg": "Nu een som met vier cijfers: 2 736 + 1 582. Eerst schatten. 2 736 is ongeveer 2 700. 1 582 is ongeveer 1 600. Reken de schatting uit.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  40
+                ],
+                "delen": [
+                  {
+                    "tekst": "2 736 + 1 582"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-opdr",
+                "vervangt": [
+                  "d-opdr",
+                  "d-kop-H",
+                  "d-kop-T",
+                  "d-kop-E",
+                  "d-a-H",
+                  "d-a-T",
+                  "d-a-E",
+                  "d-b-T",
+                  "d-b-E",
+                  "d-plus",
+                  "d-streep",
+                  "d-schat",
+                  "d-onth-T",
+                  "d-uit-E",
+                  "d-uit-T",
+                  "d-onth-H",
+                  "d-uit-H",
+                  "d-contr"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schatting: 2 700 + 1 600 = 4 300",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-schat",
+                "verborgenTot": "d5",
+                "plaatshouder": "Schatting: 2 700 + 1 600 = ?"
+              }
+            ],
+            "invul": {
+              "label": "2 700 + 1 600 =",
+              "antwoord": "4300",
+              "hints": [
+                "Denk in honderdtallen. Hoeveel honderdtallen zijn 2 700 en 1 600?",
+                "2 700 is 27 honderdtallen. 1 600 is 16 honderdtallen. 27 + 16 = 43.",
+                "43 honderdtallen = 4 300."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3300",
+                  "uitleg": "Je vergat te onthouden. 7 + 6 honderdtallen = 13 honderdtallen. Dat is 1 duizendtal en 3 honderdtallen. Tel dat duizendtal mee."
+                },
+                {
+                  "antwoord": "4318",
+                  "uitleg": "Dat is de precieze uitkomst. Bij schatten tel je de ronde getallen op: 2 700 + 1 600."
+                },
+                {
+                  "antwoord": "4.300",
+                  "uitleg": "Typ het getal zonder punt. Een punt betekent hier een kommagetal. Typ de cijfers gewoon achter elkaar."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Schrijf onder elkaar en tel de eenheden",
+            "uitleg": "Ik schrijf de getallen onder elkaar. Nu zijn er ook duizendtallen: D. Ik begin bij de eenheden. 6 + 2 = 8. Er is niets te onthouden: 8 past in één kolom.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "e-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "e-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "e-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "e-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-a-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-b-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-b-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "e-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "e-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-uit-E"
+              }
+            ]
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Tel de tientallen",
+            "uitleg": "Nu jij: de tientallen. Kijk goed: staat er een kleine 1 boven de tientallen?",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-uit-T",
+                "verborgenTot": "d7",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Welk cijfer schrijf je onder de tientallen?",
+              "antwoord": "1",
+              "hints": [
+                "Welke cijfers staan er in de kolom T? Moest je bij de eenheden iets onthouden?",
+                "Bij de eenheden was er niets te onthouden. Tel dus alleen 3 + 8.",
+                "3 + 8 = 11. Schrijf het laatste cijfer en onthoud 1 honderdtal."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "11",
+                  "uitleg": "Er is maar plaats voor één cijfer. 11 tientallen is 1 honderdtal en 1 tiental. Schrijf één cijfer en onthoud het honderdtal."
+                },
+                {
+                  "antwoord": "2",
+                  "uitleg": "Er staat geen kleine 1 boven de tientallen. Bij de eenheden was 6 + 2 = 8: niets te onthouden. Tel alleen 3 + 8."
+                },
+                {
+                  "antwoord": "12",
+                  "uitleg": "Er is niets onthouden bij de eenheden, dus tel je geen 1 extra. En onder de streep past maar één cijfer."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Steek je duim op als er na de tientallen een honderdtal te onthouden is."
+            }
+          },
+          {
+            "id": "d8",
+            "deeldoel": "Tel de honderdtallen",
+            "uitleg": "Je onthoudt 1 honderdtal: de kleine 1 staat nu boven de honderdtallen. Nu de honderdtallen.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "e-onth-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-uit-H",
+                "verborgenTot": "d8",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Welk cijfer schrijf je onder de honderdtallen?",
+              "antwoord": "3",
+              "hints": [
+                "Welke cijfers staan er in de kolom H? Kijk ook boven de streep.",
+                "Tel 7 + 5 + 1.",
+                "7 + 5 + 1 = 13. Schrijf 3 en onthoud 1 duizendtal."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "13",
+                  "uitleg": "Je schreef 13. Er is maar plaats voor één cijfer. 13 honderdtallen is 1 duizendtal en 3 honderdtallen."
+                },
+                {
+                  "antwoord": "2",
+                  "uitleg": "Je schreef 2: het laatste cijfer van 7 + 5 = 12. Tel ook de kleine 1 boven de honderdtallen mee: 7 + 5 + 1."
+                },
+                {
+                  "antwoord": "1",
+                  "uitleg": "Je schreef 1. Dat is de 1 die je onthoudt. Onder de streep komt het laatste cijfer van 7 + 5 + 1."
+                },
+                {
+                  "antwoord": "12",
+                  "uitleg": "Je telde 7 + 5 = 12. Tel ook de kleine 1 mee. En schrijf maar één cijfer."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje welk cijfer onder de honderdtallen komt."
+            }
+          },
+          {
+            "id": "d9",
+            "deeldoel": "Tel de duizendtallen",
+            "uitleg": "Je onthoudt 1 duizendtal: de kleine 1 staat boven de duizendtallen. Nu de laatste kolom.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "e-onth-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-uit-D",
+                "verborgenTot": "d9",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  460
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 318 ligt dicht bij 4 300.",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-contr",
+                "verborgenTot": "d9",
+                "plaatshouder": "Klopt het met de schatting?"
+              }
+            ],
+            "invul": {
+              "label": "Welk cijfer schrijf je onder de duizendtallen?",
+              "antwoord": "4",
+              "hints": [
+                "Welke cijfers staan er in de kolom D? Kijk ook boven de streep.",
+                "Tel 2 + 1 + 1.",
+                "2 + 1 + 1 = 4."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3",
+                  "uitleg": "Je schreef 3: dat is 2 + 1. Tel ook de kleine 1 boven de duizendtallen mee: 2 + 1 + 1."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "uitleg": "Mila rekende 405 + 238. Lees haar som op het bord. Zij kwam 633 uit.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  40
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rekende Mila:",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "f-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "f-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "f-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-b-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  238,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "f-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  230,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "f-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              300
+            ]
+          },
+          {
+            "id": "f2",
+            "uitleg": "Mila maakte één fout.",
+            "teken": [],
+            "keuze": {
+              "vraag": "Welke fout maakte Mila?",
+              "opties": [
+                {
+                  "tekst": "Ze rekende 5 + 8 fout.",
+                  "uitleg": "Nee. 5 + 8 = 13. Mila schreef 3 onder de eenheden. Dat klopt."
+                },
+                {
+                  "tekst": "Ze vergat de 1 die ze moest onthouden.",
+                  "juist": true,
+                  "uitleg": "Juist! 5 + 8 = 13: schrijf 3 en onthoud 1 tiental. Bij de tientallen is het dus 0 + 3 + 1 = 4, niet 3. Mila schreef de kleine 1 niet op en vergat hem."
+                },
+                {
+                  "tekst": "Bij een 0 mag je niet optellen.",
+                  "uitleg": "Nee. Ook met een 0 tel je op: 0 + 3 = 3. Mila vergat iets anders."
+                },
+                {
+                  "tekst": "Ze schreef 238 niet onder de juiste plaats.",
+                  "uitleg": "Kijk naar de kolommen: de 8 staat onder de 5, de 3 onder de 0, de 2 onder de 4. Dat is juist."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "Verbeter de som",
+            "uitleg": "Ik schrijf de vergeten 1 klein boven de tientallen. Ik streep de uitkomst van Mila door. Reken nu zelf de juiste uitkomst.",
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  282,
+                  298
+                ],
+                "naar": [
+                  460,
+                  298
+                ],
+                "kleur": "roze",
+                "dikte": 3
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "f-onth-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  372
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-uit-H",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  372
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-uit-T",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  372
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-uit-E",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "405 + 238 =",
+              "antwoord": "643",
+              "hints": [
+                "Begin opnieuw bij de eenheden: hoeveel is 5 + 8?",
+                "5 + 8 = 13: schrijf 3. De kleine 1 staat al boven de tientallen. Tientallen: 0 + 3 + 1 = 4.",
+                "Honderdtallen: 4 + 2 = 6. Lees de uitkomst van links naar rechts."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "633",
+                  "uitleg": "Dat is de uitkomst van Mila. Tel bij de tientallen de kleine 1 mee."
+                },
+                {
+                  "antwoord": "6313",
+                  "uitleg": "Je schreef 13 onder de eenheden. Er past maar één cijfer: schrijf 3 en onthoud 1 tiental."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu reken je helemaal alleen. Schrijf de som op papier en reken kolom per kolom. Kies eerst hoe zeker je bent.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a1-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a1-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a1-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a1-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-a-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-b-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-b-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a1-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "a1-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-uit-D",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-uit-H",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-uit-T",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-uit-E",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "4 785 + 3 456 =",
+              "antwoord": "8241",
+              "zekerheid": true,
+              "hints": [
+                "Begin bij de eenheden: hoeveel is 5 + 6?",
+                "5 + 6 = 11: schrijf 1 en onthoud 1 tiental.",
+                "Tientallen: 8 + 5 + 1 = 14. Honderdtallen: 7 + 4 + 1 = 12. Duizendtallen: 4 + 3 + 1 = 8."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "7131",
+                  "uitleg": "Je vergat te onthouden. In deze som onthoud je bij de eenheden, de tientallen én de honderdtallen."
+                },
+                {
+                  "antwoord": "8.241",
+                  "uitleg": "Typ het getal zonder punt. Een punt betekent hier een kommagetal. Typ de cijfers gewoon achter elkaar."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a2",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nog een som. Kijk goed per kolom.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a2-kop-D",
+                "vervangt": [
+                  "a1-kop-D",
+                  "a1-kop-H",
+                  "a1-kop-T",
+                  "a1-kop-E",
+                  "a1-a-D",
+                  "a1-a-H",
+                  "a1-a-T",
+                  "a1-a-E",
+                  "a1-b-D",
+                  "a1-b-H",
+                  "a1-b-T",
+                  "a1-b-E",
+                  "a1-plus",
+                  "a1-streep",
+                  "a1-uit-D",
+                  "a1-uit-H",
+                  "a1-uit-T",
+                  "a1-uit-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a2-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a2-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a2-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-b-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  238,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a2-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  210,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "a2-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": " ",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-uit-D",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-uit-H",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-uit-T",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-uit-E",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "237 + 456 =",
+              "antwoord": "693",
+              "zekerheid": true,
+              "hints": [
+                "Begin bij de eenheden: hoeveel is 7 + 6?",
+                "7 + 6 = 13: schrijf 3 en onthoud 1 tiental.",
+                "Tientallen: 3 + 5 + 1 = 9. Honderdtallen: 2 + 4 = 6."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "683",
+                  "uitleg": "Je vergat de 1 die je onthield bij de eenheden. Tel die mee bij de tientallen."
+                },
+                {
+                  "antwoord": "6813",
+                  "uitleg": "Je schreef 13 onder de eenheden. Er past maar één cijfer: schrijf 3 en onthoud 1 tiental."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Reken alleen",
+            "uitleg": "In de vorige som onthield je maar één keer: 3 + 5 + 1 = 9 past in één kolom. Je onthoudt dus niet in elke kolom. Nu de volgende som. Reken door tot de laatste kolom.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a3-kop-D",
+                "vervangt": [
+                  "a2-kop-D",
+                  "a2-kop-H",
+                  "a2-kop-T",
+                  "a2-kop-E",
+                  "a2-a-H",
+                  "a2-a-T",
+                  "a2-a-E",
+                  "a2-b-H",
+                  "a2-b-T",
+                  "a2-b-E",
+                  "a2-plus",
+                  "a2-streep",
+                  "a2-uit-D",
+                  "a2-uit-H",
+                  "a2-uit-T",
+                  "a2-uit-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a3-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a3-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a3-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-b-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  238,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a3-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  210,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "a3-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-uit-D",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-uit-H",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-uit-T",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-uit-E",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "678 + 457 =",
+              "antwoord": "1135",
+              "zekerheid": true,
+              "hints": [
+                "Begin bij de eenheden: hoeveel is 8 + 7?",
+                "8 + 7 = 15: schrijf 5 en onthoud 1 tiental.",
+                "Tientallen: 7 + 5 + 1 = 13. Honderdtallen: 6 + 4 + 1 = 11. Het duizendtal dat je onthoudt, schrijf je vooraan."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "135",
+                  "uitleg": "Bij de honderdtallen kwam je aan 11: schrijf 1 en onthoud 1 duizendtal. Er staan geen andere duizendtallen, dus schrijf je die 1 vooraan."
+                },
+                {
+                  "antwoord": "1035",
+                  "uitleg": "Vergat je de 1 boven de honderdtallen? 6 + 4 + 1 = 11, niet 10."
+                },
+                {
+                  "antwoord": "1.135",
+                  "uitleg": "Typ het getal zonder punt. Een punt betekent hier een kommagetal. Typ de cijfers gewoon achter elkaar."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "Reken alleen",
+            "uitleg": "De laatste som. Let op: 96 heeft maar twee cijfers. En er staat een 0 in 3 508.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a4-kop-D",
+                "vervangt": [
+                  "a3-kop-D",
+                  "a3-kop-H",
+                  "a3-kop-T",
+                  "a3-kop-E",
+                  "a3-a-H",
+                  "a3-a-T",
+                  "a3-a-E",
+                  "a3-b-H",
+                  "a3-b-T",
+                  "a3-b-E",
+                  "a3-plus",
+                  "a3-streep",
+                  "a3-uit-D",
+                  "a3-uit-H",
+                  "a3-uit-T",
+                  "a3-uit-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a4-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a4-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a4-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-a-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "9"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a4-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "a4-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-uit-D",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-uit-H",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-uit-T",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-uit-E",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "3 508 + 96 =",
+              "antwoord": "3604",
+              "zekerheid": true,
+              "hints": [
+                "Begin bij de eenheden: hoeveel is 8 + 6?",
+                "8 + 6 = 14: schrijf 4 en onthoud 1 tiental.",
+                "Tientallen: 0 + 9 + 1 = 10. Schrijf 0 en onthoud 1. Honderdtallen: 5 + 1 = 6. Duizendtallen: 3."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3594",
+                  "uitleg": "Je vergat de 1 die je onthield bij de eenheden. Tientallen: 0 + 9 + 1."
+                },
+                {
+                  "antwoord": "3504",
+                  "uitleg": "Bij de tientallen kwam je aan 10: 0 + 9 + 1. Schrijf 0 en onthoud 1 honderdtal. Tel dat mee bij de honderdtallen."
+                },
+                {
+                  "antwoord": "4468",
+                  "uitleg": "Je schreef 96 onder de honderdtallen en de tientallen. 96 heeft 9 tientallen en 6 eenheden: de 6 hoort onder de 8."
+                },
+                {
+                  "antwoord": "3.604",
+                  "uitleg": "Typ het getal zonder punt. Een punt betekent hier een kommagetal. Typ de cijfers gewoon achter elkaar."
+                }
+              ]
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo tel je onder elkaar op. Lees de vijf stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Schat eerst."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-kop-D",
+                  "a4-kop-H",
+                  "a4-kop-T",
+                  "a4-kop-E",
+                  "a4-a-D",
+                  "a4-a-H",
+                  "a4-a-T",
+                  "a4-a-E",
+                  "a4-b-T",
+                  "a4-b-E",
+                  "a4-plus",
+                  "a4-streep",
+                  "a4-uit-D",
+                  "a4-uit-H",
+                  "a4-uit-T",
+                  "a4-uit-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  138
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Begin rechts, bij de eenheden."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  206
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. Onder elke kolom schrijf je één cijfer."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  274
+                ],
+                "delen": [
+                  {
+                    "tekst": "4. 10 of meer? Schrijf het laatste cijfer."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  342
+                ],
+                "delen": [
+                  {
+                    "tekst": "De 1 onthoud je: klein boven de volgende kolom."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "5. Controleer met je schatting."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-5"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
