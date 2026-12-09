@@ -143,6 +143,15 @@ describe('vakIconen', () => {
 describe('grenzen van het bestand', () => {
   const lees = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
 
+  it('de drie schermen van een pakket krijgen een key per moment: bij een wissel van moment in hetzelfde tabblad begint het scherm opnieuw', () => {
+    // Zonder key hield het kindscherm de bewijsontvanger van het vorige moment: de kleuterhoek schreef dan in de
+    // sessionStorage van het 4de, en 'Uitproberen' bleef open op de lespagina van een ander moment.
+    const bron = lees('./BasisDeel.tsx');
+    for (const naam of ['LichtkamerPakketScherm', 'LichtkamerBordScherm', 'LichtkamerKindScherm']) {
+      expect(bron).toContain(`<${naam} key={s.eind} `);
+    }
+  });
+
   it('BasisDeel gebruikt geen <Routes> of <Route> (dat kost +1,5 kB op het leerlingpad) en importeert basis.css', () => {
     const bron = lees('./BasisDeel.tsx').replace(/\/\/.*$/gm, '');
     expect(bron).not.toMatch(/<Routes|<Route[\s>]|useRoutes|createBrowserRouter|useNavigate/);

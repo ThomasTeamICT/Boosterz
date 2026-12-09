@@ -501,9 +501,14 @@ describe('opslag: de kleuterhoek bewaart niets, het 6de alleen de sessionStorage
   };
 
   it('de kleuterhoek raakt localStorage en sessionStorage nooit aan, ook niet bij Opnieuw (ander kind) en bij het tonen van elk scherm', () => {
-    vi.stubGlobal('window', { sessionStorage: verboden('sessionStorage'), localStorage: verboden('localStorage') });
-    vi.stubGlobal('sessionStorage', verboden('sessionStorage'));
-    vi.stubGlobal('localStorage', verboden('localStorage'));
+    // Een opslag die elke toegang telt. Een opslag die gooit, bewijst hier niets: lezen, schrijven en wissen vangen een
+    // worp op (een geblokkeerde opslag mag de les niet breken), dus een toegang zou ongemerkt voorbijgaan.
+    const geteld = () => ({ getItem: vi.fn(() => null), setItem: vi.fn(), removeItem: vi.fn(), clear: vi.fn(), key: vi.fn(() => null), length: 0 });
+    const sessie = geteld();
+    const lokaal = geteld();
+    vi.stubGlobal('window', { sessionStorage: sessie, localStorage: lokaal });
+    vi.stubGlobal('sessionStorage', sessie);
+    vi.stubGlobal('localStorage', lokaal);
     expect(sessieSleutel('einde-kleuter')).toBeNull();
     const o = maakKindBewijs('einde-kleuter');
     o.geef({ id: 'k-bronnen', juist: true, fout: null });
@@ -516,6 +521,12 @@ describe('opslag: de kleuterhoek bewaart niets, het 6de alleen de sessionStorage
     }
     o.opnieuw();
     expect(o.stand()).toEqual({});
+    for (const opslagplaats of [sessie, lokaal]) {
+      expect(opslagplaats.getItem).not.toHaveBeenCalled();
+      expect(opslagplaats.setItem).not.toHaveBeenCalled();
+      expect(opslagplaats.removeItem).not.toHaveBeenCalled();
+      expect(opslagplaats.clear).not.toHaveBeenCalled();
+    }
   });
 
   it("'Opnieuw (ander kind)': een nieuw geheugen, dezelfde ontvanger, en het volgende kind telt weer vanaf het begin", () => {

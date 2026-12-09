@@ -177,19 +177,21 @@ function kies(s: BasisScherm): ReactNode {
     case 'pakket':
       return (
         <Wacht titel={pakketVoor(s.pakket, s.eind).titel}>
-          <LichtkamerPakketScherm pakket={s.pakket} leerjaar={s.leerjaar} eind={s.eind} />
+          <LichtkamerPakketScherm key={s.eind} pakket={s.pakket} leerjaar={s.leerjaar} eind={s.eind} />
         </Wacht>
       );
+    // key per moment: de drie momenten delen één schermonderdeel. Zonder key bleef bij een wissel van moment in hetzelfde
+    // tabblad de toestand van het vorige moment staan (de bewijsontvanger van het 4de in de kleuterhoek, een open 'Uitproberen').
     case 'bord':
       return (
         <KaleWacht titel={pakketVoor(s.pakket, s.eind).titel}>
-          <LichtkamerBordScherm pakket={s.pakket} scherm={s.scherm} eind={s.eind} />
+          <LichtkamerBordScherm key={s.eind} pakket={s.pakket} scherm={s.scherm} eind={s.eind} />
         </KaleWacht>
       );
     case 'oefen':
       return (
         <KaleWacht titel={pakketVoor(s.pakket, s.eind).titel}>
-          <LichtkamerKindScherm pakket={s.pakket} scherm={s.scherm} eind={s.eind} />
+          <LichtkamerKindScherm key={s.eind} pakket={s.pakket} scherm={s.scherm} eind={s.eind} />
         </KaleWacht>
       );
     case 'onbekend':
