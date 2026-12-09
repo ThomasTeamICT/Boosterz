@@ -1,0 +1,224 @@
+// De losse bordlessen en de rondleiding als statische opmaak (renderToStaticMarkup in een StaticRouter, zonder jsdom). Effecten
+// draaien niet; de stand van de sets en van het lesbestand wordt dus meegegeven aan de deelcomponenten.
+
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { createElement, type ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom/server';
+import { Route, Routes } from 'react-router-dom';
+import { describe, expect, it, vi } from 'vitest';
+import { BordlesTegel, KlaarOmTeGeven } from '../../components/basis/PakketTegel';
+import { BORDLESSEN, bordlesVan } from '../../lib/basis/bordlessen';
+import { basisPad } from '../../lib/basis/basisRoutes';
+import { LEERJAREN_BASIS } from '../../lib/basis/kalender';
+import { HALTES } from '../../lib/basis/rondleiding';
+import type { MinimumdoelenSetBestand } from '../../lib/minimumdoelen';
+import { BasisDeel } from './BasisDeel';
+import { BordlesScherm, DoelenDeel, SpelerDeel } from './BordlesScherm';
+import { RondleidingScherm } from './RondleidingScherm';
+import { StartInhoud } from './StartScherm';
+
+const lees = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
+const tel = (html: string, patroon: RegExp) => (html.match(patroon) ?? []).length;
+const tekst = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+function inRouter(el: ReactElement, pad = '/'): string {
+  const spion = vi.spyOn(console, 'error').mockImplementation(() => {});
+  try {
+    return renderToStaticMarkup(createElement(StaticRouter, { location: pad }, el));
+  } finally {
+    spion.mockRestore();
+  }
+}
+function pagina(pad: string): string {
+  return inRouter(createElement(Routes, null, createElement(Route, { path: '/basis/*', element: createElement(BasisDeel) })), pad);
+}
+
+const BORDLES = bordlesVan('cijferend-optellen')!;
+/** De echte set, zoals de app hem laadt. */
+const SET = JSON.parse(lees('../../../public/leerplannen/minimumdoelen/ODS_3406.json')) as MinimumdoelenSetBestand;
+const klaar = { stand: () => ({ status: 'klaar' as const, bestand: SET }), opnieuw: () => {} };
+const fout = { stand: () => ({ status: 'fout' as const, fout: 'Er is geen verbinding.' }), opnieuw: () => {} };
+/** Zonder opmaak en zonder spatie voor een label als [I]: de weergave zet het label in een eigen span. */
+const platteTekst = (html: string) => html.replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const tekstVanDoel = (id: string) => SET.doelen.find((d) => String(d.id) === id)!;
+
+describe('BordlesScherm', () => {
+  it('toont de titel als enige h1, en opent zonder laden al met de kop en de weg terug', () => {
+    const html = inRouter(createElement(BordlesScherm, { id: 'cijferend-optellen' }));
+    expect(tel(html, /<h1[\s>]/g)).toBe(1);
+    expect(html).toContain('<h1>Cijferend optellen: onthouden</h1>');
+    expect(html).toContain('href="/basis"');
+    expect(tekst(html)).toContain('Er wordt niets bewaard');
+    expect(tel(html, /<main[\s>]/g)).toBe(0);
+  });
+
+  it('een onbekende id geeft de nette melding: één h1 en een weg terug', () => {
+    for (const id of ['bestaat-niet', 'constructor', 'a']) {
+      const html = inRouter(createElement(BordlesScherm, { id }));
+      expect(tel(html, /<h1[\s>]/g), id).toBe(1);
+      expect(html).toContain('<h1>Deze bordles vonden we niet</h1>');
+      expect(html).toMatch(/href="\/basis"[^>]*>Terug naar de startpagina</);
+      expect(html).not.toContain('Doel');
+    }
+  });
+
+  it('in BasisDeel: één main, één h1 en de skiplink, ook bij een onbekende id', () => {
+    for (const pad of ['/basis/bordles/cijferend-optellen', '/basis/bordles/bestaat-niet']) {
+      const html = pagina(pad);
+      expect(tel(html, /<main[\s>]/g), pad).toBe(1);
+      expect(tel(html, /<h1[\s>]/g), pad).toBe(1);
+      expect(html).toContain('class="skip-link"');
+    }
+  });
+});
+
+describe('DoelenDeel: de officiële tekst, letterlijk uit de set', () => {
+  const html = inRouter(createElement(DoelenDeel, { bordles: BORDLES, sets: klaar }));
+
+  it('heeft de kop Doel en per doel de code, de volledige tekst en een link naar de doelpagina', () => {
+    expect(html).toContain('<h2 id="bl-doel">Doel</h2>');
+    expect(tel(html, /<li class="b-bordles-doel"/g)).toBe(2);
+    for (const d of BORDLES.doelen) {
+      const doel = tekstVanDoel(d.id);
+      expect(html, d.id).toContain(`<span class="b-bordles-code">${doel.code}</span>`);
+      expect(html, d.id).toContain(`href="/basis/doel/${d.set}/${d.id}"`);
+      // De tekst van de set (zonder opmaak) staat er woordelijk.
+      expect(platteTekst(html), d.id).toContain(platteTekst(doel.tekst));
+    }
+  });
+
+  it('zegt dat de tekst letterlijk is, en laat geen melding zien als alles geladen is', () => {
+    expect(tekst(html)).toContain('letterlijk die van de officiële doelenset');
+    expect(html).not.toContain('role="alert"');
+    expect(html).not.toContain('Opnieuw proberen');
+  });
+
+  it('zonder de set: een melding met Opnieuw proberen, en de links naar de doelen blijven', () => {
+    const f = inRouter(createElement(DoelenDeel, { bordles: BORDLES, sets: fout }));
+    expect(f).toContain('role="alert"');
+    expect(tekst(f)).toContain('De doelen konden niet geladen worden. Er is geen verbinding.');
+    expect(tekst(f)).toContain('Opnieuw proberen');
+    expect(tel(f, /href="\/basis\/doel\/ODS_3406\//g)).toBe(2);
+    expect(tel(f, /b-bordles-code/g)).toBe(0);
+    expect(f).toContain('<span class="sr-only"> 2.2.25</span>');
+    expect(f).toContain('role="list"');
+  });
+
+  it('een doel dat niet in de geladen set staat, zegt dat eerlijk', () => {
+    const leeg = { stand: () => ({ status: 'klaar' as const, bestand: { ...SET, doelen: [] } }), opnieuw: () => {} };
+    expect(tekst(inRouter(createElement(DoelenDeel, { bordles: BORDLES, sets: leeg })))).toContain('Dit doel staat niet in de geladen set.');
+  });
+});
+
+describe('SpelerDeel: het lesbestand', () => {
+  const toon = (stand: Parameters<typeof SpelerDeel>[0]['stand']) => inRouter(createElement(SpelerDeel, { bordles: BORDLES, stand, opnieuw: () => {} }));
+
+  it('zegt dat er niets bewaard wordt, en toont de laadregel zolang het bestand laadt', () => {
+    const html = toon({ status: 'laden' });
+    expect(tekst(html)).toContain('Er wordt niets bewaard: geen naam, geen antwoorden.');
+    expect(tekst(html)).toContain('De bordles wordt geladen');
+  });
+
+  it('een bestand dat ontbreekt geeft een rustige melding, een andere fout een knop Opnieuw proberen', () => {
+    expect(tekst(toon({ status: 'fout', fout: 'Deze bordles is nog niet klaar: het bestand ontbreekt nog.' }))).toContain('nog niet klaar');
+    expect(toon({ status: 'fout', fout: 'Deze bordles is nog niet klaar: het bestand ontbreekt nog.' })).not.toContain('Opnieuw proberen');
+    const html = toon({ status: 'fout', fout: 'Er is geen verbinding.' });
+    expect(html).toContain('role="alert"');
+    expect(tekst(html)).toContain('Opnieuw proberen');
+  });
+});
+
+describe('vindbaar: het blok Klaar om te geven en de startpagina', () => {
+  const klaarBlok = (soort: 'bao' | 'bubao', lj: (typeof LEERJAREN_BASIS)[number]) =>
+    inRouter(createElement(KlaarOmTeGeven, { soort, leerjaar: lj }));
+
+  it('toont naast het pakket ook de bordles, met de ondertitel, voor L3 en L4', () => {
+    for (const lj of ['L3', 'L4'] as const) {
+      const html = klaarBlok('bao', lj);
+      expect(html).toContain('<h2 id="b-klaar-kop">Klaar om te geven</h2>');
+      expect(html).toContain('href="/basis/pakket/lichtkamer/einde-4de"');
+      expect(html).toContain('href="/basis/bordles/cijferend-optellen"');
+      expect(tekst(html)).toContain('Cijferend optellen: onthouden wiskunde, 3de en 4de leerjaar');
+      expect(tel(html, /class="b-tegel"/g)).toBe(2);
+    }
+  });
+
+  it('zonder pakket én zonder bordles voor het leerjaar verandert de pagina niet: niets', () => {
+    for (const lj of LEERJAREN_BASIS.filter((l) => l !== 'L3' && l !== 'L4')) expect(klaarBlok('bao', lj), lj).toBe('');
+    expect(klaarBlok('bubao', 'L3')).toBe('');
+  });
+
+  it('de tegel is een gewone tegel met een adres uit basisPad', () => {
+    const html = inRouter(createElement(BordlesTegel, { bordles: BORDLES }));
+    expect(html).toContain(`href="${basisPad({ s: 'bordles', id: BORDLES.id })}"`);
+    expect(html).toContain('class="b-tegel"');
+  });
+
+  it('de startpagina toont de bordlessen bij de tegel van de Lichtkamer en de link naar de rondleiding onder de tegels', () => {
+    const html = inRouter(createElement(StartInhoud, {}));
+    for (const b of BORDLESSEN) expect(html).toContain(`href="/basis/bordles/${b.id}"`);
+    expect(html.indexOf('href="/basis/bordles/cijferend-optellen"')).toBeGreaterThan(html.indexOf('href="/basis/pakket/lichtkamer/einde-4de"'));
+    expect(html.indexOf('href="/basis/bordles/cijferend-optellen"')).toBeLessThan(html.indexOf('href="/basis/go"'));
+    expect(html).toMatch(/href="\/basis\/rondleiding"[^>]*>Rondleiding in vijf minuten<\/a>/);
+    expect(html.indexOf('href="/basis/rondleiding"')).toBeGreaterThan(html.indexOf('href="/basis/go"'));
+    expect(tel(html, /<h1[\s>]/g)).toBe(1);
+  });
+});
+
+describe('RondleidingScherm', () => {
+  const html = inRouter(createElement(RondleidingScherm));
+
+  it('heeft één h1, de inleiding en een genummerde lijst met negen haltes', () => {
+    expect(tel(html, /<h1[\s>]/g)).toBe(1);
+    expect(html).toContain('<h1>Rondleiding in vijf minuten</h1>');
+    expect(tekst(html)).toContain('Open elke halte en kom terug met de terugknop van je browser.');
+    expect(tekst(html)).toContain('Deze rondleiding bewaart niets. Alleen je leerjaarkeuze blijft op dit toestel.');
+    expect(tel(html, /<ol[\s>]/g)).toBe(1);
+    expect(tel(html, /<li class="b-rl-halte"/g)).toBe(9);
+    expect(tel(html, /<h2 class="b-rl-titel"/g)).toBe(9);
+  });
+
+  it('toont per halte Toon, Zeg en een knop Open halte N met het adres uit basisPad, in hetzelfde tabblad', () => {
+    HALTES.forEach((h, i) => {
+      expect(html).toContain(`class="b-knop" href="${basisPad(h.scherm)}">Open halte ${i + 1}<span class="sr-only">`);
+      expect(html).toContain(`<span class="sr-only">: ${h.titel}</span>`);
+      expect(tekst(html)).toContain(`Toon ${h.toon}`);
+      expect(tekst(html)).toContain(`Zeg ${h.zeg}`);
+    });
+    expect(html).not.toContain('target=');
+  });
+
+  it('in BasisDeel: één main en één h1, en de voet verwijst niet naar zichzelf', () => {
+    const p = pagina('/basis/rondleiding');
+    expect(tel(p, /<main[\s>]/g)).toBe(1);
+    expect(tel(p, /<h1[\s>]/g)).toBe(1);
+    expect(p.match(/<footer[\s\S]*?<\/footer>/)?.[0]).not.toContain('Rondleiding in vijf minuten');
+  });
+
+  it('de voet van een ander scherm heeft de link naar de rondleiding', () => {
+    expect(pagina('/basis/kies').match(/<footer[\s\S]*?<\/footer>/)?.[0]).toMatch(/href="\/basis\/rondleiding"[^>]*>Rondleiding in vijf minuten<\/a>/);
+  });
+});
+
+describe('grenzen van de bestanden', () => {
+  // Alleen regelcommentaar: de bestanden noemen in hun commentaar het pad '/basis/*', en dat is geen begin van een blokcommentaar.
+  const zonderCommentaar = (t: string) => t.replace(/(^|[^:'"`\\])\/\/.*$/gm, '$1');
+
+  it('de bordles-speler komt alleen binnen via een luie import, nooit in de hoofdbundel of in het chunk van BasisDeel', () => {
+    const bordles = zonderCommentaar(lees('./BordlesScherm.tsx'));
+    expect(bordles).not.toMatch(/from\s+['"][^'"]*widgets\/bordles['"]/);
+    expect(bordles).toMatch(/lazy\(\(\) => import\('..\/..\/widgets\/bordles'\)/);
+    const deel = zonderCommentaar(lees('./BasisDeel.tsx'));
+    expect(deel).not.toMatch(/from\s+['"]\.\/(BordlesScherm|RondleidingScherm)['"]/);
+    expect(deel).toMatch(/lazy\(\(\) => import\('\.\/BordlesScherm'\)/);
+    expect(deel).toMatch(/lazy\(\(\) => import\('\.\/RondleidingScherm'\)/);
+  });
+
+  it('geen van beide schermen bewaart iets', () => {
+    for (const f of ['./BordlesScherm.tsx', './RondleidingScherm.tsx', '../../lib/basis/rondleiding.ts', '../../lib/basis/bordlessen.ts']) {
+      expect(zonderCommentaar(lees(f)), f).not.toMatch(/localStorage|sessionStorage|indexedDB|getPrefs|setPrefs/);
+    }
+  });
+});

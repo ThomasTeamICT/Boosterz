@@ -47,6 +47,8 @@ function navVan(s: BasisScherm): NavSleutel | undefined {
       return 'zoeken';
     // De lespagina van een pakket staat bij geen enkel deel van de navigatie; het bord en het kind hebben een eigen schil.
     case 'pakket':
+    case 'bordles':
+    case 'rondleiding':
     case 'bord':
     case 'oefen':
     case 'onbekend':
@@ -146,7 +148,10 @@ export function BasisSchil({ scherm, children }: { scherm: BasisScherm; children
             </p>
           )}
           <p>
-            <Link to="/privacy">Privacy en opslag</Link>
+            <Link to="/privacy" className="b-voet-link">Privacy en opslag</Link>
+            {scherm.s !== 'rondleiding' && (
+              <Link to={basisPad({ s: 'rondleiding' })} className="b-voet-link">Rondleiding in vijf minuten</Link>
+            )}
           </p>
         </div>
       </footer>

@@ -330,6 +330,10 @@
   align-items: center;
   min-height: 44px;
 }
+/* Twee links naast elkaar: ruimte ertussen in plaats van een leesteken dat een schermlezer zou voorlezen. */
+.b-voet a + a {
+  margin-left: 20px;
+}
 
 /* Een scherm dat nog niet gebouwd is, en de melding bij een onbekende pagina. */
 .b-plaats {

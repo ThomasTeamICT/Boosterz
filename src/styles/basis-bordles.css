@@ -1,0 +1,65 @@
+/* ── Een losse bordles bij een minimumdoel (src/pages/basis/BordlesScherm.tsx) ──────────────────
+   De speler zelf heeft een eigen voorvoegsel (bl-); de rest van het scherm gebruikt .b-aanbod uit basis-aanbod.css. */
+
+.b-bordles-deel {
+  margin: 20px 0 0;
+  min-width: 0;
+}
+.b-bordles-deel h2 {
+  margin: 0 0 6px;
+}
+.b-bordles-uitleg {
+  margin: 0 0 12px;
+  max-width: 62ch;
+  color: var(--text-soft);
+}
+.b-bordles-doelen {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-bordles-doel {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--lamp);
+  border-radius: var(--radius-m);
+  background: var(--bg-raised);
+  min-width: 0;
+}
+.b-bordles-doel p {
+  margin: 0 0 6px;
+  max-width: 46rem;
+}
+.b-bordles-doel p:last-child {
+  margin-bottom: 0;
+}
+.b-bordles-doeltekst {
+  max-width: 46rem;
+  font-size: 1.1rem;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.b-bordles-code {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--lamp);
+  color: var(--on-lamp);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.b-bordles-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+@media print {
+  .b-bordles-link {
+    display: none;
+  }
+}

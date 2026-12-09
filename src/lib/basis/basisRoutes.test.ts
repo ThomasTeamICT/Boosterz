@@ -87,6 +87,8 @@ function alleSchermen(): BasisScherm[] {
   uit.push({ s: 'doel', setId: 'ODS_3408', doelId: '92767' }, { s: 'doel', setId: 'ODS_9999', doelId: '1' });
   uit.push(...goSchermen());
   uit.push(...pakketSchermen());
+  uit.push({ s: 'rondleiding' });
+  for (const id of ['cijferend-optellen', 'a', 'les-2', 'a'.repeat(80)]) uit.push({ s: 'bordles', id });
   return uit;
 }
 
@@ -413,5 +415,28 @@ describe('basisRoute: Alle leeftijden en zonder minimumdoel staan in het adres',
     expect(lees('/basis/leerlijn/gewoon?leerjaar=alle')).toEqual({ s: 'leerlijnen', soort: 'bao' });
     expect(lees('/basis/lessenlijn/wt/biologie-van-organismen?leerjaar=alle')).toEqual({ s: 'lessenlijn', vak: 'WT', lijn: 'biologie-van-organismen' });
     expect(lees('/basis/zoek?q=a&leerjaar=alle')).toMatchObject({ s: 'zoek', bereik: 'alles' });
+  });
+});
+
+describe('de losse bordlessen en de rondleiding', () => {
+  it('bouwt de adressen', () => {
+    expect(basisPad({ s: 'bordles', id: 'cijferend-optellen' })).toBe('/basis/bordles/cijferend-optellen');
+    expect(basisPad({ s: 'rondleiding' })).toBe('/basis/rondleiding');
+  });
+
+  it('leest een bordles-id als slug, ook in hoofdletters, en weigert de rest', () => {
+    expect(basisRoute('bordles/cijferend-optellen', '')).toEqual({ s: 'bordles', id: 'cijferend-optellen' });
+    expect(basisRoute('bordles/Cijferend-Optellen', '')).toEqual({ s: 'bordles', id: 'cijferend-optellen' });
+    // een id die niet bestaat is nog altijd een leesbaar adres: het scherm zegt dat de bordles er niet is
+    expect(basisRoute('bordles/bestaat-niet', '')).toEqual({ s: 'bordles', id: 'bestaat-niet' });
+    for (const splat of ['bordles', 'bordles/', 'bordles/a/b', 'bordles/a_b', 'bordles/-a', `bordles/${'a'.repeat(81)}`, 'bordles/%E0%A4%A']) {
+      expect(basisRoute(splat, ''), splat).toEqual({ s: 'onbekend' });
+    }
+  });
+
+  it('de rondleiding heeft geen onderdelen en geen zoekopdracht nodig', () => {
+    expect(basisRoute('rondleiding', '')).toEqual({ s: 'rondleiding' });
+    expect(basisRoute('rondleiding/', '?x=1')).toEqual({ s: 'rondleiding' });
+    expect(basisRoute('rondleiding/extra', '')).toEqual({ s: 'onbekend' });
   });
 });

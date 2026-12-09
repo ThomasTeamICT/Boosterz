@@ -40,6 +40,9 @@ const PADEN = [
   '/basis/lesplannen?leerjaar=K1',
   '/basis/lessenlijn/wt/biologie-van-organismen',
   '/basis/aanbod/LP0065/dier-of-plant',
+  '/basis/bordles/cijferend-optellen',
+  '/basis/bordles/bestaat-niet',
+  '/basis/rondleiding',
   '/basis/xyz',
 ];
 

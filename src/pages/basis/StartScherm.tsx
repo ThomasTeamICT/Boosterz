@@ -10,8 +10,9 @@ import { useBasisKeuze } from '../../components/basis/useBasisKeuze';
 import { useBasisSets } from '../../components/basis/useBasisSets';
 import { EINDMOMENTEN, vakkenOpMoment } from '../../lib/basis/doelBasis';
 import { basisPad } from '../../lib/basis/basisRoutes';
+import { BORDLESSEN } from '../../lib/basis/bordlessen';
 import { PAKKETTEN } from '../../lib/basis/pakketten';
-import { PakketTegel } from '../../components/basis/PakketTegel';
+import { BordlesTegel, PakketTegel } from '../../components/basis/PakketTegel';
 import type { Eindmoment, SoortBasis } from '../../lib/basis/kalender';
 import type { MinimumdoelenIndexSet } from '../../lib/minimumdoelen';
 import '../../styles/basis-leerjaar.css';
@@ -49,6 +50,11 @@ function Tegels({ soort, alle }: { soort: SoortBasis; alle?: readonly Minimumdoe
         <li>
           <PakketTegel pakket={PAKKETTEN.lichtkamer} />
         </li>
+        {BORDLESSEN.map((b) => (
+          <li key={b.id}>
+            <BordlesTegel bordles={b} />
+          </li>
+        ))}
         <li>
           <Link to={basisPad({ s: 'go' })} className="b-tegel">
             <span className="b-tegel-naam">Leerplan en lesplannen van het GO!</span>
@@ -71,6 +77,11 @@ export function StartInhoud({ alle }: { alle?: readonly MinimumdoelenIndexSet[] 
       <LeerjaarKiezer soort={soort} onSoort={setSoort} vervang />
       <SnelZoeken soort={soort} />
       <Tegels soort={soort} alle={alle} />
+      <p className="b-rl-link-rij">
+        <Link to={basisPad({ s: 'rondleiding' })} className="b-rl-link">
+          Rondleiding in vijf minuten
+        </Link>
+      </p>
     </div>
   );
 }

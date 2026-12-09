@@ -1,0 +1,90 @@
+/* ── De rondleiding van vijf minuten (src/pages/basis/RondleidingScherm.tsx) ─────────────────────
+   Eén kolom, rustig leesbaar. De nummers komen uit een css-teller; de lijst krijgt role="list" in de html, omdat een lijst
+   zonder opsommingsteken in Safari anders zijn lijstbetekenis verliest. */
+
+.b-rl {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+.b-rl h1 {
+  margin: 12px 0 8px;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.b-rl-lead {
+  max-width: 62ch;
+  margin: 0 0 20px;
+  font-size: 1.1rem;
+}
+.b-rl-lijst {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: halte;
+}
+.b-rl-halte {
+  position: relative;
+  min-width: 0;
+  padding: 14px 16px 14px 64px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--lamp);
+  border-radius: var(--radius-m);
+  background: var(--bg-raised);
+  counter-increment: halte;
+}
+.b-rl-halte::before {
+  content: counter(halte);
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--lamp);
+  color: var(--on-lamp);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+.b-rl-titel {
+  margin: 0 0 8px;
+  padding-top: 4px;
+  font-size: 1.2rem;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.b-rl-regel {
+  max-width: 62ch;
+  margin: 0 0 8px;
+  overflow-wrap: break-word;
+}
+.b-rl-label {
+  display: inline-block;
+  min-width: 3.2em;
+  color: var(--text-soft);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+.b-rl-actie {
+  margin: 12px 0 0;
+}
+
+/* De rondleiding is een lijst voor het scherm: op een telefoon is het getal kleiner en staat de tekst dichter bij de rand. */
+@media (max-width: 479.98px) {
+  .b-rl-halte {
+    padding: 12px 12px 12px 52px;
+  }
+  .b-rl-halte::before {
+    top: 12px;
+    left: 10px;
+    width: 32px;
+    height: 32px;
+  }
+}

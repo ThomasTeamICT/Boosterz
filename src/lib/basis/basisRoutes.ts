@@ -43,6 +43,10 @@ export type BasisScherm =
   | { s: 'pakket'; pakket: PakketNaam; eind: Eindmoment; leerjaar?: LeerjaarBasis }
   | { s: 'bord'; pakket: PakketNaam; eind: Eindmoment; scherm?: PakketBeginScherm }
   | { s: 'oefen'; pakket: PakketNaam; eind: Eindmoment; scherm?: PakketBeginScherm }
+  // Een losse bordles bij een minimumdoel (src/lib/basis/bordlessen.ts). De id is een slug; of hij bestaat, zegt het scherm.
+  | { s: 'bordles'; id: string }
+  // De rondleiding van vijf minuten voor wie het basisdeel aan een collega of een directie toont.
+  | { s: 'rondleiding' }
   | { s: 'onbekend' };
 
 export const SOORT_SLUG: Readonly<Record<SoortBasis, 'gewoon' | 'buitengewoon'>> = {
@@ -266,6 +270,13 @@ export function basisRoute(splat: string, zoek: string): BasisScherm {
         : ONBEKEND;
     }
 
+    if (wat === 'bordles') {
+      const id = a?.toLowerCase();
+      return id !== undefined && id.length <= MAX_SLUG && AANBOD_ID.test(id) && b === undefined ? { s: 'bordles', id } : ONBEKEND;
+    }
+
+    if (wat === 'rondleiding') return a === undefined ? { s: 'rondleiding' } : ONBEKEND;
+
     if (wat === 'lessenlijn') {
       const vak = goVakVan(a);
       const lijn = b?.toLowerCase();
@@ -371,6 +382,10 @@ export function basisPad(s: BasisScherm): string {
       return `/basis/lesplan/${encodeURIComponent(s.code)}${query([['stap', s.stap === undefined ? undefined : String(s.stap)]])}`;
     case 'aanbod':
       return `/basis/aanbod/${encodeURIComponent(s.code)}/${encodeURIComponent(s.onderdeel)}`;
+    case 'bordles':
+      return `/basis/bordles/${encodeURIComponent(s.id)}`;
+    case 'rondleiding':
+      return '/basis/rondleiding';
     case 'lessenlijn':
       return `/basis/lessenlijn/${s.vak.toLowerCase()}/${encodeURIComponent(s.lijn)}${query([['leerjaar', s.leerjaar]])}`;
     case 'leerplandoelen':

@@ -9,6 +9,8 @@ import {
   FOUT_BORDLES_ONTBREEKT,
   laadAanbodBordles,
   laadGoAanbod,
+  laadLosseBordles,
+  LOSSE_BORDLESSEN_MAP,
   wisAanbodCache,
 } from './aanbodBron';
 
@@ -108,6 +110,40 @@ describe('laadAanbodBordles', () => {
   it('een ongeldige naam haalt niets op', async () => {
     for (const [code, bestand] of [['LP0065', '../LP0074.json'], ['LP0065', 'x/y.json'], ['LP0065', 'Dier.json'], ['../x', 'a.json']]) {
       await expect(laadAanbodBordles(code, bestand)).rejects.toThrow('Deze bordles heeft een ongeldige naam.');
+    }
+    expect(fetchSpion).not.toHaveBeenCalled();
+  });
+});
+
+describe('laadLosseBordles', () => {
+  const LES = { soort: 'bordles', titel: 'Cijferend optellen', config: { fases: [] } };
+
+  it('haalt public/basis/bordlessen/<bestand> op', async () => {
+    fetchSpion.mockResolvedValue(antwoord(200, LES));
+    await expect(laadLosseBordles('cijferend-optellen.json')).resolves.toEqual(LES);
+    expect(fetchSpion).toHaveBeenCalledWith(`${LOSSE_BORDLESSEN_MAP}cijferend-optellen.json`);
+    expect(LOSSE_BORDLESSEN_MAP.endsWith('basis/bordlessen/')).toBe(true);
+  });
+
+  it('bewaart het antwoord in de cache', async () => {
+    fetchSpion.mockResolvedValue(antwoord(200, LES));
+    await laadLosseBordles('cijferend-optellen.json');
+    await laadLosseBordles('cijferend-optellen.json');
+    expect(fetchSpion).toHaveBeenCalledTimes(1);
+  });
+
+  it('404: de bordles is nog niet klaar; geen verbinding en een beschadigd bestand hebben hun eigen melding', async () => {
+    fetchSpion.mockResolvedValueOnce(antwoord(404));
+    await expect(laadLosseBordles('cijferend-optellen.json')).rejects.toThrow(FOUT_BORDLES_ONTBREEKT);
+    fetchSpion.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await expect(laadLosseBordles('cijferend-optellen.json')).rejects.toThrow(FOUT_AANBOD_GEEN_VERBINDING);
+    fetchSpion.mockResolvedValueOnce(antwoord(200, { ...LES, soort: 'quiz' }));
+    await expect(laadLosseBordles('cijferend-optellen.json')).rejects.toThrow(/kon niet gelezen worden/);
+  });
+
+  it('een ongeldige naam haalt niets op', async () => {
+    for (const bestand of ['../x.json', 'a/b.json', 'Les.json', 'les', '']) {
+      await expect(laadLosseBordles(bestand)).rejects.toThrow('Deze bordles heeft een ongeldige naam.');
     }
     expect(fetchSpion).not.toHaveBeenCalled();
   });
