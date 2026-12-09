@@ -13,17 +13,18 @@ De leidraad, in deze volgorde:
 | Pakket | Wat | Stand | Op wie |
 |---|---|---|---|
 | Dit ontwerp | Ontwerp en bouwplan LM-1 tot LM-9 | **Klaar** (9 december 2026) | hoofdsessie |
-| LM-1 | Zuivere lichtlogica van kleuter en 6de, de checkvragen, de doelkaarten, vergelijking met het prototype | **Wacht** | bouwer |
-| LM-2 | Kijkdoos: nieuwe scènes, motoruitbreiding, het poppenhuis, decorstanden, chunks en budget | **Wacht**, na LM-1 | kernbouwer |
-| LM-3 | Kijkdoos: het lichtlabo | **Wacht**, na LM-2 | kernbouwer |
-| LM-4 | Lesmachine van kleuter en 6de, algemene check, presenter, 'Wat ik al kan' | **Wacht**, na LM-1 | bouwer |
-| LM-5 | Spiekkaarten van kleuter en 6de | **Wacht**, na LM-1 | inhoudschrijver, daarna nakijker |
-| LM-6 | Les-onderdelen van kleuter en 6de (panelen, hoekstand, voorlezen) | **Wacht**, na LM-2 en LM-4 | bouwer |
-| LM-7 | Register, adressen, schermen, lespagina en ingangen | **Wacht**, na LM-5 en LM-6 | bouwer |
-| LM-8 | Rooktest `tests/basis/lichtkamer-momenten.mjs` | **Wacht**, na LM-3 en LM-7 | bouwer (een andere dan die van LM-6 en LM-7) |
-| LM-9 | Review per invalshoek, rechter, integratie, uitrol, verwijzingen in `CLAUDE.md` en `docs/BASISONDERWIJS.md` | **Wacht**, na LM-8 | hoofdsessie |
-| Uitzicht van poppenhuis en labo | Schermafbeeldingen naast het prototype | **Wacht**, na LM-9 | eigenaar (de app volgt het prototype tot zijn antwoord) |
-| Toestelproef van de nieuwe scènes | `?meet` op het kindscherm van kleuter en 6de, op een Chromebook | **Wacht**, wanneer het de eigenaar past | eigenaar |
+| LM-1 | Zuivere lichtlogica van kleuter en 6de, de checkvragen, de doelkaarten, vergelijking met het prototype | **Klaar** (9 december 2026): `kleuter.ts`, `zesde.ts`, drie soorten vergelijking met het prototype (letterlijk, in `node:vm`, en een tabel van 20 spiegelstanden die `tools/prototypes/lichtkamer/vergelijk-momenten.mjs` nameet). Afwijking: de straal stopt ook aan de kastdelen en de zijplank van het bed, zoals in het prototype | bouwer |
+| LM-2 | Kijkdoos: nieuwe scènes, motoruitbreiding, het poppenhuis, decorstanden, chunks en budget | **Klaar** (9 december 2026): chunk `poppenhuis` 48,6 kB; three houdt zijn naam (`three-DurNqsOC.js`). Afwijking van Z9: geen chunk `three-spiegel` (een gemeten build gaf three dan een andere naam); de Reflector van r162 is in `kijkdoos3d.ts` overgezet. Lekproef groen. Review en rechter: twee punten hersteld (een trage tik van een kleuter telt; een decor dat niet laadt geeft de melding met het echte materiaal). Voor later genoteerd: de schaduwkaarten op aanvraag bijwerken, een try/catch rond de hele opbouw, meerdere vingers | kernbouwer |
+| LM-3 | Kijkdoos: het lichtlabo | **Klaar** (9 december 2026): `labo.ts`, chunk 28,3 kB. Afwijking: `alphaTest` staat op de vitragestof zelf (r162 overschrijft het eigen dieptemateriaal) | kernbouwer |
+| LM-4 | Lesmachine van kleuter en 6de, algemene check, presenter, 'Wat ik al kan' | **Klaar** (9 december 2026); een reviewer vond geen afwijking van het prototype | bouwer |
+| LM-5 | Spiekkaarten van kleuter en 6de | **Klaar** (9 december 2026); de nakijker vond alle antwoorden juist en drie fouten in de uitleg, die hersteld zijn | inhoudschrijver, nakijker |
+| LM-6 | Les-onderdelen van kleuter en 6de (panelen, hoekstand, voorlezen) | **Klaar** (9 december 2026) | bouwer |
+| LM-7 | Register, adressen, schermen, lespagina en ingangen | **Klaar en live** (9 december 2026). Bovenop het plan: `lesmateriaal` mag het chunk `lichtkamer` importeren; twee haltes erbij in de rondleiding | bouwer |
+| LM-8 | Rooktest `tests/basis/lichtkamer-momenten.mjs` | **Klaar** (9 december 2026): 493 checks, ±5 minuten; een kleuterles met alleen tikken, een les van het 6de met alleen het toetsenbord, het bord, de opslag, een toestel zonder WebGL, een decor dat niet laadt, twintig keer openen zonder lek. In de kwaliteitspoort van `CLAUDE.md` | bouwer (een andere dan die van LM-6 en LM-7) |
+| LM-9 | Review per invalshoek, rechter, integratie, uitrol, verwijzingen in `CLAUDE.md` en `docs/BASISONDERWIJS.md` | **Klaar** (9 december 2026). Hersteld na de eindreview: een wissel van moment in hetzelfde tabblad begint het scherm opnieuw (anders schreef de kleuterhoek in de sessionStorage van het 4de); een kleuteroefening begint bovenaan in beeld op een Chromebook; de zin bij de QR-code per moment; na 'Opnieuw (ander kind)' leest de keuze zich meteen voor. Wat het prototype ook zo deed, bleef (de beer verhuist na 2,4 s terwijl de stem nog spreekt; Prikkelarm in de hoek; 'Nakijken' telt een lege rij als fout). Voor later genoteerd: de kijkdoos in beeld houden op een tablet rechtop (onder 960 px), het bord van het 6de bij de stoffen soberder, de klasvraag die de kijkdoos uit beeld duwt op 1366 px | hoofdsessie |
+| Uitzicht van poppenhuis en labo | Schermafbeeldingen naast het prototype | **Wacht**: de beelden zijn bezorgd op 9 december 2026 | eigenaar (de app volgt het prototype tot zijn antwoord) |
+| Toestelproef van de nieuwe scènes | `?meet` op het kindscherm van kleuter en 6de, op een Chromebook | **Wacht**, wanneer het de eigenaar past. Niets is op een echt toestel gemeten; 'Wie maakt licht?' is de zwaarste scène | eigenaar |
+| Drie keuzes na de eindreview | (1) de woorden die een kleuter hoort in 'Wat ik al kan' (nu 'toont het', 'nog wankel', 'nog geen bewijs', in één keer voorgelezen; hangt samen met vraag 9 in `LICHTKAMER-APP.md`); (2) of 'Opnieuw (ander kind)' verder van de andere knoppen moet staan; (3) of de zin voor de leerkracht 'Vraag in de kring: …' nog aan het kind voorgelezen wordt en of Prikkelarm in de kleuterhoek blijft | **Wacht**; de app volgt het prototype | eigenaar |
 
 ## De keuze in het kort
 
