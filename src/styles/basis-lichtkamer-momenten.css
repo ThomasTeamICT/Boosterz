@@ -1,0 +1,254 @@
+/* ── Lichtkamer: de les-onderdelen van het poppenhuis en het lichtlabo (LM-6) ────────────────────────────────────────────
+ *
+ * Hoort bij src/components/basis/lichtkamer/LichtkamerLesKleuter.tsx en LichtkamerLes6de.tsx (met hun panelen). De klassen van
+ * het schaduwtheater staan in basis-lichtkamer.css en gelden hier ook; dit bestand voegt alleen toe wat de kleuters en het 6de
+ * extra nodig hebben: grote tegels en knoppen voor de kleuters (tegels minstens 96 px, knoppen minstens 64 px, Z7), de vijf
+ * voorwerpen van de tafel, de verdeling en de lichtmeters van de stoffen, de keuzelijsten van de sortering en de onderzoekscyclus.
+ *
+ * Alleen tokens, geen vaste kleuren. Safari 14.1: geen :has(), geen :focus-visible in een selectorlijst, geen color-mix, geen
+ * aspect-ratio en geen dvh. Elke selector begint met .b- of met :root[data-deel='basis'] (basisKleuren.test.ts). Een juist of
+ * fout antwoord, een lichtbron die aan of uit staat en een fase van de cyclus hebben altijd een vorm én een woord.
+ */
+
+/* ── De kleuterhoek: grote knoppen en tegels ─────────────────────────────────────────────────────────────────────────── */
+
+/* Elke knop van de kleuters is minstens 64 px hoog. De dubbele klasse gaat vóór .b-lk-opt (56 px) en .b-lk-knop (44 px). */
+.b-lk-les .b-lkm-groot {
+  min-height: 64px;
+  font-size: 1.1rem;
+}
+.b-lk-les .b-lk-tegel.b-lkm-tegel {
+  min-height: 112px;
+  padding: 14px 18px;
+}
+/* De tegels naast elkaar even hoog. */
+.b-lkm-les .b-lk-tegels li {
+  display: flex;
+}
+.b-lkm-les .b-lk-tegel-naam {
+  font-size: 1.4rem;
+}
+.b-lkm-les .b-lk-tegel-hint {
+  font-size: 1.1rem;
+}
+.b-lkm-les .b-lk-gereedschap {
+  gap: 12px;
+}
+/* 'Hoor het nog eens': de grote knop bij elke oefening en elke vraag. */
+.b-lkm-hoor {
+  min-width: 220px;
+}
+/* Een knop met alleen een luidsprekertje: 'Hoor deze rij' bij 'Wat ik al kan'. */
+.b-lk-les .b-knop.b-lkm-hoorrij {
+  flex: none;
+  min-width: 64px;
+  padding: 0;
+}
+
+/* De vijf voorwerpen van 'Wie maakt licht?': grote vlakken met een icoon, het woord en bij een lichtbron aan of uit. */
+.b-lkm-voorwerpen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-lkm-voorwerpen li {
+  margin: 0;
+}
+.b-lk-les .b-lk-opt.b-lkm-voorwerp {
+  flex-direction: column;
+  justify-content: center;
+  min-height: 112px;
+  padding: 10px 12px;
+  text-align: center;
+}
+.b-lkm-voorwerp-naam {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.b-lkm-stand {
+  padding: 2px 12px;
+  border: 2px solid currentColor;
+  border-radius: var(--radius-l);
+  font-weight: 700;
+}
+.b-lkm-stand-aan {
+  border-color: var(--text);
+  background: var(--lamp);
+  color: var(--on-lamp);
+}
+
+/* De kaart "Voor de leerkracht" bij 'Breng licht bij de beer' (nooit op het bord). */
+.b-lkm-kaart {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  border-style: dashed;
+}
+.b-lkm-kringmelding {
+  min-height: 1.4em;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ── Het lichtlabo: de stoffen ───────────────────────────────────────────────────────────────────────────────────────── */
+
+.b-lkm-stoffen {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+.b-lkm-stoffen .b-lk-opt {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.b-lkm-verdeel {
+  margin: 0 0 6px;
+}
+.b-lkm-verdeel-tekst {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+.b-lkm-aantal {
+  min-width: 2ch;
+  text-align: center;
+  font-size: 1.2rem;
+}
+.b-lkm-bolletjes {
+  flex: 1 1 100%;
+  min-height: 1.2em;
+  color: var(--text-soft);
+  letter-spacing: 0.15em;
+}
+.b-lkm-meters {
+  display: grid;
+  gap: 10px;
+}
+.b-lkm-meter {
+  display: grid;
+  grid-template-columns: minmax(9em, 1fr) minmax(90px, 2fr) 3.5em;
+  align-items: center;
+  gap: 8px;
+}
+.b-lkm-balk {
+  height: 18px;
+  overflow: hidden;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-l);
+  background: var(--bg-sunken);
+}
+.b-lkm-balk i {
+  display: block;
+  height: 100%;
+  background: var(--text);
+}
+.b-lkm-meterwaarde {
+  font-weight: 700;
+  text-align: right;
+}
+/* Op een smal scherm staat de balk onder zijn naam, over de volle breedte. */
+@media (max-width: 480px) {
+  .b-lkm-meter {
+    grid-template-columns: minmax(0, 1fr) 3.5em;
+  }
+  .b-lkm-balk {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+.b-lkm-keuzelijst {
+  max-width: 100%;
+  min-height: 48px;
+  padding: 0 10px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-s);
+  background: var(--bg-raised);
+  color: var(--text);
+  font: inherit;
+}
+
+/* ── Het lichtlabo: het onderzoek met de gordijnen ───────────────────────────────────────────────────────────────────── */
+
+.b-lkm-cyclus {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-lkm-fase {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-l);
+  background: var(--bg-raised);
+  color: var(--text-soft);
+}
+.b-lkm-fase-klaar {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok-text);
+}
+.b-lkm-fase-nu {
+  border: 4px solid var(--text);
+  background: var(--lamp-soft);
+  color: var(--text);
+  font-weight: 700;
+}
+.b-lkm-vinkjes {
+  display: grid;
+  gap: 8px;
+}
+.b-lkm-vink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 2px solid var(--line-strong);
+  border-radius: var(--radius-m);
+  background: var(--bg-raised);
+  color: var(--text);
+  cursor: pointer;
+}
+.b-lkm-vink input {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.b-lkm-zin {
+  margin: 8px 0;
+  padding: 10px 14px;
+  border-left: 6px solid var(--text);
+  background: var(--lamp-soft);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+/* De klasvraag van de stoffen heeft lange keuzes en is daardoor hoger dan die van het 4de. Staat ze open, dan plakt de kolom met de
+ * kijkdoos niet meer boven aan (basis-lichtkamer.css): het hele paneel kan zo volledig in beeld scrollen, ook op 1366 x 768. */
+.b-lk-les[data-vraag-open] .b-lk-oefen .b-lk-links {
+  position: static;
+}
+
+/* ── Het bord ────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+:root[data-deel='basis'][data-bord] .b-lkm-voorwerp-naam,
+:root[data-deel='basis'][data-bord] .b-lkm-vink,
+:root[data-deel='basis'][data-bord] .b-lkm-keuzelijst,
+:root[data-deel='basis'][data-bord] .b-lkm-fase {
+  font-size: 1.25rem;
+}
+:root[data-deel='basis'][data-bord] .b-lk-les .b-lk-opt.b-lkm-voorwerp {
+  min-height: 128px;
+}
+:root[data-deel='basis'][data-bord] .b-lkm-keuzelijst,
+:root[data-deel='basis'][data-bord] .b-lkm-vink {
+  min-height: 56px;
+}

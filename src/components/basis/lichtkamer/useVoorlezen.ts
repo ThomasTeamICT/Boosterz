@@ -47,10 +47,11 @@ export interface Voorlezen {
   hoorNogEens(tekst: string): void;
 }
 
-export function useVoorlezen(prikkelarm: boolean, huidigeTekst: string): Voorlezen {
+/** `beginAan`: Voorlezen staat meteen aan (de kleuters, Z6). Standaard begint het uit, zoals in het 4de en het 6de. */
+export function useVoorlezen(prikkelarm: boolean, huidigeTekst: string, beginAan = false): Voorlezen {
   const [beschikbaar] = useState(() => synth() !== null);
-  const [aan, setAan] = useState(false);
-  const laatste = useRef({ aan: false, prikkelarm, tekst: huidigeTekst });
+  const [aan, setAan] = useState(beginAan);
+  const laatste = useRef({ aan: beginAan, prikkelarm, tekst: huidigeTekst });
   laatste.current = { aan, prikkelarm, tekst: huidigeTekst };
 
   useEffect(() => {

@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+  Ontwikkelharnas voor de les-onderdelen van het poppenhuis en het lichtlabo (LM-6, Z17 in docs/basisonderwijs/LICHTKAMER-MOMENTEN.md).
+  Geen entry van de build: alleen voor de Vite-ontwikkelserver (npx vite, dan /tools/prototypes/lichtkamer/les-proef.html).
+  Het toont LichtkamerLesKleuter of LichtkamerLes6de zoals LM-7 ze in een scherm zet, vóór dat scherm bestaat:
+
+    ?moment=kleuter|6de   welk onderdeel (standaard kleuter)
+    &stand=kind|bord|uitproberen   (standaard kind)
+    &scherm=<keuze|oefening|check|kan>   waarmee het onderdeel opent (standaard: het bord de eerste oefening, anders de keuze)
+    &geen3d   doet alsof er geen WebGL is (voor de melding zonder kijkdoos)
+
+  Het kindscherm krijgt de ontvanger van useKindBewijs (kleuter: alleen geheugen, 6de: sessionStorage van het tabblad); het
+  bord en uitproberen krijgen geen ontvanger. In de console staat window.les met wat de proef nodig heeft. Na LM-9 mag dit
+  harnas weg (Z17).
+-->
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Les-harnas</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="root"></div>
+<script type="module">
+// De grafische kaart wegdenken, zoals een toestel zonder WebGL (de kijkdoos peilt dat één keer).
+if (new URLSearchParams(location.search).has('geen3d')) {
+  const echt = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (soort, ...rest) {
+    if (/webgl/.test(String(soort))) return null;
+    return echt.call(this, soort, ...rest);
+  };
+}
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import '/src/styles/global.css';
+import '/src/styles/basis.css';
+import '/src/styles/basis-lichtkamer.css';
+import { LichtkamerLesKleuter } from '/src/components/basis/lichtkamer/LichtkamerLesKleuter.tsx';
+import { LichtkamerLes6de } from '/src/components/basis/lichtkamer/LichtkamerLes6de.tsx';
+import { maakKindBewijs } from '/src/components/basis/lichtkamer/useKindBewijs.ts';
+
+const q = new URLSearchParams(location.search);
+const moment = q.get('moment') === '6de' ? '6de' : 'kleuter';
+const stand = ['kind', 'bord', 'uitproberen'].includes(q.get('stand')) ? q.get('stand') : 'kind';
+const scherm = q.get('scherm') || undefined;
+const titel = moment === 'kleuter' ? 'Lichtkamer: poppenhuis' : 'Lichtkamer: lichtlabo';
+
+const html = document.documentElement;
+html.dataset.deel = 'basis';
+if (stand === 'bord') html.dataset.bord = '';
+
+// Zoals het kindscherm: de ontvanger van useKindBewijs (zonder hook: hier is geen scherm dat hem bewaart).
+const bewijs = stand === 'kind' ? maakKindBewijs(moment === 'kleuter' ? 'einde-kleuter' : 'einde-6de') : null;
+window.les = { moment, stand, bewijs, stand_van_bewijs: () => (bewijs ? bewijs.stand() : null) };
+
+const Onderdeel = moment === 'kleuter' ? LichtkamerLesKleuter : LichtkamerLes6de;
+createRoot(document.getElementById('root')).render(
+  React.createElement(
+    'div',
+    { className: `b-schil ${stand === 'bord' ? 'b-bord' : 'b-kind'}` },
+    React.createElement(
+      'main',
+      { id: 'main', className: 'b-main', tabIndex: -1 },
+      React.createElement('h1', { className: stand === 'bord' ? 'b-bord-titel' : undefined }, titel),
+      React.createElement(Onderdeel, { stand, bewijs, beginScherm: scherm }),
+    ),
+  ),
+);
+document.documentElement.dataset.klaar = '1';
+</script>
+</body>
+</html>

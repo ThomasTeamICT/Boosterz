@@ -1,4 +1,4 @@
-// De prenten bij de antwoorden van de check (4c1 en 4c3), uit het prototype. Ze staan er voor wie ze ziet; de keuze
+// De prenten bij de antwoorden van de check (4c1 en 4c3, en kc1 tot kc3 van de kleuters), uit het prototype. Ze staan er voor wie ze ziet; de keuze
 // zelf heeft een tekst (en een label voor de schermlezer), dus de prent is versiering (aria-hidden).
 
 import type { ReactElement } from 'react';
@@ -48,12 +48,76 @@ function opzij(y1: number, y2: number, y3: number): ReactElement {
   );
 }
 
+/** De zaklamp met een straal naar rechts (kc3): de lichtbron staat in elke prent, want de spiegel maakt zelf geen licht. */
+const STRAAL = (
+  <>
+    {LAMP(26, 62)}
+    <path d="M48 62 L88 62" stroke="#ffc53d" strokeWidth="7" strokeLinecap="round" />
+    <path d="M80 54 L92 62 L80 70Z" fill="#ffc53d" />
+  </>
+);
+
+/** De boom met de lamp links en de schaduw op de grond (kc2): `van` en `tot` zijn het begin en het eind van het streepje. */
+function boomMetSchaduw(van: number, tot: number): ReactElement {
+  return (
+    <>
+      {LAMP(30, 80)}
+      <path d="M100 104 L100 60 M86 72 L100 40 L114 72Z" stroke="#3f9a5b" strokeWidth="6" fill="#3f9a5b" />
+      <path d={`M${van} 108 L${tot} 108`} stroke="#16203a" strokeWidth="10" strokeLinecap="round" opacity=".55" />
+    </>
+  );
+}
+
+const KC1_SPIEGEL = (
+  <>
+    <rect x="70" y="20" width="60" height="80" rx="6" fill="#8a6b4a" />
+    <rect x="78" y="28" width="44" height="64" fill="#cfe3ff" />
+    <path d="M84 40 l14 -8 M84 56 l26 -16" stroke="#fff" strokeWidth="4" />
+  </>
+);
+const KC1_KAARS = (
+  <>
+    <rect x="88" y="45" width="24" height="60" rx="3" fill="#f3efe6" stroke="#c9c2b0" />
+    <path d="M100 18 C110 32 108 42 100 44 C92 42 90 32 100 18Z" fill="#ffb347" />
+  </>
+);
+const KC1_BAL = (
+  <>
+    <circle cx="100" cy="62" r="36" fill="#d8dde8" />
+    <circle cx="88" cy="50" r="9" fill="#fff" />
+  </>
+);
+const KC3_SPIEGEL = (
+  <>
+    {STRAAL}
+    <rect x="104" y="26" width="40" height="70" rx="5" fill="#8a6b4a" />
+    <rect x="110" y="32" width="28" height="58" fill="#cfe3ff" />
+    <path d="M116 44 l10 -6 M116 58 l18 -11" stroke="#fff" strokeWidth="3" />
+  </>
+);
+const KC3_BAL = (
+  <>
+    {STRAAL}
+    <circle cx="126" cy="62" r="32" fill="#e35d5b" />
+  </>
+);
+const KC3_BOEK = (
+  <>
+    {STRAAL}
+    <rect x="94" y="36" width="72" height="54" rx="4" fill="#2b5bd0" />
+    <rect x="100" y="42" width="60" height="42" fill="#e3ebff" />
+  </>
+);
+
 const PRENTEN: Readonly<Record<string, readonly ReactElement[]>> = {
   '4c1': [boven(30, 'A'), boven(83, 'B'), boven(136, 'C')],
   '4c3': [opzij(45, 63, 81), opzij(81, 81, 81), opzij(35, 75, 35)],
+  kc1: [KC1_SPIEGEL, KC1_KAARS, KC1_BAL],
+  kc2: [boomMetSchaduw(40, 80), boomMetSchaduw(120, 180)],
+  kc3: [KC3_SPIEGEL, KC3_BAL, KC3_BOEK],
 };
 
-/** De prent bij antwoord `i` van vraag `vraagId`, of niets als die vraag geen prenten heeft (4c2). */
+/** De prent bij antwoord `i` van vraag `vraagId`, of niets als die vraag geen prenten heeft (4c2 en de vragen van het 6de). */
 export function CheckPrent({ vraagId, i }: { vraagId: string; i: number }) {
   const inhoud = PRENTEN[vraagId]?.[i];
   if (!inhoud) return null;

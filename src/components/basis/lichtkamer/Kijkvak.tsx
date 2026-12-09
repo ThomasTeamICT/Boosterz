@@ -16,6 +16,7 @@ export function Kijkvak({
   opWijziging,
   opBeschrijving,
   opStatus,
+  opTik,
 }: {
   doosRef: MutableRefObject<Kijkdoos | null>;
   /** Wat de lesmachine nu wil tonen. */
@@ -27,11 +28,13 @@ export function Kijkvak({
   opWijziging: (t: SceneToestand) => void;
   opBeschrijving: (tekst: string) => void;
   opStatus: (s: KijkdoosStatus) => void;
+  /** Een korte tik op een voorwerp in de kijkdoos (het poppenhuis van de kleuters: lamp, kaars, spiegel, zaklamp, bal). */
+  opTik?: (id: string) => void;
 }) {
   const vak = useRef<HTMLDivElement>(null);
   // De functies en beginwaarden gaan via een ref: de kijkdoos opent één keer en leest ze bij elke melding opnieuw.
-  const nu = useRef({ scene, voorwerp, stralen, prikkelarm, opWijziging, opBeschrijving, opStatus });
-  nu.current = { scene, voorwerp, stralen, prikkelarm, opWijziging, opBeschrijving, opStatus };
+  const nu = useRef({ scene, voorwerp, stralen, prikkelarm, opWijziging, opBeschrijving, opStatus, opTik });
+  nu.current = { scene, voorwerp, stralen, prikkelarm, opWijziging, opBeschrijving, opStatus, opTik };
 
   useEffect(() => {
     const el = vak.current;
@@ -46,6 +49,7 @@ export function Kijkvak({
       opWijziging: (t) => nu.current.opWijziging(t),
       opBeschrijving: (tekst) => nu.current.opBeschrijving(tekst),
       opStatus: (s) => nu.current.opStatus(s),
+      opTik: (id) => nu.current.opTik?.(id),
     });
     doosRef.current = d;
     return () => {
