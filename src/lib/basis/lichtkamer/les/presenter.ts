@@ -12,10 +12,15 @@ export type FocusSoort = 'geen' | 'knop' | 'link' | 'invoer' | 'tab' | 'overig';
 
 export type PresenterContext = {
   stand: 'kind' | 'bord' | 'uitproberen';
-  /** De oefening in beeld, of null (bv. een keuzescherm). */
-  oefening: LesOefening | null;
+  /** De oefening in beeld, of null (bv. een keuzescherm). Een id van het 4de, de kleuters of het 6de leerjaar. */
+  oefening: string | null;
   /** De uitkomst van de oefening is al getoond. */
   uitkomstGetoond: boolean;
+  /**
+   * Als het er staat, beslist dit over de spatie: de oefening heeft een uitkomst om te tonen (kleuters: nooit; 6de: de stoffen,
+   * niet het gordijnonderzoek). Anders geldt de regel van het 4de ('waar-valt-de-schaduw', nog niet getoond).
+   */
+  kanTonen?: boolean;
 };
 
 export type PresenterActie = { type: 'volgende-oefening' } | { type: 'vorige-oefening' } | { type: 'toon-uitkomst' };
@@ -38,15 +43,21 @@ export function presenterActie(toets: string, focus: FocusSoort, ctx: PresenterC
   if (toets === 'PageUp') return { type: 'vorige-oefening' };
   if (toets === ' ' || toets === 'Spacebar') {
     if (focus !== 'geen' && focus !== 'overig') return null;
-    return ctx.oefening === 'waar-valt-de-schaduw' && !ctx.uitkomstGetoond ? { type: 'toon-uitkomst' } : null;
+    const kan = ctx.kanTonen ?? (ctx.oefening === 'waar-valt-de-schaduw' && !ctx.uitkomstGetoond);
+    return kan ? { type: 'toon-uitkomst' } : null;
   }
   return null;
 }
 
-/** De volgende of vorige oefening, rond: na de laatste komt weer de eerste (zoals in het prototype). */
-export function naastOefening(huidig: LesOefening | null, richting: 'volgende' | 'vorige'): LesOefening {
-  const n = OEFENING_VOLGORDE.length;
-  const i = huidig ? OEFENING_VOLGORDE.indexOf(huidig) : -1;
-  if (i < 0) return OEFENING_VOLGORDE[richting === 'volgende' ? 0 : n - 1] as LesOefening;
-  return OEFENING_VOLGORDE[(i + (richting === 'volgende' ? 1 : n - 1)) % n] as LesOefening;
+/**
+ * De volgende of vorige oefening, rond: na de laatste komt weer de eerste (zoals in het prototype). Zonder `volgorde` is dat de
+ * volgorde van het 4de; de kleuters en het 6de geven hun eigen volgorde mee (OEFENING_VOLGORDE_K en OEFENING_VOLGORDE_6).
+ */
+export function naastOefening(huidig: LesOefening | null, richting: 'volgende' | 'vorige'): LesOefening;
+export function naastOefening<T extends string>(huidig: T | null, richting: 'volgende' | 'vorige', volgorde: readonly T[]): T;
+export function naastOefening(huidig: string | null, richting: 'volgende' | 'vorige', volgorde: readonly string[] = OEFENING_VOLGORDE): string {
+  const n = volgorde.length;
+  const i = huidig ? volgorde.indexOf(huidig) : -1;
+  if (i < 0) return volgorde[richting === 'volgende' ? 0 : n - 1] as string;
+  return volgorde[(i + (richting === 'volgende' ? 1 : n - 1)) % n] as string;
 }

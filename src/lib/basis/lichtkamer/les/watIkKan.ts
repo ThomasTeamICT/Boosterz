@@ -5,7 +5,9 @@
 import { statusVoor, STATUS_TEKST, type BewijsStatus } from '../../bewijs/bewijs';
 import { lichtkamerMoment, type LichtkamerMomentNaam } from '../../bewijs/lichtkamerManifest';
 import { bewijsSleutel, maakBewijsIndex, type BewijsIndex } from '../../bewijs/pakket';
+import { DOELKAART_K } from '../kleuter';
 import { SPIEKKAART } from '../lesmateriaal';
+import { DOELKAART_6 } from '../zesde';
 import type { BewijsStand } from './bewijsOntvanger';
 
 export type StatusVorm = 'toont' | 'wankel' | 'niet' | 'leeg';
@@ -28,6 +30,12 @@ export type DoelRij = {
   woord: string;
   vorm: StatusVorm;
 };
+
+/** De zin in kindertaal bij een doel, per moment: het 4de uit de spiekkaart, de kleuters en het 6de uit hun doelkaart. */
+function kindZin(moment: LichtkamerMomentNaam, id: string): string {
+  const kaart = moment === 'einde-kleuter' ? DOELKAART_K : moment === 'einde-6de' ? DOELKAART_6 : SPIEKKAART.doelen;
+  return kaart.find((d) => d.id === id)?.kind ?? '';
+}
 
 const indexen = new Map<string, BewijsIndex>();
 function indexVoor(moment: LichtkamerMomentNaam): BewijsIndex | null {
@@ -52,10 +60,18 @@ export function watIkKan(stand: BewijsStand, moment: LichtkamerMomentNaam = 'ein
     const status = statusVoor(doel, geldend, index);
     return {
       id: doel.id,
-      kind: SPIEKKAART.doelen.find((d) => d.id === doel.id)?.kind ?? '',
+      kind: kindZin(moment, doel.id),
       status,
       woord: STATUS_TEKST[status],
       vorm: STATUS_VORM[status],
     };
   });
+}
+
+/**
+ * Wat de voorleesstem zegt bij een rij (kleuters, Z7): de zin in kindertaal, een dubbele punt en het woord bij de status,
+ * bv. 'Ik weet welke dingen licht maken. Ik weet dat een spiegel licht terugkaatst: toont het.'
+ */
+export function rijVoorlezen(rij: DoelRij): string {
+  return `${rij.kind.replace(/[.!?]\s*$/, '')}: ${rij.woord}.`;
 }
