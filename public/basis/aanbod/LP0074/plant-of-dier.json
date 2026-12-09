@@ -1,0 +1,1035 @@
+{
+  "soort": "bordles",
+  "titel": "Plant of dier? En wat heeft een plant nodig?",
+  "config": {
+    "doelgroep": "kleuter",
+    "standaardSnelheid": "traag",
+    "beeldMap": "basis/aanbod/LP0074/beelden/",
+    "leerdoel": "Ik herken planten. Ik weet dat planten leven. Ik maak groepen van planten en dieren. Ik weet dat planten water en licht nodig hebben om te groeien.",
+    "fases": [
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk en luister",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Een dier",
+            "uitleg": "Kijk goed. Ik zie een konijn. Het konijn kan lopen en springen. Het konijn kan zelf bewegen. Het konijn is een dier.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "konijn",
+                "beeld": "konijn",
+                "plek": [
+                  40,
+                  100
+                ],
+                "breedte": 170,
+                "alt": "een konijn"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-dier",
+                "plek": [
+                  125,
+                  315
+                ],
+                "delen": [
+                  {
+                    "tekst": "dier",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              125,
+              185
+            ],
+            "doelen": [
+              "WT.028"
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Een plant",
+            "uitleg": "Nu kijk ik naar iets anders. Ik zie blaadjes. Dit groeit uit de aarde, in een pot. Het kan niet weglopen. Ik denk: dit is een plant.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "plant",
+                "beeld": "bonenplant",
+                "plek": [
+                  390,
+                  100
+                ],
+                "breedte": 170,
+                "alt": "een bonenplant in een pot met aarde"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-plant",
+                "plek": [
+                  475,
+                  315
+                ],
+                "delen": [
+                  {
+                    "tekst": "plant",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              475,
+              185
+            ],
+            "doelen": [
+              "WT.039"
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Dier of plant?",
+            "uitleg": "Hoe zie ik het verschil? Een dier kan zelf bewegen. Kijk naar de pijl: het konijn kan weglopen. Een plant kan niet weglopen.",
+            "teken": [
+              {
+                "soort": "pijl",
+                "id": "pijl-beweegt",
+                "van": [
+                  50,
+                  370
+                ],
+                "naar": [
+                  200,
+                  370
+                ],
+                "kleur": "oranje"
+              }
+            ],
+            "wijsNaar": [
+              125,
+              365
+            ],
+            "doelen": [
+              "WT.028"
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Een plant leeft",
+            "uitleg": "Het konijn leeft. De plant leeft ook. Planten en dieren zijn levende wezens. Een plant groeit. Kijk naar de pijl: een kleine plant wordt groot.",
+            "teken": [
+              {
+                "soort": "pijl",
+                "id": "pijl-groeit",
+                "van": [
+                  578,
+                  280
+                ],
+                "naar": [
+                  578,
+                  110
+                ],
+                "kleur": "groen"
+              }
+            ],
+            "wijsNaar": [
+              475,
+              185
+            ],
+            "doelen": [
+              "WT.039"
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Een boom",
+            "uitleg": "Kijk, een boom. Een boom is groot. Dit is de stam. Hij is dik en bruin. De boom groeit uit de aarde. Hij kan niet weglopen. Een boom is ook een plant.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boom",
+                "vervangt": [
+                  "konijn",
+                  "label-dier",
+                  "pijl-beweegt",
+                  "pijl-groeit"
+                ],
+                "beeld": "boom",
+                "plek": [
+                  40,
+                  100
+                ],
+                "breedte": 170,
+                "alt": "een boom"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-links-plant",
+                "plek": [
+                  125,
+                  315
+                ],
+                "delen": [
+                  {
+                    "tekst": "plant",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              125,
+              245
+            ],
+            "doelen": [
+              "WT.039"
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Een bloem",
+            "uitleg": "Kijk, een bloem. De bloem is rood. De blaadjes zijn groen. Niet alles van een plant is groen. De bloem groeit uit de aarde. Ze kan niet weglopen. De bloem is een plant.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "bloem",
+                "vervangt": "boom",
+                "beeld": "bloem",
+                "plek": [
+                  40,
+                  100
+                ],
+                "breedte": 170,
+                "alt": "een rode bloem in de aarde"
+              }
+            ],
+            "wijsNaar": [
+              125,
+              185
+            ],
+            "doelen": [
+              "WT.039"
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "Groen, maar een dier",
+            "uitleg": "Kijk, een kikker. De kikker is groen. Is de kikker dan een plant? Nee! De kikker kan springen en zwemmen. De kikker kan zelf bewegen. De kikker is een dier.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "kikker",
+                "vervangt": [
+                  "bloem",
+                  "label-links-plant"
+                ],
+                "beeld": "kikker",
+                "plek": [
+                  40,
+                  100
+                ],
+                "breedte": 170,
+                "alt": "een groene kikker"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-links-dier",
+                "plek": [
+                  125,
+                  315
+                ],
+                "delen": [
+                  {
+                    "tekst": "dier",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              125,
+              185
+            ],
+            "doelen": [
+              "WT.028"
+            ]
+          },
+          {
+            "id": "k8",
+            "deeldoel": "Water",
+            "uitleg": "Kijk, een gieter met water. Ik geef de plant water. Een plant heeft water nodig om te groeien.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "gieter",
+                "vervangt": [
+                  "kikker",
+                  "label-links-dier"
+                ],
+                "beeld": "gieter",
+                "plek": [
+                  40,
+                  40
+                ],
+                "breedte": 150,
+                "alt": "een gieter met water"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-water",
+                "plek": [
+                  115,
+                  225
+                ],
+                "delen": [
+                  {
+                    "tekst": "water",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              115,
+              115
+            ],
+            "doelen": [
+              "WT.057"
+            ]
+          },
+          {
+            "id": "k9",
+            "deeldoel": "Licht",
+            "uitleg": "En kijk, een lamp. De lamp geeft licht. Ik zet de lamp bij de plant. Een plant heeft licht nodig om te groeien. Buiten krijgt een plant licht van de zon.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "lamp",
+                "beeld": "lamp",
+                "plek": [
+                  40,
+                  260
+                ],
+                "breedte": 150,
+                "alt": "een lamp die licht geeft"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-licht",
+                "plek": [
+                  115,
+                  445
+                ],
+                "delen": [
+                  {
+                    "tekst": "licht",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              115,
+              335
+            ],
+            "doelen": [
+              "WT.057"
+            ]
+          },
+          {
+            "id": "k10",
+            "deeldoel": "Water en licht",
+            "uitleg": "Kijk naar de pijlen: water en licht. Een plant heeft water en licht nodig om te groeien. Zonder water of zonder licht groeit een plant niet goed.",
+            "teken": [
+              {
+                "soort": "pijl",
+                "van": [
+                  200,
+                  115
+                ],
+                "naar": [
+                  380,
+                  160
+                ],
+                "kleur": "blauw"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  200,
+                  335
+                ],
+                "naar": [
+                  380,
+                  235
+                ],
+                "kleur": "geel"
+              }
+            ],
+            "wijsNaar": [
+              475,
+              185
+            ],
+            "doelen": [
+              "WT.057"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Samen doen",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Twee hoepels",
+            "uitleg": "Kijk, twee hoepels. In de gele hoepel gaan de dieren. In de groene hoepel gaan de planten. Uit de doos komt elke keer een dier of een plant.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  150,
+                  335
+                ],
+                "straal": 135,
+                "kleur": "geel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "dieren",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  450,
+                  335
+                ],
+                "straal": 135,
+                "kleur": "groen"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "planten",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "doelen": [
+              "WT.028"
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Dier of plant?",
+            "uitleg": "Uit de doos komt gras. Kijk goed. Groeit het uit de aarde? Kan het weglopen?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-gras",
+                "beeld": "gras",
+                "plek": [
+                  220,
+                  10
+                ],
+                "breedte": 160,
+                "alt": "gras in de aarde"
+              }
+            ],
+            "keuze": {
+              "vraag": "Is het gras een dier of een plant?",
+              "opties": [
+                {
+                  "tekst": "Een dier",
+                  "prent": "dierenhok",
+                  "uitleg": "Kijk nog eens. Het gras groeit uit de aarde. Het kan niet weglopen. Het gras is een plant."
+                },
+                {
+                  "tekst": "Een plant",
+                  "prent": "plantentuin",
+                  "juist": true,
+                  "uitleg": "Ja! Het gras groeit uit de aarde. Het kan niet weglopen. Het gras is een plant. Het gaat in de groene hoepel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de hoepel waar het gras in moet."
+            },
+            "doelen": [
+              "WT.039",
+              "WT.028"
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "In de groene hoepel",
+            "uitleg": "Het gras is een plant. Het gaat in de groene hoepel.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-gras",
+                "vervangt": "boven-gras",
+                "beeld": "gras",
+                "plek": [
+                  340,
+                  270
+                ],
+                "breedte": 110,
+                "alt": "gras in de aarde"
+              }
+            ],
+            "doelen": [
+              "WT.028"
+            ]
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Dier of plant?",
+            "uitleg": "Uit de doos komt een kikker. De kikker is groen. Kijk goed. Kan de kikker zelf bewegen?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-kikker",
+                "beeld": "kikker",
+                "plek": [
+                  220,
+                  10
+                ],
+                "breedte": 160,
+                "alt": "een groene kikker"
+              }
+            ],
+            "keuze": {
+              "vraag": "Is de kikker een dier of een plant?",
+              "opties": [
+                {
+                  "tekst": "Een dier",
+                  "prent": "dierenhok",
+                  "juist": true,
+                  "uitleg": "Ja! De kikker is groen, maar hij kan springen en zwemmen. Hij kan zelf bewegen. De kikker is een dier. Hij gaat in de gele hoepel."
+                },
+                {
+                  "tekst": "Een plant",
+                  "prent": "plantentuin",
+                  "uitleg": "Kijk nog eens. De kikker is groen, maar hij kan springen en zwemmen. Hij kan zelf bewegen. De kikker is een dier."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de hoepel waar de kikker in moet."
+            },
+            "doelen": [
+              "WT.028"
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "In de gele hoepel",
+            "uitleg": "De kikker is een dier. Hij gaat in de gele hoepel.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-kikker",
+                "vervangt": "boven-kikker",
+                "beeld": "kikker",
+                "plek": [
+                  95,
+                  280
+                ],
+                "breedte": 110,
+                "alt": "een groene kikker"
+              }
+            ],
+            "doelen": [
+              "WT.028"
+            ]
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Dier of plant?",
+            "uitleg": "Uit de doos komt een bloem. De bloem is rood. Kijk goed. Groeit ze uit de aarde? Kan ze weglopen?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-bloem",
+                "beeld": "bloem",
+                "plek": [
+                  220,
+                  10
+                ],
+                "breedte": 160,
+                "alt": "een rode bloem in de aarde"
+              }
+            ],
+            "keuze": {
+              "vraag": "Is de bloem een dier of een plant?",
+              "opties": [
+                {
+                  "tekst": "Een dier",
+                  "prent": "dierenhok",
+                  "uitleg": "Kijk nog eens. De bloem kan niet weglopen. Ze groeit uit de aarde. De bloem is een plant."
+                },
+                {
+                  "tekst": "Een plant",
+                  "prent": "plantentuin",
+                  "juist": true,
+                  "uitleg": "Ja! De bloem groeit uit de aarde. Ze kan niet weglopen. De bloem is een plant, ook al is ze rood. Ze gaat in de groene hoepel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de hoepel waar de bloem in moet."
+            },
+            "doelen": [
+              "WT.039",
+              "WT.028"
+            ]
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Klaar!",
+            "uitleg": "De bloem gaat in de groene hoepel, bij het gras. Kijk: in de gele hoepel zit de kikker. Dat is een dier. In de groene hoepel staan het gras en de bloem. Dat zijn planten. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-bloem",
+                "vervangt": "boven-bloem",
+                "beeld": "bloem",
+                "plek": [
+                  450,
+                  270
+                ],
+                "breedte": 110,
+                "alt": "een rode bloem in de aarde"
+              }
+            ],
+            "doelen": [
+              "WT.028"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "nodig",
+        "soort": "doe",
+        "titel": "Wat heeft de plant nodig?",
+        "stappen": [
+          {
+            "id": "p1",
+            "deeldoel": "Wat heeft de plant nodig?",
+            "uitleg": "Kijk, dit plantje hangt slap. De aarde is helemaal droog. Wat heeft het plantje nodig?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "slap",
+                "beeld": "plant-slap",
+                "plek": [
+                  300,
+                  60
+                ],
+                "breedte": 170,
+                "alt": "een plantje dat slap hangt, in droge aarde"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat heeft het plantje nodig: water of een steen?",
+              "opties": [
+                {
+                  "tekst": "Water",
+                  "prent": "waterdruppel",
+                  "juist": true,
+                  "uitleg": "Ja! De aarde is droog. Het plantje heeft water nodig. Een plant heeft water nodig om te groeien."
+                },
+                {
+                  "tekst": "Een steen",
+                  "prent": "steen",
+                  "uitleg": "Kijk nog eens. Een steen helpt het plantje niet. De aarde is droog. Het plantje heeft water nodig."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wat het plantje nodig heeft. Het water of de steen?"
+            },
+            "wijsNaar": [
+              385,
+              145
+            ],
+            "doelen": [
+              "WT.057"
+            ]
+          },
+          {
+            "id": "p2",
+            "deeldoel": "Water",
+            "uitleg": "We geven het plantje water met de gieter. Een plant heeft water nodig om te groeien.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "gieter-p",
+                "beeld": "gieter",
+                "plek": [
+                  50,
+                  70
+                ],
+                "breedte": 150,
+                "alt": "een gieter met water"
+              },
+              {
+                "soort": "pijl",
+                "id": "pijl-water",
+                "van": [
+                  210,
+                  145
+                ],
+                "naar": [
+                  295,
+                  145
+                ],
+                "kleur": "blauw"
+              }
+            ],
+            "wijsNaar": [
+              250,
+              145
+            ],
+            "doelen": [
+              "WT.057"
+            ]
+          },
+          {
+            "id": "p3",
+            "deeldoel": "Wat heeft de plant nodig?",
+            "uitleg": "Kijk, dit plantje staat in een donkere doos. Het krijgt geen licht. Wat heeft het plantje nodig?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "donker",
+                "vervangt": [
+                  "slap",
+                  "gieter-p",
+                  "pijl-water"
+                ],
+                "beeld": "plant-donker",
+                "plek": [
+                  215,
+                  60
+                ],
+                "breedte": 170,
+                "alt": "een plantje in een donkere doos"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat heeft het plantje nodig: licht of een steen?",
+              "opties": [
+                {
+                  "tekst": "Licht",
+                  "prent": "zon",
+                  "juist": true,
+                  "uitleg": "Ja! Het plantje heeft licht nodig. We halen het uit de doos en zetten het in het licht. Een plant heeft licht nodig om te groeien."
+                },
+                {
+                  "tekst": "Een steen",
+                  "prent": "steen",
+                  "uitleg": "Kijk nog eens. Een steen helpt het plantje niet. Het staat in het donker. Het plantje heeft licht nodig."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wat het plantje nodig heeft. Het licht of de steen?"
+            },
+            "wijsNaar": [
+              300,
+              145
+            ],
+            "doelen": [
+              "WT.057"
+            ]
+          },
+          {
+            "id": "p4",
+            "deeldoel": "Water en licht",
+            "uitleg": "Kijk naar deze twee plantjes. Het plantje in de donkere doos krijgt geen licht. Het groeit niet goed. Het andere plantje krijgt water en licht. Het groeit goed. Een plant heeft water en licht nodig om te groeien.",
+            "teken": [
+              {
+                "soort": "prent",
+                "vervangt": "donker",
+                "beeld": "plant-donker",
+                "plek": [
+                  40,
+                  150
+                ],
+                "breedte": 170,
+                "alt": "een plantje in een donkere doos"
+              },
+              {
+                "soort": "prent",
+                "beeld": "bonenplant",
+                "plek": [
+                  390,
+                  150
+                ],
+                "breedte": 170,
+                "alt": "een bonenplant in een pot met aarde"
+              },
+              {
+                "soort": "prent",
+                "beeld": "waterdruppel",
+                "plek": [
+                  395,
+                  40
+                ],
+                "breedte": 75,
+                "alt": "een waterdruppel"
+              },
+              {
+                "soort": "prent",
+                "beeld": "zon",
+                "plek": [
+                  485,
+                  40
+                ],
+                "breedte": 75,
+                "alt": "de zon"
+              }
+            ],
+            "wijsNaar": [
+              475,
+              235
+            ],
+            "doelen": [
+              "WT.057"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "terugblik",
+        "soort": "kijk",
+        "titel": "Wat weten we nu?",
+        "stappen": [
+          {
+            "id": "w1",
+            "deeldoel": "Een plant",
+            "uitleg": "Wat weten we nu? Dit is een plant. Een plant kan niet weglopen. Sta eens stil als een plant.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "bonenplant",
+                "plek": [
+                  390,
+                  30
+                ],
+                "breedte": 160,
+                "alt": "een bonenplant in een pot met aarde"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  470,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "plant",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              470,
+              110
+            ],
+            "doelen": [
+              "WT.039",
+              "WT.028"
+            ]
+          },
+          {
+            "id": "w2",
+            "deeldoel": "Een dier",
+            "uitleg": "Dit is een dier. Een dier kan zelf bewegen. Beweeg je vingers eens als een dier dat rondloopt.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "konijn",
+                "plek": [
+                  40,
+                  30
+                ],
+                "breedte": 160,
+                "alt": "een konijn"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "dier",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              120,
+              110
+            ],
+            "doelen": [
+              "WT.028"
+            ]
+          },
+          {
+            "id": "w3",
+            "deeldoel": "Ze leven",
+            "uitleg": "Planten en dieren zijn levende wezens. Het konijn leeft.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  295,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "leven",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              120,
+              110
+            ],
+            "doelen": [
+              "WT.039"
+            ]
+          },
+          {
+            "id": "w4",
+            "deeldoel": "Ze leven",
+            "uitleg": "De plant leeft ook. Een plant groeit.",
+            "teken": [],
+            "wijsNaar": [
+              470,
+              110
+            ],
+            "doelen": [
+              "WT.039"
+            ]
+          },
+          {
+            "id": "w5",
+            "deeldoel": "Water en licht",
+            "uitleg": "En dit onthouden we goed: een plant heeft water en licht nodig om te groeien. Zie jij het verschil tussen een plant en een dier? Steek je duim omhoog! Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "waterdruppel",
+                "plek": [
+                  390,
+                  280
+                ],
+                "breedte": 80,
+                "alt": "een waterdruppel"
+              },
+              {
+                "soort": "prent",
+                "beeld": "zon",
+                "plek": [
+                  480,
+                  280
+                ],
+                "breedte": 80,
+                "alt": "de zon"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "water",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  520,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "licht",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              475,
+              320
+            ],
+            "doelen": [
+              "WT.057"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

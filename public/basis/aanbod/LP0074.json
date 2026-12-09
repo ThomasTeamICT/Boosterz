@@ -1,0 +1,22 @@
+{
+  "app": "boosterz",
+  "kind": "go-aanbod",
+  "v": 1,
+  "lesplan": {
+    "code": "LP0074",
+    "sha256": "fd81f511498c5288d0c28d5b6fe60e2c25860584c7f5674887379355cfbbcad0"
+  },
+  "onderdelen": [
+    {
+      "id": "plant-of-dier",
+      "soort": "uitleg",
+      "titel": "Plant of dier? En wat heeft een plant nodig?",
+      "steunt": {
+        "stappen": [2, 3, 5],
+        "trainen": ["De tuinman heeft hulp nodig", "Voed de Plant (Het groeispel)"]
+      },
+      "doelen": ["WT.028", "WT.039", "WT.057"],
+      "widget": { "type": "bordles", "bestand": "plant-of-dier.json" }
+    }
+  ]
+}
