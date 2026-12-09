@@ -130,7 +130,8 @@ function KleuterBinnen({
   const [beschrijving, setBeschrijving] = useState('');
   // Een browser leest pas voor na een tik van het kind: het keuzescherm leest zichzelf niet voor tot dan (Z6). Een ref, geen
   // state: de tik zelf mag geen eigen weergave (en dus geen eigen voorlezing van de keuze) veroorzaken, want de tik opent een oefening.
-  const getikt = useRef(false);
+  // Na 'Opnieuw (ander kind)' was die tik er al (de tik op de knop zelf): de keuze leest zich dan meteen voor aan het volgende kind.
+  const getikt = useRef(focusBijStart);
   const doosRef = useRef<Kijkdoos | null>(null);
   const kopRef = useRef<HTMLHeadingElement>(null);
   const verderRef = useRef<HTMLButtonElement>(null);
@@ -201,6 +202,9 @@ function KleuterBinnen({
   useEffect(() => {
     if (eerderScherm.current !== scherm) kopRef.current?.focus();
     eerderScherm.current = scherm;
+    // Een oefening begint bovenaan in beeld: op een Chromebook (1366 op 768, met de adresbalk nog minder) vielen de knoppen
+    // onder de kijkdoos en de tweede rij voorwerpen anders onder de rand, en een kleuter scrolt niet uit zichzelf.
+    if (scherm !== 'keuze' && scherm !== 'check' && scherm !== 'kan') kopRef.current?.closest('.b-lk-oefen')?.scrollIntoView({ block: 'start' });
   }, [scherm]);
   useEffect(() => {
     if (focusBijStart) kopRef.current?.focus();

@@ -37,6 +37,8 @@
 /* 'Hoor het nog eens': de grote knop bij elke oefening en elke vraag. */
 .b-lkm-hoor {
   min-width: 220px;
+  /* Lucht onder de knop: de knoppen van de oefening begonnen er vlak tegen, te dicht voor een kleine vinger. */
+  margin-bottom: 12px;
 }
 /* Een knop met alleen een luidsprekertje: 'Hoor deze rij' bij 'Wat ik al kan'. */
 .b-lk-les .b-knop.b-lkm-hoorrij {

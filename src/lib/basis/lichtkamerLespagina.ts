@@ -43,6 +43,8 @@ export interface LespaginaInhoud {
   noot: Partial<Record<LeerjaarBasis, LespaginaNoot>>;
   /** De zin onder 'Voor de kinderen'. */
   kinderenUitleg: string;
+  /** De zin bij de QR-code: wie scant ze, en waarmee. */
+  qrHint: string;
   /** De zin onder 'Op het bord' over de presenter; {Toets} wordt een toets. */
   presenterUitleg: string;
   /** De uitleg voor de leerkracht als de 3D niet werkt. */
@@ -76,6 +78,7 @@ const L4: LespaginaInhoud = {
     },
   },
   kinderenUitleg: 'De link bevat geen namen en geen klascode. Je mag hem op het bord tonen of in Smartschool zetten.',
+  qrHint: 'Klik op de QR-code om ze groot op het bord te tonen. De kinderen scannen ze met de camera van hun toestel.',
   presenterUitleg: 'Met een presenter: {PageDown} opent de volgende oefening, {PageUp} de vorige en de {spatie} toont de uitkomst.',
   geen3dUitleg: GEEN_3D_UITLEG,
 };
@@ -91,6 +94,7 @@ const K3: LespaginaInhoud = {
   noot: {},
   kinderenUitleg:
     'Open deze link op het toestel in de hoek. De kinderen tikken alleen: er is niets te typen, en alles wordt voorgelezen. Tik na elk kind op Opnieuw (ander kind).',
+  qrHint: 'Klik op de QR-code om ze groot te tonen. Scan ze met het toestel in de hoek, of typ de link daar zelf in.',
   presenterUitleg: 'Met een presenter: {PageDown} opent de volgende oefening en {PageUp} de vorige.',
   geen3dUitleg: 'Werkt de 3D niet op het toestel in de hoek? Dan staat WebGL uit of blokkeert het schoolnetwerk een bestand. Vraag het de ICT-coördinator.',
 };
@@ -111,6 +115,7 @@ const L6: LespaginaInhoud = {
   },
   kinderenUitleg:
     'De link bevat geen namen en geen klascode. Je mag hem op het bord tonen of in Smartschool zetten. Elk kind opent hem op de eigen Chromebook, alleen of in duo.',
+  qrHint: 'Klik op de QR-code om ze groot op het bord te tonen. De kinderen scannen ze met de camera van hun toestel.',
   presenterUitleg: 'Met een presenter: {PageDown} opent de volgende oefening, {PageUp} de vorige en de {spatie} toont de uitkomst.',
   geen3dUitleg: GEEN_3D_UITLEG,
 };

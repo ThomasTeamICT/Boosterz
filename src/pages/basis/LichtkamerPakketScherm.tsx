@@ -309,7 +309,7 @@ function VoorDeKinderen({ p, inhoud }: { p: Pakket; inhoud: LespaginaInhoud }) {
             label="de link voor de kinderen"
             size={220}
             copy={false}
-            hint="Klik op de QR-code om ze groot op het bord te tonen. De kinderen scannen ze met de camera van hun toestel."
+            hint={inhoud.qrHint}
             enlargeHint="Scan de code met de camera van je toestel."
           />
         </Suspense>
