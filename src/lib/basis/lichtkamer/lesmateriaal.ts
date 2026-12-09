@@ -25,6 +25,15 @@
 /** Een id van een oefening van het moment 'einde-4de' in het manifest. */
 export type LesOefening = 'waar-valt-de-schaduw' | 'drie-kaartjes' | 'onderzoek-schaduw';
 
+/** Een id van een oefening van het moment 'einde-kleuter' in het manifest (spiekkaart in lesmateriaalKleuter.ts, LM-5). */
+export type KleuterLesOefening = 'wie-maakt-licht' | 'licht-bij-de-beer' | 'grote-en-kleine-schaduw';
+
+/** Een id van een oefening van het moment 'einde-6de' in het manifest (spiekkaart in lesmateriaal6de.ts, LM-5). */
+export type ZesdeLesOefening = 'stoffen-in-de-lichtstraal' | 'onderzoek-gordijn';
+
+/** De oefeningen van de drie momenten samen: wat een fase of een antwoord op een spiekkaart mag noemen. */
+export type MomentOefening = LesOefening | KleuterLesOefening | ZesdeLesOefening;
+
 /** Een leerplandoel van het GO!, ter info. De tekst en de leeftijden komen uit public/basis/go. */
 export interface GoVerwijzing {
   code: string;
@@ -52,7 +61,7 @@ export interface Fase {
   titel: string;
   plek: Plek;
   /** De oefeningen van deze fase, met hun id uit het manifest. */
-  oefeningen: readonly LesOefening[];
+  oefeningen: readonly MomentOefening[];
   /** Wat de leerkracht doet, kort. */
   doe: readonly string[];
   /** Wat de leerkracht tegen de klas zegt, in kindertaal. */
@@ -83,7 +92,7 @@ export interface PlanBRij {
 /** De sleutel om snel na te kijken. */
 export interface Antwoord {
   /** Een oefening of 'check'. */
-  waar: LesOefening | 'check';
+  waar: MomentOefening | 'check';
   /** Bewijzen in het manifest waar dit antwoord bij hoort. */
   bewijzen: readonly string[];
   regels: readonly string[];
@@ -149,8 +158,15 @@ export interface Meetblad {
 
 // ─── Gemeenschappelijk ───────────────────────────────────────────────────────
 
-/** De namen van de oefeningen zoals op de tegels van het kindscherm. */
-export const OEFENING_TITEL: Readonly<Record<LesOefening, string>> = {
+/** Titels van oefeningen; een spiekkaart van een ander moment geeft de zijne mee aan tekstenVanSpiekkaart. */
+export type OefeningTitels = Readonly<Partial<Record<MomentOefening, string>>>;
+
+/**
+ * De namen van de oefeningen van het 4de zoals op de tegels van het kindscherm. Alleen het 4de: kleuter en 6de hebben
+ * OEFENING_TITEL_K en OEFENING_TITEL_6. Het type laat een id van een ander moment toe (dan undefined), omdat een fase
+ * of een antwoord sinds LM-5 elk oefening-id mag noemen.
+ */
+export const OEFENING_TITEL: Readonly<Record<LesOefening, string>> & OefeningTitels = {
   'waar-valt-de-schaduw': 'Waar valt de schaduw?',
   'drie-kaartjes': 'Drie kaartjes',
   'onderzoek-schaduw': 'Onderzoek',
@@ -489,17 +505,21 @@ export function vulSpiekkaart(kaart: Spiekkaart, bronnen: LesmateriaalBronnen): 
   return { kaart: fouten.length ? null : { ...kaart, doelen, fouten: rijen }, fouten };
 }
 
-/** Alle tekst die op de afgedrukte spiekkaart komt, in leesvolgorde (voor het tellen van de woorden en voor tests). */
-export function tekstenVanSpiekkaart(k: GevuldeSpiekkaart): string[] {
+/**
+ * Alle tekst die op de afgedrukte spiekkaart komt, in leesvolgorde (voor het tellen van de woorden en voor tests).
+ * `titels`: de namen van de oefeningen van het moment (standaard die van het 4de).
+ */
+export function tekstenVanSpiekkaart(k: GevuldeSpiekkaart, titels: OefeningTitels = OEFENING_TITEL): string[] {
+  const titel = (o: MomentOefening): string => titels[o] ?? o;
   const uit: string[] = [k.titel, k.ondertitel, 'Doelen', k.noot];
   for (const d of k.doelen) uit.push(`${d.id} ${d.code}`, d.tekst, d.kind);
   uit.push('Materiaal', k.materiaal, 'Lesverloop');
   for (const f of k.fasen) {
-    uit.push(`${f.van}-${f.tot} min ${f.titel}`, ...f.oefeningen.map((o) => OEFENING_TITEL[o]), ...f.doe);
+    uit.push(`${f.van}-${f.tot} min ${f.titel}`, ...f.oefeningen.map(titel), ...f.doe);
     if (f.zeg) uit.push(`Zeg: ${f.zeg}`);
   }
   uit.push('Antwoorden');
-  for (const a of k.antwoorden) uit.push(a.waar === 'check' ? 'Check' : OEFENING_TITEL[a.waar], ...a.regels);
+  for (const a of k.antwoorden) uit.push(a.waar === 'check' ? 'Check' : titel(a.waar), ...a.regels);
   uit.push('Als het misloopt bij een kind', 'Wat je ziet', 'Zeg', 'Doe');
   for (const f of k.fouten) uit.push(f.tekst, ...(f.zieJe ? [`Het scherm zegt: ${f.zieJe}`] : []), f.zeg, f.doe);
   uit.push('Plan B', 'Storing', 'Wat je doet');
