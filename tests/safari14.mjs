@@ -323,6 +323,70 @@ async function lichtkamerS14(zonderGl) {
 await lichtkamerS14(false);
 await lichtkamerS14(true);
 
+// Vierde doorloop (LM-7): de lespagina en het kindscherm van de twee nieuwe momenten, het poppenhuis (einde kleuter) en het
+// lichtlabo (einde 6de leerjaar), in de nagebootste Safari 14.1, met en zonder WebGL. De bestaande controles hierboven blijven.
+console.log('\nLichtkamer, poppenhuis en lichtlabo in Safari 14.1 nagebootst');
+const MOMENTEN_S14 = [
+  { slug: 'einde-kleuter', naam: 'poppenhuis', titel: 'Lichtkamer: poppenhuis', tegels: 4, minTegel: 96, eerste: 'Wie maakt licht?' },
+  { slug: 'einde-6de', naam: 'lichtlabo', titel: 'Lichtkamer: lichtlabo', tegels: 3, minTegel: 44, eerste: 'Stoffen in de lichtstraal' },
+];
+async function momentS14(m, zonderGl) {
+  const label = `${m.naam}, ${zonderGl ? 'zonder WebGL' : 'met WebGL'}`;
+  const c = await browser.newContext({ viewport: { width: 390, height: 800 }, serviceWorkers: 'block' });
+  await c.addInitScript(INIT);
+  if (zonderGl) await c.addInitScript(GEEN_GL);
+  await c.route('**/*.css', async (route) => {
+    const resp = await route.fetch();
+    await route.fulfill({ response: resp, body: s14css(await resp.text()), headers: { ...resp.headers(), 'content-type': 'text/css' } });
+  });
+  const pg = await c.newPage();
+  const f = [];
+  const hal = [];
+  pg.on('request', (r) => hal.push(r.url()));
+  pg.on('pageerror', (e) => f.push(`pageerror: ${e.message}`));
+  pg.on('console', (msg) => { if (msg.type() === 'error' && !/ERR_CERT_AUTHORITY_INVALID|Failed to load resource/.test(msg.text())) f.push(`console: ${msg.text().slice(0, 200)}`); });
+  await pg.addInitScript(() => document.addEventListener('securitypolicyviolation', (e) => console.error(`CSP: ${e.violatedDirective} ${e.blockedURI}`)));
+  const breed = () => pg.evaluate(() => document.documentElement.scrollWidth);
+
+  // De lespagina.
+  await pg.goto(`${BASE}/#/basis/pakket/lichtkamer/${m.slug}`, { waitUntil: 'networkidle' });
+  await pg.waitForSelector('.b-lkp h1', { timeout: 20000 }).catch(() => {});
+  check(`lespagina ${label}: de h1 '${m.titel}' staat er en er is één main`, (await pg.locator('main h1').count()) === 1 && (await pg.locator('main').count()) === 1 && (await pg.locator('main h1').innerText()) === m.titel);
+  check(`lespagina ${label}: geen horizontale scroll op 390 px`, (await breed()) <= 392, String(await breed()));
+  await pg.getByRole('button', { name: /Probeer de oefeningen uit/ }).click();
+  await pg.waitForSelector('.b-lk-les', { timeout: 15000 }).catch(() => {});
+  check(`lespagina ${label}: na 'Uitproberen' staat de les er, nog steeds met één h1`, (await pg.locator('.b-lk-les').count()) === 1 && (await pg.locator('h1').count()) === 1);
+
+  // Het kindscherm.
+  await pg.goto('about:blank');
+  await pg.goto(`${BASE}/#/basis/oefen/lichtkamer/${m.slug}`, { waitUntil: 'networkidle' });
+  await pg.waitForSelector('.b-lk-tegel', { timeout: 20000 }).catch(() => {});
+  check(`kindscherm ${label}: de h1 staat er en de keuze met ${m.tegels} tegels is opgebouwd`, (await pg.locator('main h1').count()) === 1 && (await pg.locator('.b-lk-tegel').count()) === m.tegels);
+  const tegelH = await pg.evaluate(() => Math.round(document.querySelector('.b-lk-tegel').getBoundingClientRect().height));
+  check(`kindscherm ${label}: een tegel heeft een tikdoel van minstens ${m.minTegel} px`, tegelH >= m.minTegel, String(tegelH));
+  check(`kindscherm ${label}: geen horizontale scroll op 390 px`, (await breed()) <= 392, String(await breed()));
+  check(`kindscherm ${label}: geen invoerveld voor een naam`, (await pg.locator('input[type=text], input:not([type])').count()) === 0);
+  await pg.locator('.b-lk-tegel', { hasText: m.eerste }).click();
+  await pg.waitForSelector('.b-lk-kijk', { timeout: 15000 });
+  const terugval = await pg.waitForFunction(() => !!document.querySelector('.b-lk-kijk canvas') || !!document.querySelector('.b-lk-melding'), null, { timeout: 25000 }).then(() => true, () => false);
+  check(`kindscherm ${label}: de kijkdoos tekent, of er komt de melding (de terugval)`, terugval);
+  const vak = await pg.evaluate(() => Math.round(document.querySelector('.b-lk-kijk').getBoundingClientRect().height));
+  check(`kindscherm ${label}: het kijkvak heeft hoogte zonder aspect-ratio (de terugval werkt)`, vak > 100, String(vak));
+  check(`kindscherm ${label}: nog steeds geen horizontale scroll in de oefening`, (await breed()) <= 392, String(await breed()));
+  if (zonderGl) {
+    check(`kindscherm ${label}: three-*.js is niet opgehaald`, !hal.some((u) => /\/(three|kijkdoos3d|poppenhuis|labo)-[^/]*\.js/.test(u)));
+  } else if (await pg.locator('.b-lk-kijk canvas').count()) {
+    const leeft = await pg.evaluate(() => { const cv = document.querySelector('.b-lk-kijk canvas'); const gl = cv.getContext('webgl2') || cv.getContext('webgl'); return !!gl && !gl.isContextLost(); });
+    check(`kindscherm ${label}: de WebGL-context leeft`, leeft);
+  }
+  check(`kindscherm ${label}: geen pagina-, console- of CSP-fouten`, f.length === 0, f.slice(0, 3).join(' | '));
+  await c.close();
+}
+for (const m of MOMENTEN_S14) {
+  await momentS14(m, false);
+  await momentS14(m, true);
+}
+
 await browser.close();
 console.log(failures === 0 ? '\nSafari 14: alles in orde' : `\nSafari 14: ${failures} controle(s) mislukt`);
 process.exit(failures === 0 ? 0 : 1);

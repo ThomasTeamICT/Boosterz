@@ -10,23 +10,27 @@
 // Zuiver: geen React, geen opslag, geen netwerk.
 
 import { htmlNaarTekst, type MinimumdoelenSetBestand } from '../minimumdoelen';
-import { lichtkamerMoment } from './bewijs/lichtkamerManifest';
+import { lichtkamerMoment, type LichtkamerMomentNaam } from './bewijs/lichtkamerManifest';
 import { laatsteVersie } from './bewijs/pakket';
 import type { GoBijMinimumdoelBestand } from './go/types';
-import { SPIEKKAART, vulSpiekkaart, type GevuldeSpiekkaart, type LesmateriaalBronnen } from './lichtkamer/lesmateriaal';
+import { SPIEKKAART, vulSpiekkaart, type GevuldeSpiekkaart, type LesmateriaalBronnen, type Spiekkaart } from './lichtkamer/lesmateriaal';
 
 /** Het vak van de minimumdoelen van de Lichtkamer (3 = wetenschap en techniek): het bestand van het GO! bij die doelen. */
 export const LICHTKAMER_GO_VAK = 3;
 
-/** De tekst van een foutpatroon van het moment einde 4de leerjaar in het manifest, of undefined. */
-export function foutpatroonTekst(id: string): string | undefined {
-  const moment = lichtkamerMoment('einde-4de');
+/** De tekst van een foutpatroon van een moment (standaard einde 4de leerjaar) in het manifest, of undefined. */
+export function foutpatroonTekst(id: string, momentNaam: LichtkamerMomentNaam = 'einde-4de'): string | undefined {
+  const moment = lichtkamerMoment(momentNaam);
   if (!moment) return undefined;
   for (const b of laatsteVersie(moment.manifest).bewijzen) for (const f of b.foutpatronen) if (f.id === id) return f.tekst;
   return undefined;
 }
 
-export function maakLesmateriaalBronnen(set: MinimumdoelenSetBestand | undefined, bij: GoBijMinimumdoelBestand | undefined): LesmateriaalBronnen {
+export function maakLesmateriaalBronnen(
+  set: MinimumdoelenSetBestand | undefined,
+  bij: GoBijMinimumdoelBestand | undefined,
+  moment: LichtkamerMomentNaam = 'einde-4de',
+): LesmateriaalBronnen {
   // De sleutels van het bestand van het GO! zijn cijfers: altijd in een Map lezen, nooit opzoeken op een gewoon object.
   const perDoel = new Map(Object.entries(bij?.doelen ?? {}));
   return {
@@ -39,7 +43,7 @@ export function maakLesmateriaalBronnen(set: MinimumdoelenSetBestand | undefined
       const g = (perDoel.get(id) ?? []).find((x) => x.code === code && x.status === 'officieel');
       return g ? { tekst: g.tekst, leeftijden: g.leeftijden } : undefined;
     },
-    foutpatroon: foutpatroonTekst,
+    foutpatroon: (id) => foutpatroonTekst(id, moment),
   };
 }
 
@@ -48,12 +52,15 @@ export function maakLesmateriaalBronnen(set: MinimumdoelenSetBestand | undefined
  * `volledig` is dan false. Zo toont het scherm de rest van de spiekkaart en zegt het eerlijk wat mist, in plaats van
  * een halve kaart weg te laten of tekst te verzinnen. De foutpatronen komen uit het manifest en ontbreken nooit.
  */
-export function vulSpiekkaartTolerant(bronnen: LesmateriaalBronnen): { kaart: GevuldeSpiekkaart; volledig: boolean; fouten: string[] } {
-  const strikt = vulSpiekkaart(SPIEKKAART, bronnen);
+export function vulSpiekkaartTolerant(
+  bronnen: LesmateriaalBronnen,
+  basis: Spiekkaart = SPIEKKAART,
+): { kaart: GevuldeSpiekkaart; volledig: boolean; fouten: string[] } {
+  const strikt = vulSpiekkaart(basis, bronnen);
   if (strikt.kaart) return { kaart: strikt.kaart, volledig: true, fouten: [] };
   const kaart: GevuldeSpiekkaart = {
-    ...SPIEKKAART,
-    doelen: SPIEKKAART.doelen.map((d) => {
+    ...basis,
+    doelen: basis.doelen.map((d) => {
       const md = bronnen.minimumdoel(d.set, d.id);
       const goDoelen = d.go.flatMap((g) => {
         const gd = bronnen.goBijMinimumdoel(d.id, g.code);
@@ -61,7 +68,7 @@ export function vulSpiekkaartTolerant(bronnen: LesmateriaalBronnen): { kaart: Ge
       });
       return { ...d, code: md?.code ?? '', tekst: md?.tekst ?? '', goDoelen };
     }),
-    fouten: SPIEKKAART.fouten.map((f) => ({ ...f, tekst: bronnen.foutpatroon(f.foutpatroon) ?? f.foutpatroon })),
+    fouten: basis.fouten.map((f) => ({ ...f, tekst: bronnen.foutpatroon(f.foutpatroon) ?? f.foutpatroon })),
   };
   return { kaart, volledig: false, fouten: strikt.fouten };
 }

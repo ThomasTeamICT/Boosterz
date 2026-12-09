@@ -296,7 +296,8 @@ export const DECOR_CHUNKS: readonly string[] = ['poppenhuis', 'labo'];
 
 /**
  * Buildcontrole voor de kijkdoos (LK-8): 'kijkdoos3d' en de decors ('poppenhuis', 'labo', LM-2) importeren statisch alleen
- * de hoofdbundel, 'vendor' en 'lichtkamer'; 'lichtkamer' en 'lesmateriaal' alleen de hoofdbundel en 'vendor'. Nooit een
+ * de hoofdbundel, 'vendor' en 'lichtkamer'; 'lesmateriaal' de hoofdbundel, 'vendor' en 'lichtkamer' (de doelkaarten van kleuter
+ * en 6de); 'lichtkamer' alleen de hoofdbundel en 'vendor'. Nooit een
  * paginachunk, ook geen bare import voor de volgorde van uitvoering. Geeft de fouten terug; leeg is goed.
  */
 export function checkKijkdoosChunks(chunks: readonly BudgetChunk[]): string[] {
@@ -306,7 +307,9 @@ export function checkKijkdoosChunks(chunks: readonly BudgetChunk[]): string[] {
     kijkdoos3d: [LICHTKAMER_CHUNK],
     ...Object.fromEntries(DECOR_CHUNKS.map((d) => [d, [LICHTKAMER_CHUNK]])),
     [LICHTKAMER_CHUNK]: [],
-    [LESMATERIAAL_CHUNK]: [],
+    // De spiekkaarten van kleuter en 6de (LM-5) lezen hun doelkaart uit kleuter.ts en zesde.ts (chunk 'lichtkamer'): één richting,
+    // 'lichtkamer' importeert nooit het lesmateriaal terug, dus geen kring (LM-7).
+    [LESMATERIAAL_CHUNK]: [LICHTKAMER_CHUNK],
   };
   for (const c of chunks) {
     const mag = MAG[c.name];

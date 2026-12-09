@@ -62,6 +62,13 @@ describe('paginaTitel', () => {
       ['/basis/bord/lichtkamer/einde-4de', 'Lichtkamer op het bord'],
       ['/basis/oefen/lichtkamer/einde-4de', 'Lichtkamer: schaduwtheater'],
       ['/basis/oefen/lichtkamer/einde-4de/', 'Lichtkamer: schaduwtheater'],
+      // De zes schermen van de nieuwe momenten (LM-7): de naam van het moment staat in de titel.
+      ['/basis/pakket/lichtkamer/einde-kleuter', 'Lespagina Lichtkamer: poppenhuis · Basisonderwijs'],
+      ['/basis/bord/lichtkamer/einde-kleuter', 'Lichtkamer: poppenhuis op het bord'],
+      ['/basis/oefen/lichtkamer/einde-kleuter', 'Lichtkamer: poppenhuis'],
+      ['/basis/pakket/lichtkamer/einde-6de', 'Lespagina Lichtkamer: lichtlabo · Basisonderwijs'],
+      ['/basis/bord/lichtkamer/einde-6de', 'Lichtkamer: lichtlabo op het bord'],
+      ['/basis/oefen/lichtkamer/einde-6de/', 'Lichtkamer: lichtlabo'],
       ['/basis/pakket', 'Basisonderwijs'],
       ['/basis/xyz', 'Basisonderwijs'],
     ];

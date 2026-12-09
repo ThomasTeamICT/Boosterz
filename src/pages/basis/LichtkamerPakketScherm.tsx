@@ -1,6 +1,7 @@
-// #/basis/pakket/lichtkamer/einde-4de: de lespagina voor de leerkracht (LK-8), in de gewone schil van het basisdeel.
-// Delen, in de volgorde van de voorbereiding: Doel, Stand per leerjaar, Uitproberen, Lesverloop met de spiekkaart (afdrukken),
-// Meetblad en Observatieblad (elk apart af te drukken), Op het bord en Voor de kinderen (kindlink en QR-code).
+// #/basis/pakket/lichtkamer/einde-4de (en einde-kleuter en einde-6de): de lespagina voor de leerkracht (LK-8, LM-7), in de gewone
+// schil van het basisdeel. Delen, in de volgorde van de voorbereiding: Doel, Stand per leerjaar (alleen met meer dan één
+// leerjaar), Uitproberen, Op het bord, Voor de kinderen (kindlink en QR-code), Lesverloop met de spiekkaart (afdrukken) en, alleen
+// bij het 4de, Meetblad en Observatieblad (elk apart af te drukken). Wat per moment verschilt, staat in lichtkamerLespagina.ts.
 //
 // De doelen staan er letterlijk uit de officiële set (laadSet) met de zin in kindertaal en 'zo zie je dat het lukt' uit het
 // lesmateriaal (lesmateriaal.ts). Laadt de set of het GO!-bestand niet, dan staat er een melding met 'Opnieuw proberen' en
@@ -19,24 +20,20 @@ import { FoutBericht, LaadBericht } from '../../components/curriculum/LaadStatus
 import { useSetBestanden } from '../../components/curriculum/samenstellen/useSetBestanden';
 import { CopyIcon, GoalIcon, InfoIcon, PreviewIcon, PrintIcon, TryIcon } from '../../components/icons';
 import { basisPad, doelPad } from '../../lib/basis/basisRoutes';
-import { MEETBLAD, OBSERVATIEBLAD, SPIEKKAART } from '../../lib/basis/lichtkamer/lesmateriaal';
 import { LICHTKAMER_GO_VAK, maakLesmateriaalBronnen, vulSpiekkaartTolerant } from '../../lib/basis/lichtkamerBronnen';
-import { PAKKETTEN, volledigAdres, type PakketNaam } from '../../lib/basis/pakketten';
-import type { LeerjaarBasis } from '../../lib/basis/kalender';
+import { lespaginaInhoud, presenterDelen, type LespaginaInhoud } from '../../lib/basis/lichtkamerLespagina';
+import { pakketVoor, volledigAdres, type Pakket, type PakketNaam } from '../../lib/basis/pakketten';
+import type { Eindmoment, LeerjaarBasis } from '../../lib/basis/kalender';
 import '../../styles/basis-lichtkamer.css';
 import '../../styles/basis-lichtkamer-schermen.css';
 
 // De kijkdoos en de oefeningen laden pas na 'Uitproberen'; de QR-code pas als de pagina er staat.
 const LichtkamerLes = lazy(() => import('../../components/basis/lichtkamer/LichtkamerLes').then((m) => ({ default: m.LichtkamerLes })));
+const LichtkamerLesKleuter = lazy(() => import('../../components/basis/lichtkamer/LichtkamerLesKleuter').then((m) => ({ default: m.LichtkamerLesKleuter })));
+const LichtkamerLes6de = lazy(() => import('../../components/basis/lichtkamer/LichtkamerLes6de').then((m) => ({ default: m.LichtkamerLes6de })));
 const CodeQr = lazy(() => import('../../components/CodeQr').then((m) => ({ default: m.CodeQr })));
 
-const LEERJAAR_NAAM: Readonly<Partial<Record<LeerjaarBasis, string>>> = { L3: '3de leerjaar', L4: '4de leerjaar' };
-
-/** De noot voor wie met een 3de leerjaar werkt (uit het prototype, lichtkamer.html r. 988). */
-const NOOT_L3 =
-  'Dan werk je naar deze doelen toe. Ze moeten bereikt zijn op het einde van het 4de leerjaar. De tussenstappen per leerjaar staan in het leerplan van je net.';
-
-const GEEN_3D_UITLEG = 'Werkt de 3D niet op een toestel? Dan staat WebGL uit of blokkeert het schoolnetwerk een bestand. Vraag het de ICT-coördinator.';
+const LEERJAAR_NAAM: Readonly<Partial<Record<LeerjaarBasis, string>>> = { L3: '3de leerjaar', L4: '4de leerjaar', L5: '5de leerjaar', L6: '6de leerjaar' };
 
 type Blad = 'spiekkaart' | 'meetblad' | 'observatieblad';
 
@@ -58,26 +55,23 @@ function drukAf(blad: Blad): void {
 /** De sets van de doelen, één keer geladen voor de hele pagina: 'Opnieuw proberen' werkt zo voor Doel en Lesverloop tegelijk. */
 type SetsHulp = ReturnType<typeof useSetBestanden>;
 
-function Doelen({ pakket, sets: { stand, opnieuw } }: { pakket: PakketNaam; sets: SetsHulp }) {
-  const p = PAKKETTEN[pakket];
+function Doelen({ p, inhoud, sets: { stand, opnieuw } }: { p: Pakket; inhoud: LespaginaInhoud; sets: SetsHulp }) {
   const sets = p.doelen.map((d) => ({ ...d, stand: stand(d.set) }));
   const fout = sets.find((s) => s.stand.status === 'fout');
   const laden = !fout && sets.some((s) => s.stand.status === 'laden');
   return (
     <section className="b-lkp-deel" aria-labelledby="lkp-doel">
       <h2 id="lkp-doel" className="b-lkp-scherm-kop">Doel</h2>
-      <p className="b-lkp-uitleg">
-        Drie minimumdoelen van wetenschap en techniek, einde 4de leerjaar. De tekst is letterlijk die van de officiële doelenset.
-      </p>
+      <p className="b-lkp-uitleg">{inhoud.doelUitleg}</p>
       {fout?.stand.status === 'fout' && (
         <FoutBericht fout={`De doelen konden niet geladen worden. ${fout.stand.fout}`} onOpnieuw={() => opnieuw(fout.set)} naam="de doelen" />
       )}
       {laden && <LaadBericht tekst="De doelen worden geladen" />}
       <ul className="b-lkp-doelen">
         {p.doelen.map((d) => {
-          const verwijzing = SPIEKKAART.doelen.find((x) => x.id === d.id && x.set === d.set);
+          const verwijzing = inhoud.spiekkaart.doelen.find((x) => x.id === d.id && x.set === d.set);
           const s = stand(d.set);
-          const md = s.status === 'klaar' ? maakLesmateriaalBronnen(s.bestand, undefined).minimumdoel(d.set, d.id) : undefined;
+          const md = s.status === 'klaar' ? maakLesmateriaalBronnen(s.bestand, undefined, p.moment).minimumdoel(d.set, d.id) : undefined;
           return (
             <li key={d.id} className="b-lkp-doel">
               {md ? (
@@ -111,8 +105,8 @@ function Doelen({ pakket, sets: { stand, opnieuw } }: { pakket: PakketNaam; sets
   );
 }
 
-function Stand({ pakket, leerjaar }: { pakket: PakketNaam; leerjaar: LeerjaarBasis }) {
-  const p = PAKKETTEN[pakket];
+function Stand({ p, inhoud, leerjaar }: { p: Pakket; inhoud: LespaginaInhoud; leerjaar: LeerjaarBasis }) {
+  const noot = inhoud.noot[leerjaar];
   return (
     <section className="b-lkp-deel" aria-labelledby="lkp-stand">
       <h2 id="lkp-stand" className="b-lkp-scherm-kop">Stand per leerjaar</h2>
@@ -122,7 +116,7 @@ function Stand({ pakket, leerjaar }: { pakket: PakketNaam; leerjaar: LeerjaarBas
           <li key={lj}>
             <Link
               replace
-              to={basisPad({ s: 'pakket', pakket, eind: p.eind, leerjaar: lj })}
+              to={basisPad({ s: 'pakket', pakket: p.naam, eind: p.eind, leerjaar: lj })}
               className="b-knop"
               aria-current={lj === leerjaar ? 'true' : undefined}
             >
@@ -131,23 +125,16 @@ function Stand({ pakket, leerjaar }: { pakket: PakketNaam; leerjaar: LeerjaarBas
           </li>
         ))}
       </ul>
-      <p className="b-lkp-noot" role="note">
-        {leerjaar === 'L3' ? (
-          <>
-            <strong>Werk je met een 3de leerjaar?</strong> {NOOT_L3} De spiekkaart hieronder is voor een 3de leerjaar geschreven.
-          </>
-        ) : (
-          <>
-            <strong>Je klas werkt naar het einde van het 4de leerjaar:</strong> deze doelen gelden nu. De spiekkaart is voor een 3de
-            leerjaar geschreven; het lesverloop en de oefeningen zijn dezelfde.
-          </>
-        )}
-      </p>
+      {noot && (
+        <p className="b-lkp-noot" role="note">
+          <strong>{noot.kop}</strong> {noot.tekst}
+        </p>
+      )}
     </section>
   );
 }
 
-function Uitproberen() {
+function Uitproberen({ eind, inhoud }: { eind: Eindmoment; inhoud: LespaginaInhoud }) {
   const [open, setOpen] = useState(false);
   return (
     <section className="b-lkp-deel" aria-labelledby="lkp-uitproberen">
@@ -160,12 +147,18 @@ function Uitproberen() {
           <TryIcon size={18} aria-hidden="true" /> {open ? 'Sluit het uitproberen' : 'Probeer de oefeningen uit'}
         </button>
       </p>
-      <p className="b-lkp-hint">{GEEN_3D_UITLEG}</p>
+      <p className="b-lkp-hint">{inhoud.geen3dUitleg}</p>
       <div id="lkp-uitproberen-les">
         {open && (
           <Suspense fallback={<LaadBericht tekst="De oefeningen worden geladen" />}>
             <div className="b-lkp-proef">
-              <LichtkamerLes stand="uitproberen" bewijs={null} />
+              {eind === 'K3' ? (
+                <LichtkamerLesKleuter stand="uitproberen" bewijs={null} />
+              ) : eind === 'L6' ? (
+                <LichtkamerLes6de stand="uitproberen" bewijs={null} />
+              ) : (
+                <LichtkamerLes stand="uitproberen" bewijs={null} />
+              )}
             </div>
           </Suspense>
         )}
@@ -174,12 +167,16 @@ function Uitproberen() {
   );
 }
 
-function Lesverloop({ sets }: { sets: SetsHulp }) {
+function Lesverloop({ p, inhoud, sets }: { p: Pakket; inhoud: LespaginaInhoud; sets: SetsHulp }) {
   const goBij = useGoBijMinimumdoel(LICHTKAMER_GO_VAK);
-  const setIds = useMemo(() => [...new Set(SPIEKKAART.doelen.map((d) => d.set))], []);
+  const { spiekkaart, titels } = inhoud;
+  const setIds = useMemo(() => [...new Set(spiekkaart.doelen.map((d) => d.set))], [spiekkaart]);
   const set = sets.bestanden.get(setIds[0] ?? '');
   const bij = goBij.stand.status === 'klaar' ? goBij.stand.waarde : undefined;
-  const { kaart, volledig } = useMemo(() => vulSpiekkaartTolerant(maakLesmateriaalBronnen(set, bij)), [set, bij]);
+  const { kaart, volledig } = useMemo(
+    () => vulSpiekkaartTolerant(maakLesmateriaalBronnen(set, bij, p.moment), spiekkaart),
+    [set, bij, p.moment, spiekkaart],
+  );
   const wacht = goBij.stand.status === 'laden' || setIds.some((id) => sets.stand(id).status === 'laden');
   const goFout = goBij.stand.status === 'fout' ? goBij.stand.fout : undefined;
   const setFout = setIds.map((id) => ({ id, stand: sets.stand(id) })).find((x) => x.stand.status === 'fout');
@@ -203,7 +200,7 @@ function Lesverloop({ sets }: { sets: SetsHulp }) {
         </button>
         {!volledig && wacht && <span className="b-lkp-hint">Afdrukken kan zodra de doelen geladen zijn.</span>}
       </p>
-      <Spiekkaart kaart={kaart} />
+      <Spiekkaart kaart={kaart} titels={titels} />
     </section>
   );
 }
@@ -227,30 +224,27 @@ function BladDeel({ blad, kop, uitleg, knop, children }: { blad: Exclude<Blad, '
   );
 }
 
-function OpHetBord({ pakket }: { pakket: PakketNaam }) {
-  const p = PAKKETTEN[pakket];
+function OpHetBord({ p, inhoud }: { p: Pakket; inhoud: LespaginaInhoud }) {
   return (
     <section className="b-lkp-deel" aria-labelledby="lkp-bord">
       <h2 id="lkp-bord" className="b-lkp-scherm-kop">Op het bord</h2>
       <p>
-        <Link to={basisPad({ s: 'bord', pakket, eind: p.eind })} className="b-knop b-lk-groot b-lk-hoofd">
+        <Link to={basisPad({ s: 'bord', pakket: p.naam, eind: p.eind })} className="b-knop b-lk-groot b-lk-hoofd">
           <PreviewIcon size={20} aria-hidden="true" /> Open het bord
         </Link>
       </p>
       <p className="b-lkp-uitleg">Geen namen in beeld, er wordt niets bewaard. Het bord opent in dit tabblad.</p>
       <p className="b-lkp-uitleg">
-        Met een presenter: <kbd>PageDown</kbd> opent de volgende oefening, <kbd>PageUp</kbd> de vorige en de <kbd>spatie</kbd> toont de
-        uitkomst.
+        {presenterDelen(inhoud.presenterUitleg).map((d, i) => (d.toets ? <kbd key={i}>{d.tekst}</kbd> : d.tekst))}
       </p>
     </section>
   );
 }
 
-function VoorDeKinderen({ pakket }: { pakket: PakketNaam }) {
-  const p = PAKKETTEN[pakket];
+function VoorDeKinderen({ p, inhoud }: { p: Pakket; inhoud: LespaginaInhoud }) {
   const adres = useMemo(
-    () => volledigAdres(basisPad({ s: 'oefen', pakket, eind: p.eind }), typeof window === 'undefined' ? { origin: '', pathname: '' } : window.location),
-    [pakket, p.eind],
+    () => volledigAdres(basisPad({ s: 'oefen', pakket: p.naam, eind: p.eind }), typeof window === 'undefined' ? { origin: '', pathname: '' } : window.location),
+    [p.naam, p.eind],
   );
   const invoer = useRef<HTMLInputElement>(null);
   const [melding, setMelding] = useState('');
@@ -297,9 +291,7 @@ function VoorDeKinderen({ pakket }: { pakket: PakketNaam }) {
   return (
     <section className="b-lkp-deel" aria-labelledby="lkp-kinderen">
       <h2 id="lkp-kinderen" className="b-lkp-scherm-kop">Voor de kinderen</h2>
-      <p className="b-lkp-uitleg">
-        De link bevat geen namen en geen klascode. Je mag hem op het bord tonen of in Smartschool zetten.
-      </p>
+      <p className="b-lkp-uitleg">{inhoud.kinderenUitleg}</p>
       <p>
         <label htmlFor="lkp-kindlink" className="b-lkp-label">Link voor de kinderen</label>
         <input id="lkp-kindlink" ref={invoer} className="b-lkp-link-invoer" readOnly value={adres} onFocus={(e) => e.currentTarget.select()} />
@@ -323,16 +315,17 @@ function VoorDeKinderen({ pakket }: { pakket: PakketNaam }) {
         </Suspense>
       </div>
       <p className="b-lkp-hint">
-        <InfoIcon size={16} aria-hidden="true" /> {GEEN_3D_UITLEG}
+        <InfoIcon size={16} aria-hidden="true" /> {inhoud.geen3dUitleg}
       </p>
     </section>
   );
 }
 
-export function LichtkamerPakketScherm({ pakket, leerjaar }: { pakket: PakketNaam; leerjaar?: LeerjaarBasis }) {
-  const p = PAKKETTEN[pakket];
+export function LichtkamerPakketScherm({ pakket, leerjaar, eind = 'L4' }: { pakket: PakketNaam; leerjaar?: LeerjaarBasis; eind?: Eindmoment }) {
+  const p = pakketVoor(pakket, eind);
+  const inhoud = lespaginaInhoud(p.eind);
   const lj = leerjaar ?? p.leerjaren[p.leerjaren.length - 1] ?? 'L4';
-  const sets = useSetBestanden(useMemo(() => [...new Set([...p.doelen.map((d) => d.set), ...SPIEKKAART.doelen.map((d) => d.set)])], [p]));
+  const sets = useSetBestanden(useMemo(() => [...new Set([...p.doelen.map((d) => d.set), ...inhoud.spiekkaart.doelen.map((d) => d.set)])], [p, inhoud]));
   // Een eventuele printstand blijft nooit staan als je de pagina verlaat.
   useEffect(
     () => () => {
@@ -344,33 +337,34 @@ export function LichtkamerPakketScherm({ pakket, leerjaar }: { pakket: PakketNaa
     <div className="b-lkp">
       <div className="b-lkp-kop">
         <h1>{p.titel}</h1>
-        <p className="b-lead">
-          Een les van 50 minuten over licht en schaduw voor het 3de en 4de leerjaar (wetenschap en techniek): samen op het bord, daarna
-          elk kind op de eigen Chromebook.
-        </p>
+        <p className="b-lead">{inhoud.lead}</p>
       </div>
-      <Doelen pakket={pakket} sets={sets} />
-      <Stand pakket={pakket} leerjaar={lj} />
-      <Uitproberen />
-      <OpHetBord pakket={pakket} />
-      <VoorDeKinderen pakket={pakket} />
-      <Lesverloop sets={sets} />
-      <BladDeel
-        blad="meetblad"
-        kop="Meetblad"
-        uitleg="Voor plan B, of voor wie klaar is: meten met een echte zaklamp. Geen naam nodig."
-        knop="Meetblad afdrukken"
-      >
-        <MeetbladBlad blad={MEETBLAD} />
-      </BladDeel>
-      <BladDeel
-        blad="observatieblad"
-        kop="Observatieblad"
-        uitleg="Voor jou, tijdens en vlak na de les. Zonder namen van kinderen."
-        knop="Observatieblad afdrukken"
-      >
-        <ObservatiebladBlad blad={OBSERVATIEBLAD} kaart={SPIEKKAART} />
-      </BladDeel>
+      <Doelen p={p} inhoud={inhoud} sets={sets} />
+      {p.leerjaren.length > 1 && <Stand p={p} inhoud={inhoud} leerjaar={lj} />}
+      <Uitproberen eind={p.eind} inhoud={inhoud} />
+      <OpHetBord p={p} inhoud={inhoud} />
+      <VoorDeKinderen p={p} inhoud={inhoud} />
+      <Lesverloop p={p} inhoud={inhoud} sets={sets} />
+      {inhoud.meetblad && (
+        <BladDeel
+          blad="meetblad"
+          kop="Meetblad"
+          uitleg="Voor plan B, of voor wie klaar is: meten met een echte zaklamp. Geen naam nodig."
+          knop="Meetblad afdrukken"
+        >
+          <MeetbladBlad blad={inhoud.meetblad} />
+        </BladDeel>
+      )}
+      {inhoud.observatieblad && (
+        <BladDeel
+          blad="observatieblad"
+          kop="Observatieblad"
+          uitleg="Voor jou, tijdens en vlak na de les. Zonder namen van kinderen."
+          knop="Observatieblad afdrukken"
+        >
+          <ObservatiebladBlad blad={inhoud.observatieblad} kaart={inhoud.spiekkaart} />
+        </BladDeel>
+      )}
     </div>
   );
 }

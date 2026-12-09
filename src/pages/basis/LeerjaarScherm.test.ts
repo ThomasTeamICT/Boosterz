@@ -207,12 +207,14 @@ describe('LeerjaarInhoud: het blok "Klaar om te geven" (Lichtkamer)', () => {
     expect(kopjes(metKlaar('L3'))).not.toContain('Klaar om te geven');
   });
 
-  it('het blok toont zich alleen bij de leerjaren van het register (L3, L4) en in het gewoon onderwijs', () => {
+  it('het blok toont zich alleen bij de leerjaren van het register (K3, L3, L4, L5, L6) en in het gewoon onderwijs', () => {
     const toont = (soort: SoortBasis, lj: LeerjaarBasis) =>
       renderToStaticMarkup(createElement(StaticRouter, { location: '/' }, createElement(KlaarOmTeGeven, { soort, leerjaar: lj }))).includes('Klaar om te geven');
     expect(toont('bao', 'L3')).toBe(true);
     expect(toont('bao', 'L4')).toBe(true);
-    for (const lj of ['K1', 'K2', 'K3', 'L1', 'L2', 'L5', 'L6'] as const) expect(toont('bao', lj), lj).toBe(false);
+    // LM-7: ook de 3de kleuterklas (poppenhuis) en het 5de en 6de leerjaar (lichtlabo).
+    for (const lj of ['K3', 'L5', 'L6'] as const) expect(toont('bao', lj), lj).toBe(true);
+    for (const lj of ['K1', 'K2', 'L1', 'L2'] as const) expect(toont('bao', lj), lj).toBe(false);
     expect(toont('bubao', 'L3')).toBe(false);
     expect(renderToStaticMarkup(createElement(StaticRouter, { location: '/' }, createElement(KlaarOmTeGeven, { soort: 'bubao', leerjaar: 'L3' })))).toBe('');
   });

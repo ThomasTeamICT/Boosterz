@@ -16,7 +16,7 @@ import {
   type SoortBasis,
 } from './kalender';
 import { isGoVak, type GoVak } from './go/types';
-import { pakketBeginScherm, pakketBijMoment, pakketLeerjaar, PAKKETTEN, type PakketBeginScherm, type PakketNaam } from './pakketten';
+import { pakketBeginScherm, pakketBijMoment, pakketLeerjaar, type PakketBeginScherm, type PakketNaam } from './pakketten';
 
 export type BasisScherm =
   | { s: 'start' }
@@ -238,7 +238,7 @@ export function basisRoute(splat: string, zoek: string): BasisScherm {
         return lj ? { s: 'pakket', pakket: pakket.naam, eind: pakket.eind, leerjaar: lj } : { s: 'pakket', pakket: pakket.naam, eind: pakket.eind };
       }
       // De andere zoekparameters (zoals ?meet van de kijkdoos, die zijn url zelf leest) storen niet.
-      const scherm = pakketBeginScherm(p.get('scherm'));
+      const scherm = pakketBeginScherm(p.get('scherm'), pakket.moment);
       const uit = { pakket: pakket.naam, eind: pakket.eind };
       return scherm ? { s: wat, ...uit, scherm } : { s: wat, ...uit };
     }
@@ -397,11 +397,11 @@ export function basisPad(s: BasisScherm): string {
     case 'leerplandoel':
       return `/basis/leerplandoel/${encodeURIComponent(s.code)}`;
     case 'pakket':
-      return `/basis/pakket/${s.pakket}/${PAKKETTEN[s.pakket].moment}${query([['leerjaar', s.leerjaar]])}`;
+      return `/basis/pakket/${s.pakket}/${EIND_SLUG[s.eind]}${query([['leerjaar', s.leerjaar]])}`;
     case 'bord':
-      return `/basis/bord/${s.pakket}/${PAKKETTEN[s.pakket].moment}${query([['scherm', s.scherm]])}`;
+      return `/basis/bord/${s.pakket}/${EIND_SLUG[s.eind]}${query([['scherm', s.scherm]])}`;
     case 'oefen':
-      return `/basis/oefen/${s.pakket}/${PAKKETTEN[s.pakket].moment}${query([['scherm', s.scherm]])}`;
+      return `/basis/oefen/${s.pakket}/${EIND_SLUG[s.eind]}${query([['scherm', s.scherm]])}`;
     case 'onbekend':
       return '/basis/onbekend';
   }

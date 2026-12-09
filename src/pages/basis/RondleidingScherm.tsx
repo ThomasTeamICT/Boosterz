@@ -1,5 +1,5 @@
 // #/basis/rondleiding: 'Rondleiding in vijf minuten'. Voor wie het basisdeel van Boosterz wil tonen aan een collega of een
-// directie: negen haltes in een vaste volgorde (src/lib/basis/rondleiding.ts), elk met wat je toont, wat je erbij zegt en een
+// directie: elf haltes in een vaste volgorde (src/lib/basis/rondleiding.ts), elk met wat je toont, wat je erbij zegt en een
 // knop naar het scherm. De knop opent in hetzelfde tabblad; terug kom je met de terugknop van de browser.
 // Geen vooruitgang, geen opslag, geen laden: het scherm is gewoon een lijst. Dit scherm laadt lui (BasisDeel).
 

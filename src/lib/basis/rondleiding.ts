@@ -80,6 +80,20 @@ export const HALTES: readonly Halte[] = [
     scherm: { s: 'oefen', pakket: 'lichtkamer', eind: 'L4', scherm: 'kan' },
   },
   {
+    id: 'lichtkamer-kleuter',
+    titel: 'De Lichtkamer voor de kleuters: het poppenhuis',
+    toon: 'Het bordscherm van Lichtkamer: poppenhuis, met de oefeningen van Beer over lichtbronnen, een spiegel en schaduw.',
+    zeg: 'Het is dezelfde leerlijn over licht als in het 4de en het 6de leerjaar, nu voor de kleuters: de leerkracht doet het op het bord, daarna speelt één kind of een duo in de hoek. Alles wordt voorgelezen en de hoek bewaart niets, ook geen naam.',
+    scherm: { s: 'bord', pakket: 'lichtkamer', eind: 'K3' },
+  },
+  {
+    id: 'lichtkamer-6de',
+    titel: 'De Lichtkamer voor het 6de leerjaar: het lichtlabo',
+    toon: 'De lespagina Lichtkamer: lichtlabo voor het 5de en 6de leerjaar, met de spiekkaart om af te drukken.',
+    zeg: 'Het is dezelfde leerlijn over licht, nu als onderzoek: de kinderen meten stoffen in de lichtstraal en zoeken uit welk gordijn het meeste licht tegenhoudt. Alles gaat met knoppen en keuzelijsten, er wordt niets getypt.',
+    scherm: { s: 'pakket', pakket: 'lichtkamer', eind: 'L6' },
+  },
+  {
     id: 'bordles-lager',
     titel: 'Een bordles voor het lager: cijferend optellen',
     toon: 'De bordles Cijferend optellen: onthouden voor het 3de en 4de leerjaar, met de doelen van de overheid erboven.',

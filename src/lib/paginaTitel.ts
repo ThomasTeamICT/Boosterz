@@ -59,6 +59,8 @@ const LESPLAN = /^\/basis\/lesplan\/lp(\d{4})([a-z]?)$/i;
 const LEERPLANDOEL = /^\/basis\/leerplandoel\/([a-z]{2})\.(\d{3,4})$/i;
 const LEERPLANDOELEN = /^\/basis\/leerplandoelen\/([a-z]{2})$/i;
 const AANBOD = /^\/basis\/aanbod\/lp(\d{4})([a-z]?)\/[a-z0-9-]+$/i;
+// De Lichtkamer van de kleuters en het 6de: één regel voor de zes schermen, met de naam van het moment uit het adres.
+const LICHTKAMER = /^\/basis\/(pakket|bord|oefen)\/lichtkamer\/einde-(kleuter|6de)$/;
 
 /** De titel met code voor een pad van het GO!, of undefined als het pad niet past. */
 function goLabel(pad: string): string | undefined {
@@ -70,6 +72,11 @@ function goLabel(pad: string): string | undefined {
   if (m) return `Leerplandoelen ${m[1].toUpperCase()} · Basisonderwijs`;
   m = AANBOD.exec(pad);
   if (m) return `Op het bord · Lesplan LP${m[1]}${m[2].toLowerCase()} · Basisonderwijs`;
+  m = LICHTKAMER.exec(pad);
+  if (m) {
+    const t = `Lichtkamer: ${m[2] === '6de' ? 'lichtlabo' : 'poppenhuis'}`;
+    return m[1] === 'oefen' ? t : m[1] === 'bord' ? `${t} op het bord` : `Lespagina ${t} · Basisonderwijs`;
+  }
   return undefined;
 }
 

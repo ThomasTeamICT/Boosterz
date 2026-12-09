@@ -562,9 +562,13 @@ describe('lichtkamer: eigen chunk en buildcontrole', () => {
     expect(checkKijkdoosChunks(b).join('\n')).toMatch(/kijkdoos3d-e\.js importeert assets\/LichtkamerLes-g\.js/);
   });
 
-  it('het lesmateriaal importeert niets behalve de hoofdbundel en vendor', () => {
+  it('het lesmateriaal importeert alleen de hoofdbundel, vendor en lichtkamer (de doelkaarten van kleuter en 6de), nooit een paginachunk', () => {
     const b = goed.map((x) => (x.name === 'lesmateriaal' ? { ...x, imports: ['assets/lichtkamer-f.js'] } : x));
-    expect(checkKijkdoosChunks(b).join('\n')).toMatch(/lesmateriaal-h\.js importeert assets\/lichtkamer-f\.js/);
+    expect(checkKijkdoosChunks(b)).toEqual([]);
+    const b2 = goed.map((x) => (x.name === 'lesmateriaal' ? { ...x, imports: ['assets/LichtkamerLes-g.js'] } : x));
+    expect(checkKijkdoosChunks(b2).join('\n')).toMatch(/lesmateriaal-h\.js importeert assets\/LichtkamerLes-g\.js/);
+    const b3 = goed.map((x) => (x.name === 'lesmateriaal' ? { ...x, imports: ['assets/kijkdoos3d-e.js'] } : x));
+    expect(checkKijkdoosChunks(b3)).toHaveLength(1);
   });
 
   it('het chunk lichtkamer mag zelf geen paginachunk importeren', () => {

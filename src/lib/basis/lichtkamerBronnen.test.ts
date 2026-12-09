@@ -9,7 +9,9 @@ import type { MinimumdoelenSetBestand } from '../minimumdoelen';
 import type { GoBijMinimumdoelBestand } from './go/types';
 import { SPIEKKAART, vulSpiekkaart } from './lichtkamer/lesmateriaal';
 import { foutpatroonTekst, maakLesmateriaalBronnen, vulSpiekkaartTolerant } from './lichtkamerBronnen';
-import { PAKKETTEN } from './pakketten';
+import { SPIEKKAART_6 } from './lichtkamer/lesmateriaal6de';
+import { SPIEKKAART_K } from './lichtkamer/lesmateriaalKleuter';
+import { PAKKETTEN, pakketBijMoment } from './pakketten';
 
 const REPO = fileURLToPath(new URL('../../../', import.meta.url));
 const GEGEVENSRUN = process.env.GEGEVENSRUN === '1';
@@ -76,5 +78,43 @@ describe.skipIf(GEGEVENSRUN)('met de bestanden van de app', () => {
 
   it('een set met een ander id geeft niets', () => {
     expect(maakLesmateriaalBronnen(set, bij).minimumdoel('ODS_3469', '92767')).toBeUndefined();
+  });
+});
+
+describe('de bronnen per moment (LM-7)', () => {
+  it('foutpatroonTekst leest het manifest van het gevraagde moment, en standaard dat van het 4de', () => {
+    expect(foutpatroonTekst('glimmen-is-licht')).toBeUndefined();
+    expect(foutpatroonTekst('glimmen-is-licht', 'einde-kleuter')).toBe('verwart glimmen met zelf licht maken');
+    expect(foutpatroonTekst('schaduw-kant-lamp', 'einde-kleuter')).toBe('schaduw aan de kant van de lamp');
+    expect(foutpatroonTekst('meer-dan-een-ding', 'einde-6de')).toBe('verandert meer dan één ding');
+    expect(foutpatroonTekst('meer-dan-een-ding')).toBeUndefined();
+    expect(foutpatroonTekst('bestaat-niet', 'einde-6de')).toBeUndefined();
+  });
+
+  it.each([
+    ['einde-kleuter', SPIEKKAART_K, 4],
+    ['einde-6de', SPIEKKAART_6, 3],
+  ] as const)('%s: zonder bestanden blijft de kaart van het moment staan, met de foutpatronen uit het manifest van dat moment', (moment, basis, doelen) => {
+    const { kaart, volledig } = vulSpiekkaartTolerant(maakLesmateriaalBronnen(undefined, undefined, moment), basis);
+    expect(volledig).toBe(false);
+    expect(kaart.doelen).toHaveLength(doelen);
+    expect(kaart.fasen).toBe(basis.fasen);
+    expect(kaart.fouten.every((f) => f.tekst !== '' && f.tekst !== f.foutpatroon)).toBe(true);
+  });
+
+  describe.skipIf(GEGEVENSRUN)('met de bestanden van de app', () => {
+    const bij = GEGEVENSRUN ? undefined : leesJson<GoBijMinimumdoelBestand>('public', 'basis', 'go', 'bij-minimumdoel', '3.json');
+
+    it.each([
+      ['einde-kleuter', 'ODS_3410', SPIEKKAART_K],
+      ['einde-6de', 'ODS_3409', SPIEKKAART_6],
+    ] as const)('%s: de doelen staan letterlijk in %s en de kaart is volledig', (moment, setId, basis) => {
+      const set = leesJson<MinimumdoelenSetBestand>('public', 'leerplannen', 'minimumdoelen', `${setId}.json`);
+      const goed = vulSpiekkaartTolerant(maakLesmateriaalBronnen(set, bij, moment), basis);
+      expect(goed.fouten).toEqual([]);
+      expect(goed.volledig).toBe(true);
+      expect(goed.kaart.doelen.map((d) => d.id)).toEqual(pakketBijMoment('lichtkamer', moment)?.doelen.map((d) => d.id));
+      for (const d of goed.kaart.doelen) expect(d.tekst, d.id).not.toBe('');
+    });
   });
 });

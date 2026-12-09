@@ -11,7 +11,7 @@ import { useBasisSets } from '../../components/basis/useBasisSets';
 import { EINDMOMENTEN, vakkenOpMoment } from '../../lib/basis/doelBasis';
 import { basisPad } from '../../lib/basis/basisRoutes';
 import { BORDLESSEN } from '../../lib/basis/bordlessen';
-import { PAKKETTEN } from '../../lib/basis/pakketten';
+import { PAKKET_LIJST } from '../../lib/basis/pakketten';
 import { BordlesTegel, PakketTegel } from '../../components/basis/PakketTegel';
 import type { Eindmoment, SoortBasis } from '../../lib/basis/kalender';
 import type { MinimumdoelenIndexSet } from '../../lib/minimumdoelen';
@@ -47,9 +47,11 @@ function Tegels({ soort, alle }: { soort: SoortBasis; alle?: readonly Minimumdoe
             <span className="b-tegel-sub">de drie eindmomenten naast elkaar</span>
           </Link>
         </li>
-        <li>
-          <PakketTegel pakket={PAKKETTEN.lichtkamer} />
-        </li>
+        {PAKKET_LIJST.map((p) => (
+          <li key={p.moment}>
+            <PakketTegel pakket={p} />
+          </li>
+        ))}
         {BORDLESSEN.map((b) => (
           <li key={b.id}>
             <BordlesTegel bordles={b} />

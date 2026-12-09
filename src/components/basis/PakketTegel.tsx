@@ -1,4 +1,4 @@
-// De tegel van een pakket (nu: 'Lichtkamer: schaduwtheater') en het blok 'Klaar om te geven' dat ze op de pagina van een
+// De tegel van een pakket (een moment van de Lichtkamer: poppenhuis, schaduwtheater of lichtlabo) en het blok 'Klaar om te geven' dat ze op de pagina van een
 // leerjaar toont. Dezelfde tegel staat op de startpagina van het basisdeel. De css (b-tegels, b-tegel) staat in basis-leerjaar.css.
 
 import { Link } from 'react-router-dom';
@@ -11,7 +11,7 @@ export function PakketTegel({ pakket }: { pakket: Pakket }) {
   return (
     <Link to={basisPad({ s: 'pakket', pakket: pakket.naam, eind: pakket.eind })} className="b-tegel">
       <span className="b-tegel-naam">{pakket.titel}</span>
-      <span className="b-tegel-sub">wetenschap en techniek, licht en schaduw, 3de en 4de leerjaar</span>
+      <span className="b-tegel-sub">{pakket.tegelSub}</span>
     </Link>
   );
 }

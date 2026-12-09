@@ -10,13 +10,14 @@ import {
   type Antwoord,
   type Fase,
   type GevuldeSpiekkaart,
+  type OefeningTitels,
   type Plek,
 } from '../../../lib/basis/lichtkamer/lesmateriaal';
 import { bronvermeldingLeerplan } from '../../../lib/basis/go/types';
 
 const PLEK_NAAM: Readonly<Record<Plek, string>> = { klas: 'in de klas', bord: 'op het bord', chromebook: 'op de Chromebook' };
 
-function FaseRij({ f }: { f: Fase }) {
+function FaseRij({ f, titels }: { f: Fase; titels: OefeningTitels }) {
   return (
     <li className="b-sk-fase">
       <p className="b-sk-fasekop">
@@ -24,7 +25,7 @@ function FaseRij({ f }: { f: Fase }) {
           {f.van}-{f.tot} min
         </strong>{' '}
         {f.titel} <span className="b-sk-plek">({PLEK_NAAM[f.plek]})</span>
-        {f.oefeningen.length > 0 && <span className="b-sk-oef">: {f.oefeningen.map((o) => OEFENING_TITEL[o]).join(', ')}</span>}
+        {f.oefeningen.length > 0 && <span className="b-sk-oef">: {f.oefeningen.map((o) => titels[o] ?? o).join(', ')}</span>}
       </p>
       <ul>
         {f.doe.map((d) => (
@@ -40,10 +41,10 @@ function FaseRij({ f }: { f: Fase }) {
   );
 }
 
-function AntwoordRij({ a }: { a: Antwoord }) {
+function AntwoordRij({ a, titels }: { a: Antwoord; titels: OefeningTitels }) {
   return (
     <div className="b-sk-antwoord">
-      <dt>{a.waar === 'check' ? 'Check' : OEFENING_TITEL[a.waar]}</dt>
+      <dt>{a.waar === 'check' ? 'Check' : (titels[a.waar] ?? a.waar)}</dt>
       <dd>
         {a.regels.map((r) => (
           <span key={r} className="b-sk-regel">
@@ -55,7 +56,8 @@ function AntwoordRij({ a }: { a: Antwoord }) {
   );
 }
 
-export function Spiekkaart({ kaart }: { kaart: GevuldeSpiekkaart }) {
+/** `titels`: de namen van de oefeningen van het moment; standaard die van het 4de. */
+export function Spiekkaart({ kaart, titels = OEFENING_TITEL }: { kaart: GevuldeSpiekkaart; titels?: OefeningTitels }) {
   const goDoelen = kaart.doelen.flatMap((d) => d.goDoelen);
   return (
     <article className="b-lkp-blad b-sk" aria-labelledby="b-sk-titel">
@@ -90,7 +92,7 @@ export function Spiekkaart({ kaart }: { kaart: GevuldeSpiekkaart }) {
         <h4 id="b-sk-verloop">Lesverloop</h4>
         <ol className="b-sk-fasen">
           {kaart.fasen.map((f) => (
-            <FaseRij key={f.van} f={f} />
+            <FaseRij key={f.van} f={f} titels={titels} />
           ))}
         </ol>
       </section>
@@ -99,7 +101,7 @@ export function Spiekkaart({ kaart }: { kaart: GevuldeSpiekkaart }) {
         <h4 id="b-sk-antwoorden">Antwoorden</h4>
         <dl className="b-sk-antwoorden">
           {kaart.antwoorden.map((a) => (
-            <AntwoordRij key={a.waar} a={a} />
+            <AntwoordRij key={a.waar} a={a} titels={titels} />
           ))}
         </dl>
       </section>

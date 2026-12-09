@@ -145,8 +145,33 @@ describe('vindbaar: het blok Klaar om te geven en de startpagina', () => {
     }
   });
 
+  it('LM-7: K3, L5 en L6 tonen hun eigen Lichtkamer, zonder bordles; L3 en L4 houden alleen het schaduwtheater en de bordles', () => {
+    const verwacht = { K3: 'einde-kleuter', L5: 'einde-6de', L6: 'einde-6de' } as const;
+    for (const [lj, slug] of Object.entries(verwacht) as ['K3' | 'L5' | 'L6', string][]) {
+      const html = klaarBlok('bao', lj);
+      expect(html, lj).toContain(`href="/basis/pakket/lichtkamer/${slug}"`);
+      expect(tel(html, /class="b-tegel"/g), lj).toBe(1);
+      expect(html, lj).not.toContain('/basis/pakket/lichtkamer/einde-4de');
+    }
+    for (const lj of ['L3', 'L4'] as const) {
+      expect(klaarBlok('bao', lj)).not.toContain('einde-6de');
+      expect(klaarBlok('bao', lj)).not.toContain('einde-kleuter');
+    }
+    expect(tekst(klaarBlok('bao', 'K3'))).toContain('Lichtkamer: poppenhuis wetenschap en techniek, licht en spiegels, 3de kleuterklas');
+    expect(tekst(klaarBlok('bao', 'L5'))).toContain('Lichtkamer: lichtlabo wetenschap en techniek, licht en onderzoek, 5de en 6de leerjaar');
+  });
+
+  it('LM-7: de startpagina heeft drie tegels van de Lichtkamer, in de volgorde van de leeftijd: poppenhuis, schaduwtheater, lichtlabo', () => {
+    const html = inRouter(createElement(StartInhoud, {}));
+    const plek = ['einde-kleuter', 'einde-4de', 'einde-6de'].map((m) => html.indexOf(`href="/basis/pakket/lichtkamer/${m}"`));
+    expect(plek.every((i) => i > 0)).toBe(true);
+    expect([...plek].sort((x, y) => x - y)).toEqual(plek);
+    expect(tel(html, /href="\/basis\/pakket\/lichtkamer\//g)).toBe(3);
+  });
+
   it('zonder pakket én zonder bordles voor het leerjaar verandert de pagina niet: niets', () => {
-    for (const lj of LEERJAREN_BASIS.filter((l) => l !== 'L3' && l !== 'L4')) expect(klaarBlok('bao', lj), lj).toBe('');
+    // Sinds LM-7 hebben ook K3, L5 en L6 een pakket (poppenhuis, lichtlabo).
+    for (const lj of LEERJAREN_BASIS.filter((l) => !['K3', 'L3', 'L4', 'L5', 'L6'].includes(l))) expect(klaarBlok('bao', lj), lj).toBe('');
     expect(klaarBlok('bubao', 'L3')).toBe('');
   });
 
@@ -170,14 +195,14 @@ describe('vindbaar: het blok Klaar om te geven en de startpagina', () => {
 describe('RondleidingScherm', () => {
   const html = inRouter(createElement(RondleidingScherm));
 
-  it('heeft één h1, de inleiding en een genummerde lijst met negen haltes', () => {
+  it('heeft één h1, de inleiding en een genummerde lijst met elf haltes', () => {
     expect(tel(html, /<h1[\s>]/g)).toBe(1);
     expect(html).toContain('<h1>Rondleiding in vijf minuten</h1>');
     expect(tekst(html)).toContain('Open elke halte en kom terug met de terugknop van je browser.');
     expect(tekst(html)).toContain('Deze rondleiding bewaart niets. Alleen je leerjaarkeuze blijft op dit toestel.');
     expect(tel(html, /<ol[\s>]/g)).toBe(1);
-    expect(tel(html, /<li class="b-rl-halte"/g)).toBe(9);
-    expect(tel(html, /<h2 class="b-rl-titel"/g)).toBe(9);
+    expect(tel(html, /<li class="b-rl-halte"/g)).toBe(11);
+    expect(tel(html, /<h2 class="b-rl-titel"/g)).toBe(11);
   });
 
   it('toont per halte Toon, Zeg en een knop Open halte N met het adres uit basisPad, in hetzelfde tabblad', () => {

@@ -1,4 +1,4 @@
-// De rondleiding van vijf minuten (src/lib/basis/rondleiding.ts): negen haltes in vaste volgorde, elk met een adres dat de
+// De rondleiding van vijf minuten (src/lib/basis/rondleiding.ts): elf haltes in vaste volgorde, elk met een adres dat de
 // padlezer terug leest, en de genoemde lesplancode, het onderdeel, het pakket, het doel en de bordles bestaan.
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { basisPad, basisRoute, type BasisScherm } from './basisRoutes';
 import { bordlesVan } from './bordlessen';
 import type { GoAanbodBestand } from './go/aanbod';
-import { PAKKETTEN } from './pakketten';
+import { pakketVoor } from './pakketten';
 import { HALTES } from './rondleiding';
 
 const PUBLIC = fileURLToPath(new URL('../../../public/', import.meta.url));
@@ -21,8 +21,9 @@ function terug(pad: string): BasisScherm {
 }
 
 describe('de haltes van de rondleiding', () => {
-  it('zijn er negen, in de afgesproken volgorde', () => {
-    expect(HALTES.map((h) => h.scherm.s)).toEqual(['leerjaar', 'doel', 'go', 'lesplan', 'aanbod', 'pakket', 'bord', 'oefen', 'bordles']);
+  it('zijn er elf, in de afgesproken volgorde: na het kindscherm de Lichtkamer van de kleuters en van het 6de', () => {
+    expect(HALTES.map((h) => h.scherm.s)).toEqual(['leerjaar', 'doel', 'go', 'lesplan', 'aanbod', 'pakket', 'bord', 'oefen', 'bord', 'pakket', 'bordles']);
+    expect(HALTES.map((h) => h.id).slice(5, 10)).toEqual(['lichtkamer-les', 'lichtkamer-bord', 'lichtkamer-kind', 'lichtkamer-kleuter', 'lichtkamer-6de']);
     expect(new Set(HALTES.map((h) => h.id)).size).toBe(HALTES.length);
   });
 
@@ -59,13 +60,15 @@ describe('de haltes van de rondleiding', () => {
     };
     for (const h of HALTES) {
       if (/niets (wordt )?bewaard|bewaart niets|iets bewaard wordt/i.test(`${h.toon} ${h.zeg}`)) {
-        expect(['kleuterles', 'lichtkamer-bord'], h.id).toContain(h.id);
+        expect(['kleuterles', 'lichtkamer-bord', 'lichtkamer-kleuter'], h.id).toContain(h.id);
       }
     }
     expect(tekst('lichtkamer-kind')).toContain('De antwoorden blijven alleen in dit tabblad en verdwijnen als het tabblad sluit.');
     expect(tekst('lichtkamer-kind')).not.toMatch(/niets/i);
     expect(tekst('lichtkamer-bord')).toContain('zonder dat er iets bewaard wordt');
     expect(tekst('kleuterles')).toContain('niets bewaard');
+    expect(tekst('lichtkamer-kleuter')).toContain('de hoek bewaart niets, ook geen naam');
+    expect(tekst('lichtkamer-kleuter')).toContain('Alles wordt voorgelezen');
   });
 
   it('noemt alleen dingen die bestaan: lesplan, onderdeel, pakket, doel en bordles', () => {
@@ -88,9 +91,11 @@ describe('de haltes van de rondleiding', () => {
         expect(existsSync(join(PUBLIC, 'basis', 'aanbod', s.code, onderdeel!.widget!.bestand))).toBe(true);
       }
       if (s.s === 'pakket' || s.s === 'bord' || s.s === 'oefen') {
-        const pakket = PAKKETTEN[s.pakket];
+        const pakket = pakketVoor(s.pakket, s.eind);
         expect(pakket, s.pakket).toBeDefined();
         expect(pakket.eind).toBe(s.eind);
+        // De titel van het pakket staat in de halte, zodat de zin klopt met het scherm.
+        if (s.eind !== 'L4') expect(`${h.titel} ${h.toon}`, h.id).toContain(pakket.titel.replace('Lichtkamer: ', ''));
       }
       if (s.s === 'doel') {
         const set = lees(`leerplannen/minimumdoelen/${s.setId}.json`) as { doelen: { id: string | number; code: string }[] };

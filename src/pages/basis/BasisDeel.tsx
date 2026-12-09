@@ -9,7 +9,7 @@ import { lazy, Suspense, useLayoutEffect, type ReactNode } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { BasisSchil } from '../../components/basis/BasisSchil';
 import { basisPad, basisRoute, type BasisScherm } from '../../lib/basis/basisRoutes';
-import { PAKKETTEN } from '../../lib/basis/pakketten';
+import { pakketVoor } from '../../lib/basis/pakketten';
 import { schilVan } from '../../lib/basis/schil';
 import { KiesScherm, StartScherm } from './StartScherm';
 import { LeerjaarScherm } from './LeerjaarScherm';
@@ -176,20 +176,20 @@ function kies(s: BasisScherm): ReactNode {
       );
     case 'pakket':
       return (
-        <Wacht titel={PAKKETTEN[s.pakket].titel}>
-          <LichtkamerPakketScherm pakket={s.pakket} leerjaar={s.leerjaar} />
+        <Wacht titel={pakketVoor(s.pakket, s.eind).titel}>
+          <LichtkamerPakketScherm pakket={s.pakket} leerjaar={s.leerjaar} eind={s.eind} />
         </Wacht>
       );
     case 'bord':
       return (
-        <KaleWacht titel={PAKKETTEN[s.pakket].titel}>
-          <LichtkamerBordScherm pakket={s.pakket} scherm={s.scherm} />
+        <KaleWacht titel={pakketVoor(s.pakket, s.eind).titel}>
+          <LichtkamerBordScherm pakket={s.pakket} scherm={s.scherm} eind={s.eind} />
         </KaleWacht>
       );
     case 'oefen':
       return (
-        <KaleWacht titel={PAKKETTEN[s.pakket].titel}>
-          <LichtkamerKindScherm pakket={s.pakket} scherm={s.scherm} />
+        <KaleWacht titel={pakketVoor(s.pakket, s.eind).titel}>
+          <LichtkamerKindScherm pakket={s.pakket} scherm={s.scherm} eind={s.eind} />
         </KaleWacht>
       );
     case 'onbekend':

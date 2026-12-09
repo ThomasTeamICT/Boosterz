@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { GoVak } from './go/types';
 import { basisPad, basisRoute, doelPad, EIND_SLUG, SOORT_SLUG, vakSlug, vakVanSlug, type BasisScherm } from './basisRoutes';
-import { PAKKET_BEGINSCHERMEN } from './pakketten';
+import { BEGINSCHERMEN, PAKKET_LIJST } from './pakketten';
 import { isGeldigeOnderdeelId } from './go/aanbod';
 import { INVOERINGSKALENDER, LEERJAREN_BASIS, WERKT_NAAR, type Eindmoment, type SoortBasis } from './kalender';
 
@@ -41,13 +41,16 @@ function goSchermen(): BasisScherm[] {
   return uit;
 }
 
-/** De drie schermen van het pakket Lichtkamer, met en zonder hun zoekparameters. */
+/** De drie schermen van het pakket Lichtkamer op elk van de drie momenten, met en zonder hun zoekparameters. */
 function pakketSchermen(): BasisScherm[] {
-  const uit: BasisScherm[] = [{ s: 'pakket', pakket: 'lichtkamer', eind: 'L4' }];
-  for (const leerjaar of ['L3', 'L4'] as const) uit.push({ s: 'pakket', pakket: 'lichtkamer', eind: 'L4', leerjaar });
-  for (const s of ['bord', 'oefen'] as const) {
-    uit.push({ s, pakket: 'lichtkamer', eind: 'L4' });
-    for (const scherm of PAKKET_BEGINSCHERMEN) uit.push({ s, pakket: 'lichtkamer', eind: 'L4', scherm });
+  const uit: BasisScherm[] = [];
+  for (const p of PAKKET_LIJST) {
+    uit.push({ s: 'pakket', pakket: p.naam, eind: p.eind });
+    for (const leerjaar of p.leerjaren) uit.push({ s: 'pakket', pakket: p.naam, eind: p.eind, leerjaar });
+    for (const s of ['bord', 'oefen'] as const) {
+      uit.push({ s, pakket: p.naam, eind: p.eind });
+      for (const scherm of BEGINSCHERMEN[p.moment]) uit.push({ s, pakket: p.naam, eind: p.eind, scherm });
+    }
   }
   return uit;
 }
@@ -171,6 +174,26 @@ describe('basisRoute: wat wegvalt of onbekend is', () => {
     expect(basisPad({ s: 'oefen', pakket: 'lichtkamer', eind: 'L4' })).toBe('/basis/oefen/lichtkamer/einde-4de');
   });
 
+  it('de twee nieuwe momenten van de Lichtkamer (LM-7): kleuter en 6de, met hun leerjaren en beginschermen', () => {
+    expect(basisRoute('pakket/lichtkamer/einde-kleuter', '')).toEqual({ s: 'pakket', pakket: 'lichtkamer', eind: 'K3' });
+    expect(basisRoute('pakket/lichtkamer/einde-kleuter', '?leerjaar=k3')).toEqual({ s: 'pakket', pakket: 'lichtkamer', eind: 'K3', leerjaar: 'K3' });
+    expect(basisRoute('pakket/lichtkamer/einde-kleuter', '?leerjaar=K2')).toEqual({ s: 'pakket', pakket: 'lichtkamer', eind: 'K3' });
+    expect(basisRoute('pakket/lichtkamer/einde-6de', '?leerjaar=L5')).toEqual({ s: 'pakket', pakket: 'lichtkamer', eind: 'L6', leerjaar: 'L5' });
+    expect(basisRoute('pakket/lichtkamer/einde-6de', '?leerjaar=L4')).toEqual({ s: 'pakket', pakket: 'lichtkamer', eind: 'L6' });
+    expect(basisRoute('bord/lichtkamer/einde-kleuter', '?scherm=licht-bij-de-beer')).toEqual({ s: 'bord', pakket: 'lichtkamer', eind: 'K3', scherm: 'licht-bij-de-beer' });
+    expect(basisRoute('oefen/lichtkamer/einde-6de', '?scherm=onderzoek-gordijn')).toEqual({ s: 'oefen', pakket: 'lichtkamer', eind: 'L6', scherm: 'onderzoek-gordijn' });
+    expect(basisPad({ s: 'oefen', pakket: 'lichtkamer', eind: 'K3', scherm: 'kan' })).toBe('/basis/oefen/lichtkamer/einde-kleuter?scherm=kan');
+    expect(basisPad({ s: 'bord', pakket: 'lichtkamer', eind: 'L6' })).toBe('/basis/bord/lichtkamer/einde-6de');
+    expect(basisPad({ s: 'pakket', pakket: 'lichtkamer', eind: 'L6', leerjaar: 'L5' })).toBe('/basis/pakket/lichtkamer/einde-6de?leerjaar=L5');
+  });
+
+  it('een beginscherm van een ander moment valt weg', () => {
+    expect(basisRoute('oefen/lichtkamer/einde-kleuter', '?scherm=drie-kaartjes')).toEqual({ s: 'oefen', pakket: 'lichtkamer', eind: 'K3' });
+    expect(basisRoute('oefen/lichtkamer/einde-kleuter', '?scherm=onderzoek-gordijn')).toEqual({ s: 'oefen', pakket: 'lichtkamer', eind: 'K3' });
+    expect(basisRoute('bord/lichtkamer/einde-6de', '?scherm=wie-maakt-licht')).toEqual({ s: 'bord', pakket: 'lichtkamer', eind: 'L6' });
+    expect(basisRoute('bord/lichtkamer/einde-4de', '?scherm=stoffen-in-de-lichtstraal')).toEqual({ s: 'bord', pakket: 'lichtkamer', eind: 'L4' });
+  });
+
   it('?meet (de meetstand van de kijkdoos) en andere vreemde zoekparameters storen de padlezer niet', () => {
     expect(basisRoute('oefen/lichtkamer/einde-4de', '?meet')).toEqual({ s: 'oefen', pakket: 'lichtkamer', eind: 'L4' });
     expect(basisRoute('bord/lichtkamer/einde-4de', '?meet=1&scherm=check')).toEqual({ s: 'bord', pakket: 'lichtkamer', eind: 'L4', scherm: 'check' });
@@ -209,7 +232,7 @@ describe('basisRoute: wat wegvalt of onbekend is', () => {
       ['leerlijn/gewoon/ict/extra', ''], ['doel', ''], ['doel/ODS_3408', ''], ['doel/3408/92767', ''], ['doel/ODS_3408/abc', ''],
       ['doel/ODS_3408/92767/extra', ''], ['doel/ods_3408/92767', ''], ['zoek/extra', ''], ['zoek', '?soort=so'], ['%E0%A4%A', ''],
       ['a/b/c/d/e/f', ''], ['..', ''], ['onbekend', ''], ['proef', ''], ['proef/kijkdoos', ''], ['proef/kijkdoos', '?meet'],
-      ['pakket', ''], ['pakket/lichtkamer', ''], ['pakket/lichtkamer/einde-6de', ''], ['pakket/lichtkamer/einde-kleuter', ''],
+      ['pakket', ''], ['pakket/lichtkamer', ''], ['pakket/lichtkamer/einde-2de', ''], ['pakket/lichtkamer/einde-3de', ''],
       ['pakket/rekenen/einde-4de', ''], ['pakket/Lichtkamer/einde-4de', ''], ['pakket/lichtkamer/einde-4de/extra', ''],
       ['bord', ''], ['bord/lichtkamer', ''], ['bord/lichtkamer/einde-3de', ''], ['bord/lichtkamer/einde-4de/x', ''],
       ['oefen', ''], ['oefen/lichtkamer', ''], ['oefen/onbekend/einde-4de', ''], ['oefen/lichtkamer/einde-4de/x', ''],
