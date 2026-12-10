@@ -76,7 +76,7 @@ export const HALTES: readonly Halte[] = [
     id: 'lichtkamer-kind',
     titel: 'De Lichtkamer voor het kind',
     toon: 'Het scherm van het kind, geopend op Wat ik al kan: per doel een woord dat zegt of het kind het al kan.',
-    zeg: 'Vóór de oefeningen staat bij elk doel "nog geen bewijs"; erna ziet het kind per doel of het al lukt of nog wankelt. Het kind geeft geen naam op en maakt geen account. De antwoorden blijven alleen in dit tabblad en verdwijnen als het tabblad sluit.',
+    zeg: 'Vóór de oefeningen staat bij elk doel "dat komt nog"; erna ziet het kind per doel "ik kan het", "ik ben er bijna" of "ik oefen nog". Het kind geeft geen naam op en maakt geen account. De antwoorden blijven alleen in dit tabblad en verdwijnen als het tabblad sluit.',
     scherm: { s: 'oefen', pakket: 'lichtkamer', eind: 'L4', scherm: 'kan' },
   },
   {

@@ -595,7 +595,7 @@ async function kleuterHoek(browser) {
   const KINDWOORD = { 'toont-het': 'ik kan het', 'nog-wankel': 'ik ben er bijna', 'nog-niet': 'ik oefen nog', 'nog-geen-bewijs': 'dat komt nog' };
   console.log(`  (wat ik al kan: ${rijen.map((r) => `${r.doel}: ${r.woord}`).join('; ')})`);
   check('per doel een kindwoord dat bij de stand hoort: vier doelen', rijen.length === 4 && rijen.every((r) => r.woord && KINDWOORD[r.status] === r.woord), JSON.stringify(rijen));
-  check("op het kleuterscherm staan de woorden van het bewijsmodel niet ('toont het', 'nog wankel', 'nog geen bewijs')", !/toont het|nog wankel|nog geen bewijs/.test(await tekstVan(p, '.b-lk-kan')));
+  check("op het kindscherm staan de woorden van het bewijsmodel niet ('toont het', 'nog wankel', 'nog geen bewijs')", !/toont het|nog wankel|nog geen bewijs/.test(await tekstVan(p, '.b-lk-kan')));
   const hoorRij = await p.locator('.b-lk-kan-rij .b-lkm-hoorrij').evaluateAll((l) => l.map((k) => k.getAttribute('aria-label') || ''));
   check('elke rij leest zich voor met haar kindwoord aan het eind', hoorRij.length === 4 && hoorRij.every((n, i) => n.endsWith(`: ${rijen[i].woord}.`)), JSON.stringify(hoorRij));
   check('de doelen staan in de volgorde van de doelkaart (92730, 92729, 92734, 92735) met een zin in kindertaal', rijen.map((r) => r.doel).join(',') === '92730,92729,92734,92735' && rijen.every((r) => (r.kind || '').length > 10), rijen.map((r) => r.doel).join(','));
@@ -799,11 +799,12 @@ async function zesdeToetsenbord(browser) {
 
   // ── Wat ik al kan.
   check("'Wat ik al kan' opent met de focus op de kop", (await h2(p)) === 'Wat ik al kan' && (await focusOp(p, () => document.activeElement?.tagName === 'H2' && /Wat ik al kan/.test(document.activeElement.textContent || ''))));
-  const rijen = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => ({ doel: r.getAttribute('data-doel'), kind: r.querySelector('.b-lk-kan-doel')?.textContent?.trim(), woord: r.querySelector('.b-lk-st')?.textContent?.trim() })));
-  const WOORDEN = ['toont het', 'nog wankel', 'nog niet', 'nog geen bewijs'];
+  const rijen = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => ({ doel: r.getAttribute('data-doel'), status: r.getAttribute('data-status'), kind: r.querySelector('.b-lk-kan-doel')?.textContent?.trim(), woord: r.querySelector('.b-lk-st')?.textContent?.trim() })));
+  // Ook het 6de ziet kindwoorden; de stand zelf staat in data-status.
+  const KINDWOORD = { 'toont-het': 'ik kan het', 'nog-wankel': 'ik ben er bijna', 'nog-niet': 'ik oefen nog', 'nog-geen-bewijs': 'dat komt nog' };
   console.log(`  (wat ik al kan: ${rijen.map((r) => `${r.doel}: ${r.woord}`).join('; ')})`);
-  check('per doel een woord: drie doelen (92833, 92836, 92849), elk met een van de vier woorden en een zin in kindertaal', rijen.map((r) => r.doel).join(',') === '92833,92836,92849' && rijen.every((r) => WOORDEN.includes(r.woord || '') && (r.kind || '').length > 10), JSON.stringify(rijen));
-  check('na de hele les heeft elk doel bewijs (geen "nog geen bewijs")', rijen.length === 3 && rijen.every((r) => r.woord !== 'nog geen bewijs'), JSON.stringify(rijen.map((r) => r.woord)));
+  check('per doel een woord: drie doelen (92833, 92836, 92849), elk met een van de vier woorden en een zin in kindertaal', rijen.map((r) => r.doel).join(',') === '92833,92836,92849' && rijen.every((r) => r.woord && KINDWOORD[r.status] === r.woord && (r.kind || '').length > 10), JSON.stringify(rijen));
+  check('na de hele les heeft elk doel bewijs (geen "nog-geen-bewijs")', rijen.length === 3 && rijen.every((r) => r.status && r.status !== 'nog-geen-bewijs'), JSON.stringify(rijen.map((r) => r.status)));
   check('de vorm van elk woord staat in css (b-lk-st-<vorm>)', (await aantal(p, '.b-lk-kan-rij .b-lk-st[class*="b-lk-st-"]')) === 3);
   await foto(p, '04-6de-12-wat-ik-al-kan');
 
@@ -816,8 +817,8 @@ async function zesdeToetsenbord(browser) {
   check('de sessionStorage bevat geen namen of vrije tekst, alleen bewijs-id\'s', !/naam|name|@/i.test(na.sessie) && /6-stoffen/.test(na.sessie) && /6-cyclus/.test(na.sessie), na.sessie.slice(0, 200));
   await p.reload({ waitUntil: 'networkidle' });
   await p.waitForSelector('.b-lk-les h2');
-  const rijenNa = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => r.querySelector('.b-lk-st')?.textContent?.trim()));
-  check('na herladen staat het bewijs er nog (uit sessionStorage): de keuze toont "Wat ik al kan" zonder "nog geen bewijs"', rijenNa.length === 3 && rijenNa.every((w) => w && w !== 'nog geen bewijs'), JSON.stringify(rijenNa));
+  const rijenNa = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => r.getAttribute('data-status')));
+  check('na herladen staat het bewijs er nog (uit sessionStorage): de keuze toont "Wat ik al kan" zonder "nog geen bewijs"', rijenNa.length === 3 && rijenNa.every((w) => w && w !== 'nog-geen-bewijs'), JSON.stringify(rijenNa));
   check('na herladen staan de drie tegels op "gedaan"', (await aantal(p, '.b-lk-gedaan')) === 3);
   const naHerlaad = await opslag(p);
   check('na herladen is localStorage nog steeds gelijk en de sleutel nog dezelfde', naHerlaad.lokaal === voor.lokaal && JSON.parse(naHerlaad.sessie).length === 1);

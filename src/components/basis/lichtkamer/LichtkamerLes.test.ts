@@ -6,7 +6,6 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { STATUS_TEKST } from '../../../lib/basis/bewijs/bewijs';
 import { LEGE_STAND, beginCheckLes, checkReducer, type BewijsStand } from '../../../lib/basis/lichtkamer/les';
 import { CHECKS_4, juisteIndex } from '../../../lib/basis/lichtkamer';
 import { CheckPaneel } from './CheckPaneel';
@@ -194,11 +193,12 @@ describe("'Wat ik al kan'", () => {
   const rijen = (stand: BewijsStand) => [...toonKan(stand).matchAll(/<li\b[^>]*data-doel="(\d+)"[^>]*>([\s\S]*?)<\/li>/g)];
   const toonKan = (stand: BewijsStand) => renderToStaticMarkup(createElement(WatIkKan, { stand }));
 
-  it('toont per doel een woord uit STATUS_TEKST, met een vormklasse', () => {
+  it('toont per doel een kindwoord, met een vormklasse en de stand in data-status', () => {
     const r = rijen(LEGE_STAND);
     expect(r.map((m) => m[1])).toEqual(['92767', '92775', '92777']);
     for (const m of r) {
-      expect(m[2]).toContain(`>${STATUS_TEKST['nog-geen-bewijs']}<`);
+      expect(m[2]).toContain('>dat komt nog<');
+      expect(m[0]).toContain('data-status="nog-geen-bewijs"');
       expect(m[2]).toContain('b-lk-st-leeg');
     }
   });
@@ -207,10 +207,10 @@ describe("'Wat ik al kan'", () => {
     const j = (juist: boolean) => ({ juist, fout: null });
     const html = toonKan({ '4c1': j(true), '4c2': j(true), '4-meten': j(true), '4-besluit': j(false) });
     const per = Object.fromEntries(rijen({ '4c1': j(true), '4c2': j(true), '4-meten': j(true), '4-besluit': j(false) }).map((m) => [m[1], m[2]]));
-    expect(per['92767']).toContain(`>${STATUS_TEKST['toont-het']}<`);
+    expect(per['92767']).toContain('>ik kan het<');
     expect(per['92767']).toContain('b-lk-st-toont');
     expect(per['92775']).toContain('b-lk-st-toont');
-    expect(per['92777']).toContain(`>${STATUS_TEKST['nog-wankel']}<`);
+    expect(per['92777']).toContain('>ik ben er bijna<');
     expect(per['92777']).toContain('b-lk-st-wankel');
     expect(html).toMatch(/<h2\b[^>]*>Wat ik al kan<\/h2>/);
     expect(rijen({ '4-besluit': j(false), '4-meten': j(false) }).map((m) => m[2]).join(' ')).toContain('b-lk-st-niet');

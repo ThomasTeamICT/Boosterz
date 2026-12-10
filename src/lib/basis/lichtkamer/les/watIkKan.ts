@@ -1,9 +1,10 @@
 // 'Wat ik al kan': per doel van het manifest een status uit de bewijzen van het kind. Zuiver.
 // De vier standen (toont het, nog wankel, nog niet, nog geen bewijs) komen uit statusVoor van het bewijsmodel; op het
-// scherm staan ze met een vorm én een woord, nooit alleen met een kleur. De kleuters zien en horen kindwoorden
-// (STATUS_KINDWOORD); de stand zelf blijft dezelfde.
+// scherm staan ze met een vorm én een woord, nooit alleen met een kleur. Het kind ziet (en bij de kleuters: hoort) op elk
+// moment kindwoorden (STATUS_KINDWOORD); de stand zelf blijft dezelfde, en de leerkracht houdt elders de woorden van het
+// bewijsmodel (STATUS_TEKST).
 
-import { statusVoor, STATUS_TEKST, type BewijsStatus } from '../../bewijs/bewijs';
+import { statusVoor, type BewijsStatus } from '../../bewijs/bewijs';
 import { lichtkamerMoment, type LichtkamerMomentNaam } from '../../bewijs/lichtkamerManifest';
 import { bewijsSleutel, maakBewijsIndex, type BewijsIndex } from '../../bewijs/pakket';
 import { DOELKAART_K } from '../kleuter';
@@ -22,11 +23,11 @@ export const STATUS_VORM: Readonly<Record<BewijsStatus, StatusVorm>> = {
 };
 
 /**
- * De kindwoorden van de kleuterhoek (beslissing van de eigenaar, 10 december 2026; het voorstel van vraag 9 in
- * docs/basisonderwijs/LICHTKAMER-APP.md): wat een kleuter ziet en hoort in plaats van de woorden van het bewijsmodel. Elk
- * woord sluit een voorgelezen zin af ("Ik weet welke dingen licht maken: ik kan het."). Zonder bewijs staat er 'dat komt
- * nog' en niet 'nog niet geprobeerd': het doel van de kring krijgt zijn bewijs alleen van de leerkracht, ook als het kind de
- * oefening al deed.
+ * De kindwoorden van 'Wat ik al kan' (beslissing van de eigenaar, 10 december 2026; het voorstel van vraag 9 in
+ * docs/basisonderwijs/LICHTKAMER-APP.md): wat het kind ziet in plaats van de woorden van het bewijsmodel, op de drie
+ * momenten dezelfde. Bij de kleuters sluit elk woord een voorgelezen zin af ("Ik weet welke dingen licht maken: ik kan
+ * het."). Zonder bewijs staat er 'dat komt nog' en niet 'nog niet geprobeerd': het doel van de kring krijgt bij de kleuters
+ * zijn bewijs alleen van de leerkracht, ook als het kind de oefening al deed.
  */
 export const STATUS_KINDWOORD: Readonly<Record<BewijsStatus, string>> = {
   'toont-het': 'ik kan het',
@@ -41,7 +42,7 @@ export type DoelRij = {
   /** De zin in kindertaal. */
   kind: string;
   status: BewijsStatus;
-  /** Het woord bij de status: 'toont het', 'nog wankel', 'nog niet' of 'nog geen bewijs'; bij de kleuters het kindwoord. */
+  /** Het kindwoord bij de status: 'ik kan het', 'ik ben er bijna', 'ik oefen nog' of 'dat komt nog'. */
   woord: string;
   vorm: StatusVorm;
 };
@@ -71,14 +72,13 @@ export function watIkKan(stand: BewijsStand, moment: LichtkamerMomentNaam = 'ein
   if (!m || !index) return [];
   const geldend = new Map<string, { juist: boolean }>();
   for (const id of Object.keys(stand)) geldend.set(bewijsSleutel(m.manifest.pakket, id), { juist: (stand[id] as { juist: boolean }).juist });
-  const woorden = moment === 'einde-kleuter' ? STATUS_KINDWOORD : STATUS_TEKST;
   return m.doelen.map((doel) => {
     const status = statusVoor(doel, geldend, index);
     return {
       id: doel.id,
       kind: kindZin(moment, doel.id),
       status,
-      woord: woorden[status],
+      woord: STATUS_KINDWOORD[status],
       vorm: STATUS_VORM[status],
     };
   });

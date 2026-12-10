@@ -527,12 +527,13 @@ async function kindToetsenbord(browser) {
 
   // ── Wat ik al kan.
   check("'Wat ik al kan' opent met de focus op de kop", (await h2(p)) === 'Wat ik al kan' && (await focusOp(p, () => document.activeElement?.tagName === 'H2' && /Wat ik al kan/.test(document.activeElement.textContent || ''))));
-  const rijen = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => ({ doel: r.getAttribute('data-doel'), kind: r.querySelector('.b-lk-kan-doel')?.textContent?.trim(), woord: r.querySelector('.b-lk-st')?.textContent?.trim() })));
-  const WOORDEN = ['toont het', 'nog wankel', 'nog niet', 'nog geen bewijs'];
+  const rijen = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => ({ doel: r.getAttribute('data-doel'), status: r.getAttribute('data-status'), kind: r.querySelector('.b-lk-kan-doel')?.textContent?.trim(), woord: r.querySelector('.b-lk-st')?.textContent?.trim() })));
+  // Het kind ziet kindwoorden (beslissing van de eigenaar, 10 december 2026); de stand zelf staat in data-status.
+  const KINDWOORD = { 'toont-het': 'ik kan het', 'nog-wankel': 'ik ben er bijna', 'nog-niet': 'ik oefen nog', 'nog-geen-bewijs': 'dat komt nog' };
   console.log(`  (wat ik al kan: ${rijen.map((r) => `${r.doel}: ${r.woord}`).join('; ')})`);
-  check('per doel een woord: drie doelen, elk met een van de vier woorden', rijen.length === 3 && rijen.every((r) => WOORDEN.includes(r.woord || '')), JSON.stringify(rijen));
+  check('per doel een kindwoord dat bij de stand hoort: drie doelen', rijen.length === 3 && rijen.every((r) => r.woord && KINDWOORD[r.status] === r.woord), JSON.stringify(rijen));
   check('elk doel heeft een zin in kindertaal', rijen.length === 3 && rijen.every((r) => (r.kind || '').length > 10));
-  check('na de hele les heeft elk doel bewijs (geen "nog geen bewijs")', rijen.length === 3 && rijen.every((r) => r.woord !== 'nog geen bewijs'), JSON.stringify(rijen.map((r) => r.woord)));
+  check('na de hele les heeft elk doel bewijs (geen "nog-geen-bewijs")', rijen.length === 3 && rijen.every((r) => r.status && r.status !== 'nog-geen-bewijs'), JSON.stringify(rijen.map((r) => r.status)));
   check('de vorm van elk woord staat in css (een klasse b-lk-st-<vorm>), zodat het niet alleen een kleur is', (await aantal(p, '.b-lk-kan-rij .b-lk-st[class*="b-lk-st-"]')) === 3);
   await foto(p, '03-kind-09-wat-ik-al-kan');
 
@@ -545,7 +546,7 @@ async function kindToetsenbord(browser) {
   // Herladen tijdens de les kost niets: 'Wat ik al kan' blijft gevuld.
   await p.reload({ waitUntil: 'networkidle' });
   await p.waitForSelector('.b-lk-les h2');
-  check('na herladen staat het bewijs er nog (sessionStorage), de keuze toont "Wat ik al kan"', (await aantal(p, '.b-lk-kan')) === 1 && !/nog geen bewijs/.test(await tekstVan(p, '.b-lk-kan-rij')));
+  check('na herladen staat het bewijs er nog (sessionStorage), de keuze toont "Wat ik al kan"', (await aantal(p, '.b-lk-kan')) === 1 && (await aantal(p, '.b-lk-kan-rij')) === 3 && (await aantal(p, '.b-lk-kan-rij[data-status="nog-geen-bewijs"]')) === 0);
   check('na herladen is localStorage nog steeds gelijk', (await opslag(p)).lokaal === voor.lokaal);
   await ctx.close();
 }
@@ -829,9 +830,9 @@ async function zonderWebGL(browser) {
   await p.waitForSelector('.b-lk-kan');
   const rijen = await p.locator('.b-lk-kan-rij .b-lk-st').allTextContents();
   // De check dekt alleen doel 92767 (4c1 tot 4c3); de andere twee doelen krijgen hun bewijs uit de oefeningen, en die hebben
-  // de kijkdoos nodig. Zonder WebGL staan ze dus (terecht) op 'nog geen bewijs'.
+  // de kijkdoos nodig. Zonder WebGL staan ze dus (terecht) op 'dat komt nog' (nog geen bewijs).
   const woorden = rijen.map((w) => w.trim());
-  check("zonder WebGL werkt de check tot en met 'Wat ik al kan': drie doelen, het eerste (de check) op 'toont het'", woorden.length === 3 && woorden[0] === 'toont het', JSON.stringify(woorden));
+  check("zonder WebGL werkt de check tot en met 'Wat ik al kan': drie doelen, het eerste (de check) op 'ik kan het'", woorden.length === 3 && woorden[0] === 'ik kan het', JSON.stringify(woorden));
   console.log(`  (zonder WebGL staan de andere twee doelen op: ${woorden.slice(1).join(', ')}: hun bewijs komt alleen uit de oefeningen met de kijkdoos)`);
   await foto(p, '08-geen-webgl-wat-ik-al-kan');
   check('zonder WebGL staat er een knop om terug te gaan naar de oefeningen', (await aantal(p, 'button:has-text("Kies een oefening")')) === 1);

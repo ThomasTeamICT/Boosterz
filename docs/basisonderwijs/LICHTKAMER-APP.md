@@ -337,7 +337,7 @@ De app volgt tot het antwoord het goedgekeurde prototype.
 
 Beslist op 9 december 2026: de spiekkaart mag één blad A4 recto-verso zijn, en het uitzicht van de kijkdoos is goed. De vragen 9 tot 16 blijven open; de app volgt daar het prototype.
 
-Beslist op 10 december 2026 ("doe de kindwoorden"): vraag 9 is voor de kleuterhoek beantwoord met kindwoorden ('ik kan het', 'ik ben er bijna', 'ik oefen nog', en zonder bewijs 'dat komt nog'); zie de stand in `LICHTKAMER-MOMENTEN.md`. Voor het 4de en het 6de blijft vraag 9 open: daar staan nog de woorden van het prototype.
+Beslist op 10 december 2026 ("doe de kindwoorden", en daarna "neem het kleine werk mee" voor het 4de en het 6de): vraag 9 is beantwoord. Het kind ziet in 'Wat ik al kan' op de drie momenten kindwoorden: 'ik kan het', 'ik ben er bijna', 'ik oefen nog', en zonder bewijs 'dat komt nog' (niet 'nog niet geprobeerd', zie de stand in `LICHTKAMER-MOMENTEN.md`). De woorden 'toont het', 'nog wankel', 'nog niet' en 'nog geen bewijs' blijven voor de leerkracht (`STATUS_TEKST`). De vragen 10 tot 16 blijven open.
 
 ## Vragen na de review van LK-8 (12 november 2026)
 

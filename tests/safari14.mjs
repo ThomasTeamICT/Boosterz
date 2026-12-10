@@ -309,7 +309,7 @@ async function lichtkamerS14(zonderGl) {
   }
   await pg.waitForSelector('.b-lk-kan', { timeout: 10000 }).catch(() => {});
   const woorden = await pg.locator('.b-lk-kan-rij .b-lk-st').allTextContents();
-  check(`kindscherm (${label}): de check werkt en 'Wat ik al kan' toont per doel een woord`, woorden.length === 3 && woorden[0].trim() === 'toont het', JSON.stringify(woorden));
+  check(`kindscherm (${label}): de check werkt en 'Wat ik al kan' toont per doel een woord`, woorden.length === 3 && woorden[0].trim() === 'ik kan het', JSON.stringify(woorden));
   // De juiste en foute antwoorden hebben ook zonder color-mix een zichtbare achtergrond of rand (geen kleur-alleen, geen leeg).
   await pg.goto('about:blank');
   await pg.goto(`${BASE}/#/basis/oefen/lichtkamer/einde-4de?scherm=check`, { waitUntil: 'networkidle' });

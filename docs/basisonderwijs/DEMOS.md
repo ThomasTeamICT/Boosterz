@@ -22,7 +22,7 @@ tweede lesplan.
 "uitzicht is goed, doe de kindwoorden en zet Opnieuw verder":
 
 - Het uitzicht van het poppenhuis en het lichtlabo is goedgekeurd.
-- De kleuters zien en horen in 'Wat ik al kan' kindwoorden: 'ik kan het', 'ik ben er bijna', 'ik oefen nog' en 'dat komt nog'. Het 4de en het 6de houden de woorden van het prototype (vraag 9 in `LICHTKAMER-APP.md` blijft daar open).
+- De kleuters zien en horen in 'Wat ik al kan' kindwoorden: 'ik kan het', 'ik ben er bijna', 'ik oefen nog' en 'dat komt nog'. Later die dag ("neem het kleine werk mee") kregen ook het 4de en het 6de deze woorden; vraag 9 in `LICHTKAMER-APP.md` is daarmee beantwoord.
 - 'Opnieuw (ander kind)' staat apart onderaan, in een blok 'Voor de leerkracht', op minstens 48 pixels van elke andere knop.
 
 Nog open bij de eigenaar: of de zin 'Vraag in de kring: …' nog aan het kind voorgelezen wordt, of Prikkelarm in de kleuterhoek blijft, en de prenten voor de twee kleuterlessen.

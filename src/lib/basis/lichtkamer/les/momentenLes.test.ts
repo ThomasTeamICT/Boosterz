@@ -120,11 +120,13 @@ describe("'Wat ik al kan' per moment", () => {
     expect(watIkKan({ 'k-kring': j(true) }, 'einde-kleuter')[3]!.woord).toBe('ik kan het');
   });
 
-  it('de woorden zijn die van STATUS_TEKST in het 4de en het 6de, en kindwoorden bij de kleuters', () => {
-    for (const moment of ['einde-4de', 'einde-6de'] as LichtkamerMomentNaam[]) {
-      for (const r of watIkKan(LEGE_STAND, moment)) expect(r.woord).toBe(STATUS_TEKST[r.status]);
+  it('het kind ziet op elk moment kindwoorden, nooit de woorden van STATUS_TEKST', () => {
+    for (const moment of ['einde-kleuter', 'einde-4de', 'einde-6de'] as LichtkamerMomentNaam[]) {
+      for (const r of watIkKan(LEGE_STAND, moment)) {
+        expect(r.woord).toBe(STATUS_KINDWOORD[r.status]);
+        expect(Object.values(STATUS_TEKST)).not.toContain(r.woord);
+      }
     }
-    for (const r of watIkKan(LEGE_STAND, 'einde-kleuter')) expect(r.woord).toBe(STATUS_KINDWOORD[r.status]);
   });
 
   it('de kindwoorden: vier verschillende, in de ik-vorm of als belofte, en zonder de woorden van het bewijsmodel', () => {
@@ -259,7 +261,7 @@ describe('een hele les van het 6de tot in Wat ik al kan', () => {
     const ids = new Set(manifest.manifest.versies.flatMap((v) => v.bewijzen.map((b) => b.id)));
     for (const b of meldingen) expect(ids.has(b.id), b.id).toBe(true);
     expect(meldingen.map((b) => b.id).sort()).toEqual(['6-cyclus', '6-herhaal', '6-plan', '6-stoffen', '6-voorspel', '6c1', '6c2', '6c3']);
-    expect(watIkKan(naarStand('einde-6de', meldingen), 'einde-6de').map((r) => r.woord)).toEqual(['toont het', 'toont het', 'toont het']);
+    expect(watIkKan(naarStand('einde-6de', meldingen), 'einde-6de').map((r) => r.woord)).toEqual(['ik kan het', 'ik kan het', 'ik kan het']);
   });
 
   it('met fouten: de foutpatronen van het manifest en rijen die nog niet of nog wankel zijn', () => {

@@ -1,5 +1,4 @@
-// 'Wat ik al kan': per doel een vorm en een woord (toont het, nog wankel, nog niet, nog geen bewijs; bij de kleuters een
-// kindwoord). De vorm komt uit css (.b-lk-st-<vorm>), het woord uit watIkKan; de stand zelf staat in data-status. Werkt ook zonder 3D-kijkdoos. Per moment (kleuter, 4de, 6de) een eigen
+// 'Wat ik al kan': per doel een vorm en een kindwoord (ik kan het, ik ben er bijna, ik oefen nog, dat komt nog). De vorm komt uit css (.b-lk-st-<vorm>), het woord uit watIkKan; de stand zelf staat in data-status. Werkt ook zonder 3D-kijkdoos. Per moment (kleuter, 4de, 6de) een eigen
 // reeks doelen; `spreek` (de kleuters) zet bij elke rij een knop die de rij voorleest.
 
 import type { Ref } from 'react';
