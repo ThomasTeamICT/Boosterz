@@ -1,5 +1,5 @@
-// 'Wat ik al kan': per doel een vorm en een woord (toont het, nog wankel, nog niet, nog geen bewijs). De vorm komt uit
-// css (.b-lk-st-<vorm>), het woord uit STATUS_TEKST. Werkt ook zonder 3D-kijkdoos. Per moment (kleuter, 4de, 6de) een eigen
+// 'Wat ik al kan': per doel een vorm en een woord (toont het, nog wankel, nog niet, nog geen bewijs; bij de kleuters een
+// kindwoord). De vorm komt uit css (.b-lk-st-<vorm>), het woord uit watIkKan; de stand zelf staat in data-status. Werkt ook zonder 3D-kijkdoos. Per moment (kleuter, 4de, 6de) een eigen
 // reeks doelen; `spreek` (de kleuters) zet bij elke rij een knop die de rij voorleest.
 
 import type { Ref } from 'react';
@@ -19,7 +19,7 @@ export function WatIkKan({
   kopRef?: Ref<HTMLHeadingElement>;
   /** Welk moment: standaard het 4de. */
   moment?: LichtkamerMomentNaam;
-  /** De kleuters: een knop per rij die de rij voorleest ('Ik weet welke dingen licht maken: toont het.'). */
+  /** De kleuters: een knop per rij die de rij voorleest ('Ik weet welke dingen licht maken: ik kan het.'). */
   spreek?: (tekst: string) => void;
 }) {
   const rijen = watIkKan(stand, moment);
@@ -34,7 +34,7 @@ export function WatIkKan({
       )}
       <ul className="b-lk-kan-lijst">
         {rijen.map((r) => (
-          <li key={r.id} className="b-lk-kan-rij" data-doel={r.id}>
+          <li key={r.id} className="b-lk-kan-rij" data-doel={r.id} data-status={r.status}>
             <span className="b-lk-kan-doel">{r.kind}</span>
             <span className={`b-lk-st b-lk-st-${r.vorm}`}>{r.woord}</span>
             {spreek ? (

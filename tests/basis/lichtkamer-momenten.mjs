@@ -450,10 +450,39 @@ async function kleuterHoek(browser) {
     check(`${waar}: elke knop minstens 64 px en elke tegel minstens 96 px hoog (de Leesinstellingen-knop van de schil is van de leerkracht en telt niet mee)`, klein.length === 0, klein.slice(0, 5).join('; '));
   };
 
+  // 'Opnieuw (ander kind)' staat apart (beslissing van de eigenaar, 10 december 2026): in een eigen blok 'Voor de leerkracht', en
+  // minstens 48 px van elke andere knop van de les, zodat een kleuter er niet per ongeluk op tikt.
+  const apart = async (waar) => {
+    const m = await p.evaluate(() => {
+      const zichtbaar = (e) => e.getClientRects().length > 0;
+      const knoppen = [...document.querySelectorAll('.b-lk-les button')].filter(zichtbaar);
+      const wis = knoppen.filter((k) => /Opnieuw \(ander kind\)/.test(k.textContent || ''));
+      if (wis.length !== 1) return { aantal: wis.length };
+      const a = wis[0].getBoundingClientRect();
+      let kleinste = Infinity;
+      let dichtst = '';
+      for (const k of knoppen) {
+        if (k === wis[0]) continue;
+        const b = k.getBoundingClientRect();
+        const dx = Math.max(0, b.left - a.right, a.left - b.right);
+        const dy = Math.max(0, b.top - a.bottom, a.top - b.bottom);
+        const d = Math.hypot(dx, dy);
+        if (d < kleinste) {
+          kleinste = d;
+          dichtst = (k.textContent || k.getAttribute('aria-label') || '').trim().slice(0, 40);
+        }
+      }
+      return { aantal: 1, inBlok: !!wis[0].closest('.b-lkm-wissel'), inRij: !!wis[0].closest('.b-lk-acties'), label: wis[0].closest('.b-lkm-wissel')?.querySelector('.b-lkm-wissel-tekst')?.textContent || '', kleinste: Math.round(kleinste), dichtst, laatste: knoppen[knoppen.length - 1] === wis[0] };
+    });
+    check(`${waar}: 'Opnieuw (ander kind)' staat in een eigen blok 'Voor de leerkracht', niet in een knoppenrij van het kind, en is de laatste knop`, m.aantal === 1 && m.inBlok && !m.inRij && m.label === 'Voor de leerkracht' && m.laatste, JSON.stringify(m));
+    check(`${waar}: 'Opnieuw (ander kind)' staat minstens 48 px van elke andere knop`, m.aantal === 1 && m.kleinste >= 48, `${m.kleinste} px van "${m.dichtst}"`);
+  };
+
   check('de keuze begint met "Kies een oefening", vier tegels en geen invoerveld', (await h2(p)) === 'Kies een oefening' && (await aantal(p, '.b-lk-tegel')) === 4 && (await geenInvoer(p)) === 0);
   check('de keuze toont nog geen "Wat ik al kan" en geen "gedaan" (er is nog niets gebeurd)', (await aantal(p, '.b-lk-kan')) === 0 && (await aantal(p, '.b-lk-gedaan')) === 0);
   check("de keuze heeft de knop 'Opnieuw (ander kind)'", (await aantal(p, 'button:has-text("Opnieuw (ander kind)")')) === 1);
   await tikdoelen('keuze');
+  await apart('keuze');
   await foto(p, '03-kleuter-01-keuze');
 
   // ── Wie maakt licht? Eerst een fout voorwerp (de spiegel), dan alle drie de lichtbronnen.
@@ -561,15 +590,20 @@ async function kleuterHoek(browser) {
 
   // ── Wat ik al kan.
   check("'Wat ik al kan' opent met de focus op de kop", (await h2(p)) === 'Wat ik al kan' && (await focusOp(p, () => document.activeElement?.tagName === 'H2' && /Wat ik al kan/.test(document.activeElement.textContent || ''))));
-  const rijen = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => ({ doel: r.getAttribute('data-doel'), kind: r.querySelector('.b-lk-kan-doel')?.textContent?.trim(), woord: r.querySelector('.b-lk-st')?.textContent?.trim() })));
-  const WOORDEN = ['toont het', 'nog wankel', 'nog niet', 'nog geen bewijs'];
+  const rijen = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => ({ doel: r.getAttribute('data-doel'), status: r.getAttribute('data-status'), kind: r.querySelector('.b-lk-kan-doel')?.textContent?.trim(), woord: r.querySelector('.b-lk-st')?.textContent?.trim() })));
+  // De kleuters zien en horen kindwoorden (beslissing van de eigenaar, 10 december 2026); de stand zelf staat in data-status.
+  const KINDWOORD = { 'toont-het': 'ik kan het', 'nog-wankel': 'ik ben er bijna', 'nog-niet': 'ik oefen nog', 'nog-geen-bewijs': 'dat komt nog' };
   console.log(`  (wat ik al kan: ${rijen.map((r) => `${r.doel}: ${r.woord}`).join('; ')})`);
-  check('per doel een woord: vier doelen, elk met een van de vier woorden', rijen.length === 4 && rijen.every((r) => WOORDEN.includes(r.woord || '')), JSON.stringify(rijen));
+  check('per doel een kindwoord dat bij de stand hoort: vier doelen', rijen.length === 4 && rijen.every((r) => r.woord && KINDWOORD[r.status] === r.woord), JSON.stringify(rijen));
+  check("op het kleuterscherm staan de woorden van het bewijsmodel niet ('toont het', 'nog wankel', 'nog geen bewijs')", !/toont het|nog wankel|nog geen bewijs/.test(await tekstVan(p, '.b-lk-kan')));
+  const hoorRij = await p.locator('.b-lk-kan-rij .b-lkm-hoorrij').evaluateAll((l) => l.map((k) => k.getAttribute('aria-label') || ''));
+  check('elke rij leest zich voor met haar kindwoord aan het eind', hoorRij.length === 4 && hoorRij.every((n, i) => n.endsWith(`: ${rijen[i].woord}.`)), JSON.stringify(hoorRij));
   check('de doelen staan in de volgorde van de doelkaart (92730, 92729, 92734, 92735) met een zin in kindertaal', rijen.map((r) => r.doel).join(',') === '92730,92729,92734,92735' && rijen.every((r) => (r.kind || '').length > 10), rijen.map((r) => r.doel).join(','));
-  check('na de hele les heeft elk doel bewijs (geen "nog geen bewijs")', rijen.length === 4 && rijen.every((r) => r.woord !== 'nog geen bewijs'), JSON.stringify(rijen.map((r) => r.woord)));
-  check('het doel "redeneren met woorden" (92735) toont het: de kring-knop is aangetikt', rijen.find((r) => r.doel === '92735')?.woord === 'toont het');
+  check('na de hele les heeft elk doel bewijs (geen "nog-geen-bewijs")', rijen.length === 4 && rijen.every((r) => r.status && r.status !== 'nog-geen-bewijs'), JSON.stringify(rijen.map((r) => r.status)));
+  check('het doel "redeneren met woorden" (92735) toont het: de kring-knop is aangetikt', rijen.find((r) => r.doel === '92735')?.status === 'toont-het');
   check('de vorm van elk woord staat in css (b-lk-st-<vorm>), zodat het niet alleen een kleur is', (await aantal(p, '.b-lk-kan-rij .b-lk-st[class*="b-lk-st-"]')) === 4);
   await tikdoelen("'Wat ik al kan'");
+  await apart("'Wat ik al kan'");
   await foto(p, '03-kleuter-11-wat-ik-al-kan');
   await stilStaat("aan het eind van 'Wat ik al kan'");
 
@@ -591,11 +625,11 @@ async function kleuterHoek(browser) {
     await p.locator('.b-lk-opt', { hasText: rx }).click();
     await p.getByRole('button', { name: k === 3 ? 'Klaar' : 'Volgende vraag' }).click();
   }
-  const rijen2 = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => ({ doel: r.getAttribute('data-doel'), woord: r.querySelector('.b-lk-st')?.textContent?.trim() })));
+  const rijen2 = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => ({ doel: r.getAttribute('data-doel'), status: r.getAttribute('data-status'), woord: r.querySelector('.b-lk-st')?.textContent?.trim() })));
   console.log(`  (het tweede kind: ${rijen2.map((r) => `${r.doel}: ${r.woord}`).join('; ')})`);
-  const w2 = (d) => rijen2.find((r) => r.doel === d)?.woord;
-  check('het tweede kind ziet niets van het eerste: 92729 (woorden) en 92735 (kring) staan op "nog geen bewijs"', w2('92729') === 'nog geen bewijs' && w2('92735') === 'nog geen bewijs', JSON.stringify(rijen2));
-  check('het tweede kind heeft alleen bewijs bij de doelen van de check (92730 en 92734)', w2('92730') !== 'nog geen bewijs' && w2('92734') !== 'nog geen bewijs', JSON.stringify(rijen2));
+  const w2 = (d) => rijen2.find((r) => r.doel === d)?.status;
+  check('het tweede kind ziet niets van het eerste: 92729 (woorden) en 92735 (kring) staan op "dat komt nog" (nog geen bewijs)', w2('92729') === 'nog-geen-bewijs' && w2('92735') === 'nog-geen-bewijs' && rijen2.filter((r) => r.status === 'nog-geen-bewijs').every((r) => r.woord === 'dat komt nog'), JSON.stringify(rijen2));
+  check('het tweede kind heeft alleen bewijs bij de doelen van de check (92730 en 92734)', !!w2('92730') && w2('92730') !== 'nog-geen-bewijs' && !!w2('92734') && w2('92734') !== 'nog-geen-bewijs', JSON.stringify(rijen2));
   await foto(p, '03-kleuter-13-tweede-kind');
   await stilStaat('na het tweede kind');
   // Herladen wist ook alles.
@@ -1125,14 +1159,15 @@ async function zonderWebGL(browser) {
       await p.getByRole('button', { name: /^(Volgende vraag|Klaar)$/ }).click();
     }
     await p.waitForSelector('.b-lk-kan');
-    const rijen = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => [r.getAttribute('data-doel'), r.querySelector('.b-lk-st')?.textContent?.trim()]));
+    const rijen = await p.locator('.b-lk-kan-rij').evaluateAll((l) => l.map((r) => [r.getAttribute('data-doel'), r.getAttribute('data-status'), r.querySelector('.b-lk-st')?.textContent?.trim()]));
     // De check dekt niet elk doel: de andere doelen krijgen hun bewijs uit de oefeningen, en die hebben de kijkdoos nodig.
     const metBewijs = m === K ? ['92730', '92734'] : ['92833', '92849'];
     const zonder = m === K ? ['92729', '92735'] : ['92836'];
+    // De stand komt uit data-status: het woord op het scherm verschilt per moment (de kleuters zien kindwoorden).
     const woord = (d) => rijen.find((r) => r[0] === d)?.[1];
-    check(`${m.naam}: zonder WebGL werkt de check tot en met 'Wat ik al kan': ${rijen.length} doelen, die van de check hebben bewijs`, rijen.length === m.doelen && metBewijs.every((d) => woord(d) && woord(d) !== 'nog geen bewijs'), JSON.stringify(rijen));
-    console.log(`  (${m.naam} zonder WebGL: ${rijen.map((r) => `${r[0]}: ${r[1]}`).join('; ')}; zonder kijkdoos blijven ${zonder.join(', ')} op "nog geen bewijs": hun bewijs komt uit de oefeningen)`);
-    check(`${m.naam}: de doelen zonder check-bewijs staan terecht op 'nog geen bewijs'`, zonder.every((d) => woord(d) === 'nog geen bewijs'), JSON.stringify(rijen));
+    check(`${m.naam}: zonder WebGL werkt de check tot en met 'Wat ik al kan': ${rijen.length} doelen, die van de check hebben bewijs`, rijen.length === m.doelen && metBewijs.every((d) => woord(d) && woord(d) !== 'nog-geen-bewijs'), JSON.stringify(rijen));
+    console.log(`  (${m.naam} zonder WebGL: ${rijen.map((r) => `${r[0]}: ${r[2]}`).join('; ')}; zonder kijkdoos blijven ${zonder.join(', ')} op "nog geen bewijs": hun bewijs komt uit de oefeningen)`);
+    check(`${m.naam}: de doelen zonder check-bewijs staan terecht op 'nog geen bewijs'`, zonder.every((d) => woord(d) === 'nog-geen-bewijs'), JSON.stringify(rijen));
     await foto(p, `07-${m.naam}-geen-webgl-wat-ik-al-kan`);
     check(`${m.naam}: zonder WebGL staat er een knop om terug te gaan naar de oefeningen`, (await aantal(p, 'button:has-text("Kies een oefening")')) === 1);
   }

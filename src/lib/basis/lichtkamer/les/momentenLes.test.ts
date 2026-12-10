@@ -21,7 +21,7 @@ import { beginBronnen, beginGrootKlein, beginSpiegel, bronnenBewijzen, bronnenRe
 import { focusSoort, naastOefening, presenterActie, type FocusSoort, type PresenterContext } from './presenter';
 import { OEFENING_VOLGORDE_6, OEFENING_VOLGORDE_K, VERDEEL_RIJEN } from './tekstenMomenten';
 import { OEFENING_VOLGORDE } from './teksten';
-import { rijVoorlezen, watIkKan } from './watIkKan';
+import { STATUS_KINDWOORD, rijVoorlezen, watIkKan } from './watIkKan';
 import { beginGordijn, beginStoffen, gordijnBewijzen, gordijnReducer, stoffenBewijzen, stoffenReducer, type StoffenActie } from './zesdeLes';
 
 const SOORTEN: FocusSoort[] = ['geen', 'knop', 'link', 'invoer', 'tab', 'overig'];
@@ -99,7 +99,7 @@ describe("'Wat ik al kan' per moment", () => {
     expect(rijen.map((r) => r.id)).toEqual(['92730', '92729', '92734', '92735']);
     expect(rijen.map((r) => r.id)).toEqual(DOELKAART_K.map((d) => d.id));
     expect(rijen.map((r) => r.kind)).toEqual(DOELKAART_K.map((d) => d.kind));
-    for (const r of rijen) expect(r).toMatchObject({ status: 'nog-geen-bewijs', woord: 'nog geen bewijs', vorm: 'leeg' });
+    for (const r of rijen) expect(r).toMatchObject({ status: 'nog-geen-bewijs', woord: 'dat komt nog', vorm: 'leeg' });
   });
 
   it('6de: drie rijen met de zin in kindertaal uit DOELKAART_6', () => {
@@ -116,20 +116,32 @@ describe("'Wat ik al kan' per moment", () => {
 
   it('kleuters: 92735 komt alleen uit de observatie van de leerkracht (k-kring), niet uit een klik', () => {
     const zonderKring = watIkKan({ 'k-bronnen': j(true), 'k-spiegel': j(true), kc1: j(true), kc2: j(true), kc3: j(true), 'k-schaduw': j(true) }, 'einde-kleuter');
-    expect(zonderKring.map((r) => r.woord)).toEqual(['toont het', 'toont het', 'toont het', 'nog geen bewijs']);
-    expect(watIkKan({ 'k-kring': j(true) }, 'einde-kleuter')[3]!.woord).toBe('toont het');
+    expect(zonderKring.map((r) => r.woord)).toEqual(['ik kan het', 'ik kan het', 'ik kan het', 'dat komt nog']);
+    expect(watIkKan({ 'k-kring': j(true) }, 'einde-kleuter')[3]!.woord).toBe('ik kan het');
   });
 
-  it('de woorden zijn die van STATUS_TEKST, op elk moment', () => {
-    for (const moment of ['einde-kleuter', 'einde-4de', 'einde-6de'] as LichtkamerMomentNaam[]) {
-      for (const r of watIkKan(LEGE_STAND, moment)) expect(Object.values(STATUS_TEKST)).toContain(r.woord);
+  it('de woorden zijn die van STATUS_TEKST in het 4de en het 6de, en kindwoorden bij de kleuters', () => {
+    for (const moment of ['einde-4de', 'einde-6de'] as LichtkamerMomentNaam[]) {
+      for (const r of watIkKan(LEGE_STAND, moment)) expect(r.woord).toBe(STATUS_TEKST[r.status]);
     }
+    for (const r of watIkKan(LEGE_STAND, 'einde-kleuter')) expect(r.woord).toBe(STATUS_KINDWOORD[r.status]);
+  });
+
+  it('de kindwoorden: vier verschillende, in de ik-vorm of als belofte, en zonder de woorden van het bewijsmodel', () => {
+    expect(STATUS_KINDWOORD).toEqual({
+      'toont-het': 'ik kan het',
+      'nog-wankel': 'ik ben er bijna',
+      'nog-niet': 'ik oefen nog',
+      'nog-geen-bewijs': 'dat komt nog',
+    });
+    expect(new Set(Object.values(STATUS_KINDWOORD)).size).toBe(4);
+    for (const w of Object.values(STATUS_KINDWOORD)) expect(w).not.toMatch(/bewijs|wankel|toont/);
   });
 
   it('de voorleeszin van een rij (kleuters): de zin, een dubbele punt en het woord', () => {
     const rijen = watIkKan({ 'k-bronnen': j(true), 'k-spiegel': j(true), kc1: j(true), kc3: j(true) }, 'einde-kleuter');
-    expect(rijVoorlezen(rijen[0]!)).toBe('Ik weet welke dingen licht maken. Ik weet dat een spiegel licht terugkaatst: toont het.');
-    expect(rijVoorlezen(rijen[3]!)).toBe('Ik vertel met de woorden licht, schaduw en spiegel hoe het komt: nog geen bewijs.');
+    expect(rijVoorlezen(rijen[0]!)).toBe('Ik weet welke dingen licht maken. Ik weet dat een spiegel licht terugkaatst: ik kan het.');
+    expect(rijVoorlezen(rijen[3]!)).toBe('Ik vertel met de woorden licht, schaduw en spiegel hoe het komt: dat komt nog.');
   });
 });
 
@@ -176,7 +188,7 @@ describe('een hele les van de kleuters tot in Wat ik al kan', () => {
     for (const b of meldingen) expect(ids.has(b.id), b.id).toBe(true);
     // k-kring, k-bronnen, k-spiegel, k-schaduw, kc1 tot kc3: alle zeven
     expect(meldingen.map((b) => b.id).sort()).toEqual(['k-bronnen', 'k-kring', 'k-schaduw', 'k-spiegel', 'kc1', 'kc2', 'kc3']);
-    expect(watIkKan(naarStand('einde-kleuter', meldingen), 'einde-kleuter').map((r) => r.woord)).toEqual(['toont het', 'toont het', 'toont het', 'toont het']);
+    expect(watIkKan(naarStand('einde-kleuter', meldingen), 'einde-kleuter').map((r) => r.status)).toEqual(['toont-het', 'toont-het', 'toont-het', 'toont-het']);
   });
 
   it('met fouten: de rijen zijn nog wankel of nog niet, en de foutpatronen staan in de bewijzen', () => {
@@ -184,7 +196,7 @@ describe('een hele les van de kleuters tot in Wat ik al kan', () => {
     expect(meldingen.find((b) => b.id === 'k-bronnen')).toEqual({ id: 'k-bronnen', juist: false, fout: 'verwart glimmen met zelf licht maken' });
     const rijen = watIkKan(naarStand('einde-kleuter', meldingen), 'einde-kleuter');
     expect(rijen[0]!.status).toBe('nog-wankel');
-    expect(rijen[2]!.woord).toBe('nog wankel');
+    expect(rijen[2]!.woord).toBe('ik ben er bijna');
   });
 
   it('de kleuterhoek bewaart niets: het geheugen is van de ontvanger, en het leest en schrijft geen opslag', () => {

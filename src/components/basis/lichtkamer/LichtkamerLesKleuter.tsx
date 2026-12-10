@@ -16,7 +16,6 @@ import {
   HOOR_NOG_EENS,
   LEGE_STAND,
   OEFENING_VOLGORDE_K,
-  OPNIEUW_ANDER_KIND,
   beginBronnen,
   beginGrootKlein,
   beginSpiegel,
@@ -51,8 +50,9 @@ import {
   type KleuterOefening,
 } from '../../../lib/basis/lichtkamer/les';
 import '../../../styles/basis-lichtkamer-momenten.css';
-import { BackIcon, CheckIcon, RetryIcon } from '../../icons';
+import { BackIcon, CheckIcon } from '../../icons';
 import type { Kijkdoos, KijkdoosStatus, SceneToestand, Zicht } from '../kijkdoos';
+import { AnderKind } from './AnderKind';
 import { BronnenPaneel } from './BronnenPaneel';
 import { CheckPaneel } from './CheckPaneel';
 import { GrootKleinPaneel } from './GrootKleinPaneel';
@@ -284,12 +284,8 @@ function KleuterBinnen({
       {HOOR_NOG_EENS}
     </button>
   ) : null;
-  const opnieuwKnop = bord ? null : (
-    <button type="button" className="b-knop b-lk-groot b-lkm-groot" onClick={opnieuw}>
-      <RetryIcon size={20} aria-hidden="true" />
-      {OPNIEUW_ANDER_KIND}
-    </button>
-  );
+  // Apart, onderaan elk scherm waar hij staat: ver van de knoppen van het kind (AnderKind.tsx).
+  const opnieuwKnop = bord ? null : <AnderKind opnieuw={opnieuw} />;
 
   const terug = bord ? null : (
     <button type="button" className="b-knop b-lk-groot b-lkm-groot b-lk-terug" onClick={() => gaNaar('keuze')}>
@@ -358,11 +354,9 @@ function KleuterBinnen({
               </li>
             ))}
           </ul>
-          <div className="b-lk-acties">
-            {hoorKnop}
-            {opnieuwKnop}
-          </div>
+          <div className="b-lk-acties">{hoorKnop}</div>
           {heeftBewijs ? <WatIkKan stand={bewijsStand} moment={MOMENT} kop={false} spreek={hoorNogEens} /> : null}
+          {opnieuwKnop}
         </section>
       ) : null}
 
@@ -474,8 +468,8 @@ function KleuterBinnen({
             <button type="button" className="b-knop b-lk-groot b-lkm-groot" onClick={() => gaNaar('keuze')}>
               Kies een oefening
             </button>
-            {opnieuwKnop}
           </div>
+          {opnieuwKnop}
         </div>
       ) : null}
     </div>

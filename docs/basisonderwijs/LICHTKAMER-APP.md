@@ -337,6 +337,8 @@ De app volgt tot het antwoord het goedgekeurde prototype.
 
 Beslist op 9 december 2026: de spiekkaart mag één blad A4 recto-verso zijn, en het uitzicht van de kijkdoos is goed. De vragen 9 tot 16 blijven open; de app volgt daar het prototype.
 
+Beslist op 10 december 2026 ("doe de kindwoorden"): vraag 9 is voor de kleuterhoek beantwoord met kindwoorden ('ik kan het', 'ik ben er bijna', 'ik oefen nog', en zonder bewijs 'dat komt nog'); zie de stand in `LICHTKAMER-MOMENTEN.md`. Voor het 4de en het 6de blijft vraag 9 open: daar staan nog de woorden van het prototype.
+
 ## Vragen na de review van LK-8 (12 november 2026)
 
 | Nr. | Vraag | Nu in de app |

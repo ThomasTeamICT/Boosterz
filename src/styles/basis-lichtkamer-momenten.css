@@ -46,6 +46,23 @@
   min-width: 64px;
   padding: 0;
 }
+/* 'Opnieuw (ander kind)': apart, onderaan en rechts, onder een streep. Zo staat de knop die alles wist ver van de knoppen
+ * waar een kleuter op tikt (beslissing van de eigenaar, 10 december 2026). */
+.b-lkm-wissel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 16px;
+  margin-top: 56px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--line-strong);
+}
+.b-lkm-wissel-tekst {
+  margin: 0;
+  color: var(--text-soft);
+  font-weight: 600;
+}
 
 /* De vijf voorwerpen van 'Wie maakt licht?': grote vlakken met een icoon, het woord en bij een lichtbron aan of uit. */
 .b-lkm-voorwerpen {

@@ -1,6 +1,7 @@
 // 'Wat ik al kan': per doel van het manifest een status uit de bewijzen van het kind. Zuiver.
 // De vier standen (toont het, nog wankel, nog niet, nog geen bewijs) komen uit statusVoor van het bewijsmodel; op het
-// scherm staan ze met een vorm én een woord, nooit alleen met een kleur.
+// scherm staan ze met een vorm én een woord, nooit alleen met een kleur. De kleuters zien en horen kindwoorden
+// (STATUS_KINDWOORD); de stand zelf blijft dezelfde.
 
 import { statusVoor, STATUS_TEKST, type BewijsStatus } from '../../bewijs/bewijs';
 import { lichtkamerMoment, type LichtkamerMomentNaam } from '../../bewijs/lichtkamerManifest';
@@ -20,13 +21,27 @@ export const STATUS_VORM: Readonly<Record<BewijsStatus, StatusVorm>> = {
   'nog-geen-bewijs': 'leeg',
 };
 
+/**
+ * De kindwoorden van de kleuterhoek (beslissing van de eigenaar, 10 december 2026; het voorstel van vraag 9 in
+ * docs/basisonderwijs/LICHTKAMER-APP.md): wat een kleuter ziet en hoort in plaats van de woorden van het bewijsmodel. Elk
+ * woord sluit een voorgelezen zin af ("Ik weet welke dingen licht maken: ik kan het."). Zonder bewijs staat er 'dat komt
+ * nog' en niet 'nog niet geprobeerd': het doel van de kring krijgt zijn bewijs alleen van de leerkracht, ook als het kind de
+ * oefening al deed.
+ */
+export const STATUS_KINDWOORD: Readonly<Record<BewijsStatus, string>> = {
+  'toont-het': 'ik kan het',
+  'nog-wankel': 'ik ben er bijna',
+  'nog-niet': 'ik oefen nog',
+  'nog-geen-bewijs': 'dat komt nog',
+};
+
 export type DoelRij = {
   /** Het nummer van het minimumdoel in de set. */
   id: string;
   /** De zin in kindertaal. */
   kind: string;
   status: BewijsStatus;
-  /** Het woord bij de status: 'toont het', 'nog wankel', 'nog niet' of 'nog geen bewijs'. */
+  /** Het woord bij de status: 'toont het', 'nog wankel', 'nog niet' of 'nog geen bewijs'; bij de kleuters het kindwoord. */
   woord: string;
   vorm: StatusVorm;
 };
@@ -56,13 +71,14 @@ export function watIkKan(stand: BewijsStand, moment: LichtkamerMomentNaam = 'ein
   if (!m || !index) return [];
   const geldend = new Map<string, { juist: boolean }>();
   for (const id of Object.keys(stand)) geldend.set(bewijsSleutel(m.manifest.pakket, id), { juist: (stand[id] as { juist: boolean }).juist });
+  const woorden = moment === 'einde-kleuter' ? STATUS_KINDWOORD : STATUS_TEKST;
   return m.doelen.map((doel) => {
     const status = statusVoor(doel, geldend, index);
     return {
       id: doel.id,
       kind: kindZin(moment, doel.id),
       status,
-      woord: STATUS_TEKST[status],
+      woord: woorden[status],
       vorm: STATUS_VORM[status],
     };
   });
@@ -70,7 +86,7 @@ export function watIkKan(stand: BewijsStand, moment: LichtkamerMomentNaam = 'ein
 
 /**
  * Wat de voorleesstem zegt bij een rij (kleuters, Z7): de zin in kindertaal, een dubbele punt en het woord bij de status,
- * bv. 'Ik weet welke dingen licht maken. Ik weet dat een spiegel licht terugkaatst: toont het.'
+ * bv. 'Ik weet welke dingen licht maken. Ik weet dat een spiegel licht terugkaatst: ik kan het.'
  */
 export function rijVoorlezen(rij: DoelRij): string {
   return `${rij.kind.replace(/[.!?]\s*$/, '')}: ${rij.woord}.`;

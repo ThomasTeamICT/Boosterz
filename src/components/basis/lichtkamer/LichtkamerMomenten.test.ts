@@ -140,6 +140,25 @@ describe('LichtkamerLesKleuter: de kleuterhoek', () => {
     for (const o of OEFENING_VOLGORDE_K) expect(knoppen(toonK('bord', o)).map(naam)).not.toContain('Opnieuw (ander kind)');
   });
 
+  it("Opnieuw (ander kind) staat apart: in een eigen blok 'Voor de leerkracht', na alle andere knoppen en nooit in een knoppenrij van het kind", () => {
+    for (const scherm of ['keuze', 'kan'] as const) {
+      const html = toonK('kind', scherm);
+      expect((html.match(/class="b-lkm-wissel"/g) ?? []).length, scherm).toBe(1);
+      expect(html, scherm).toMatch(/<div class="b-lkm-wissel"><p class="b-lkm-wissel-tekst">Voor de leerkracht<\/p><button\b[^>]*>(?:<svg\b.*?<\/svg>)?Opnieuw \(ander kind\)<\/button><\/div>/);
+      // Geen enkele knoppenrij van het kind bevat de knop, en hij is de laatste knop van het scherm.
+      for (const rij of html.match(/<div class="b-lk-acties">.*?<\/div>/g) ?? []) expect(rij, scherm).not.toContain('Opnieuw (ander kind)');
+      expect(knoppen(html).map(naam).pop(), scherm).toBe('Opnieuw (ander kind)');
+    }
+    expect(toonK('bord', 'wie-maakt-licht')).not.toContain('b-lkm-wissel');
+  });
+
+  it("'Wat ik al kan' bij de kleuters: kindwoorden op het scherm, de stand in data-status", () => {
+    const html = toonK('kind', 'kan');
+    expect((html.match(/data-status="nog-geen-bewijs"/g) ?? []).length).toBe(4);
+    expect(tekstVan(html)).toContain('dat komt nog');
+    expect(tekstVan(html)).not.toMatch(/nog geen bewijs|nog wankel|toont het/);
+  });
+
   it("'Wat ik al kan' toont de vier doelen van de kleuters met een woord per doel", () => {
     const html = toonK('kind', 'kan');
     expect([...html.matchAll(/data-doel="(\d+)"/g)].map((m) => m[1])).toEqual(['92730', '92729', '92734', '92735']);
@@ -210,7 +229,7 @@ describe('voorlezen: standaard aan bij de kleuters', () => {
     // 'Wat ik al kan': elke rij heeft een knop die haar voorleest.
     const kan = knoppen(toonK('kind', 'kan')).filter((k) => /b-lkm-hoorrij/.test(k.attr));
     expect(kan).toHaveLength(4);
-    for (const k of kan) expect(naam(k)).toMatch(/^Hoor: .+: nog geen bewijs\.$/);
+    for (const k of kan) expect(naam(k)).toMatch(/^Hoor: .+: dat komt nog\.$/);
   });
 
   it('het 6de begint met Voorlezen uit', () => {

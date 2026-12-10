@@ -6,7 +6,6 @@ import { useEffect, useRef, type Dispatch } from 'react';
 import { Volume2 } from 'lucide-react';
 import {
   HOOR_NOG_EENS,
-  OPNIEUW_ANDER_KIND,
   eersteAntwoordBij,
   huidigeVraag,
   isKlaar,
@@ -16,7 +15,7 @@ import {
   type CheckLesToestand,
   type CheckMachine,
 } from '../../../lib/basis/lichtkamer/les';
-import { RetryIcon } from '../../icons';
+import { AnderKind } from './AnderKind';
 import { CheckPrent } from './CheckPrent';
 import { Markering, Terugkoppeling } from './LesOnderdelen';
 
@@ -46,7 +45,7 @@ export function CheckPaneel({
   machine?: Pick<CheckMachine, 'aantal' | 'huidigeVraag' | 'isKlaar' | 'uitkomstBij' | 'eersteAntwoordBij'>;
   /** De kleuters: een grote knop 'Hoor het nog eens' bij elke vraag, die de vraag met de keuzes voorleest. */
   hoorNogEens?: () => void;
-  /** De kleuters: na de check een knop 'Opnieuw (ander kind)' die alles wist. */
+  /** De kleuters: na de check een knop 'Opnieuw (ander kind)' die alles wist; hij staat apart onder de andere knoppen. */
   opnieuwAnderKind?: () => void;
   /** De kleuters: elke keuze is minstens 64 px hoog (de klasse b-lkm-groot uit basis-lichtkamer-momenten.css). */
   groteKnoppen?: boolean;
@@ -78,13 +77,8 @@ export function CheckPaneel({
           <button type="button" className="b-knop b-lk-groot" onClick={() => dispatch({ type: 'opnieuw' })}>
             Probeer de check nog eens
           </button>
-          {opnieuwAnderKind ? (
-            <button type="button" className="b-knop b-lk-groot b-lkm-groot" onClick={opnieuwAnderKind}>
-              <RetryIcon size={20} aria-hidden="true" />
-              {OPNIEUW_ANDER_KIND}
-            </button>
-          ) : null}
         </div>
+        {opnieuwAnderKind ? <AnderKind opnieuw={opnieuwAnderKind} /> : null}
       </div>
     );
   }
