@@ -1,0 +1,36 @@
+{
+  "app": "boosterz",
+  "kind": "go-aanbod",
+  "v": 1,
+  "lesplan": {
+    "code": "LP0087",
+    "sha256": "2648e7a4b1dcff7d8774e9b31670eeaba0ebff6e3c107fee573c8dd8a6b0087f"
+  },
+  "onderdelen": [
+    {
+      "id": "mama-en-jong",
+      "soort": "uitleg",
+      "titel": "Mama en jong: in de buik of in een ei?",
+      "steunt": {
+        "stappen": [
+          2,
+          3,
+          5
+        ],
+        "trainen": [
+          "Zoek de mama!",
+          "Ei of buik?",
+          "Het grote ei of buik-spel"
+        ]
+      },
+      "doelen": [
+        "WT.021",
+        "WT.094"
+      ],
+      "widget": {
+        "type": "bordles",
+        "bestand": "mama-en-jong.json"
+      }
+    }
+  ]
+}

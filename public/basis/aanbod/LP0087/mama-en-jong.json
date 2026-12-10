@@ -1,0 +1,1095 @@
+{
+  "soort": "bordles",
+  "titel": "Mama en jong: in de buik of in een ei?",
+  "config": {
+    "doelgroep": "kleuter",
+    "standaardSnelheid": "traag",
+    "beeldMap": "basis/aanbod/LP0087/beelden/",
+    "leerdoel": "Ik ken een mama en haar jong. Ik weet dat het jong eerst een tijdje in de buik van de mama groeit: die tijd heet de draagtijd. Ik weet dat het jong van een vogel in een ei groeit. Ik ken dieren die melk drinken bij de mama.",
+    "fases": [
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk en luister",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Een mama",
+            "uitleg": "Kijk goed. Dit is een varken. Dit varken is een mama.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "varken",
+                "beeld": "varken",
+                "plek": [
+                  30,
+                  40
+                ],
+                "breedte": 150,
+                "alt": "een varken"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-mama-links",
+                "plek": [
+                  105,
+                  225
+                ],
+                "delen": [
+                  {
+                    "tekst": "mama",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              105,
+              115
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Haar jong",
+            "uitleg": "Kijk, een biggetje. Het biggetje is het jong van het varken. Ik zie dat het biggetje kleiner is. Maar het lijkt al op de mama.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "biggetje",
+                "beeld": "biggetje",
+                "plek": [
+                  190,
+                  100
+                ],
+                "breedte": 90,
+                "alt": "een biggetje"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-jong-links",
+                "plek": [
+                  235,
+                  225
+                ],
+                "delen": [
+                  {
+                    "tekst": "jong",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              235,
+              145
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "In de buik",
+            "uitleg": "Kijk, de mama had een dikke buik. In de buik groeide een jong. Zo groeide ook het biggetje eerst in de buik van de mama. Het jong groeit eerst in de buik.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "varken-dik",
+                "vervangt": "varken",
+                "beeld": "varken-dik",
+                "plek": [
+                  30,
+                  40
+                ],
+                "breedte": 150,
+                "alt": "een mama-varken met een jong in de buik"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-buik",
+                "plek": [
+                  105,
+                  285
+                ],
+                "delen": [
+                  {
+                    "tekst": "buik",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              105,
+              130
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "De draagtijd",
+            "uitleg": "Het jong groeit een tijdje in de buik van de mama. Dat noemen we de draagtijd. Na de draagtijd wordt het jong geboren. Maak met je handen een ronde buik, zoals de mama.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "id": "label-draagtijd",
+                "plek": [
+                  105,
+                  335
+                ],
+                "delen": [
+                  {
+                    "tekst": "draagtijd",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              105,
+              330
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Een kip en haar jong",
+            "uitleg": "Kijk nu naar de kip en het kuiken. De kip is een vogel. De kip is de mama. Het kuiken is haar jong.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "kip",
+                "beeld": "kip",
+                "plek": [
+                  330,
+                  40
+                ],
+                "breedte": 140,
+                "alt": "een kip"
+              },
+              {
+                "soort": "prent",
+                "id": "kuiken",
+                "beeld": "kuiken",
+                "plek": [
+                  480,
+                  100
+                ],
+                "breedte": 90,
+                "alt": "een kuiken"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-mama-rechts",
+                "plek": [
+                  400,
+                  225
+                ],
+                "delen": [
+                  {
+                    "tekst": "mama",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-jong-rechts",
+                "plek": [
+                  525,
+                  225
+                ],
+                "delen": [
+                  {
+                    "tekst": "jong",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              525,
+              145
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "In een ei",
+            "uitleg": "Groeide het kuiken ook in de buik van de mama? Nee hoor! Bij vogels gaat dat anders. Kijk: de kip legt eerst een ei in een nest. Ze broedt op het ei. Het kuiken groeit in het ei.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "ei-nest",
+                "vervangt": [
+                  "kuiken",
+                  "label-jong-rechts"
+                ],
+                "beeld": "ei-nest",
+                "plek": [
+                  470,
+                  80
+                ],
+                "breedte": 110,
+                "alt": "een ei in een nest"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-ei",
+                "plek": [
+                  525,
+                  285
+                ],
+                "delen": [
+                  {
+                    "tekst": "ei",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              525,
+              135
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "Uit het ei",
+            "uitleg": "Na een poosje breekt de schaal open. Tik, tik, tik! Het kuiken kruipt uit het ei.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "kuiken-uit-ei",
+                "vervangt": "ei-nest",
+                "beeld": "kuiken-uit-ei",
+                "plek": [
+                  470,
+                  80
+                ],
+                "breedte": 110,
+                "alt": "een kuiken dat uit het ei kruipt"
+              }
+            ],
+            "wijsNaar": [
+              525,
+              135
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "k8",
+            "deeldoel": "Buik of ei",
+            "uitleg": "Kijk naar het bord. Het biggetje groeide in de buik van de mama. Het kuiken groeide in een ei. Niet elk jong groeit in een buik.",
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  40
+                ],
+                "naar": [
+                  300,
+                  340
+                ],
+                "kleur": "wit"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              190
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "k9",
+            "deeldoel": "Melk bij de mama",
+            "uitleg": "Kijk, het biggetje is geboren. Het biggetje is klein. Het drinkt melk bij de mama. Het kuiken drinkt geen melk bij de mama.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "biggetje-drinkt",
+                "beeld": "biggetje-drinkt",
+                "plek": [
+                  30,
+                  355
+                ],
+                "breedte": 130,
+                "alt": "een biggetje dat melk drinkt bij de mama"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-melk",
+                "plek": [
+                  230,
+                  430
+                ],
+                "delen": [
+                  {
+                    "tekst": "melk",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              95,
+              420
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mama",
+        "soort": "doe",
+        "titel": "Zoek de mama",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Zoek de mama",
+            "uitleg": "Kijk, hier is een jong. Het is een kalfje. Wie is de mama van het kalfje?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-kalfje",
+                "beeld": "kalfje",
+                "plek": [
+                  230,
+                  10
+                ],
+                "breedte": 140,
+                "alt": "een kalfje"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wie is de mama van het kalfje?",
+              "opties": [
+                {
+                  "tekst": "De koe",
+                  "prent": "koe",
+                  "juist": true,
+                  "uitleg": "Ja! De koe is de mama. Het kalfje is haar jong."
+                },
+                {
+                  "tekst": "De kip",
+                  "prent": "kip",
+                  "uitleg": "Kijk nog eens. Het jong van de kip is een kuiken. Het kalfje is het jong van de koe."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de mama van het kalfje."
+            },
+            "wijsNaar": [
+              300,
+              80
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Mama boven, jong eronder",
+            "uitleg": "De koe is de mama. Het kalfje is haar jong. We leggen het kalfje onder de mama. Het kalfje is klein. Het drinkt melk bij de mama.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "koe",
+                "beeld": "koe",
+                "plek": [
+                  40,
+                  190
+                ],
+                "breedte": 120,
+                "alt": "een koe"
+              },
+              {
+                "soort": "prent",
+                "id": "onder-kalfje",
+                "vervangt": "boven-kalfje",
+                "beeld": "kalfje",
+                "plek": [
+                  60,
+                  325
+                ],
+                "breedte": 80,
+                "alt": "een kalfje"
+              }
+            ],
+            "wijsNaar": [
+              100,
+              365
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Zoek de mama",
+            "uitleg": "Kijk, hier is nog een jong. Het is een lammetje. Wie is de mama van het lammetje?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-lammetje",
+                "beeld": "lammetje",
+                "plek": [
+                  230,
+                  10
+                ],
+                "breedte": 140,
+                "alt": "een lammetje"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wie is de mama van het lammetje?",
+              "opties": [
+                {
+                  "tekst": "Het varken",
+                  "prent": "varken",
+                  "uitleg": "Kijk nog eens. Het jong van het varken is een biggetje. Het lammetje is het jong van het schaap."
+                },
+                {
+                  "tekst": "Het schaap",
+                  "prent": "schaap",
+                  "juist": true,
+                  "uitleg": "Ja! Het schaap is de mama. Het lammetje is haar jong."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de mama van het lammetje."
+            },
+            "wijsNaar": [
+              300,
+              80
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Mama boven, jong eronder",
+            "uitleg": "Het schaap is de mama. Het lammetje is haar jong. We leggen het lammetje onder de mama.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "schaap",
+                "beeld": "schaap",
+                "plek": [
+                  240,
+                  190
+                ],
+                "breedte": 120,
+                "alt": "een schaap"
+              },
+              {
+                "soort": "prent",
+                "id": "onder-lammetje",
+                "vervangt": "boven-lammetje",
+                "beeld": "lammetje",
+                "plek": [
+                  260,
+                  325
+                ],
+                "breedte": 80,
+                "alt": "een lammetje"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              365
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Zoek de mama",
+            "uitleg": "Kijk, nog een jong. Het is een puppy. Wie is de mama van de puppy?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-puppy",
+                "beeld": "puppy",
+                "plek": [
+                  230,
+                  10
+                ],
+                "breedte": 140,
+                "alt": "een puppy"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wie is de mama van de puppy?",
+              "opties": [
+                {
+                  "tekst": "De hond",
+                  "prent": "hond",
+                  "juist": true,
+                  "uitleg": "Ja! De hond is de mama. De puppy is haar jong."
+                },
+                {
+                  "tekst": "De kat",
+                  "prent": "kat",
+                  "uitleg": "Kijk nog eens. Het jong van de kat is een kitten. De puppy is het jong van de hond."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de mama van de puppy."
+            },
+            "wijsNaar": [
+              300,
+              80
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Klaar!",
+            "uitleg": "De hond is de mama. De puppy is haar jong. Kijk naar het bord: elke mama staat boven. Haar jong staat eronder. Een jong is kleiner dan de mama, maar het lijkt al op de mama. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hond",
+                "beeld": "hond",
+                "plek": [
+                  440,
+                  190
+                ],
+                "breedte": 120,
+                "alt": "een hond"
+              },
+              {
+                "soort": "prent",
+                "id": "onder-puppy",
+                "vervangt": "boven-puppy",
+                "beeld": "puppy",
+                "plek": [
+                  460,
+                  325
+                ],
+                "breedte": 80,
+                "alt": "een puppy"
+              }
+            ],
+            "wijsNaar": [
+              500,
+              365
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "buik-of-ei",
+        "soort": "doe",
+        "titel": "Buik of ei?",
+        "stappen": [
+          {
+            "id": "e1",
+            "deeldoel": "Twee hoepels",
+            "uitleg": "Kijk, twee hoepels. De oranje hoepel is de buik. De gele hoepel is het ei. Elke keer komt er een jong. Dan kiezen we: in welke hoepel hoort het?",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  150,
+                  335
+                ],
+                "straal": 135,
+                "kleur": "oranje"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  185
+                ],
+                "delen": [
+                  {
+                    "tekst": "buik",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  450,
+                  335
+                ],
+                "straal": 135,
+                "kleur": "geel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  185
+                ],
+                "delen": [
+                  {
+                    "tekst": "ei",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              335
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "e2",
+            "deeldoel": "Buik of ei?",
+            "uitleg": "Kijk, een eendje. Het eendje is het jong van de eend. De eend is een vogel, net als de kip.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-eendje",
+                "beeld": "eendje",
+                "plek": [
+                  235,
+                  10
+                ],
+                "breedte": 130,
+                "alt": "een eendje"
+              }
+            ],
+            "keuze": {
+              "vraag": "Groeide het eendje in de buik van de mama of in een ei?",
+              "opties": [
+                {
+                  "tekst": "In de buik",
+                  "prent": "buik",
+                  "uitleg": "Kijk nog eens. De eend is een vogel, net als de kip. Het eendje groeide in een ei."
+                },
+                {
+                  "tekst": "In een ei",
+                  "prent": "ei-nest",
+                  "juist": true,
+                  "uitleg": "Ja! De eend is een vogel. Het eendje groeide in een ei. Het gaat in de gele hoepel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: groeide het eendje in de buik? Maak dan een dikke buik. Groeide het eendje in een ei? Maak dan een ei met je armen."
+            },
+            "wijsNaar": [
+              300,
+              75
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "e3",
+            "deeldoel": "In de gele hoepel",
+            "uitleg": "Het eendje groeide in een ei. Het gaat in de gele hoepel.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-eendje",
+                "vervangt": "boven-eendje",
+                "beeld": "eendje",
+                "plek": [
+                  400,
+                  285
+                ],
+                "breedte": 100,
+                "alt": "een eendje"
+              }
+            ],
+            "wijsNaar": [
+              450,
+              335
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "e4",
+            "deeldoel": "Buik of ei?",
+            "uitleg": "Kijk, daar is het kalfje weer. Het kalfje is het jong van de koe.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-kalfje",
+                "beeld": "kalfje",
+                "plek": [
+                  235,
+                  10
+                ],
+                "breedte": 130,
+                "alt": "een kalfje"
+              }
+            ],
+            "keuze": {
+              "vraag": "Groeide het kalfje in de buik van de mama of in een ei?",
+              "opties": [
+                {
+                  "tekst": "In een ei",
+                  "prent": "ei-nest",
+                  "uitleg": "Kijk nog eens. Het kalfje kwam niet uit een ei. Het kalfje groeide eerst in de buik van de mama."
+                },
+                {
+                  "tekst": "In de buik",
+                  "prent": "buik",
+                  "juist": true,
+                  "uitleg": "Ja! Het kalfje groeide eerst in de buik van de mama. Het gaat in de oranje hoepel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: groeide het kalfje in de buik? Maak dan een dikke buik. Groeide het kalfje in een ei? Maak dan een ei met je armen."
+            },
+            "wijsNaar": [
+              300,
+              75
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "e5",
+            "deeldoel": "In de oranje hoepel",
+            "uitleg": "Het kalfje groeide eerst in de buik van de mama. Het gaat in de oranje hoepel.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-kalfje",
+                "vervangt": "boven-kalfje",
+                "beeld": "kalfje",
+                "plek": [
+                  40,
+                  260
+                ],
+                "breedte": 100,
+                "alt": "een kalfje"
+              }
+            ],
+            "wijsNaar": [
+              90,
+              310
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "e6",
+            "deeldoel": "Buik of ei?",
+            "uitleg": "Kijk, een kitten. Het kitten is het jong van de kat.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-kitten",
+                "beeld": "kitten",
+                "plek": [
+                  235,
+                  10
+                ],
+                "breedte": 130,
+                "alt": "een kitten"
+              }
+            ],
+            "keuze": {
+              "vraag": "Groeide het kitten in de buik van de mama of in een ei?",
+              "opties": [
+                {
+                  "tekst": "In de buik",
+                  "prent": "buik",
+                  "juist": true,
+                  "uitleg": "Ja! Het kitten groeide eerst in de buik van de mama. Het gaat in de oranje hoepel."
+                },
+                {
+                  "tekst": "In een ei",
+                  "prent": "ei-nest",
+                  "uitleg": "Kijk nog eens. Het kitten kwam niet uit een ei. Het kitten groeide eerst in de buik van de mama."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: groeide het kitten in de buik? Maak dan een dikke buik. Groeide het kitten in een ei? Maak dan een ei met je armen."
+            },
+            "wijsNaar": [
+              300,
+              75
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "e7",
+            "deeldoel": "In de oranje hoepel",
+            "uitleg": "Het kitten gaat in de oranje hoepel, bij het kalfje. Kijk: in de oranje hoepel zitten het kalfje en het kitten. Zij groeiden in de buik van de mama. In de gele hoepel zit het eendje. Het eendje groeide in een ei.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-kitten",
+                "vervangt": "boven-kitten",
+                "beeld": "kitten",
+                "plek": [
+                  140,
+                  320
+                ],
+                "breedte": 95,
+                "alt": "een kitten"
+              }
+            ],
+            "wijsNaar": [
+              188,
+              368
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "e8",
+            "deeldoel": "Melk bij de mama",
+            "uitleg": "Kijk naar de hoepels. Het kalfje is klein. Het drinkt melk bij de mama. En het kitten? En het eendje?",
+            "teken": [],
+            "keuze": {
+              "vraag": "Wie drinkt melk bij de mama?",
+              "opties": [
+                {
+                  "tekst": "Het eendje",
+                  "prent": "eendje",
+                  "uitleg": "Kijk nog eens. Het eendje drinkt geen melk bij de mama. Het kitten drinkt melk bij de mama."
+                },
+                {
+                  "tekst": "Het kitten",
+                  "prent": "kitten",
+                  "juist": true,
+                  "uitleg": "Ja! Het kitten drinkt melk bij de mama. Het eendje drinkt geen melk bij de mama."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar het jong dat melk drinkt bij de mama."
+            },
+            "doelen": [
+              "WT.094"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "terugblik",
+        "soort": "kijk",
+        "titel": "Wat weten we nu?",
+        "stappen": [
+          {
+            "id": "w1",
+            "deeldoel": "Mama en jong",
+            "uitleg": "Wat weten we nu? Het varken is de mama. Kijk: dit is het jong van het varken. Het biggetje is kleiner, maar het lijkt al op de mama. Het biggetje drinkt melk bij de mama. Doe maar alsof je drinkt.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "varken",
+                "plek": [
+                  30,
+                  30
+                ],
+                "breedte": 140,
+                "alt": "een varken"
+              },
+              {
+                "soort": "prent",
+                "beeld": "biggetje",
+                "plek": [
+                  185,
+                  80
+                ],
+                "breedte": 90,
+                "alt": "een biggetje"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  100,
+                  205
+                ],
+                "delen": [
+                  {
+                    "tekst": "mama",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  230,
+                  205
+                ],
+                "delen": [
+                  {
+                    "tekst": "jong",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              230,
+              125
+            ],
+            "doelen": [
+              "WT.094"
+            ]
+          },
+          {
+            "id": "w2",
+            "deeldoel": "In de buik",
+            "uitleg": "Het jong groeit eerst een tijdje in de buik van de mama. Dat noemen we de draagtijd. Maak met je handen een ronde buik, zoals de mama.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "varken-dik",
+                "plek": [
+                  30,
+                  260
+                ],
+                "breedte": 140,
+                "alt": "een mama-varken met een jong in de buik"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  100,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "buik",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              100,
+              335
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          },
+          {
+            "id": "w3",
+            "deeldoel": "In een ei",
+            "uitleg": "En de kip? De kip is een vogel. Het kuiken groeit in een ei. Maak een ei met je armen. Weet jij nog een mama en haar jong? Vertel het maar. Goed gedaan, dierenkenners!",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "kip",
+                "plek": [
+                  330,
+                  260
+                ],
+                "breedte": 130,
+                "alt": "een kip"
+              },
+              {
+                "soort": "prent",
+                "beeld": "ei-nest",
+                "plek": [
+                  470,
+                  300
+                ],
+                "breedte": 100,
+                "alt": "een ei in een nest"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  520,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "ei",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              520,
+              350
+            ],
+            "doelen": [
+              "WT.021"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

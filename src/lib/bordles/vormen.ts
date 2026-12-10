@@ -22,6 +22,29 @@ export function krijt(k?: Krijtkleur): string {
 const f = (n: number) => String(Math.round(n * 10) / 10);
 const p = (q: BordPunt) => `${f(q[0])} ${f(q[1])}`;
 
+/**
+ * De tekst in het kader van een prent die (nog) ontbreekt: in regels gebroken en zo nodig kleiner geschreven,
+ * zodat ze binnen het kader blijft. Een letter van het krijtschrift is ruim 0,4 keer de lettergrootte breed.
+ */
+export function kaderRegels(tekst: string, breedte: number): { regels: string[]; grootte: number } {
+  const woorden = tekst.trim().split(/\s+/).filter(Boolean);
+  const ruimte = Math.max(20, breedte - 16);
+  const start = Math.round(Math.max(18, Math.min(28, breedte / 6)));
+  let laatste: { regels: string[]; grootte: number } = { regels: woorden.length ? [woorden.join(' ')] : [], grootte: start };
+  for (let grootte = start; grootte >= 12; grootte -= 2) {
+    const perRegel = Math.max(1, Math.floor(ruimte / (grootte * 0.44)));
+    const regels: string[] = [];
+    for (const woord of woorden) {
+      const vorige = regels[regels.length - 1];
+      if (vorige !== undefined && vorige.length + 1 + woord.length <= perRegel) regels[regels.length - 1] = `${vorige} ${woord}`;
+      else regels.push(woord);
+    }
+    laatste = { regels, grootte };
+    if (regels.every((r) => r.length <= perRegel) && regels.length * grootte * 1.15 <= ruimte) break;
+  }
+  return laatste;
+}
+
 /** Grootte van de punt van een pijl, in bordeenheden. */
 export const PIJLPUNT = 14;
 

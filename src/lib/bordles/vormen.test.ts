@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lijnDuur, padVoor, tekstAnker, tekstDuur, verplaatsDuur, voorleesTekst, vulPad, zacht } from './vormen';
+import { kaderRegels, lijnDuur, padVoor, tekstAnker, tekstDuur, verplaatsDuur, voorleesTekst, vulPad, zacht } from './vormen';
 
 describe('padVoor', () => {
   it('maakt een lijn', () => {
@@ -44,5 +44,31 @@ describe('tekst', () => {
   });
   it('leest wiskundetekens in woorden voor', () => {
     expect(voorleesTekst('c² = √25 = 5 · 1')).toBe('c kwadraat = wortel van 25 = 5  maal  1');
+  });
+});
+
+describe('kaderRegels', () => {
+  it('laat een korte tekst op één regel staan', () => {
+    expect(kaderRegels('een kip', 170)).toEqual({ regels: ['een kip'], grootte: 28 });
+  });
+
+  it('breekt een lange tekst in regels die binnen het kader passen', () => {
+    for (const [tekst, breedte] of [
+      ['een mama-varken met een jong in de buik', 170],
+      ['een grote bonenplant met peulen', 220],
+      ['een kuiken dat uit het ei kruipt', 120],
+      ['een biggetje dat melk drinkt bij de mama', 110],
+    ] as const) {
+      const { regels, grootte } = kaderRegels(tekst, breedte);
+      expect(regels.join(' ')).toBe(tekst);
+      expect(regels.length).toBeGreaterThan(1);
+      for (const r of regels) expect(r.length * grootte * 0.44).toBeLessThanOrEqual(breedte - 16);
+      expect(regels.length * grootte * 1.15).toBeLessThanOrEqual(breedte - 16);
+    }
+  });
+
+  it('houdt een lege tekst leeg en verliest geen woorden in een heel smal kader', () => {
+    expect(kaderRegels('  ', 100).regels).toEqual([]);
+    expect(kaderRegels('een zonnebloemplantje met worteltjes', 40).regels.join(' ')).toBe('een zonnebloemplantje met worteltjes');
   });
 });

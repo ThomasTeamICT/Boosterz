@@ -12,7 +12,7 @@ import {
   alleStappen, antwoordGelijk, vervangenDoor, gekendeFout, MAX_POGINGEN, telendeStappen, teltAlsEigenWerk, toetsenbordVoor, uitkomstVan, valideerBordles,
   type StapVoortgang,
 } from '../lib/bordles/formaat';
-import { krijt, padVoor, SNELHEID_NAMEN, tekstAnker, voorleesTekst, vulPad } from '../lib/bordles/vormen';
+import { kaderRegels, krijt, padVoor, SNELHEID_NAMEN, tekstAnker, voorleesTekst, vulPad } from '../lib/bordles/vormen';
 import { maakMotor, type Motor } from '../lib/bordles/motor';
 import { voorbeeldPythagoras } from '../lib/bordles/voorbeeldPythagoras';
 import { loadA11y } from '../components/A11yMenu';
@@ -44,10 +44,15 @@ function Prent({ el, map }: { el: Extract<BordElement, { soort: 'prent' }>; map?
   const [mis, setMis] = useState(() => ONTBREEKT.has(url));
   const [x, y] = el.plek, b = el.breedte;
   if (mis) {
+    const kader = kaderRegels(el.alt, b);
     return (
       <g data-b="prent" aria-label={el.alt}>
         <rect x={x} y={y} width={b} height={b} rx={10} fill="none" stroke={krijt('wit')} strokeWidth={2} strokeDasharray="8 6" />
-        <text className="bl-krijtschrift" x={x + b / 2} y={y + b / 2 + 8} fontSize={Math.max(18, Math.min(28, b / 6))} textAnchor="middle" fill={krijt('wit')}>{el.alt}</text>
+        <text className="bl-krijtschrift" fontSize={kader.grootte} textAnchor="middle" fill={krijt('wit')}>
+          {kader.regels.map((r, i) => (
+            <tspan key={i} x={x + b / 2} y={y + b / 2 + kader.grootte * 0.35 + (i - (kader.regels.length - 1) / 2) * kader.grootte * 1.15}>{r}</tspan>
+          ))}
+        </text>
       </g>
     );
   }

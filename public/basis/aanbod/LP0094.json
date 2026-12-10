@@ -1,0 +1,22 @@
+{
+  "app": "boosterz",
+  "kind": "go-aanbod",
+  "v": 1,
+  "lesplan": {
+    "code": "LP0094",
+    "sha256": "4ed5b079662095c9d07df04f41475fbc18e492709a9b8bd57843dcdeb82c24bf"
+  },
+  "onderdelen": [
+    {
+      "id": "van-zaadje-tot-plant",
+      "soort": "uitleg",
+      "titel": "Van zaadje tot plant",
+      "steunt": {
+        "stappen": [2, 3, 4, 5],
+        "trainen": ["Van zaadje naar plant"]
+      },
+      "doelen": ["WT.101"],
+      "widget": { "type": "bordles", "bestand": "van-zaadje-tot-plant.json" }
+    }
+  ]
+}

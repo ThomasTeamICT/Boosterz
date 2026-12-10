@@ -1,0 +1,1216 @@
+{
+  "soort": "bordles",
+  "titel": "Van zaadje tot plant",
+  "config": {
+    "doelgroep": "kleuter",
+    "standaardSnelheid": "traag",
+    "beeldMap": "basis/aanbod/LP0094/beelden/",
+    "leerdoel": "Ik herken zaad van een plant. Ik weet dat uit zaad een plant kan groeien.",
+    "fases": [
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk en luister",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Een zaadje",
+            "uitleg": "Kijk goed. Ik zie een boon. Een boon is een zaadje. In het echt is het zaadje klein. En het is hard.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boon",
+                "beeld": "boon",
+                "plek": [
+                  40,
+                  110
+                ],
+                "breedte": 170,
+                "alt": "een boon"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-zaadje",
+                "plek": [
+                  125,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "zaadje",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              125,
+              195
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Het zaadje leeft",
+            "uitleg": "Het zaadje beweegt niet. Maar het zaadje leeft wel! Binnenin slaapt een piepklein plantje.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "id": "tekst-leeft",
+                "plek": [
+                  125,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "het zaadje leeft",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              125,
+              195
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "In de aarde",
+            "uitleg": "Ik pak een potje met aarde. Met mijn vinger maak ik een kuiltje. Ik leg het zaadje in het kuiltje. Ik doe er aarde over. Zo, het zaadje zit goed verstopt in de aarde.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "pot",
+                "vervangt": [
+                  "boon",
+                  "label-zaadje",
+                  "tekst-leeft"
+                ],
+                "beeld": "boon-in-aarde",
+                "plek": [
+                  330,
+                  60
+                ],
+                "breedte": 220,
+                "alt": "een boon in de aarde"
+              }
+            ],
+            "wijsNaar": [
+              440,
+              200
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Water",
+            "uitleg": "Nu geef ik het zaadje water, met de gieter. Het zaadje heeft water nodig. Dan kan het zaadje beginnen te groeien.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "gieter",
+                "beeld": "gieter",
+                "plek": [
+                  40,
+                  70
+                ],
+                "breedte": 160,
+                "alt": "een gieter met water"
+              },
+              {
+                "soort": "pijl",
+                "id": "pijl-water",
+                "van": [
+                  210,
+                  150
+                ],
+                "naar": [
+                  320,
+                  170
+                ],
+                "kleur": "blauw"
+              }
+            ],
+            "wijsNaar": [
+              120,
+              150
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Een worteltje",
+            "uitleg": "We moeten geduld hebben. In het echt kijken we elke dag naar het potje. Na een paar dagen komt er een worteltje uit het zaadje. Kijk naar de pijl: het worteltje groeit naar beneden, in de aarde.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "worteltje",
+                "vervangt": [
+                  "pot",
+                  "gieter",
+                  "pijl-water"
+                ],
+                "beeld": "boon-worteltje",
+                "plek": [
+                  330,
+                  60
+                ],
+                "breedte": 220,
+                "alt": "een boon met een worteltje"
+              },
+              {
+                "soort": "pijl",
+                "id": "pijl-onder",
+                "van": [
+                  575,
+                  130
+                ],
+                "naar": [
+                  575,
+                  270
+                ],
+                "kleur": "groen"
+              }
+            ],
+            "wijsNaar": [
+              575,
+              200
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Een klein plantje",
+            "uitleg": "Daarna groeit er een stengeltje omhoog, met blaadjes. Kijk naar de pijl: het plantje groeit omhoog. Nu is het een klein plantje. Uit het zaadje groeit een plant.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "plantje",
+                "vervangt": [
+                  "worteltje",
+                  "pijl-onder"
+                ],
+                "beeld": "bonenplant",
+                "plek": [
+                  330,
+                  60
+                ],
+                "breedte": 220,
+                "alt": "een klein plantje"
+              },
+              {
+                "soort": "pijl",
+                "id": "pijl-boven",
+                "van": [
+                  575,
+                  270
+                ],
+                "naar": [
+                  575,
+                  110
+                ],
+                "kleur": "groen"
+              }
+            ],
+            "wijsNaar": [
+              440,
+              170
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "Een grote plant",
+            "uitleg": "Het plantje krijgt water en licht. Het groeit en groeit. Het wordt groter. Nu is het een grote plant.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "plant",
+                "vervangt": [
+                  "plantje",
+                  "pijl-boven"
+                ],
+                "beeld": "bonenplant-peulen",
+                "plek": [
+                  330,
+                  60
+                ],
+                "breedte": 220,
+                "alt": "een grote bonenplant met peulen"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-plant",
+                "plek": [
+                  440,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "plant",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              440,
+              170
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k8",
+            "deeldoel": "Nieuwe zaadjes",
+            "uitleg": "Kijk, aan de grote plant groeien peulen. Ik maak een peul open. In de peul zitten bonen. Dat zijn nieuwe zaadjes!",
+            "teken": [
+              {
+                "soort": "pijl",
+                "id": "pijl-peul",
+                "van": [
+                  325,
+                  190
+                ],
+                "naar": [
+                  225,
+                  210
+                ],
+                "kleur": "groen"
+              },
+              {
+                "soort": "prent",
+                "id": "peul",
+                "beeld": "peul-open",
+                "plek": [
+                  40,
+                  130
+                ],
+                "breedte": 170,
+                "alt": "een peul met bonen"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-nieuw",
+                "plek": [
+                  125,
+                  345
+                ],
+                "delen": [
+                  {
+                    "tekst": "nieuwe zaadjes",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              125,
+              215
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k9",
+            "deeldoel": "Van zaadje tot plant",
+            "uitleg": "Kijk naar de pijlen. Bovenaan is een zaadje. Het zaadje begint te groeien. Er groeit een klein plantje. Dan wordt het een grote plant.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "c-zaadje",
+                "vervangt": [
+                  "plant",
+                  "label-plant",
+                  "pijl-peul",
+                  "peul",
+                  "label-nieuw"
+                ],
+                "beeld": "boon",
+                "plek": [
+                  240,
+                  15
+                ],
+                "breedte": 120,
+                "alt": "een boon"
+              },
+              {
+                "soort": "pijl",
+                "id": "c-pijl1",
+                "van": [
+                  370,
+                  85
+                ],
+                "naar": [
+                  465,
+                  170
+                ],
+                "kleur": "groen"
+              },
+              {
+                "soort": "prent",
+                "id": "c-plantje",
+                "beeld": "bonenplant",
+                "plek": [
+                  455,
+                  180
+                ],
+                "breedte": 120,
+                "alt": "een klein plantje"
+              },
+              {
+                "soort": "pijl",
+                "id": "c-pijl2",
+                "van": [
+                  500,
+                  310
+                ],
+                "naar": [
+                  385,
+                  400
+                ],
+                "kleur": "groen"
+              },
+              {
+                "soort": "prent",
+                "id": "c-plant",
+                "beeld": "bonenplant-peulen",
+                "plek": [
+                  240,
+                  360
+                ],
+                "breedte": 120,
+                "alt": "een grote bonenplant met peulen"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              75
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "k10",
+            "deeldoel": "Het begint opnieuw",
+            "uitleg": "De grote plant kan nieuwe zaadjes maken. In de peul zitten nieuwe bonen. Uit een nieuw zaadje kan weer een plant groeien. Kijk naar deze pijl: we zijn weer bij het zaadje bovenaan. Zo begint het opnieuw.",
+            "teken": [
+              {
+                "soort": "pijl",
+                "id": "c-pijl3",
+                "van": [
+                  235,
+                  415
+                ],
+                "naar": [
+                  130,
+                  310
+                ],
+                "kleur": "groen"
+              },
+              {
+                "soort": "prent",
+                "id": "c-peul",
+                "beeld": "peul-open",
+                "plek": [
+                  30,
+                  180
+                ],
+                "breedte": 120,
+                "alt": "een peul met bonen"
+              },
+              {
+                "soort": "pijl",
+                "id": "c-pijl4",
+                "van": [
+                  110,
+                  175
+                ],
+                "naar": [
+                  230,
+                  80
+                ],
+                "kleur": "oranje"
+              }
+            ],
+            "wijsNaar": [
+              170,
+              128
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Samen doen",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Wat komt eerst?",
+            "uitleg": "We leggen de groeikaartjes samen. Kijk: twee plaatsen en een pijl. Wat komt eerst?",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "id": "vak1",
+                "punten": [
+                  [
+                    60,
+                    140
+                  ],
+                  [
+                    260,
+                    140
+                  ],
+                  [
+                    260,
+                    340
+                  ],
+                  [
+                    60,
+                    340
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "pijl",
+                "id": "pijl-vak",
+                "van": [
+                  270,
+                  240
+                ],
+                "naar": [
+                  330,
+                  240
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "veelhoek",
+                "id": "vak2",
+                "punten": [
+                  [
+                    340,
+                    140
+                  ],
+                  [
+                    540,
+                    140
+                  ],
+                  [
+                    540,
+                    340
+                  ],
+                  [
+                    340,
+                    340
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat komt eerst: het zaadje in de aarde of het kleine plantje?",
+              "opties": [
+                {
+                  "tekst": "Het zaadje in de aarde",
+                  "prent": "boon-in-aarde",
+                  "juist": true,
+                  "uitleg": "Ja! Eerst is er een zaadje. Het zaadje zit in de aarde. Het komt vooraan."
+                },
+                {
+                  "tekst": "Het kleine plantje",
+                  "prent": "bonenplant",
+                  "uitleg": "Kijk nog eens. Het plantje groeit uit het zaadje. Dus eerst is er een zaadje. Het zaadje komt vooraan."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wat eerst komt. Het zaadje of het plantje?"
+            },
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Eerst en daarna",
+            "uitleg": "Eerst is er een zaadje in de aarde. Het zaadje krijgt water. Daarna groeit er een klein, groen plantje. Uit het zaadje groeit een plant.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "kaart1",
+                "beeld": "boon-in-aarde",
+                "plek": [
+                  75,
+                  155
+                ],
+                "breedte": 170,
+                "alt": "een boon in de aarde"
+              },
+              {
+                "soort": "prent",
+                "id": "kaart2",
+                "beeld": "bonenplant",
+                "plek": [
+                  355,
+                  155
+                ],
+                "breedte": 170,
+                "alt": "een klein plantje"
+              }
+            ],
+            "wijsNaar": [
+              160,
+              240
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Twee hoepels",
+            "uitleg": "Kijk, twee hoepels. In de oranje hoepel gaan de zaadjes. In de groene hoepel gaan de planten. Uit de doos komt elke keer een zaadje of een plant.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "id": "hoepel-zaadjes",
+                "vervangt": [
+                  "vak1",
+                  "pijl-vak",
+                  "vak2",
+                  "kaart1",
+                  "kaart2"
+                ],
+                "midden": [
+                  150,
+                  335
+                ],
+                "straal": 135,
+                "kleur": "oranje"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "zaadjes",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  450,
+                  335
+                ],
+                "straal": 135,
+                "kleur": "groen"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "planten",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ]
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Zaadje of plant?",
+            "uitleg": "Uit de doos komt een maïskorrel. De maïskorrel is geel en hard. Kijk goed. Zie je blaadjes? Zie je worteltjes?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-mais",
+                "beeld": "maiskorrel",
+                "plek": [
+                  220,
+                  10
+                ],
+                "breedte": 160,
+                "alt": "een maïskorrel"
+              }
+            ],
+            "keuze": {
+              "vraag": "Is de maïskorrel een zaadje of een plant?",
+              "opties": [
+                {
+                  "tekst": "Een zaadje",
+                  "prent": "zaadjes",
+                  "juist": true,
+                  "uitleg": "Ja! De maïskorrel is een zaadje. Uit het zaadje kan een maïsplant groeien. Het zaadje gaat in de oranje hoepel."
+                },
+                {
+                  "tekst": "Een plant",
+                  "prent": "plantentuin",
+                  "uitleg": "Kijk nog eens. De maïskorrel heeft geen blaadjes en geen worteltjes. De maïskorrel is een zaadje. Uit het zaadje kan een plant groeien."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de hoepel waar de maïskorrel in moet."
+            },
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "In de oranje hoepel",
+            "uitleg": "De maïskorrel is een zaadje. Het zaadje gaat in de oranje hoepel.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-mais",
+                "vervangt": "boven-mais",
+                "beeld": "maiskorrel",
+                "plek": [
+                  95,
+                  280
+                ],
+                "breedte": 110,
+                "alt": "een maïskorrel"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              335
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Zaadje of plant?",
+            "uitleg": "Uit de doos komt nu iets anders. Kijk goed. Zie je de stengel? Zie je de blaadjes? En zie je onderaan de worteltjes?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-plantje",
+                "beeld": "zonnebloemplantje",
+                "plek": [
+                  220,
+                  10
+                ],
+                "breedte": 160,
+                "alt": "een plant met worteltjes"
+              }
+            ],
+            "keuze": {
+              "vraag": "Is dit een zaadje of een plant?",
+              "opties": [
+                {
+                  "tekst": "Een zaadje",
+                  "prent": "zaadjes",
+                  "uitleg": "Kijk nog eens. Dit heeft een stengel, blaadjes en worteltjes. Het is een plant. De plant is uit een zaadje gegroeid."
+                },
+                {
+                  "tekst": "Een plant",
+                  "prent": "plantentuin",
+                  "juist": true,
+                  "uitleg": "Ja! Dit heeft een stengel, blaadjes en worteltjes. Het is een plant. De plant gaat in de groene hoepel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de hoepel waar de plant in moet."
+            },
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Waar zijn de worteltjes?",
+            "uitleg": "De plant gaat in de groene hoepel, bij de planten. Wijs eens aan: waar zitten de worteltjes? Juist, onderaan, in de aarde. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-plantje",
+                "vervangt": "boven-plantje",
+                "beeld": "zonnebloemplantje",
+                "plek": [
+                  395,
+                  270
+                ],
+                "breedte": 110,
+                "alt": "een plant met worteltjes"
+              }
+            ],
+            "wijsNaar": [
+              450,
+              360
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rij",
+        "soort": "doe",
+        "titel": "Van zaadje naar plant",
+        "stappen": [
+          {
+            "id": "r1",
+            "deeldoel": "Wat komt eerst?",
+            "uitleg": "Kijk: drie plaatsen en twee pijlen. Ik denk: eerst komt de grote plant, en dan het zaadje. Wat denken jullie? Wat komt eerst?",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "id": "v1",
+                "punten": [
+                  [
+                    20,
+                    170
+                  ],
+                  [
+                    180,
+                    170
+                  ],
+                  [
+                    180,
+                    330
+                  ],
+                  [
+                    20,
+                    330
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  185,
+                  250
+                ],
+                "naar": [
+                  215,
+                  250
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "veelhoek",
+                "id": "v2",
+                "punten": [
+                  [
+                    220,
+                    170
+                  ],
+                  [
+                    380,
+                    170
+                  ],
+                  [
+                    380,
+                    330
+                  ],
+                  [
+                    220,
+                    330
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  385,
+                  250
+                ],
+                "naar": [
+                  415,
+                  250
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "veelhoek",
+                "id": "v3",
+                "punten": [
+                  [
+                    420,
+                    170
+                  ],
+                  [
+                    580,
+                    170
+                  ],
+                  [
+                    580,
+                    330
+                  ],
+                  [
+                    420,
+                    330
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat komt eerst: het zaadje of de grote plant?",
+              "opties": [
+                {
+                  "tekst": "Het zaadje",
+                  "prent": "maiskorrel",
+                  "juist": true,
+                  "uitleg": "Juist! Eerst is er een zaadje. Uit het zaadje groeit een plant. De grote plant komt op het einde."
+                },
+                {
+                  "tekst": "De grote plant",
+                  "prent": "maisplant",
+                  "uitleg": "Nee! Eerst komt niet de grote plant. Eerst is er een zaadje. Uit het zaadje groeit de plant."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wat eerst komt."
+            },
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "r2",
+            "deeldoel": "Er mist een prent",
+            "uitleg": "Eerst is er een zaadje. Op het einde is er een grote plant. Kijk naar het midden: daar mist nog een prent.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "r-korrel",
+                "beeld": "maiskorrel",
+                "plek": [
+                  30,
+                  180
+                ],
+                "breedte": 140,
+                "alt": "een maïskorrel"
+              },
+              {
+                "soort": "prent",
+                "id": "r-plant",
+                "beeld": "maisplant",
+                "plek": [
+                  430,
+                  180
+                ],
+                "breedte": 140,
+                "alt": "een grote maïsplant"
+              },
+              {
+                "soort": "tekst",
+                "id": "vraagteken",
+                "plek": [
+                  300,
+                  272
+                ],
+                "delen": [
+                  {
+                    "tekst": "?",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 60,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              250
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "r3",
+            "deeldoel": "Wat mist er?",
+            "uitleg": "Welke prent hoort in het midden, tussen het zaadje en de grote plant?",
+            "teken": [],
+            "keuze": {
+              "vraag": "Wat hoort in het midden: een klein plantje of een steen?",
+              "opties": [
+                {
+                  "tekst": "Een klein plantje",
+                  "prent": "maisplantje",
+                  "juist": true,
+                  "uitleg": "Ja! Uit het zaadje groeit eerst een klein plantje. Daarna wordt het een grote plant."
+                },
+                {
+                  "tekst": "Een steen",
+                  "prent": "steen",
+                  "uitleg": "Kijk nog eens. Een steen groeit niet. Uit het zaadje groeit een klein plantje. Dat hoort in het midden."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wat in het midden hoort. Het plantje of de steen?"
+            },
+            "wijsNaar": [
+              300,
+              250
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "r4",
+            "deeldoel": "Van zaadje tot plant",
+            "uitleg": "Het kleine plantje komt in het midden. Kijk naar de pijlen. Eerst is er een zaadje. Er groeit een klein plantje. Dan wordt het een grote plant. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "r-plantje",
+                "vervangt": "vraagteken",
+                "beeld": "maisplantje",
+                "plek": [
+                  230,
+                  180
+                ],
+                "breedte": 140,
+                "alt": "een klein maïsplantje"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              250
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "terugblik",
+        "soort": "kijk",
+        "titel": "Wat weten we nu?",
+        "stappen": [
+          {
+            "id": "w1",
+            "deeldoel": "Een zaadje",
+            "uitleg": "Wat weten we nu? Dit is een zaadje. Uit een zaadje kan een plant groeien. Maak je eens heel klein, zoals een zaadje in de aarde.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "boon",
+                "plek": [
+                  60,
+                  60
+                ],
+                "breedte": 150,
+                "alt": "een boon"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  135,
+                  255
+                ],
+                "delen": [
+                  {
+                    "tekst": "zaadje",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              135,
+              135
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "w2",
+            "deeldoel": "Groeien",
+            "uitleg": "Het zaadje krijgt water. Het begint te groeien. Kijk, nu is het een grote plant. De plant krijgt water en licht. Groei maar langzaam, groot en groen, zoals een echte plant!",
+            "teken": [
+              {
+                "soort": "pijl",
+                "van": [
+                  225,
+                  135
+                ],
+                "naar": [
+                  370,
+                  135
+                ],
+                "kleur": "groen"
+              },
+              {
+                "soort": "prent",
+                "beeld": "bonenplant-peulen",
+                "plek": [
+                  390,
+                  40
+                ],
+                "breedte": 170,
+                "alt": "een grote bonenplant met peulen"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  475,
+                  255
+                ],
+                "delen": [
+                  {
+                    "tekst": "plant",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              475,
+              125
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "w3",
+            "deeldoel": "Nieuwe zaadjes",
+            "uitleg": "De plant kan nieuwe zaadjes maken. Uit een nieuw zaadje groeit weer een plant. Kijk naar de pijlen: zo begint het opnieuw.",
+            "teken": [
+              {
+                "soort": "pijl",
+                "van": [
+                  460,
+                  280
+                ],
+                "naar": [
+                  385,
+                  335
+                ],
+                "kleur": "groen"
+              },
+              {
+                "soort": "prent",
+                "beeld": "peul-open",
+                "plek": [
+                  240,
+                  300
+                ],
+                "breedte": 130,
+                "alt": "een peul met bonen"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  305,
+                  470
+                ],
+                "delen": [
+                  {
+                    "tekst": "nieuwe zaadjes",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  230,
+                  345
+                ],
+                "naar": [
+                  145,
+                  280
+                ],
+                "kleur": "oranje"
+              }
+            ],
+            "wijsNaar": [
+              305,
+              365
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          },
+          {
+            "id": "w4",
+            "deeldoel": "Wat kan ik?",
+            "uitleg": "Wijs eens het zaadje aan. Wat groeit er uit een zaadje? Zeg het maar samen: een plant! Goed gedaan!",
+            "teken": [],
+            "wijsNaar": [
+              135,
+              135
+            ],
+            "doelen": [
+              "WT.101"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

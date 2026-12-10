@@ -25,7 +25,13 @@ tweede lesplan.
 - De kleuters zien en horen in 'Wat ik al kan' kindwoorden: 'ik kan het', 'ik ben er bijna', 'ik oefen nog' en 'dat komt nog'. Later die dag ("neem het kleine werk mee") kregen ook het 4de en het 6de deze woorden; vraag 9 in `LICHTKAMER-APP.md` is daarmee beantwoord.
 - 'Opnieuw (ander kind)' staat apart onderaan, in een blok 'Voor de leerkracht', op minstens 48 pixels van elke andere knop.
 
-Nog open bij de eigenaar: of de zin 'Vraag in de kring: …' nog aan het kind voorgelezen wordt, of Prikkelarm in de kleuterhoek blijft, en de prenten voor de twee kleuterlessen.
+"ja doe maar, en neem het kleine werk mee" (later op 10 december 2026):
+
+- Twee kleuterlessen erbij, elk bij een lesplan van het GO!: "Mama en jong: in de buik of in een ei?" (`#/basis/aanbod/LP0087/mama-en-jong`, 26 stappen) en "Van zaadje tot plant" (`#/basis/aanbod/LP0094/van-zaadje-tot-plant`, 25 stappen). Ze staan ook op de pagina van hun lesplan onder 'Aanbod in Boosterz'. Geschreven door de inhoudschrijver, nagekeken tegen het lesplan, alle punten verwerkt; de stand per les staat in `docs/UITLEGVORMEN.md`.
+- De kindwoorden staan nu op de drie momenten van de Lichtkamer.
+- Zolang een prent ontbreekt, breekt de krijttekst in het kader in regels, zodat ze binnen het bord blijft.
+
+Nog open bij de eigenaar: of de zin 'Vraag in de kring: …' nog aan het kind voorgelezen wordt, of Prikkelarm in de kleuterhoek blijft, en de prenten voor de vier kleuterlessen (47 prenten; de lijsten staan in `tools/basis/aanbod/`).
 
 ## Zelf beslist
 
@@ -34,6 +40,9 @@ Nog open bij de eigenaar: of de zin 'Vraag in de kring: …' nog aan het kind vo
 | De bordles voor het lager gaat over cijferend optellen met onthouden, bij de minimumdoelen 2.2.25 en 2.2.27 van het 4de leerjaar (set ODS_3406) | Een procedure, dus het soort leerstof waar de bordles voor dient; ze kan zonder formules en zonder prenten op het bord | Een andere les schrijven en het register `src/lib/basis/bordlessen.ts` aanpassen |
 | Een losse bordles hangt aan een minimumdoel en krijgt een eigen adres `#/basis/bordles/<id>`; ze staat bij 'Klaar om te geven' op de pagina van het leerjaar | Voor wiskunde in het lager is er geen lesplan van het GO! in de app, dus het aanbodmodel per lesplan past niet | De ingang in het register weghalen; het scherm blijft leeg staan |
 | Het tweede kleuterpakket is LP0074 "Planten classificeren" | Het sluit aan op "Dier of plant?" bij LP0065 en gebruikt dezelfde woorden | De twee bestanden onder `public/basis/aanbod/` weghalen |
+| De derde en vierde kleuterles horen bij LP0087 "Zoogdieren en hun jong" en LP0094 "De levenscyclus van planten" (10 december 2026) | Het zijn de twee andere kleuterlesplannen van de lessenlijn "Biologie van organismen" in de app; zo is die lijn volledig | De bestanden van die lesplannen onder `public/basis/aanbod/` weghalen |
+| In de les bij LP0087 krijgt de knop 'In de buik' een neutrale prent van een buik met een jong, zonder dier | De doos in het lesplan toont een varkensbuik; op een knop die voor koe, kat en eend dient, zou dat het antwoord kleuren | De sleutel `buik` in de les en in `tools/basis/aanbod/LP0087-beelden.md` vervangen door `varken-dik` |
+| De punten van de twee nakijkrondes zijn verwerkt zonder de rechter | Geen enkel punt was een twijfelgeval: het ging om woordkeuze, volgorde en kleur, geen fout antwoord | De verantwoording per les (`tools/basis/aanbod/LP0087-verantwoording.md`, `LP0094-verantwoording.md`) geeft wat veranderde |
 | De rondleiding is een gewone pagina met negen haltes, zonder opslag en zonder eigen item in de navigatie | Ze dient om te tonen, niet om les mee te geven | De link op de startpagina weghalen |
 | De Lichtkamer voor kleuters heet 'Lichtkamer: poppenhuis' en die voor het 5de en 6de 'Lichtkamer: lichtlabo'; ze gingen meteen online met een tegel, vóór de eigenaar het uitzicht goedkeurde | De namen komen uit het prototype; zo ging het ook bij het 4de leerjaar | De titels in `src/lib/basis/pakketten.ts`; de tegels weghalen laat de adressen werken zonder ingang |
 | De kleuterhoek bewaart niets, ook niet zolang het tabblad open is; 'Opnieuw (ander kind)' en herladen wissen alles | Een gedeeld toestel zonder naam: anders ziet het volgende kind het werk van het vorige | In `useKindBewijs` de kleuters dezelfde spiegel geven als het 6de |
