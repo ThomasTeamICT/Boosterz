@@ -11,9 +11,9 @@
   "api": "https://onderwijs.api.vlaanderen.be/onderwijsdoelen/onderwijsdoel",
   "naamsvermelding": "Bron: Vlaamse overheid, Onderwijs en Vorming (onderwijsdoelen.be)",
   "licentie": "nog te bevestigen",
-  "opgehaald": "2026-10-09T16:21:37Z",
+  "opgehaald": "2026-12-04T06:06:17Z",
   "aantal": 652,
-  "sha256": "c30b694de32cfc0fdf84c7c0703062e32eb54f95b64319ccd6bc224529261918",
+  "sha256": "6edfb952e9240fa323d71b4a3d1a47dd0b7aa033ea4d9b3b45168149a201ce28",
   "sets": [
 {"set":"ODS_2735","setSha":"777b1aa263544bb9","setAantal":21,"ids":["88561","88562","88563","88564","88565","88566","88567","88568","88569","88570","88571","88572","88573","88574","88575","88576","88577","88578","88579","88580","88581"]},
 {"set":"ODS_2740","setSha":"b5536c67aa5925a0","setAantal":13,"ids":["88651","88652","88653","88654","88655","88656","88657","88658","88659","88660","88661","88662","88663"]},
@@ -71,7 +71,7 @@
 {"set":"ODS_3046","setSha":"fceb2ff3ac05cfdd","setAantal":2,"ids":["90954","90959"]},
 {"set":"ODS_3047","setSha":"f5cc63530e4d0b08","setAantal":4,"ids":["91496","91497","91498","91499"]},
 {"set":"ODS_3133","setSha":"2d3a71770379e4a1","setAantal":25,"ids":["91787"]},
-{"set":"ODS_3136","setSha":"4e50b512b71009b1","setAantal":68,"ids":["91854","91855","91856","91857","91858","91859"]},
+{"set":"ODS_3136","setSha":"0e5035222a4089ec","setAantal":68,"ids":["91854","91855","91856","91857","91858","91859"]},
 {"set":"ODS_3142","setSha":"fec1c7701cdc9723","setAantal":3,"ids":["91977","91978"]},
 {"set":"ODS_3161","onderwijssoort":"Buitengewoon","setSha":"3046e371545e073e","setAantal":7,"ids":["90601","90602","90603","90604","90605","90606","90607"]},
 {"set":"ODS_3162","onderwijssoort":"Buitengewoon","setSha":"9b638ff1fd73d336","setAantal":13,"ids":["90642","90645","90646","90746","90750","90757","90760","90766","90768","90769","90770","90771","91729"]},
@@ -89,7 +89,7 @@
 {"set":"ODS_3175","onderwijssoort":"Buitengewoon","setSha":"fceb2ff3ac05cfdd","setAantal":2,"ids":["90954","90959"]},
 {"set":"ODS_3176","onderwijssoort":"Buitengewoon","setSha":"f5cc63530e4d0b08","setAantal":4,"ids":["91496","91497","91498","91499"]},
 {"set":"ODS_3246","onderwijssoort":"Buitengewoon","setSha":"8a875741e99f0be1","setAantal":25,"ids":["91787"]},
-{"set":"ODS_3249","onderwijssoort":"Buitengewoon","setSha":"8269bca909ff1f13","setAantal":68,"ids":["91854","91855","91856","91857","91858","91859"]},
+{"set":"ODS_3249","onderwijssoort":"Buitengewoon","setSha":"13fe94f82e1bbd57","setAantal":68,"ids":["91854","91855","91856","91857","91858","91859"]},
 {"set":"ODS_3256","onderwijssoort":"Buitengewoon","setSha":"2f6c51b123f064eb","setAantal":3,"ids":["91977","91978"]}
   ]
 }
