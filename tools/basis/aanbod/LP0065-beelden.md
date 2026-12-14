@@ -4,6 +4,9 @@ Bordles: `public/basis/aanbod/LP0065/dier-of-plant.json`. Elk beeld komt als `<s
 `public/basis/aanbod/LP0065/beelden/` (bv. `public/basis/aanbod/LP0065/beelden/schaap.webp`). Zolang een beeld ontbreekt,
 schrijft het bord de alt-tekst in krijt.
 
+**Stand: de 12 prenten zijn er** (14 december 2026, gemaakt door de eigenaar; omgezet naar webp van 768 × 768). Ze dienen als
+voorbeeld voor de stijl van de prenten van de andere lessen.
+
 ## Gemeenschappelijke stijlregel (voor elke prent dezelfde)
 
 > Flat vector illustration in one consistent style for the whole set, matching friendly hand-drawn chalkboard hands:
