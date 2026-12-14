@@ -8,6 +8,10 @@ Drie beelden zijn dezelfde als bij LP0065 (kolom "Herkomst"). De les zoekt alle 
 kopie van hetzelfde bestand ook in `public/basis/aanbod/LP0087/beelden/` (zelfde sleutel, zelfde bestand). Uit LP0074 past
 geen enkele prent. Nieuw te maken: 15 prenten.
 
+**Stand: alle 18 prenten zijn er** (14 december 2026, gemaakt door de eigenaar; omgezet naar webp van 768 × 768). Te
+bekijken door de eigenaar: `buik` lijkt eerder op een zakje met een slapend jong dan op een buik. De knop toont ook het woord
+"In de buik" en de les leest het voor; blijft de prent verwarren, dan kan `varken-dik` op de knop of een nieuwe prent.
+
 ## Gemeenschappelijke stijlregel (voor elke prent dezelfde)
 
 > Flat vector illustration in one consistent style for the whole set, matching friendly hand-drawn chalkboard hands:

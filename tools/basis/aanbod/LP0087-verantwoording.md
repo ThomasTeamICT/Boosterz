@@ -129,3 +129,4 @@ buik", e2 met "De eend is een vogel, net als de kip" en de claim op 'Trainen'.
   biggetje eindigt op x 280, de lijn staat op x 300). Nagekeken door de hoofdsessie op 10 december 2026 in de browser, zonder
   prenten: er is plaats genoeg, niets raakt de lijn. Opnieuw bekijken zodra de prenten er zijn.
 - Kijk na of de beschrijving van `buik` in de beeldenlijst een prent geeft die kleuters als "buik" herkennen zonder dier.
+  Stand op 14 december 2026: de prent is er en lijkt eerder op een zakje met een slapend jong; de eigenaar beslist of ze blijft.

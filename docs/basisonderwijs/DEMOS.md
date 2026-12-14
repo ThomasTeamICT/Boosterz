@@ -31,7 +31,7 @@ tweede lesplan.
 - De kindwoorden staan nu op de drie momenten van de Lichtkamer.
 - Zolang een prent ontbreekt, breekt de krijttekst in het kader in regels, zodat ze binnen het bord blijft.
 
-Nog open bij de eigenaar: of de zin 'Vraag in de kring: …' nog aan het kind voorgelezen wordt, of Prikkelarm in de kleuterhoek blijft, en de prenten voor de kleuterlessen (47 prenten; de lijsten staan in `tools/basis/aanbod/`). De 12 van LP0065 en de 11 van LP0074 kwamen op 14 december 2026 en staan online; er wachten er nog 24 (15 voor LP0087, 9 voor LP0094).
+Nog open bij de eigenaar: of de zin 'Vraag in de kring: …' nog aan het kind voorgelezen wordt, of Prikkelarm in de kleuterhoek blijft, en de prenten voor de kleuterlessen (47 prenten; de lijsten staan in `tools/basis/aanbod/`). Alle 47 kwamen op 14 december 2026 en staan online; de eigenaar bekijkt nog de prent `buik` bij LP0087 (ze lijkt eerder op een zakje dan op een buik).
 
 ## Zelf beslist
 

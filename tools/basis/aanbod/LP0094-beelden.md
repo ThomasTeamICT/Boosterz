@@ -8,6 +8,8 @@ Vijf beelden zijn dezelfde als bij LP0065 of LP0074 (kolom "Herkomst"). De les z
 komen als kopie van hetzelfde bestand ook in `public/basis/aanbod/LP0094/beelden/` (zelfde sleutel, zelfde bestand). Nieuw
 te maken: 9 prenten.
 
+**Stand: alle 14 prenten zijn er** (14 december 2026, gemaakt door de eigenaar; omgezet naar webp van 768 × 768).
+
 ## Gemeenschappelijke stijlregel (voor elke prent dezelfde)
 
 > Flat vector illustration in one consistent style for the whole set, matching friendly hand-drawn chalkboard hands:
