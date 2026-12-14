@@ -8,6 +8,9 @@ Vier beelden zijn dezelfde als bij LP0065 (kolom "Herkomst"). De les zoekt alle 
 kopie van hetzelfde bestand ook in `public/basis/aanbod/LP0074/beelden/` (zelfde sleutel, zelfde bestand). Nieuw te maken:
 11 prenten.
 
+**Stand: alle 15 prenten zijn er** (14 december 2026, gemaakt door de eigenaar; omgezet naar webp van 768 × 768). Bij
+`plant-slap` zat een grijze, bijna doorzichtige waas rond de plant; die is weggewerkt voor het omzetten.
+
 ## Gemeenschappelijke stijlregel (voor elke prent dezelfde)
 
 > Flat vector illustration in one consistent style for the whole set, matching friendly hand-drawn chalkboard hands:
