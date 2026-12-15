@@ -251,7 +251,8 @@ async function waitForStored(page, pred, ms = 6000) {
     ],
   }));
   await page.getByRole('button', { name: /Vul deze sectie met AI/ }).first().click();
-  check('sectie vullen: uitleg dat er achteraan aangevuld wordt', await page.getByText(/De nieuwe blokken komen achteraan/).isVisible());
+  // Het AI-venster van de editor is een eigen chunk: het verschijnt een ogenblik na de klik.
+  check('sectie vullen: uitleg dat er achteraan aangevuld wordt', await page.getByText(/De nieuwe blokken komen achteraan/).waitFor({ timeout: 10000 }).then(() => true, () => false));
   await page.getByRole('button', { name: /Genereren/ }).click();
   await page.getByText(/blok\(ken\) voor/).waitFor({ timeout: 15000 });
   check('sectie vullen: geen keuze "Bestaande blokken vervangen" meer', (await page.getByText('Bestaande blokken vervangen').count()) === 0);
@@ -325,12 +326,12 @@ async function waitForStored(page, pred, ms = 6000) {
   check('opbouw (a): na de keuzelijst hebben alle 2 gekozen doelen een plaats', (await dekking.innerText()).includes('Alle 2 gekozen doelen hebben een plaats.'));
   check('opbouw (a): het doel staat nu met code en volledige zin in de sectie',
     await modal.getByText('De leerlingen kunnen de functie van celorganellen uitleggen.').isVisible()
-    && await modal.getByRole('button', { name: 'Haal B1.2 uit de sectie Celorganellen' }).isVisible());
+    && await modal.getByRole('button', { name: 'Haal weg: B1.2 uit sectie Celorganellen' }).isVisible());
   check('opbouw: een schatting van de duur', await modal.getByText('1 hoofdstuk, 2 secties: reken op ongeveer 1 à 2 minuten.').isVisible());
   await modal.getByRole('button', { name: /Maak de cursus/ }).click();
   await modal.getByRole('button', { name: /Open de cursus/ }).waitFor({ timeout: 15000 });
   check('studierichting: vak en doelgroep gaan ook mee in de vraag naar de inhoud van het hoofdstuk', hoofdstukVan(gezienPrompt) === 'De cel' && /Vak\/onderwerp: Biologie/.test(gezienPrompt) && /Doelgroep: Natuurwetenschappen · 4de jaar/.test(gezienPrompt));
-  check('inhoud: "1 van 1 hoofdstukken klaar."', (await modal.locator('.cb-voortgang-zin').innerText()) === '1 van 1 hoofdstukken klaar.');
+  check('inhoud: "1 van 1 hoofdstuk klaar."', (await modal.locator('.cb-voortgang-zin').innerText()) === '1 van 1 hoofdstuk klaar.');
   await modal.getByRole('button', { name: /Open de cursus/ }).click();
   await page.waitForURL(/#\/cursus\/bewerk\//, { timeout: 15000 });
   const bewaard = await waitForStored(page, (c) => c !== undefined && c.title === 'De bouw van de cel');
