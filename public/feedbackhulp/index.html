@@ -555,7 +555,7 @@ function anon(s) {
   const rows = Object.keys(A.units).map(k => `- ${A.units[k].name}: ${FB.fmt(s.unit[k].got)}/${FB.fmt(s.unit[k].max)} (${s.unit[k].pct}%, klas ${A.units[k].avg}%)`).join('\n');
   const draft = {}; L.forEach(l => draft[l] = String(t[l]).replace(re, 'de leerling'));
   return 'Herschrijf deze examenfeedback voor één leerling tot vlot, natuurlijk Nederlands. Regels:\n' +
-    '- Spreek de leerling aan met "je". Gebruik geen naam.\n- Drie luiken: feedback (resultaat), feed-up (leerplandoel), feed-forward (concrete strategie).\n' +
+    '- Vlaams-Nederlands ("kan", niet "kunt"). Spreek de leerling aan met "je". Gebruik geen naam.\n- Drie luiken: feedback (resultaat), feed-up (leerplandoel), feed-forward (concrete strategie).\n' +
     '- Elk luik maximaal twee korte zinnen. Liever korter dan het concept.\n- Behoud elk getal, percentage en elke code (bv. LPD 8) exact.\n' +
     '- Voeg geen feiten, oorzaken of lof toe die niet in de gegevens staan. Geen "Goed gedaan!" of "Super".\n' +
     '- Behoud de inhoud van de feed-forward; maak hem alleen duidelijker.\n\n' +
@@ -591,10 +591,12 @@ async function ask(prompt) {
   if (p === 'anthropic') {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': ai.key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-      body: JSON.stringify({ model: ai.model || DEF.anthropic, max_tokens: 700, messages: [{ role: 'user', content: prompt }] })
+      body: JSON.stringify({ model: ai.model || DEF.anthropic, max_tokens: 3000, messages: [{ role: 'user', content: prompt }] })
     });
     const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || r.status);
-    return parseJson(j.content.map(c => c.text || '').join(''));
+    // het model kan eerst nadenken: neem alleen de tekstblokken
+    if (j.stop_reason === 'max_tokens') throw new Error('antwoord afgebroken');
+    return parseJson(j.content.filter(c => c.type === 'text').map(c => c.text || '').join(''));
   }
   if (p === 'gemini') {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(ai.model || DEF.gemini) + ':generateContent', {
@@ -611,7 +613,9 @@ async function ask(prompt) {
 // Eén leerling vlotter maken; cijfers worden gecontroleerd (niets mag verloren gaan)
 async function polish(s) {
   const t = texts(s), before = nums(L.map(l => t[l]).join(' '));
-  const r = await ask(anon(s));
+  let r;
+  // één nieuwe poging bij een onvolledig antwoord (niet bij een limiet)
+  try { r = await ask(anon(s)) } catch (e) { if (/rate|429|quota|limit/i.test(String(e && e.message))) throw e; r = await ask(anon(s)) }
   if (!r || !L.every(l => typeof r[l] === 'string' && r[l].trim())) throw new Error('onverwacht antwoord');
   const lost = before.filter(n => nums(L.map(l => r[l]).join(' ')).indexOf(n) < 0);
   st.texts[s.name] = { edited: true, ai: true, lost: lost }; L.forEach(l => st.texts[s.name][l] = r[l].trim()); save();
