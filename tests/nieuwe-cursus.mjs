@@ -193,16 +193,22 @@ console.log('(c) verder zonder klas / zonder doelen');
   await go('/#/cursussen/nieuw');
   await p.getByRole('button', { name: /^Verder zonder klas/ }).click();
   await p.getByLabel('Vak', { exact: true }).waitFor();
+  check('zonder klas telt de wizard drie stappen: "Stap 2 van 3" bij het vak', /Stap 2 van 3/.test(await tekst(p)));
   await vulVak(p, 'Aardrijkskunde');
   await verder(p);
   await p.getByRole('radio', { name: /Met een lege opbouw/ }).waitFor();
   check('zonder klas slaat de wizard de stap met de doelen over', stapUrl(p) === 'begin');
+  check('zonder klas: "Stap 3 van 3" bij de startvorm, en geen belofte over doelen of een klas', /Stap 3 van 3/.test(await tekst(p))
+    && !/met je doelen erbij|je klas en je doelen gaan mee/.test(await tekst(p)));
   await verder(p);
   await p.getByRole('button', { name: 'Maak de cursus' }).waitFor();
   check('het overzicht noemt "Geen klas" en "Zonder doelen is er geen telling."', /Geen klas/.test(await tekst(p)) && /Zonder doelen is er geen telling\./.test(await tekst(p)));
   await p.getByRole('button', { name: 'Maak de cursus' }).click();
   await p.waitForURL(/#\/cursus\/bewerk\//, { timeout: 15000 });
   await sleep(400);
+  const balkC = p.locator('.course-editor-welkom');
+  await balkC.waitFor({ timeout: 8000 }).catch(() => {});
+  check('zonder doelen belooft de welkomstbalk geen doelen', (await balkC.innerText().catch(() => '')).includes("Je cursus staat klaar. Vul de secties in. Klaar? Klik op 'Geef aan je klas'."));
   let cs = (await cursussen(p)).filter((x) => x.title === 'Aardrijkskunde');
   check('(c) een cursus zonder leerplan en zonder doelgroep', cs.length === 1 && !cs[0].curriculumId && !cs[0].doelgroep);
   // Verder zonder doelen, wel met klas
@@ -231,7 +237,8 @@ console.log('(d, e, f) herladen, wijzigen, onbegrepen klas');
   const { ctx, p, go } = await rtOpen('d', { fixtures: true });
   await go('/#/cursussen/nieuw');
   await p.getByLabel('Typ je klas').fill('qqqzzz');
-  await p.getByText(/We vonden geen klas bij 'qqqzzz'/).waitFor({ timeout: 8000 });
+  await p.locator('.nc-melding', { hasText: /We vonden geen klas bij 'qqqzzz'/ }).waitFor({ timeout: 8000 });
+  check('(f) een schermlezer krijgt bij nul voorstellen dezelfde uitleg', /We vonden geen klas bij 'qqqzzz'/.test(await p.locator('p.sr-only[role="status"]').innerText()));
   check('(f) een onbegrepen klas geeft de melding met een tip', /bv\. '5 onthaal'/.test(await tekst(p)));
   await kiesKlas(p, '1A', '1ste leerjaar A');
   await verder(p);
@@ -256,9 +263,29 @@ console.log('(d, e, f) herladen, wijzigen, onbegrepen klas');
   await verder(p);
   await p.getByRole('button', { name: 'Maak de cursus' }).waitFor();
   check('(e) "Verder" brengt terug op het overzicht, met de nieuwe titel', stapUrl(p) === 'klopt' && (await p.getByLabel('Titel').inputValue()) === 'Procenten');
+  // Een eigen keuze van doelen overleeft "Wijzig het vak" als het vak na wat typen weer hetzelfde is.
+  await p.getByRole('link', { name: 'Wijzig de doelen' }).click();
+  await p.getByText(/van \d+ doelen gekozen/).waitFor({ timeout: 15000 });
+  await p.getByRole('button', { name: 'Alles aanvinken' }).click();
+  const alle = Number((await gekozenTeller(p)).match(/^(\d+) van/)?.[1]);
+  await verder(p);
+  await p.getByRole('button', { name: 'Maak de cursus' }).waitFor();
+  const telOverzicht = async () => Number((await p.locator('.nc-overzicht').innerText()).match(/(\d+) doel(en)? gekozen/)?.[1]);
+  const voor = await telOverzicht();
+  await p.getByRole('link', { name: 'Wijzig het vak' }).click();
+  await p.getByLabel('Vak', { exact: true }).fill('wiskundex');
+  await p.getByLabel('Vak', { exact: true }).fill('wiskunde');
+  await verder(p);
+  await p.getByRole('button', { name: 'Maak de cursus' }).waitFor();
+  await p.waitForFunction(() => /doel(en)? gekozen/.test(document.querySelector('.nc-overzicht')?.textContent ?? ''), null, { timeout: 15000 }).catch(() => {});
+  check('(e) vak getypt en teruggezet: de eigen keuze van doelen blijft', stapUrl(p) === 'klopt' && alle > 1 && voor === alle && (await telOverzicht()) === alle);
   await p.goBack();
   await sleep(300);
   check('(e) de browserknop Terug werkt', stapUrl(p) === 'vak');
+  await p.getByLabel('Vak', { exact: true }).fill('nederlands');
+  await verder(p);
+  await sleep(300);
+  check('(e) een ander vak: eerst de doelen opnieuw bekijken', stapUrl(p) === 'doelen' && /terug=klopt/.test(p.url()));
   // Een stand met alleen een klas: een stap die nog niet mag (?stap=klopt) springt naar de eerste open stap.
   await p.evaluate(() => sessionStorage.setItem('wf.nieuwecursus.v1', JSON.stringify({ v: 1, klassen: [{ groep: 'G-0307', titel: 'Eerste leerjaar A', soort: 'so', graad: 1, jaar: 1 }] })));
   await p.goto(BASE + '/#/cursussen/nieuw?stap=klopt');
@@ -294,6 +321,26 @@ console.log('Word of pdf');
   // Aankomen (NC-3): de importpagina weet van de klas en de doelen.
   await p.getByTestId('nieuwe-cursus-melding').waitFor({ timeout: 15000 }).catch(() => {});
   check('Word of pdf: de importpagina meldt dat de klas en de doelen meegaan', /Je klas en je \d+ doel(en)? gaan mee/.test(await p.getByTestId('nieuwe-cursus-melding').innerText().catch(() => '')));
+  check('Word of pdf: de keuzes blijven staan tot de cursus uit het bestand gemaakt is', await p.evaluate(() => sessionStorage.getItem('wf.nieuwecursus.v1')) !== null);
+  // Met een klas maar zonder doelen gaan de klas en de titel toch mee.
+  await go('/#/cursussen/nieuw');
+  await p.getByRole('button', { name: 'Opnieuw beginnen' }).click();
+  await kiesKlas(p, '1A', '1ste leerjaar A');
+  await verder(p);
+  await vulVak(p, 'wiskunde', 'Kansen');
+  await p.getByText(/We vonden \d+ doelen/).waitFor({ timeout: 15000 });
+  await verder(p);
+  await p.getByText(/van \d+ doelen gekozen/).waitFor({ timeout: 15000 });
+  await p.getByRole('button', { name: 'Niets aanvinken' }).click();
+  await p.getByRole('button', { name: 'Verder zonder doelen' }).click();
+  await p.getByRole('radio', { name: /Vanuit Word of pdf/ }).check();
+  await verder(p);
+  const lpVoor = (await leerplannen(p)).length;
+  await p.getByRole('button', { name: 'Kies je bestand' }).click();
+  await p.waitForURL(/#\/importeren/, { timeout: 15000 });
+  await p.getByTestId('nieuwe-cursus-melding').waitFor({ timeout: 15000 }).catch(() => {});
+  check('Word of pdf zonder doelen: de importpagina meldt dat de klas meegaat, en er komt geen leerplan bij',
+    /^Je klas gaat mee naar de cursus/.test((await p.getByTestId('nieuwe-cursus-melding').innerText().catch(() => '')).trim()) && (await leerplannen(p)).length === lpVoor);
   await ctx.close();
 }
 

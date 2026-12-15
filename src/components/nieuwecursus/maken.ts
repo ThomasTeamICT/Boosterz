@@ -2,7 +2,8 @@
 //
 // Per startvorm:
 // - lege opbouw of eigen oefeningen: het leerplan (als het nieuw is) en de cursus bewaren via de bewaarkern, en dan openen;
-// - Word of pdf: alleen het leerplan bewaren; de importpagina krijgt klas, doelen en titel via de routerstate;
+// - Word of pdf: alleen het leerplan bewaren; de importpagina krijgt klas, doelen en titel via de routerstate (de klas en de
+//   titel ook als er geen doelen zijn; zonder klas en zonder doelen gaat er niets mee);
 // - AI: alleen het leerplan bewaren en de overdracht klaarzetten voor de cursusbouwer.
 //
 // Praktijk (NC-4) volgt het recept van `maakMetBk` in het venster van de studierichtingen: eerst de bestanden van de
@@ -34,7 +35,7 @@ const OPSLAG: Opslag = { saveCurriculum, deleteCurriculum, saveCourse };
 
 export type Uitkomst =
   | { soort: 'klaar'; cursusId: string; melding: string }
-  | { soort: 'import'; state?: { nieuweCursus: { curriculumId: string; doelgroep?: Doelgroep; titel: string } } }
+  | { soort: 'import'; state?: { nieuweCursus: { curriculumId?: string; doelgroep?: Doelgroep; titel: string } } }
   | { soort: 'ai' }
   | { soort: 'probleem'; tekst: string };
 
@@ -158,9 +159,12 @@ export async function voerUit(
     if ('probleem' in bewaard) return { soort: 'probleem', tekst: probleemTekst(bewaard.probleem) };
     const doelgroep = doelgroepVoorWizard(stand, g.infos);
     if (stand.begin === 'import') {
-      return leerplan
-        ? { soort: 'import', state: { nieuweCursus: { curriculumId: leerplan.id, ...(doelgroep ? { doelgroep } : {}), titel } } }
-        : { soort: 'import' };
+      // Ook zonder doelen gaan de klas en de titel mee: de beginstap belooft dat de klas meegaat.
+      if (!leerplan && !doelgroep) return { soort: 'import' };
+      return {
+        soort: 'import',
+        state: { nieuweCursus: { ...(leerplan ? { curriculumId: leerplan.id } : {}), ...(doelgroep ? { doelgroep } : {}), titel } },
+      };
     }
     if (!setHandoff(overdrachtNaarAI({ titel, leerplan, doelgroep }))) {
       // Geen overdracht, dus geen cursusbouwer: een leerplan dat net nieuw bewaard werd, blijft niet achter.

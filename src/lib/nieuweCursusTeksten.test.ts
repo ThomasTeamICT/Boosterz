@@ -42,6 +42,12 @@ describe('de teksten van "Nieuwe cursus"', () => {
     expect(T.doelenInleiding('wiskunde', ['1B', '2B'])).toBe('Dit zijn de officiële doelen voor wiskunde in 1B en 2B. Vink aan wat je in deze cursus behandelt.');
     expect(T.doelenPassenBijOnderwerp(3, 'breuken')).toBe("3 doelen noemen 'breuken': die staan bovenaan en zijn aangevinkt.");
     expect(T.doelenPassenBijOnderwerp(1, 'breuken')).toBe("1 doel noemt 'breuken': dat staat bovenaan en is aangevinkt.");
+    expect(T.doelenPassenBijOnderwerp(3, 'breuken', false)).toBe("3 doelen noemen 'breuken': die staan bovenaan.");
+    expect(T.doelenPassenBijOnderwerp(1, 'breuken', false)).toBe("1 doel noemt 'breuken': dat staat bovenaan.");
+    expect(T.geenDoelenVoorVak('x')).toBe("We vonden geen doelen die 'x' noemen. Pas je vak aan, of ga verder zonder doelen.");
+    expect(T.WELKOM_BALK_ZONDER_DOELEN).not.toMatch(/doelen/);
+    expect(T.BEGIN_IMPORT_ZIN_ZONDER_KLAS).not.toMatch(/klas|doelen/);
+    expect(T.BEGIN_GERAAMTE_ZIN_ZONDER_KLAS).not.toMatch(/doelen/);
     expect(T.doelenTeller(12, 47)).toBe('12 van 47 doelen gekozen');
     expect(T.alleenVoor(['5de jaar · Onthaal'])).toBe('alleen 5de jaar · Onthaal');
     expect(T.doelenGekozen(12)).toBe('12 doelen gekozen');

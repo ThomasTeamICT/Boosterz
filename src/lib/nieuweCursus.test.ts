@@ -516,6 +516,18 @@ describe('importStartUitState', () => {
     }
     expect(importStartUitState({ nieuweCursus: { curriculumId: 'lp1', doelgroep: { groep: 'kapot' }, titel: '' } }, [lp])).toStrictEqual({ curriculumId: 'lp1' });
   });
+
+  it('zonder leerplan gaan de klas en de titel mee; zonder klas is er niets om mee te nemen', () => {
+    const doelgroep = { groep: 'G-0100', titel: 'X', graad: 2, jaar: 3 };
+    expect(importStartUitState({ nieuweCursus: { doelgroep, titel: 'PAV' } }, [lp])).toStrictEqual({
+      doelgroep: { groep: 'G-0100', titel: 'X', soort: 'so', graad: 2, jaar: 3 }, titel: 'PAV',
+    });
+    expect(importStartUitState({ nieuweCursus: { titel: 'PAV' } }, [lp])).toBeUndefined();
+    expect(importStartUitState({ nieuweCursus: { doelgroep: { groep: 'kapot' }, titel: 'PAV' } }, [lp])).toBeUndefined();
+    // Een leerplan dat meekomt maar hier niet staat, blijft een reden om niets over te nemen.
+    expect(importStartUitState({ nieuweCursus: { curriculumId: 'weg', doelgroep, titel: 'PAV' } }, [lp])).toBeUndefined();
+    expect(importStartUitState({ nieuweCursus: { curriculumId: null, doelgroep, titel: 'PAV' } }, [lp])).toBeUndefined();
+  });
 });
 
 // ── Op de echte gegevens: 1B en 2B samen, wiskunde, breuken ─────────────────

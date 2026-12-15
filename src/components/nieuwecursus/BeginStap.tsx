@@ -7,7 +7,8 @@ import { useId, useMemo, useState } from 'react';
 import { hasAIKey } from '../../lib/ai';
 import type { Begin } from '../../lib/nieuweCursus';
 import {
-  BEGIN_AI_TITEL, BEGIN_AI_ZIN, BEGIN_GERAAMTE_TITEL, BEGIN_GERAAMTE_ZIN, BEGIN_IMPORT_TITEL, BEGIN_IMPORT_ZIN, BEGIN_KOP,
+  BEGIN_AI_TITEL, BEGIN_AI_ZIN, BEGIN_GERAAMTE_TITEL, BEGIN_GERAAMTE_ZIN, BEGIN_GERAAMTE_ZIN_ZONDER_KLAS, BEGIN_IMPORT_TITEL, BEGIN_IMPORT_ZIN,
+  BEGIN_IMPORT_ZIN_ZONDER_KLAS, BEGIN_KOP,
   BEGIN_OEFENINGEN_GEEN, BEGIN_OEFENINGEN_TITEL, BEGIN_OEFENINGEN_ZIN, FOUT_KIES_OEFENING, KIES_OEFENINGEN,
 } from '../../lib/nieuweCursusTeksten';
 import { isExampleWidgetEntry } from '../../lib/startData';
@@ -24,8 +25,8 @@ export function BeginStap({ stand, zet, terug, verder }: StapProps) {
   const geenOefeningen = eigen.length === 0;
 
   const opties: { waarde: Begin; titel: string; zin: string; uit?: boolean }[] = [
-    { waarde: 'geraamte', titel: BEGIN_GERAAMTE_TITEL, zin: BEGIN_GERAAMTE_ZIN },
-    { waarde: 'import', titel: BEGIN_IMPORT_TITEL, zin: BEGIN_IMPORT_ZIN },
+    { waarde: 'geraamte', titel: BEGIN_GERAAMTE_TITEL, zin: stand.zonderKlas ? BEGIN_GERAAMTE_ZIN_ZONDER_KLAS : BEGIN_GERAAMTE_ZIN },
+    { waarde: 'import', titel: BEGIN_IMPORT_TITEL, zin: stand.zonderKlas ? BEGIN_IMPORT_ZIN_ZONDER_KLAS : BEGIN_IMPORT_ZIN },
     { waarde: 'oefeningen', titel: BEGIN_OEFENINGEN_TITEL, zin: geenOefeningen ? BEGIN_OEFENINGEN_GEEN : BEGIN_OEFENINGEN_ZIN, uit: geenOefeningen },
     ...(metSleutel ? [{ waarde: 'ai' as const, titel: BEGIN_AI_TITEL, zin: BEGIN_AI_ZIN }] : []),
   ];

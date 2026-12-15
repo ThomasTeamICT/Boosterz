@@ -375,6 +375,8 @@ export function CourseEditorPage() {
   };
 
   const openDoelVenster = () => {
+    // Het venster vertrekt van het leerplan zoals het nu in de opslag staat (een ander tabblad kan het gewijzigd hebben).
+    setLeerplanStand((n) => n + 1);
     laadDoelVenster().then(() => setDoelVenster(true), () => toast(DOEL_VENSTER_LAADT_NIET, 'err'));
   };
   const sluitDoelVenster = () => {
@@ -602,7 +604,7 @@ export function CourseEditorPage() {
       <main id="main" className="course-editor-main">
         {welkom && (
           <Suspense fallback={null}>
-            <NieuwWelkom onSluit={() => { setWelkom(false); focusTitle(); }} />
+            <NieuwWelkom metDoelen={Boolean(course.curriculumId)} onSluit={() => { setWelkom(false); focusTitle(); }} />
           </Suspense>
         )}
         {snap.conflict ? (

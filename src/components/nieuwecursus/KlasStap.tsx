@@ -27,8 +27,13 @@ const PraktijkVraag = lazy(() => import('./PraktijkVraag').then((m) => ({ defaul
 
 const MAX_KLASSEN = MAX_OOK + 1;
 
-function klasSleutel(k: Pick<KlasKeuze, 'groep' | 'soort' | 'jaar' | 'onderdeel'>): string {
-  return `${k.groep}|${k.soort}|${k.jaar ?? ''}|${k.onderdeel ?? ''}`;
+/**
+ * Dezelfde richting, soort en jaar is dezelfde klas, ook als ze een andere variant is (gewoon en duaal): zo ontdubbelt de
+ * opslag ook (`leesStand`, `leesOok` in doelgroep.ts). Een tweede variant wordt hier dus geweigerd in plaats van later stil
+ * weg te vallen.
+ */
+function klasSleutel(k: Pick<KlasKeuze, 'groep' | 'soort' | 'jaar'>): string {
+  return `${k.groep}|${k.soort}|${k.jaar ?? ''}`;
 }
 
 /** Eén lijst met voorstellen: een knop per klas, of de titel met jaarknoppen als het jaar nog ontbreekt. */
@@ -65,6 +70,7 @@ export function KlasStap({ stand, zet, gegevens, terug, verder }: StapProps) {
   const vertraagd = useVertraagd(tekst, 350);
   const veldRef = useRef<HTMLInputElement>(null);
   const nogEenRef = useRef<HTMLButtonElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const vandaag = useMemo(vandaagLokaal, []);
 
   const matrix = gegevens.matrix.status === 'klaar' ? gegevens.matrix.waarde.matrix : undefined;
@@ -78,13 +84,24 @@ export function KlasStap({ stand, zet, gegevens, terug, verder }: StapProps) {
   /** De melding "geen klas gevonden" pas als het typen even stil is en de lijst echt leeg is. */
   const geenGevonden = matrix !== undefined && tekst.trim() !== '' && vertraagd === tekst && aantal === 0;
 
-  // Na het toevoegen van een klas staat het veld weg: de focus gaat naar de knop "Nog een klas toevoegen".
+  // Na het toevoegen van een klas staat het veld weg: de focus gaat naar de knop "Nog een klas toevoegen", of naar "Verder"
+  // als er geen klas meer bij kan.
   const [focusNaKiezen, setFocusNaKiezen] = useState(false);
   useEffect(() => {
     if (!focusNaKiezen) return;
-    nogEenRef.current?.focus();
+    (nogEenRef.current ?? wrapRef.current?.querySelector<HTMLButtonElement>('.nc-verder button'))?.focus();
     setFocusNaKiezen(false);
   }, [focusNaKiezen, stand.klassen.length]);
+
+  // Na "Verwijder …" verdwijnt de knop met de focus: ze gaat naar de knop van de klas die op die plaats komt (of de vorige).
+  const [focusNaVerwijderen, setFocusNaVerwijderen] = useState<number | null>(null);
+  useEffect(() => {
+    if (focusNaVerwijderen === null) return;
+    const knoppen = wrapRef.current?.querySelectorAll<HTMLButtonElement>('.nc-etiket-weg');
+    if (knoppen && knoppen.length > 0) knoppen[Math.min(focusNaVerwijderen, knoppen.length - 1)].focus();
+    else veldRef.current?.focus();
+    setFocusNaVerwijderen(null);
+  }, [focusNaVerwijderen, stand.klassen.length]);
 
   const kies = (v: KlasVoorstel, jaar?: number) => {
     const klas: KlasKeuze = {
@@ -106,7 +123,7 @@ export function KlasStap({ stand, zet, gegevens, terug, verder }: StapProps) {
   const verwijder = (i: number) => {
     const klassen = stand.klassen.filter((_, j) => j !== i);
     zet(naKlasWijziging(klassen));
-    if (klassen.length === 0) setTimeout(() => veldRef.current?.focus(), 0);
+    setFocusNaVerwijderen(i);
   };
 
   const gaVerder = () => {
@@ -126,7 +143,7 @@ export function KlasStap({ stand, zet, gegevens, terug, verder }: StapProps) {
   const beschrijving = [`${id}-hulp`, `${id}-voorbeeld`, geenGevonden ? `${id}-geen` : '', fout ? `${id}-fout` : ''].filter(Boolean).join(' ');
 
   return (
-    <div className="nc-stap-inhoud">
+    <div className="nc-stap-inhoud" ref={wrapRef}>
       {gegevens.matrix.status === 'laden' && <LaadBericht tekst={KLASSEN_LADEN} />}
       {gegevens.matrix.status === 'fout' && <FoutBericht fout={FOUT_KLASSEN_LADEN} onOpnieuw={gegevens.opnieuwMatrix} />}
 
@@ -173,7 +190,10 @@ export function KlasStap({ stand, zet, gegevens, terug, verder }: StapProps) {
 
       {toonVeld && (
         <>
-          <p className="sr-only" role="status">{tekst.trim() !== '' && vertraagd === tekst && matrix ? aantalVoorstellen(aantal) : ''}</p>
+          {/* Bij nul voorstellen leest een schermlezer hier ook de uitleg; de zichtbare zin staat eronder. */}
+          <p className="sr-only" role="status">
+            {tekst.trim() !== '' && vertraagd === tekst && matrix ? (aantal === 0 ? geenKlasGevonden(tekst.trim()) : aantalVoorstellen(aantal)) : ''}
+          </p>
           {geenGevonden && <p className="nc-melding" id={`${id}-geen`}>{geenKlasGevonden(tekst.trim())}</p>}
           {gevonden.voorstellen.length > 0 && (
             <div className="nc-voorstellen">

@@ -19,9 +19,11 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
 - **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4), gebouwd, gereviewd en **live sinds 15 december 2026** (pakketten
   CB-1 tot CB-3). Wat de review opleverde en wat bij de eigenaar ligt: § 4.9.
 - **Ingang B:** alle vijf de pakketten zijn klaar en live: de kern (NC-1), het scherm (NC-2, `#/cursussen/nieuw`), het
-  aankomen na de wizard (NC-3), praktijk (NC-4) en later een doel toevoegen (NC-5). **De review (drie reviewers, daarna de
-  rechter en het herstel) loopt.** De stand per pakket staat in de tabel "Stand van zaken"; wat afwijkt en nog openstaat in
-  § 6.7 tot § 6.10.
+  aankomen na de wizard (NC-3), praktijk (NC-4) en later een doel toevoegen (NC-5). **De review is klaar en hersteld** (drie reviewers op de
+  ingang, één op het venster "Een doel toevoegen", de rechter; § 6.11). De stand per pakket staat in de tabel "Stand van
+  zaken"; wat afwijkt en nog openstaat in § 6.7 tot § 6.11. **Bij de eigenaar liggen drie vragen uit de review (§ 6.11) en
+  twee keuzes over de AI-cursusbouwer (§ 4.9).** Wat hierna kan: voorstel C (één zin) als versneller, de link "Doelen van een
+  ander vak erbij" in de stap met de doelen, en een cursus voor meer klassen in de lijsten van elke klas (C6 in § 6.11).
 
 ### Waar we staan
 
@@ -100,7 +102,7 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Ingang B: NC-3 (aankomen: Word of pdf met klas en doelen, welkom en "Geef aan je klas" in de editor, Gevorderd op de cursuspagina) | **Klaar en live** (15 december 2026): `ImportPage.tsx` leest de klas, de doelen en de titel van de wizard; de editor heeft altijd de knop "Geef aan je klas" en één keer de welkomstbalk (`nieuwWelkom.ts`, `NieuwWelkom.tsx`); de cursuspagina heeft "Nieuwe cursus" als hoofdknop en een rij "Gevorderd:". Browsertest `tests/nieuwe-cursus-aankomen.mjs`. Afwijkingen in § 6.8. Nog niet gereviewd | bouwer, hoofdsessie |
 | Ingang B: NC-4 (praktijk: de competenties van het beroep) | **Klaar en live** (15 december 2026): de vraag "algemeen vak of praktijk?" bij één klas met beroepskwalificaties, de competenties in stap 3 (`BkKeuze`, lui), het overzicht en het maken via het recept van `maakMetBk`; de zuivere logica in `src/lib/nieuweCursusPraktijk.ts` (22 tests), drie blokken erbij in `tests/nieuwe-cursus.mjs`. Afwijkingen in § 6.9. Nog niet gereviewd | bouwer, hoofdsessie |
 | Ingang B: NC-5 (later een doel toevoegen) | **Kern klaar** (15 december 2026): `src/lib/leerplanUitbreiden.ts` (33 tests; bestaande doelcodes verschuiven nooit, een gedeeld leerplan krijgt eerst een kopie). Het venster "Een doel toevoegen" in de editor (`DoelToevoegen.tsx`, eigen chunk van 15 kB; knop "Doel toevoegen" in de kopbalk naast "Doelendekking") is **klaar en live** (15 december 2026), met een blok in `tests/nieuwe-cursus-aankomen.mjs`. Wat de kern beslist in § 6.9, het venster in § 6.10. Nog niet gereviewd | kernbouwer, bouwer, hoofdsessie |
-| Ingang B: review per invalshoek, rechter, herstel | **Loopt** (15 december 2026): drie reviewers (correctheid; toegankelijkheid en taal; opslag, privacy en bundel) op NC-1 tot NC-4 en de kern van NC-5; daarna de rechter en het herstel. Het venster van NC-5 is nog niet gereviewd | reviewers, rechter, hoofdsessie |
+| Ingang B: review per invalshoek, rechter, herstel | **Klaar en hersteld** (15 december 2026): drie reviewers (correctheid; toegankelijkheid en taal; opslag, privacy en bundel) op NC-1 tot NC-4 en de kern van NC-5: 31 kandidaten, geen hoge; de rechter bevestigde er 22. De herstellijst is uitgevoerd op "Ook voor: …" in de editor na; het venster van NC-5 kreeg een eigen review (één middelgroot punt, hersteld). Wat hersteld is, wat bleef liggen en de drie vragen voor de eigenaar: § 6.11 | reviewers, rechter, hoofdsessie |
 | Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
@@ -605,18 +607,19 @@ Eén `h1` "Nieuwe cursus"; de vraag is een `h2`; bovenaan "Stap 1 van 4". Ondera
 | 1 Klas | Kop "Voor welke klas?". Veld "Typ je klas", voorbeeld "bv. 1B, 5 Onthaal, 3 Economische wetenschappen". Hulp: "Het jaar en de richting volstaan. Geef je deze cursus aan meer klassen? Voeg ze een voor een toe." Voorstellen: "1ste leerjaar B", "5de jaar · Onthaal en recreatie", of "Onthaal en recreatie: kies het jaar" met knoppen per jaar. Gekozen: een etiket per klas met "Verwijder 1B". Knop "Nog een klas toevoegen". Uitklapper "Meer keuzes (basisoptie, duaal, 7de jaar)" met de link "Zoek in alle richtingen". |
 | 1 Praktijk | "Geef je een algemeen vak of praktijk?" Keuzes: "Een algemeen vak" (Nederlands, wiskunde, PAV, Frans …), "Praktijk of een beroepsgericht vak" (je kiest zo meteen uit de competenties van het beroep). Bij meer klassen: "Praktijk kan voor één klas tegelijk." |
 | 1 Fouten | "We vonden geen klas bij '…'. Probeer het jaar en een woord van de richting, bv. '5 onthaal'." "De lijst met klassen kon niet geladen worden. Controleer je verbinding." met "Opnieuw proberen". Uitweg: "Verder zonder klas (je cursus krijgt dan geen officiële doelen)". Zonder keuze: "Kies eerst een klas." |
-| 2 Vak | Kop "Welk vak, en waarover?". Veld "Vak", voorbeeld "bv. wiskunde, LO, aardrijkskunde". Veld "Onderwerp (mag leeg blijven)", voorbeeld "bv. breuken, het broeikaseffect". Hulp: "Het onderwerp wordt de titel van je cursus. Doelen die erbij passen zetten we bovenaan." Onder het vak: "We vonden 47 doelen voor wiskunde." of "We vonden geen doelen die 'x' noemen. In de volgende stap kies je zelf, of je gaat verder zonder doelen." Fout: "Vul eerst je vak in." |
+| 2 Vak | Kop "Welk vak, en waarover?". Veld "Vak", voorbeeld "bv. wiskunde, LO, aardrijkskunde". Veld "Onderwerp (mag leeg blijven)", voorbeeld "bv. breuken, het broeikaseffect". Hulp: "Het onderwerp wordt de titel van je cursus. Doelen die erbij passen zetten we bovenaan." Onder het vak: "We vonden 47 doelen voor wiskunde." of "We vonden geen doelen die 'x' noemen. Pas je vak aan, of ga verder zonder doelen." (sinds de review; de zin "In de volgende stap kies je zelf" komt terug met de link "Doelen van een ander vak erbij") Fout: "Vul eerst je vak in." |
 | 3 Doelen | Kop "Welke doelen behandel je?". Inleiding: "Dit zijn de officiële doelen voor wiskunde in 1B. Vink aan wat je in deze cursus behandelt." Met onderwerp: "3 doelen noemen 'breuken': die staan bovenaan en zijn aangevinkt." of "Geen doel noemt 'x'. Vink zelf aan wat past." Knoppen "Alles aanvinken", "Niets aanvinken". Teller (voorgelezen): "12 van 47 doelen gekozen". Zoekveld "Zoek in de doelen". Groepen "Past bij je onderwerp", "Andere doelen van wiskunde", uitklapper "Doelen van wetenschap en techniek samen (STEM)". Etiket "alleen 5de jaar · Onthaal". Link "Doelen van een ander vak erbij". Zonder keuze heet de knop "Verder zonder doelen", met "Zonder doelen is er geen telling." Praktijk: "Welke competenties behandel je?" Fouten: "De doelen konden niet geladen worden. Controleer je verbinding." met "Opnieuw proberen"; "Voor deze klas hebben we geen officiële doelen. Je kan verder zonder doelen." |
 | 4 Begin | Kop "Hoe begin je?". "Met een lege opbouw" (hoofdstukken en secties staan klaar, met je doelen erbij; jij vult ze in). "Vanuit Word of pdf" (je kiest zo meteen je bestand; je klas en je doelen gaan mee). "Met oefeningen die je al hebt" (kies ze hier; ze komen in een eerste hoofdstuk) of uitgeschakeld: "Je hebt nog geen oefeningen. Maak er een via Nieuw, Oefening." "Met de AI-cursusbouwer" (de AI stelt een opbouw voor met jouw doelen; jij keurt ze goed), alleen met een AI-sleutel. |
 | 5 Klopt dit? | Kop "Klopt dit?". Regels met elk "Wijzig" (toegankelijke naam "Wijzig de klas" enzovoort): Klas, Vak, Titel (meteen aanpasbaar), Doelen ("12 doelen gekozen", uitklapper "Toon de doelen"), Begin. Knop "Maak de cursus" / "Kies je bestand" / "Ga naar de AI-cursusbouwer". Eronder: "Daarna kom je in je cursus. Bovenaan staat 'Geef aan je klas'." Fouten: "Niet gemaakt: de opslag van dit toestel is vol. Maak ruimte en probeer opnieuw." "De doelen konden niet veilig overgenomen worden. Er is niets bewaard." "Geef je cursus een titel." |
-| Na het maken | Melding "Cursus gemaakt. 12 doelen: 0 uitgewerkt, 12 gepland, 0 nog niet." Balk in de editor: "Je cursus staat klaar. Vul de secties in; je doelen staan er al bij. Klaar? Klik op 'Geef aan je klas'." met "Sluiten". |
+| Na het maken | Melding "Cursus gemaakt. 12 doelen: 0 uitgewerkt, 12 gepland, 0 nog niet." Balk in de editor: "Je cursus staat klaar. Vul de secties in; je doelen staan er al bij. Klaar? Klik op 'Geef aan je klas'." met "Sluiten"; zonder leerplan zonder "je doelen staan er al bij". |
 
 ### 6.3 Gegevensmodel en zuivere functies
 
 De stap staat in de url (`#/cursussen/nieuw?stap=klas|vak|doelen|begin|klopt`; "Wijzig" gaat naar `?stap=vak&terug=klopt`). De
 antwoorden staan in sessionStorage onder `wf.nieuwecursus.v1`. Geladen gegevens worden nooit bewaard. Een latere stap in de url
-zonder de vorige antwoorden springt naar de eerste open stap. De stand wordt gewist zodra de cursus gemaakt is; bij Word en AI
-blijft ze staan.
+zonder de vorige antwoorden springt naar de eerste open stap. De stand wordt gewist zodra de cursus gemaakt is en (sinds de
+review, § 6.11) ook bij de overdracht aan de AI-cursusbouwer; bij Word en pdf wist de importpagina ze zodra de cursus uit het
+bestand gemaakt is.
 
 ```ts
 // src/lib/nieuweCursus.ts
@@ -855,3 +858,69 @@ draagt de klas en de titel niet mee (`importStartUitState` eist een leerplan).
 - **Niet in een browser getest:** competenties toevoegen (er zijn geen fixtures voor; alleen de kern heeft er unittests voor),
   een leerplan dat niet uit te breiden is (de redenen staan in de code), een cursus waarvan de klas niet meer in de matrix staat,
   een schermlezer, het donkere thema.
+
+### 6.11 Na de review van de ingang (15 december 2026)
+
+Drie reviewers (correctheid; toegankelijkheid en taal; opslag, privacy en bundel) lazen NC-1 tot NC-4 en de kern van NC-5: 31
+kandidaten, geen enkele hoge. De rechter bevestigde er 22, weerlegde er 5 (C7, C9, O4, O6 en T14 op het menulabel na) en vond
+er 4 al gekend. De nummers hieronder zijn die van de reviewers.
+
+**Hersteld (alles uit de herstellijst van de rechter, op één punt na):**
+
+| Nr. | Wat er misging | Wat er nu gebeurt |
+|---|---|---|
+| C2 | Een eigen keuze van doelen verdween stil: "Wijzig het vak", iets typen en terugzetten wiste de keuze en "Verder" sloeg de doelen over | Bij het openen van een stap onthoudt de pagina ook de keuze. Zijn klas en vak bij "Verder" dezelfde als bij het openen, dan komt de keuze terug; zijn ze anders, dan eerst de doelen opnieuw (zoals al was). Ook voor competenties |
+| C4 (Word) | Met een klas maar zonder doelen beloofde de beginstap "je klas gaat mee", maar klas en titel gingen niet mee | Ze gaan nu echt mee: `importStartUitState` aanvaardt een start zonder leerplan als er een geldige klas is, en de importpagina meldt "Je klas gaat mee". Zonder klas staat er alleen "Je kiest zo meteen je bestand." |
+| C4 (AI) | Na de start met de AI-cursusbouwer bleef de wizard "Je was bezig met …" tonen | De keuzes worden gewist bij de overdracht: de bouwer heeft zijn eigen "Verder bouwen". **Zelf beslist; de eigenaar kan het terugdraaien** |
+| T9 | De welkomstbalk beloofde "je doelen staan er al bij" bij een cursus zonder doelen | Zonder leerplan: "Je cursus staat klaar. Vul de secties in. Klaar? Klik op 'Geef aan je klas'." |
+| T11 | "In de volgende stap kies je zelf" klopte niet (die link bestaat nog niet) | "We vonden geen doelen die 'x' noemen. Pas je vak aan, of ga verder zonder doelen." |
+| T6 | De uitklappers hadden geen pijltje | Een eigen pijltje dat draait bij het openen (het patroon van `beroepskwalificaties.css`) |
+| C5/T1 | "Klopt dit?" bleef eeuwig laden als de lijst met klassen niet laadde of een klas eruit verdwenen was | Een fout met "Opnieuw proberen", of "We vinden je klas niet meer in de lijst met klassen. Klik op 'Wijzig' bij Klas en kies ze opnieuw." Ook bij praktijk |
+| T13 | Het venster achter "Lege cursus" heette "Nieuwe cursus" | Het heet "Lege cursus" |
+| C3 | Twee varianten van dezelfde richting en hetzelfde jaar (gewoon en duaal) konden allebei gekozen worden; de opslag hield er één over | De tweede wordt geweigerd, zoals het model het bedoelt (`doelgroep.ts`: dezelfde richting, soort en jaar is dezelfde klas) |
+| T2 | De focus viel weg na "Verwijder …" en na de negende klas | Naar de knop van de klas die op die plaats komt (of het veld), en bij een volle lijst naar "Verder" |
+| T10 | De melding op de importpagina bleef staan na het kiezen van een ander leerplan | Ze volgt `metStart` |
+| C1 | Wie de pagina verliet terwijl de praktijk laadde, hield de keuzes over en kon een tweede cursus maken | De keuzes worden gewist en de welkomstvlag gezet vóór de controle of de pagina er nog is |
+| T12, T5, T8, T16, T14 | Kleine dingen | "en zijn aangevinkt" alleen zolang de keuze het voorstel volgt; bij nul voorstellen leest een schermlezer de uitleg; zonder klas "Stap 2 van 3" en "Stap 3 van 3"; "Nieuwe cursus" op de cursuspagina met het cursusicoon en "Lege cursus zonder doelen" in het menu met een plus; het menu zegt "Uit Word of pdf" |
+
+Ook aangepast, klein: zonder klas zegt de startvorm "Met een lege opbouw" niet meer "met je doelen erbij".
+
+**Niet hersteld uit de lijst:** "Ook voor: …" in de editor (O5). Het chunk van de editor staat op 80,3 van 81 kB; dit hoort
+samen met C6 opgelost (zie hieronder).
+
+**Bewust laten liggen** (laag, of afhankelijk van een beslissing): C2 scenario C (de browserknop Vooruit na een andere klas);
+C6 (een cursus voor meer klassen staat alleen in de lijsten van de eerste klas; samen met `RichtingCursussen` oplossen via
+`doelgroepenVan`); C8 ("Terug" lijkt dood bij een leeg vak na "Wijzig"); O2 en O3 (gelijke titels en tweelingen in de lijst
+Leerplannen; hoort bij het uitgestelde opruimen van leerplannen); T3, T4, T7 (afhankelijk van de schermlezer); T15 ("Geef aan
+je klas" opent een venster met de titel "… delen").
+
+**Vragen voor de eigenaar:**
+
+1. Na een start met de AI-cursusbouwer worden de keuzes van de wizard nu gewist. Goed zo, of moeten ze blijven staan?
+2. Word of pdf met een klas maar zonder doelen: de klas en de titel gaan nu mee naar de cursus (een kleine wijziging van § 6.6).
+   Goed zo?
+3. Een cursus voor meer klassen: moet ze ook in de cursuslijst van de tweede klas staan, en wat doet "Haal weg uit deze
+   richting" daar dan: alleen die klas weghalen of de hele doelgroep?
+
+**Getest:** unittests voor `importStartUitState` zonder leerplan en voor de nieuwe zinnen; in `tests/nieuwe-cursus.mjs` de
+stapnummers en de welkomstbalk zonder klas, de eigen keuze die "Wijzig het vak" overleeft, een ander vak dat eerst de doelen
+toont, Word of pdf zonder doelen, en de uitleg voor een schermlezer bij nul voorstellen. **Niet in een browser getest:** de
+foutmeldingen op "Klopt dit?" (de lijst met klassen die niet laadt, een verdwenen klas), de focus na "Verwijder …", de
+geweigerde tweede variant (de fixtures hebben er geen), het wissen na de AI-start, een schermlezer.
+
+**Het venster "Een doel toevoegen" (NC-5) apart gereviewd** (één reviewer, correctheid en toegankelijkheid; de hoofdsessie las
+de punten na in de code). Geen hoge punten. Hersteld:
+
+- **Een leerplan dat intussen in een ander tabblad gewijzigd of gewist is, werd overschreven** (de editor las het leerplan
+  alleen opnieuw met de Doelendekking open). Nu leest de editor het leerplan vers bij het openen van het venster, en
+  "Toevoegen" vergelijkt het nog eens met de opslag: bij een verschil wordt er niets bewaard en zegt het venster "Niet
+  toegevoegd: dit leerplan is intussen op een andere plaats gewijzigd. Sluit dit venster en open het opnieuw." Met een check
+  in `tests/nieuwe-cursus-aankomen.mjs`.
+- De focus viel weg zodra het laden klaar was (de knop "Sluiten" verdween): ze gaat dan naar het zoekveld of de lijst.
+- Raakte de cursus zelf niet bewaard (bv. een conflict met een ander tabblad), dan zei het venster dat de opslag vol was. Nu:
+  "Niet toegevoegd: je cursus kon niet bewaard worden. …"
+- "Geen doel noemt …" na het zoeken is een statusmelding.
+
+Laten liggen: Escape of een klik naast het venster sluit zonder vraag, ook met aangevinkte doelen (zo werkt elk venster van
+de app; hoort bij de open keuze over "klik naast het venster" in § 4.9), en aangevinkte doelen die door de zoekopdracht
+verborgen zijn, tellen mee zonder dat de teller zegt dat ze verborgen zijn.

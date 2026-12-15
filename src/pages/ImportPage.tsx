@@ -81,8 +81,11 @@ export function ImportPage() {
   const [courseConflict, setCourseConflict] = useState<{ item: SourceItem; conflicts: SharedConflict[] } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  /** Alleen zolang het leerplan van de wizard gekozen blijft, horen de klas en de titel erbij. */
-  const metStart = start && curriculumId === start.curriculumId ? start : undefined;
+  /**
+   * Alleen zolang het leerplan van de wizard gekozen blijft, horen de klas en de titel erbij. Kwam er geen leerplan mee (een
+   * klas zonder doelen), dan geldt dat zolang het veld "Leerplan" leeg blijft.
+   */
+  const metStart = start && curriculumId === (start.curriculumId ?? '') ? start : undefined;
   /**
    * Een volgende, andere import mag de routerstate niet meer erven (ze overleeft een herlading). De keuzes van de wizard
    * zijn nu ook verbruikt: "Nieuwe cursus" begint daarna weer leeg.
@@ -159,7 +162,7 @@ export function ImportPage() {
       toast('Er staat nog geen tekst in deze bron.', 'err');
       return;
     }
-    const goalCodes = metStart ? curricula.find((c) => c.id === metStart.curriculumId)?.goals.map((g) => g.code) : undefined;
+    const goalCodes = metStart?.curriculumId ? curricula.find((c) => c.id === metStart.curriculumId)?.goals.map((g) => g.code) : undefined;
     const ok = setHandoff({
       source,
       title: metStart?.titel || item.title.trim() || undefined,
@@ -389,11 +392,11 @@ export function ImportPage() {
         </div>
       </div>
 
-      {start && (
+      {metStart && (
         <div className="callout" role="status" data-testid="nieuwe-cursus-melding" style={{ marginBottom: 18 }}>
           <CheckIcon size={18} aria-hidden style={{ flex: 'none' }} />
           <div style={{ minWidth: 0 }}>
-            {importMelding(curricula.find((c) => c.id === start.curriculumId)?.goals.length ?? 0)}
+            {importMelding(curricula.find((c) => c.id === metStart.curriculumId)?.goals.length ?? 0)}
           </div>
         </div>
       )}

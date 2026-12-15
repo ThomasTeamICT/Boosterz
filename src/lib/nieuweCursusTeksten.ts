@@ -80,9 +80,9 @@ export const VAK_HULP = 'Het onderwerp wordt de titel van je cursus. Doelen die 
 export function doelenGevonden(n: number, vak: string): string {
   return `We vonden ${aantal(n, 'doel', 'doelen')} voor ${vak}.`;
 }
-/** "We vonden geen doelen die 'x' noemen. In de volgende stap kies je zelf, of je gaat verder zonder doelen." */
+/** "We vonden geen doelen die 'x' noemen. Pas je vak aan, of ga verder zonder doelen." */
 export function geenDoelenVoorVak(vak: string): string {
-  return `We vonden geen doelen die '${vak}' noemen. In de volgende stap kies je zelf, of je gaat verder zonder doelen.`;
+  return `We vonden geen doelen die '${vak}' noemen. Pas je vak aan, of ga verder zonder doelen.`;
 }
 export const FOUT_VAK_LEEG = 'Vul eerst je vak in.';
 
@@ -94,11 +94,13 @@ export function doelenInleiding(vak: string, klassen: readonly string[]): string
   const klas = som(klassen);
   return `Dit zijn de officiële doelen voor ${vak}${klas ? ` in ${klas}` : ''}. Vink aan wat je in deze cursus behandelt.`;
 }
-/** "3 doelen noemen 'breuken': die staan bovenaan en zijn aangevinkt." */
-export function doelenPassenBijOnderwerp(n: number, onderwerp: string): string {
-  return n === 1
-    ? `1 doel noemt '${onderwerp}': dat staat bovenaan en is aangevinkt.`
-    : `${n} doelen noemen '${onderwerp}': die staan bovenaan en zijn aangevinkt.`;
+/**
+ * "3 doelen noemen 'breuken': die staan bovenaan en zijn aangevinkt." Heeft de leerkracht zelf al aan- of uitgevinkt
+ * (`aangevinkt` onwaar), dan valt "en zijn aangevinkt" weg: dat klopt dan niet meer voor elk doel.
+ */
+export function doelenPassenBijOnderwerp(n: number, onderwerp: string, aangevinkt = true): string {
+  if (n === 1) return `1 doel noemt '${onderwerp}': dat staat bovenaan${aangevinkt ? ' en is aangevinkt' : ''}.`;
+  return `${n} doelen noemen '${onderwerp}': die staan bovenaan${aangevinkt ? ' en zijn aangevinkt' : ''}.`;
 }
 /** "Geen doel noemt 'x'. Vink zelf aan wat past." */
 export function geenDoelBijOnderwerp(onderwerp: string): string {
@@ -127,14 +129,20 @@ export const ZONDER_DOELEN_GEEN_TELLING = 'Zonder doelen is er geen telling.';
 export const COMPETENTIES_KOP = 'Welke competenties behandel je?';
 export const FOUT_DOELEN_LADEN = 'De doelen konden niet geladen worden. Controleer je verbinding.';
 export const GEEN_OFFICIELE_DOELEN = 'Voor deze klas hebben we geen officiële doelen. Je kan verder zonder doelen.';
+/** Op het overzicht, als een gekozen klas niet (meer) in de lijst met klassen staat. */
+export const KLAS_NIET_GEVONDEN = "We vinden je klas niet meer in de lijst met klassen. Klik op 'Wijzig' bij Klas en kies ze opnieuw.";
 
 // ── Stap 4: hoe begin je? ───────────────────────────────────────────────────
 
 export const BEGIN_KOP = 'Hoe begin je?';
 export const BEGIN_GERAAMTE_TITEL = 'Met een lege opbouw';
 export const BEGIN_GERAAMTE_ZIN = 'Hoofdstukken en secties staan klaar, met je doelen erbij; jij vult ze in.';
+/** Na "Verder zonder klas" zijn er geen doelen. */
+export const BEGIN_GERAAMTE_ZIN_ZONDER_KLAS = 'Hoofdstukken en secties staan klaar; jij vult ze in.';
 export const BEGIN_IMPORT_TITEL = 'Vanuit Word of pdf';
 export const BEGIN_IMPORT_ZIN = 'Je kiest zo meteen je bestand; je klas en je doelen gaan mee.';
+/** Na "Verder zonder klas" gaat er niets mee. */
+export const BEGIN_IMPORT_ZIN_ZONDER_KLAS = 'Je kiest zo meteen je bestand.';
 export const BEGIN_OEFENINGEN_TITEL = 'Met oefeningen die je al hebt';
 export const BEGIN_OEFENINGEN_ZIN = 'Kies ze hier; ze komen in een eerste hoofdstuk.';
 export const BEGIN_OEFENINGEN_GEEN = 'Je hebt nog geen oefeningen. Maak er een via Nieuw, Oefening.';
@@ -182,6 +190,8 @@ export function cursusGemaakt(t: { doelen: number; uitgewerkt: number; gepland: 
   return `Cursus gemaakt. ${aantal(t.doelen, 'doel', 'doelen')}: ${t.uitgewerkt} uitgewerkt, ${t.gepland} gepland, ${t.nogNiet} nog niet.`;
 }
 export const WELKOM_BALK = "Je cursus staat klaar. Vul de secties in; je doelen staan er al bij. Klaar? Klik op 'Geef aan je klas'.";
+/** Voor een cursus zonder leerplan (zonder klas of zonder doelen). */
+export const WELKOM_BALK_ZONDER_DOELEN = "Je cursus staat klaar. Vul de secties in. Klaar? Klik op 'Geef aan je klas'.";
 export const KNOP_SLUITEN = 'Sluiten';
 export const KNOP_GEEF_AAN_JE_KLAS = 'Geef aan je klas';
 
@@ -262,6 +272,10 @@ export const UITBREIDEN_AANGEPAST = 'De doelen van deze cursus zijn met de hand 
 export const UITBREIDEN_ONLEESBAAR = 'De doelen van deze cursus konden niet veilig gelezen worden. Er is niets veranderd.';
 /** Als bewaren van de uitbreiding mislukt (opslag vol of geblokkeerd); er is dan niets veranderd. */
 export const FOUT_TOEVOEGEN_OPSLAG = 'Niet toegevoegd: de opslag van dit toestel is vol of geblokkeerd. Maak ruimte en probeer opnieuw.';
+/** De cursus zelf raakte niet bewaard (bv. omdat ze intussen in een ander tabblad gewijzigd is). */
+export const FOUT_TOEVOEGEN_CURSUS = 'Niet toegevoegd: je cursus kon niet bewaard worden. Sluit dit venster, kijk of je cursus bewaard is en probeer opnieuw.';
+/** Het leerplan is sinds het openen van het venster ergens anders gewijzigd of gewist (een ander tabblad). */
+export const FOUT_LEERPLAN_INTUSSEN_GEWIJZIGD = 'Niet toegevoegd: dit leerplan is intussen op een andere plaats gewijzigd. Sluit dit venster en open het opnieuw.';
 
 // ── Praktijk (NC-4): de competenties van het beroep ─────────────────────────
 

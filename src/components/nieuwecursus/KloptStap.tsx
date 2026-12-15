@@ -12,7 +12,7 @@ import { cursusTitel, voorstelKeuze, type Stap } from '../../lib/nieuweCursus';
 import { aantalCompetenties, isPraktijk } from '../../lib/nieuweCursusPraktijk';
 import {
   BEGIN_AI_TITEL, BEGIN_GERAAMTE_TITEL, BEGIN_IMPORT_TITEL, BEGIN_OEFENINGEN_TITEL, competentiesGekozen, COMPETENTIES_LADEN, DOELEN_LADEN,
-  doelenGekozen, FOUT_COMPETENTIES_TONEN, FOUT_DOELEN_LADEN, FOUT_TITEL_LEEG, GEEN_KLAS, KNOP_KIES_BESTAND, KNOP_MAAK_DE_CURSUS, KNOP_NAAR_AI, KNOP_TERUG, KNOP_WIJZIG, NA_HET_MAKEN,
+  doelenGekozen, FOUT_COMPETENTIES_TONEN, FOUT_DOELEN_LADEN, FOUT_KLASSEN_LADEN, FOUT_TITEL_LEEG, GEEN_KLAS, KLAS_NIET_GEVONDEN, KNOP_KIES_BESTAND, KNOP_MAAK_DE_CURSUS, KNOP_NAAR_AI, KNOP_TERUG, KNOP_WIJZIG, NA_HET_MAKEN,
   REGEL_BEGIN, REGEL_COMPETENTIES, REGEL_DOELEN, REGEL_KLAS, REGEL_TITEL, REGEL_VAK, TOON_DE_COMPETENTIES, TOON_DE_DOELEN, WIJZIG_NAAM, ZONDER_DOELEN_GEEN_TELLING,
 } from '../../lib/nieuweCursusTeksten';
 import { LuiGrens } from './LuiGrens';
@@ -63,8 +63,13 @@ export function KloptStap({
   // Bij praktijk komen de keuzes uit het beroep van de klas: het maken wacht dan alleen op de klas zelf (de bestanden van de
   // beroepskwalificaties laadt "Maak de cursus" zelf).
   const bewustZonderDoelen = stand.zonderKlas || (praktijk ? aantalComp === 0 : stand.doelen !== null && stand.doelen.length === 0);
-  const laden = !praktijk && !bewustZonderDoelen && gegevens.status !== 'klaar' && gegevens.status !== 'fout';
-  const mislukt = !praktijk && !bewustZonderDoelen && gegevens.status === 'fout';
+  // De lijst met klassen laadde niet, of een gekozen klas staat er niet (meer) in: dan komt er nooit een antwoord. Dat
+  // geldt ook voor praktijk, die op de klas wacht. Geen eeuwig "laden", maar een fout met "Opnieuw proberen" of uitleg.
+  const matrixFout = !bewustZonderDoelen && gegevens.matrix.status === 'fout';
+  const klasOnbekend = !bewustZonderDoelen && !matrixFout && gegevens.klasOnbekend;
+  const vast = matrixFout || klasOnbekend;
+  const laden = !praktijk && !bewustZonderDoelen && !vast && gegevens.status !== 'klaar' && gegevens.status !== 'fout';
+  const mislukt = !praktijk && !bewustZonderDoelen && !vast && gegevens.status === 'fout';
   const klaarOmTeMaken = praktijk ? gegevens.infos !== undefined : bewustZonderDoelen || gegevens.status === 'klaar';
   const klassen = stand.klassen.map((k) => klasKort(k));
 
@@ -130,8 +135,8 @@ export function KloptStap({
               </>
             )}
             {!praktijk && laden && <LaadBericht tekst={DOELEN_LADEN} />}
-            {!praktijk && !laden && !mislukt && gekozenDoelen.length === 0 && ZONDER_DOELEN_GEEN_TELLING}
-            {!praktijk && !laden && !mislukt && gekozenDoelen.length > 0 && (
+            {!praktijk && !laden && !mislukt && !vast && gekozenDoelen.length === 0 && ZONDER_DOELEN_GEEN_TELLING}
+            {!praktijk && !laden && !mislukt && !vast && gekozenDoelen.length > 0 && (
               <>
                 <span>{doelenGekozen(gekozenDoelen.length)}</span>
                 <details className="nc-meer nc-toon">
@@ -153,6 +158,8 @@ export function KloptStap({
       </dl>
 
       {mislukt && <FoutBericht fout={FOUT_DOELEN_LADEN} onOpnieuw={gegevens.opnieuw} />}
+      {matrixFout && <FoutBericht fout={FOUT_KLASSEN_LADEN} onOpnieuw={gegevens.opnieuwMatrix} />}
+      {klasOnbekend && <p className="nc-melding" role="status">{KLAS_NIET_GEVONDEN}</p>}
       {probleem && <p className="nc-fout" role="alert">{probleem}</p>}
 
       <div className="nc-knoppen">

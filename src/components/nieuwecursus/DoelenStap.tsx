@@ -134,7 +134,7 @@ export function DoelenStap({ stand, zet, gegevens, terug, verder }: StapProps) {
     <div className="nc-stap-inhoud">
       <p className="nc-intro">{doelenInleiding(vak, klassenKort)}</p>
       {onderwerp !== '' && (
-        <p className="nc-intro">{passendAantal > 0 ? doelenPassenBijOnderwerp(passendAantal, onderwerp) : geenDoelBijOnderwerp(onderwerp)}</p>
+        <p className="nc-intro">{passendAantal > 0 ? doelenPassenBijOnderwerp(passendAantal, onderwerp, stand.doelen === null) : geenDoelBijOnderwerp(onderwerp)}</p>
       )}
 
       <div className="nc-gereedschap">

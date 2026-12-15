@@ -70,7 +70,17 @@
 
 /* Uitklappers: meer keuzes, de doelen van STEM, "Toon de doelen" */
 .nc-meer { margin: 8px 0 14px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--bg-raised); }
-.nc-meer > summary { min-height: 44px; display: flex; align-items: center; padding: 8px 14px; cursor: pointer; font-weight: 600; overflow-wrap: break-word; }
+.nc-meer > summary {
+  min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 8px 14px; cursor: pointer; list-style: none;
+  font-weight: 600; overflow-wrap: break-word;
+}
+/* `display: flex` haalt de driehoek van de browser weg: een eigen pijltje, getekend met een rand, dat draait bij het openen. */
+.nc-meer > summary::-webkit-details-marker { display: none; }
+.nc-meer > summary::after {
+  content: ''; flex: none; margin-left: auto; margin-right: 4px; width: 9px; height: 9px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+.nc-meer[open] > summary::after { transform: rotate(-135deg); }
 .nc-meer > summary:focus { outline: none; }
 .nc-meer > summary:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; border-radius: var(--radius-m); }
 .nc-meer-inhoud { padding: 4px 14px 10px; min-width: 0; }

@@ -9,16 +9,17 @@
 // cursus zelf wijzigt de editor: `onKlaar` zet het nieuwe `curriculumId` via zijn eigen bewaarmotor en geeft terug of dat
 // lukte. Een eigen chunk: de editor laadt het pas bij de klik.
 
-import { useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { getCourses } from '../../lib/courses';
 import type { Course } from '../../lib/courseTypes';
-import { deleteCurriculum, saveCurriculum } from '../../lib/curriculum';
+import { deleteCurriculum, getCurriculum, saveCurriculum } from '../../lib/curriculum';
 import type { Curriculum } from '../../lib/curriculumTypes';
 import { uitbreidenVoorCursus, type UitbreidSoort } from '../../lib/leerplanUitbreiden';
 import { doelPastBijZoek, zoekTermen } from '../../lib/minimumdoelenBron';
 import {
   ANDERE_CURSUS_BLIJFT, ALLE_COMPETENTIES_AL_IN_CURSUS, ALLE_DOELEN_AL_IN_CURSUS, COMPETENTIE_TOEVOEGEN_INLEIDING, DOEL_TOEVOEGEN_INLEIDING,
-  DOEL_TOEVOEGEN_KOP, DOELEN_LADEN, FOUT_DOELEN_LADEN, FOUT_KIES_EEN_COMPETENTIE, FOUT_KIES_EEN_DOEL, FOUT_TOEVOEGEN_OPSLAG,
+  DOEL_TOEVOEGEN_KOP, DOELEN_LADEN, FOUT_DOELEN_LADEN, FOUT_KIES_EEN_COMPETENTIE, FOUT_KIES_EEN_DOEL, FOUT_LEERPLAN_INTUSSEN_GEWIJZIGD,
+  FOUT_TOEVOEGEN_CURSUS, FOUT_TOEVOEGEN_OPSLAG,
   KNOP_ANNULEREN, KNOP_SLUITEN, KNOP_TOEVOEGEN, ZOEK_IN_DOELEN, competentiesTeller, competentiesToegevoegd, doelenToegevoegd, geenDoelenBijZoek, toevoegenTeller,
 } from '../../lib/nieuweCursusTeksten';
 import { useLaadstand } from '../../lib/useLaadstand';
@@ -72,6 +73,19 @@ export function DoelToevoegen({ cursus, leerplan, onKlaar, onClose }: {
     return [...uit];
   }, [zichtbaar]);
 
+  // Tijdens het laden staat de focus op "Sluiten"; die knop verdwijnt zodra de lijst er is. Staat de focus dan nergens meer,
+  // dan gaat ze naar het zoekveld of de lijst, zodat Tab binnen het venster blijft.
+  const klaar = stand.status === 'klaar';
+  useEffect(() => {
+    if (!klaar) return undefined;
+    const beeld = requestAnimationFrame(() => {
+      const actief = document.activeElement;
+      if (actief && actief !== document.body && actief.isConnected) return;
+      (document.getElementById(zoekId) ?? lijstRef.current)?.focus();
+    });
+    return () => cancelAnimationFrame(beeld);
+  }, [klaar, zoekId]);
+
   const wissel = (sleutel: string) => {
     setMelding('');
     setGekozen((vorige) => {
@@ -87,6 +101,13 @@ export function DoelToevoegen({ cursus, leerplan, onKlaar, onClose }: {
     if (gekozen.size === 0) {
       setMelding(competenties ? FOUT_KIES_EEN_COMPETENTIE : FOUT_KIES_EEN_DOEL);
       lijstRef.current?.focus();
+      return;
+    }
+    // Het leerplan kan sinds het openen in een ander tabblad gewijzigd of gewist zijn. Dan zou bewaren die wijziging
+    // overschrijven (of een gewist leerplan terugzetten): niets doen en het zeggen.
+    const nu = getCurriculum(leerplan.id);
+    if (!nu || nu.updatedAt !== leerplan.updatedAt) {
+      setMelding(FOUT_LEERPLAN_INTUSSEN_GEWIJZIGD);
       return;
     }
     // De cursus zoals ze nu op het scherm staat, ook als haar leerplan nog niet bewaard is.
@@ -115,17 +136,23 @@ export function DoelToevoegen({ cursus, leerplan, onKlaar, onClose }: {
       const tekst = competenties ? competentiesToegevoegd(r.toegevoegd) : doelenToegevoegd(r.toegevoegd);
       return r.kopie ? `${tekst} ${ANDERE_CURSUS_BLIJFT}` : tekst;
     };
+    let cursusMislukt = false;
     const uit = bewaarUitbreiding(
       {
         leerplan: r.leerplan,
         kopie: r.kopie,
-        zetCursus: (bewaard) => onKlaar({
-          leerplan: bewaard, toegevoegd: r.toegevoegd, kopie: r.kopie, soort: geladen.soort as UitbreidSoort, melding: klaarMelding(),
-        }),
+        zetCursus: (bewaard) => {
+          const gelukt = onKlaar({
+            leerplan: bewaard, toegevoegd: r.toegevoegd, kopie: r.kopie, soort: geladen.soort as UitbreidSoort, melding: klaarMelding(),
+          });
+          cursusMislukt = !gelukt;
+          return gelukt;
+        },
       },
       { saveCurriculum, deleteCurriculum },
     );
-    if (uit === 'mislukt') setMelding(FOUT_TOEVOEGEN_OPSLAG);
+    // Het leerplan niet bewaard: de opslag is vol. De cursus niet bewaard: dat kan ook een wijziging in een ander tabblad zijn.
+    if (uit === 'mislukt') setMelding(cursusMislukt ? FOUT_TOEVOEGEN_CURSUS : FOUT_TOEVOEGEN_OPSLAG);
   };
 
   const sluitenKnop = <button type="button" className="btn btn-ghost" onClick={onClose}>{KNOP_SLUITEN}</button>;
@@ -170,7 +197,7 @@ export function DoelToevoegen({ cursus, leerplan, onKlaar, onClose }: {
               </ul>
             </fieldset>
           ))}
-          {groepen.length === 0 && <p>{geenDoelenBijZoek(zoek.trim())}</p>}
+          {groepen.length === 0 && <p role="status">{geenDoelenBijZoek(zoek.trim())}</p>}
         </div>
         {melding && <p className="callout err dt-melding" role="alert">{melding}</p>}
       </>

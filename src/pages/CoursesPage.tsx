@@ -362,7 +362,7 @@ export function CoursesPage() {
         </div>
         <div className="page-head-actions">
           <Link to="/cursussen/nieuw" className="btn btn-primary" title="Stap voor stap: je klas, je vak, je doelen">
-            <AddIcon size={18} /> {NIEUWE_CURSUS}
+            <CourseIcon size={18} /> {NIEUWE_CURSUS}
           </Link>
           <Link to="/importeren" className="btn btn-ghost" title="Vertrek van een Word-document, een pdf of een presentatie die je al hebt">
             <ImportIcon size={18} /> Uit Word of pdf
@@ -661,7 +661,7 @@ function NewCourseModal({ onClose, onCreate }: { onClose: () => void; onCreate: 
   const submit = () => { if (title.trim()) onCreate(title.trim()); };
   return (
     <Modal
-      title="Nieuwe cursus"
+      title="Lege cursus"
       onClose={onClose}
       footer={
         <>

@@ -66,7 +66,7 @@ const cursussen = (page) => page.evaluate(() => JSON.parse(localStorage.getItem(
 // ── (a) De welkomstbalk: één keer ───────────────────────────────────────────
 console.log('(a) Welkomstbalk in de editor');
 {
-  const { browser, page, go } = await open({ welkom: 'cwelkom' });
+  const { browser, page, go } = await open({ welkom: 'cwelkom', courses: [{ ...COURSE, curriculumId: LEERPLAN.id, doelgroep: DOELGROEP }], curricula: [LEERPLAN] });
   await go('/cursus/bewerk/cwelkom');
   const balk = page.locator('.course-editor-welkom');
   await balk.waitFor({ timeout: 10000 }).catch(() => {});
@@ -209,7 +209,7 @@ console.log('(d) Cursuspagina: Nieuwe cursus en Gevorderd');
     && (await rij.getByRole('button', { name: 'JSON openen' }).count()) === 1);
   check('"Blanco vanuit leerplan" is nog precies één knop met die naam', (await page.getByRole('button', { name: 'Blanco vanuit leerplan' }).count()) === 1);
   await rij.getByRole('button', { name: 'Lege cursus' }).click();
-  check('"Lege cursus" opent het venster om een lege cursus te maken', (await page.getByRole('dialog', { name: 'Nieuwe cursus' }).count()) === 1);
+  check('"Lege cursus" opent het venster om een lege cursus te maken', (await page.getByRole('dialog', { name: 'Lege cursus' }).count()) === 1);
   await page.keyboard.press('Escape');
   await sleep(200);
   await page.getByRole('button', { name: 'Blanco vanuit leerplan' }).click();
@@ -355,6 +355,31 @@ const focusTekst = (page) => page.evaluate(() => document.activeElement?.textCon
   check('"Toevoegen" zonder keuze: "Vink eerst een doel aan." (role="alert")', (await dialoog.getByRole('alert').innerText()).includes('Vink eerst een doel aan.'));
   check('en de focus gaat naar de lijst', await page.evaluate(() => document.activeElement?.classList.contains('dt-lijst') === true));
   check('er is niets bewaard', (await leerplannen(page)).find((l) => l.id === voor.id)?.goals.length === 1);
+
+  // Het leerplan is intussen in een ander tabblad gewijzigd: niets overschrijven, wel een melding.
+  await dialoog.locator('.dt-doel input').first().check();
+  await page.evaluate((id) => {
+    const alle = JSON.parse(localStorage.getItem('wf.curricula.v1') || '[]');
+    const lp = alle.find((l) => l.id === id);
+    lp.updatedAt += 1;
+    lp.title += ' (elders gewijzigd)';
+    localStorage.setItem('wf.curricula.v1', JSON.stringify(alle));
+  }, voor.id);
+  await dialoog.getByRole('button', { name: 'Toevoegen' }).click();
+  await sleep(300);
+  const elders = (await leerplannen(page)).find((l) => l.id === voor.id);
+  check('een leerplan dat intussen elders gewijzigd is, wordt niet overschreven en het venster zegt het',
+    (await dialoog.getByRole('alert').innerText().catch(() => '')).includes('intussen op een andere plaats gewijzigd')
+    && elders?.goals.length === 1 && elders.title.endsWith('(elders gewijzigd)'));
+  await page.evaluate((o) => {
+    const alle = JSON.parse(localStorage.getItem('wf.curricula.v1') || '[]');
+    alle.find((l) => l.id === o.id).title = o.titel;
+    localStorage.setItem('wf.curricula.v1', JSON.stringify(alle));
+  }, { id: voor.id, titel: voor.title });
+  await page.keyboard.press('Escape');
+  await sleep(300);
+  await knop.click();
+  await dialoog.locator('.dt-doel').first().waitFor({ timeout: 15000 });
 
   // Met keuze.
   const gekozenTekst = (await dialoog.locator('.dt-doel .dt-doel-tekst > span').first().innerText()).trim();

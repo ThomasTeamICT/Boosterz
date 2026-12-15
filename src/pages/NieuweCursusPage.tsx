@@ -57,6 +57,20 @@ function stapIndex(s: Stap): number {
   return STAPPEN.indexOf(s);
 }
 
+/** Wat de doelen bepaalt behalve het vak: de klassen, "verder zonder klas" en praktijk. */
+function klassenSleutelVan(s: WizardStand): string {
+  return s.klassen.map((k) => `${k.groep}|${k.jaar ?? ''}|${k.onderdeel ?? ''}`).join(';') + (s.zonderKlas ? '|zonder' : '') + (isPraktijk(s) ? '|praktijk' : '');
+}
+
+/** Wat er vaststond toen een stap openging. */
+interface Instap {
+  stap: string;
+  klassen: string;
+  vak: string;
+  doelen: WizardStand['doelen'];
+  competenties: WizardStand['competenties'];
+}
+
 export function NieuweCursusPage() {
   const navigate = useNavigate();
   const toast = useToast();
@@ -69,8 +83,11 @@ export function NieuweCursusPage() {
   const [probleem, setProbleem] = useState('');
   const kopRef = useRef<HTMLHeadingElement>(null);
   const eersteKeer = useRef(true);
-  /** De klassen en het vak bij het openen van een stap via "Wijzig": veranderen ze, dan moet de leerkracht de doelen nog eens zien. */
-  const instap = useRef<{ stap: string; klassen: string; vak: string }>({ stap: '', klassen: '', vak: '' });
+  /**
+   * De klassen, het vak en de gekozen doelen bij het openen van een stap via "Wijzig": veranderen de klassen of het vak, dan
+   * moet de leerkracht de doelen nog eens zien; zijn ze bij "Verder" weer dezelfde, dan komt haar keuze terug.
+   */
+  const instap = useRef<Instap>({ stap: '', klassen: '', vak: '', doelen: null, competenties: null });
 
   const zet = useCallback((patch: Partial<WizardStand>) => {
     const nieuw = { ...standRef.current, ...patch };
@@ -104,13 +121,14 @@ export function NieuweCursusPage() {
     kopRef.current?.focus();
   }, [stap, begin]);
 
-  // Wat de klassen en het vak waren toen deze stap openging.
+  // Wat de klassen, het vak en de keuze waren toen deze stap openging.
   const praktijk = isPraktijk(stand);
-  const klassenSleutel = stand.klassen.map((k) => `${k.groep}|${k.jaar ?? ''}|${k.onderdeel ?? ''}`).join(';') + (stand.zonderKlas ? '|zonder' : '') + (praktijk ? '|praktijk' : '');
   useEffect(() => {
-    if (instap.current.stap !== stap) instap.current = { stap, klassen: klassenSleutel, vak: stand.vak.trim() };
+    const s = standRef.current;
+    if (instap.current.stap !== stap) {
+      instap.current = { stap, klassen: klassenSleutelVan(s), vak: s.vak.trim(), doelen: s.doelen, competenties: s.competenties };
+    }
     // Alleen bij een andere stap vastleggen, niet bij elke toets.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stap]);
 
   // ── De stappen ──
@@ -132,11 +150,22 @@ export function NieuweCursusPage() {
     if (stapIndex(doel) > stapIndex(s.bereikt)) zet({ bereikt: doel });
     if (metTerug) {
       // Bij praktijk komen de competenties uit het beroep van de klas: een ander vak (de titel) verandert ze niet.
-      const veranderd = instap.current.klassen !== klassenSleutel || (!isPraktijk(s) && instap.current.vak !== s.vak.trim());
-      // Een andere klas of een ander vak geeft andere doelen: die moet de leerkracht eerst nog eens zien.
-      if ((stap === 'klas' || stap === 'vak') && veranderd && !s.zonderKlas) {
-        navigate(url('doelen', true));
-        return;
+      const was = instap.current;
+      const veranderd = was.klassen !== klassenSleutelVan(s) || (!isPraktijk(s) && was.vak !== s.vak.trim());
+      if (stap === 'klas' || stap === 'vak') {
+        // Een andere klas of een ander vak geeft andere doelen: die moet de leerkracht eerst nog eens zien.
+        if (veranderd && !s.zonderKlas) {
+          navigate(url('doelen', true));
+          return;
+        }
+        // Dezelfde klas en hetzelfde vak als bij het openen (iets getypt en teruggezet, een klas weggehaald en opnieuw
+        // gekozen): elke toets wiste de keuze, maar de doelen zijn dezelfde. De keuze van daarnet komt terug.
+        if (!veranderd) {
+          const terugzetten: Partial<WizardStand> = {};
+          if (s.doelen === null && was.doelen !== null) terugzetten.doelen = was.doelen;
+          if (s.competenties === null && was.competenties !== null) terugzetten.competenties = was.competenties;
+          if (Object.keys(terugzetten).length > 0) zet(terugzetten);
+        }
       }
       navigate(url('klopt'));
       return;
@@ -190,6 +219,16 @@ export function NieuweCursusPage() {
     setProbleem('');
     setBezig(true);
     const uitkomst = await voerUit(s, { infos: gegevens.infos ?? [], kaders: gegevens.kaders ?? [], bestanden: gegevens.bestanden });
+    // De keuzes zijn verbruikt zodra de cursus bestaat of de AI-cursusbouwer ze overneemt (die heeft zijn eigen "Verder
+    // bouwen"). Dat gebeurt ook als de pagina intussen verlaten is: anders maakt een tweede klik later een tweede cursus.
+    // Bij Word en pdf wist de importpagina de stand, zodra de cursus uit het bestand gemaakt is; ging er niets mee
+    // (geen klas en geen doelen), dan is er daar niets te wissen en doen we het hier.
+    if (uitkomst.soort === 'klaar') {
+      wisStand(opslag());
+      zetWelkom(uitkomst.cursusId);
+    } else if (uitkomst.soort === 'ai' || (uitkomst.soort === 'import' && !uitkomst.state)) {
+      wisStand(opslag());
+    }
     if (weg.current) return;
     if (uitkomst.soort === 'probleem') {
       setProbleem(uitkomst.tekst);
@@ -198,9 +237,6 @@ export function NieuweCursusPage() {
       return;
     }
     if (uitkomst.soort === 'klaar') {
-      // De stand wordt gewist zodra de cursus gemaakt is; bij Word en AI blijft ze staan.
-      wisStand(opslag());
-      zetWelkom(uitkomst.cursusId);
       toast(uitkomst.melding, 'ok');
       navigate(`/cursus/bewerk/${uitkomst.cursusId}`);
     } else if (uitkomst.soort === 'import') {
@@ -211,14 +247,16 @@ export function NieuweCursusPage() {
   };
 
   const titelNu = cursusTitel(stand);
-  const nummer = Math.min(stapIndex(stap) + 1, 4);
+  // "Verder zonder klas" slaat de doelen over: dan zijn er drie stappen vóór het overzicht.
+  const totaal = stand.zonderKlas ? 3 : 4;
+  const nummer = Math.min(stapIndex(stap) + 1, totaal);
 
   return (
     <div className="page page-narrow nc-pagina">
       <div className="page-head">
         <div>
           <h1>{TITEL}</h1>
-          <p className="sub nc-stapnummer">{begin ? '' : stap === 'klopt' ? LAATSTE_CONTROLE : stapTekst(nummer, 4)}</p>
+          <p className="sub nc-stapnummer">{begin ? '' : stap === 'klopt' ? LAATSTE_CONTROLE : stapTekst(nummer, totaal)}</p>
         </div>
       </div>
 

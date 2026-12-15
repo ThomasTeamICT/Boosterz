@@ -592,23 +592,27 @@ export function cursusAfwerken(cursus: Course, stand: WizardStand, oefeningen?: 
 }
 
 /**
- * Wat de importpagina uit de routerstate haalt (`state: { nieuweCursus: { curriculumId, doelgroep, titel } }`, § 6.1 punt 6):
- * alleen als het leerplan op dit toestel staat. De doelgroep wordt die van een cursus (`doelgroepVoorCursus`, een ongeldige
- * valt weg), de titel één regel van hoogstens 120 tekens (leeg valt weg). Anders `undefined`. Gooit nooit.
+ * Wat de importpagina uit de routerstate haalt (`state: { nieuweCursus: { curriculumId, doelgroep, titel } }`, § 6.1 punt 6).
+ * Met een leerplan: alleen als het op dit toestel staat. Zonder leerplan (een klas waarvoor geen doelen gekozen zijn): alleen
+ * als er een geldige klas meekomt, want dan is er iets om mee te nemen. De doelgroep wordt die van een cursus
+ * (`doelgroepVoorCursus`, een ongeldige valt weg), de titel één regel van hoogstens 120 tekens (leeg valt weg). Anders
+ * `undefined`. Gooit nooit.
  */
 export function importStartUitState(
   state: unknown,
   curricula: readonly Curriculum[],
-): { curriculumId: string; doelgroep?: Doelgroep; titel?: string } | undefined {
+): { curriculumId?: string; doelgroep?: Doelgroep; titel?: string } | undefined {
   try {
     if (!isObject(state)) return undefined;
     const nc = eigen(state, 'nieuweCursus');
     if (!isObject(nc)) return undefined;
     const id = eigen(nc, 'curriculumId');
-    if (typeof id !== 'string' || id === '' || !curricula.some((c) => c?.id === id)) return undefined;
+    const zonderLeerplan = id === undefined;
+    if (!zonderLeerplan && (typeof id !== 'string' || id === '' || !curricula.some((c) => c?.id === id))) return undefined;
     const doelgroep = doelgroepVoorCursus(eigen(nc, 'doelgroep'));
+    if (zonderLeerplan && !doelgroep) return undefined;
     const titel = eenRegel(eigen(nc, 'titel'), MAX_TITEL);
-    return { curriculumId: id, ...(doelgroep ? { doelgroep } : {}), ...(titel ? { titel } : {}) };
+    return { ...(typeof id === 'string' ? { curriculumId: id } : {}), ...(doelgroep ? { doelgroep } : {}), ...(titel ? { titel } : {}) };
   } catch {
     return undefined;
   }
