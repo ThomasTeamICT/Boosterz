@@ -260,6 +260,8 @@ export const UITBREIDEN_GEEN_DOELEN = 'Deze cursus heeft nog geen officiële doe
 export const UITBREIDEN_NIET_OFFICIEEL = 'De doelen van deze cursus komen niet rechtstreeks uit de officiële doelen. Pas ze aan op de pagina Leerplannen.';
 export const UITBREIDEN_AANGEPAST = 'De doelen van deze cursus zijn met de hand aangepast. Pas ze aan op de pagina Leerplannen.';
 export const UITBREIDEN_ONLEESBAAR = 'De doelen van deze cursus konden niet veilig gelezen worden. Er is niets veranderd.';
+/** Als bewaren van de uitbreiding mislukt (opslag vol of geblokkeerd); er is dan niets veranderd. */
+export const FOUT_TOEVOEGEN_OPSLAG = 'Niet toegevoegd: de opslag van dit toestel is vol of geblokkeerd. Maak ruimte en probeer opnieuw.';
 
 // ── Praktijk (NC-4): de competenties van het beroep ─────────────────────────
 

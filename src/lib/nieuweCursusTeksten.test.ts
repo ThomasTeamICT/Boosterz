@@ -50,6 +50,7 @@ describe('de teksten van "Nieuwe cursus"', () => {
     expect(T.cursusGemaakt({ doelen: 0, uitgewerkt: 0, gepland: 0, nogNiet: 0 })).toBe('Cursus gemaakt.');
     expect(T.FOUT_OPSLAG_VOL).toBe('Niet gemaakt: de opslag van dit toestel is vol. Maak ruimte en probeer opnieuw.');
     expect(T.HOOFDSTUK_OEFENINGEN).toBe('Oefeningen om mee te starten');
+    expect(T.FOUT_TOEVOEGEN_OPSLAG).toBe('Niet toegevoegd: de opslag van dit toestel is vol of geblokkeerd. Maak ruimte en probeer opnieuw.');
   });
 
   it('de aanvullingen van het scherm', () => {

@@ -18,9 +18,10 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
   overzicht "Klopt dit?"; C (één zin) later als versneller. Het bouwplan staat in § 6 (pakketten NC-1 tot NC-5).
 - **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4), gebouwd, gereviewd en **live sinds 15 december 2026** (pakketten
   CB-1 tot CB-3). Wat de review opleverde en wat bij de eigenaar ligt: § 4.9.
-- **Ingang B:** de kern (NC-1), het scherm (NC-2, `#/cursussen/nieuw`), het aankomen na de wizard (NC-3) en praktijk (NC-4)
-  zijn klaar en live; van later een doel toevoegen (NC-5) is de kern klaar en het venster in aanbouw, daarna volgt de review. De
-  stand per pakket staat in de tabel "Stand van zaken"; wat afwijkt en nog openstaat in § 6.7 tot § 6.9.
+- **Ingang B:** alle vijf de pakketten zijn klaar en live: de kern (NC-1), het scherm (NC-2, `#/cursussen/nieuw`), het
+  aankomen na de wizard (NC-3), praktijk (NC-4) en later een doel toevoegen (NC-5). **De review (drie reviewers, daarna de
+  rechter en het herstel) loopt.** De stand per pakket staat in de tabel "Stand van zaken"; wat afwijkt en nog openstaat in
+  § 6.7 tot § 6.10.
 
 ### Waar we staan
 
@@ -98,8 +99,8 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Ingang B: NC-2 (het scherm: route, de vijf stappen, menu Nieuw, startpagina, `tests/nieuwe-cursus.mjs`) | **Klaar en live** (15 december 2026): `NieuweCursusPage.tsx` (eigen chunk, 40 kB), de stappen in `src/components/nieuwecursus/`, "Nieuwe cursus" bovenaan het menu Nieuw met de groep "Gevorderd", de knop op de startpagina. Afwijkingen en wat nog niet getest is in § 6.7. Nog niet gereviewd (de review komt na NC-3) | bouwer, hoofdsessie |
 | Ingang B: NC-3 (aankomen: Word of pdf met klas en doelen, welkom en "Geef aan je klas" in de editor, Gevorderd op de cursuspagina) | **Klaar en live** (15 december 2026): `ImportPage.tsx` leest de klas, de doelen en de titel van de wizard; de editor heeft altijd de knop "Geef aan je klas" en één keer de welkomstbalk (`nieuwWelkom.ts`, `NieuwWelkom.tsx`); de cursuspagina heeft "Nieuwe cursus" als hoofdknop en een rij "Gevorderd:". Browsertest `tests/nieuwe-cursus-aankomen.mjs`. Afwijkingen in § 6.8. Nog niet gereviewd | bouwer, hoofdsessie |
 | Ingang B: NC-4 (praktijk: de competenties van het beroep) | **Klaar en live** (15 december 2026): de vraag "algemeen vak of praktijk?" bij één klas met beroepskwalificaties, de competenties in stap 3 (`BkKeuze`, lui), het overzicht en het maken via het recept van `maakMetBk`; de zuivere logica in `src/lib/nieuweCursusPraktijk.ts` (22 tests), drie blokken erbij in `tests/nieuwe-cursus.mjs`. Afwijkingen in § 6.9. Nog niet gereviewd | bouwer, hoofdsessie |
-| Ingang B: NC-5 (later een doel toevoegen) | **Kern klaar** (15 december 2026): `src/lib/leerplanUitbreiden.ts` (33 tests; bestaande doelcodes verschuiven nooit, een gedeeld leerplan krijgt eerst een kopie). **Het venster in de editor is in aanbouw.** Wat de kern beslist en wat openstaat in § 6.9 | kernbouwer, bouwer |
-| Ingang B: review per invalshoek, rechter, herstel | **Wacht** op NC-4 en NC-5 | reviewers, rechter, hoofdsessie |
+| Ingang B: NC-5 (later een doel toevoegen) | **Kern klaar** (15 december 2026): `src/lib/leerplanUitbreiden.ts` (33 tests; bestaande doelcodes verschuiven nooit, een gedeeld leerplan krijgt eerst een kopie). Het venster "Een doel toevoegen" in de editor (`DoelToevoegen.tsx`, eigen chunk van 15 kB; knop "Doel toevoegen" in de kopbalk naast "Doelendekking") is **klaar en live** (15 december 2026), met een blok in `tests/nieuwe-cursus-aankomen.mjs`. Wat de kern beslist in § 6.9, het venster in § 6.10. Nog niet gereviewd | kernbouwer, bouwer, hoofdsessie |
+| Ingang B: review per invalshoek, rechter, herstel | **Loopt** (15 december 2026): drie reviewers (correctheid; toegankelijkheid en taal; opslag, privacy en bundel) op NC-1 tot NC-4 en de kern van NC-5; daarna de rechter en het herstel. Het venster van NC-5 is nog niet gereviewd | reviewers, rechter, hoofdsessie |
 | Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
@@ -834,3 +835,23 @@ draagt de klas en de titel niet mee (`importStartUitState` eist een leerplan).
   exact dezelfde keuze). Samengestelde leerplannen van de pagina Leerplannen mogen ook via de editor uitgebreid worden.
 
 **Bundel na NC-4:** kritieke leerlingpad 337,1 van 337,5 kB; `NieuweCursusPage` 30,8 kB; `BkKeuze` in een eigen chunk.
+
+### 6.10 Na NC-5: het venster "Een doel toevoegen" (15 december 2026)
+
+- **Waar.** De knop "Doel toevoegen" staat in de kopbalk van de editor, na "Doelendekking", bij elke cursus met een leerplan. De
+  editor importeert de kern niet (dat zou haar chunk verzwaren): bij een leerplan dat niet uit te breiden is, toont het venster
+  de reden (`kanUitbreiden`).
+- **Het venster** (`src/components/course/DoelToevoegen.tsx`) laadt alles zelf, pas bij het openen
+  (`doelToevoegenLaden.ts`): de kaders van de klassen van de cursus (ook `ook`), de setbestanden, en voor competenties de
+  bestanden van de beroepskwalificatie. Heeft de cursus geen doelgroep of staat de klas niet meer in de matrix, dan toont het
+  alle doelen van de sets van het leerplan. Het nieuwe doel komt in de officiële volgorde, niet achteraan.
+- **Bewaren** (`doelToevoegenBewaar.ts`, 6 tests): eerst het leerplan, dan de cursus. Bij een kopie (een andere cursus gebruikt
+  hetzelfde leerplan) zet de editor zelf het nieuwe `curriculumId` via de bewaarmotor; lukt dat niet, dan wordt de kopie weer
+  gewist en verandert er niets. De kopie heet "leerplan · cursus". Een bestaand leerplan wordt nooit gewist.
+- **Na "Toevoegen"**: een melding ("N doelen toegevoegd. Ze staan bij 'nog niet' tot je ze aan een sectie hangt."), het venster
+  sluit, de focus keert terug naar de knop, en de nieuwe code is meteen te kiezen bij "Leerplandoelen (codes)" van een sectie.
+- **Bundel.** Het chunk van de editor staat op 80,5 kB; het kreeg een eigen, bewust budget van 81 kB in `vite.config.ts` (de
+  standaard voor een pagina is 80). Wat er nog bijkomt, hoort in een eigen chunk.
+- **Niet in een browser getest:** competenties toevoegen (er zijn geen fixtures voor; alleen de kern heeft er unittests voor),
+  een leerplan dat niet uit te breiden is (de redenen staan in de code), een cursus waarvan de klas niet meer in de matrix staat,
+  een schermlezer, het donkere thema.

@@ -8,6 +8,7 @@
 // Eindigt op "ALLE CHECKS GESLAAGD", of met exitcode 1 bij een mislukte check of een console- of paginafout.
 
 import pw from 'playwright-core';
+import { readFileSync } from 'node:fs';
 const { chromium } = pw;
 
 const BASE = process.env.SMOKE_BASE || 'http://localhost:4173';
@@ -259,6 +260,179 @@ console.log('(e) 390 pixels breed');
   await page.reload({ waitUntil: 'networkidle' });
   await sleep(400);
   check('importpagina met de melding op 390 px: geen zijwaarts scrollen', (await page.getByTestId('nieuwe-cursus-melding').count()) === 1 && (await geenZijwaarts(page)));
+  await browser.close();
+}
+
+// ── (f) Later een doel toevoegen (NC-5) ─────────────────────────────────────
+console.log('(f) Later een doel toevoegen');
+const RT_FIXTURES = new URL('./fixtures/structuur/uit/', import.meta.url);
+/** Een verse browser met de nagebootste matrix van tests/fixtures/structuur/uit/ (1A = G-0307), zoals tests/nieuwe-cursus.mjs. */
+async function openMetMatrix(viewport = { width: 1000, height: 900 }) {
+  const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
+  const ctx = await browser.newContext({ serviceWorkers: 'block', viewport });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => fouten.push(`pageerror(f): ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() !== 'error' || /ERR_CERT_AUTHORITY_INVALID|Failed to load resource/.test(m.text())) return;
+    fouten.push(`console(f): ${m.text()}`);
+  });
+  await page.route('**/leerplannen/structuur/**', (r) => {
+    const rest = decodeURIComponent(new URL(r.request().url()).pathname.split('/leerplannen/structuur/')[1] ?? '');
+    let body = null;
+    if (/^[\w./-]+$/.test(rest) && !rest.includes('..')) { try { body = readFileSync(new URL(rest, RT_FIXTURES)); } catch { body = null; } }
+    if (body === null) return r.fulfill({ status: 404, contentType: 'text/plain', body: 'niet gevonden' });
+    return r.fulfill({ status: 200, contentType: 'application/json', body });
+  });
+  const go = async (hash) => { await page.goto(`${BASE}/#${hash}`, { waitUntil: 'networkidle' }); await sleep(400); };
+  return { browser, page, go };
+}
+const leerplannen = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('wf.curricula.v1') || '[]'));
+/** Maakt via de wizard een cursus voor 1A wiskunde met precies 1 doel; geeft het id van de cursus. */
+async function maakCursusMet1Doel(page, go) {
+  await go('/cursussen/nieuw');
+  await page.getByLabel('Typ je klas').fill('1A');
+  const klas = page.getByRole('button', { name: '1ste leerjaar A', exact: true });
+  await klas.waitFor({ timeout: 8000 });
+  await klas.click();
+  await page.getByRole('button', { name: /^Verder$/ }).click();
+  await page.getByLabel('Vak', { exact: true }).fill('wiskunde');
+  await page.getByLabel(/^Onderwerp/).fill('breuken');
+  await page.getByText(/We vonden \d+ doelen voor wiskunde\./).waitFor({ timeout: 15000 });
+  await page.getByRole('button', { name: /^Verder$/ }).click();
+  await page.getByText(/van \d+ doelen gekozen/).waitFor({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Niets aanvinken' }).click();
+  await page.getByLabel('Zoek in de doelen').fill('breuk');
+  await sleep(200);
+  await page.locator('.nc-doel input').first().check();
+  await page.getByLabel('Zoek in de doelen').fill('');
+  await page.getByRole('button', { name: /^Verder$/ }).click();
+  await page.getByRole('radio', { name: /Met een lege opbouw/ }).waitFor();
+  await page.getByRole('button', { name: /^Verder$/ }).click();
+  await page.getByRole('button', { name: 'Maak de cursus' }).waitFor({ timeout: 15000 });
+  await page.waitForFunction(() => !document.querySelector('button.btn-lg')?.disabled, null, { timeout: 15000 });
+  await page.getByRole('button', { name: 'Maak de cursus' }).click();
+  await page.waitForURL(/#\/cursus\/bewerk\//, { timeout: 15000 });
+  await sleep(600);
+  return page.url().split('/').pop();
+}
+const focusTekst = (page) => page.evaluate(() => document.activeElement?.textContent?.trim() ?? '');
+
+{
+  // Eén cursus: het doel komt in hetzelfde leerplan.
+  const { browser, page } = await openMetMatrix();
+  const goClean = async (h) => { await page.goto(`${BASE}/#${h}`, { waitUntil: 'networkidle' }); await sleep(400); };
+  const cursusId = await maakCursusMet1Doel(page, goClean);
+  const voor = (await leerplannen(page)).find((l) => l.goals.length === 1);
+  const eersteCode = voor?.goals[0]?.code;
+  const eersteTekst = voor?.goals[0]?.text;
+  check('opstelling: de wizard maakte een leerplan met 1 doel', !!voor && (await cursussen(page)).find((c) => c.id === cursusId)?.curriculumId === voor.id);
+  const knop = page.getByRole('button', { name: 'Doel toevoegen' });
+  check('in de editor staat "Doel toevoegen"', (await knop.count()) === 1);
+
+  // Escape sluit het venster en de focus keert terug.
+  await knop.click();
+  const dialoog = page.getByRole('dialog', { name: 'Een doel toevoegen' });
+  await dialoog.waitFor({ timeout: 10000 }).catch(() => {});
+  await dialoog.locator('.dt-doel').first().waitFor({ timeout: 15000 }).catch(() => {});
+  check('het venster heet "Een doel toevoegen" en toont de inleiding',
+    (await dialoog.count()) === 1 && (await dialoog.innerText()).includes('Dit zijn de andere officiële doelen voor dit vak en deze klas. Vink aan wat je er later bij neemt.'));
+  await page.keyboard.press('Escape');
+  await sleep(400);
+  check('Escape sluit het venster', (await page.getByRole('dialog').count()) === 0);
+  check('en de focus staat weer op "Doel toevoegen"', (await focusTekst(page)).includes('Doel toevoegen'));
+
+  await knop.click();
+  await dialoog.locator('.dt-doel').first().waitFor({ timeout: 15000 });
+  const aantalKeuzes = await dialoog.locator('.dt-doel').count();
+  check(`het venster toont andere doelen (${aantalKeuzes}) in groepen met een legend`, aantalKeuzes > 0 && (await dialoog.locator('fieldset.dt-groep > legend').count()) >= 1);
+  check('het doel dat er al in zit, staat er niet bij', (await dialoog.getByText(eersteTekst, { exact: true }).count()) === 0);
+  check('de teller (role="status") begint op 0', (await dialoog.locator('.dt-teller').getAttribute('role')) === 'status'
+    && new RegExp(`^0 van ${aantalKeuzes} doel(en)? gekozen$`).test((await dialoog.locator('.dt-teller').innerText()).trim()));
+  check('er is een zoekveld bij meer dan 12 doelen (of niet erbij als er minder zijn)', (await dialoog.getByLabel('Zoek in de doelen').count()) === (aantalKeuzes > 12 ? 1 : 0));
+
+  // Zonder keuze.
+  await dialoog.getByRole('button', { name: 'Toevoegen' }).click();
+  check('"Toevoegen" zonder keuze: "Vink eerst een doel aan." (role="alert")', (await dialoog.getByRole('alert').innerText()).includes('Vink eerst een doel aan.'));
+  check('en de focus gaat naar de lijst', await page.evaluate(() => document.activeElement?.classList.contains('dt-lijst') === true));
+  check('er is niets bewaard', (await leerplannen(page)).find((l) => l.id === voor.id)?.goals.length === 1);
+
+  // Met keuze.
+  const gekozenTekst = (await dialoog.locator('.dt-doel .dt-doel-tekst > span').first().innerText()).trim();
+  await dialoog.locator('.dt-doel input').first().check();
+  check('de teller telt 1', /^1 van \d+ doel(en)? gekozen$/.test((await dialoog.locator('.dt-teller').innerText()).trim()));
+  await dialoog.getByRole('button', { name: 'Toevoegen' }).click();
+  await sleep(500);
+  check('na "Toevoegen" sluit het venster', (await page.getByRole('dialog').count()) === 0);
+  check('een melding: "1 doel toegevoegd. Het staat bij \'nog niet\' …"', (await page.locator('.toast').allInnerTexts()).some((t) => t.includes("1 doel toegevoegd. Het staat bij 'nog niet' tot je het aan een sectie hangt.")));
+  check('de focus staat weer op de knop', (await focusTekst(page)).includes('Doel toevoegen'));
+  const na = (await leerplannen(page)).find((l) => l.id === voor.id);
+  const cursus = (await cursussen(page)).find((c) => c.id === cursusId);
+  check('het leerplan heeft nu 2 doelen met hetzelfde id (geen extra leerplan erbij)', na?.goals.length === 2 && (await leerplannen(page)).filter((l) => l.title === voor.title).length === 1);
+  const oudDoel = na?.goals.find((g) => g.id === voor.goals[0].id);
+  const nieuwDoel = na?.goals.find((g) => g.id !== voor.goals[0].id);
+  check('het eerste doel is ongewijzigd (code, tekst en id)', oudDoel?.code === eersteCode && oudDoel?.text === eersteTekst);
+  check('het nieuwe doel heeft de gekozen tekst en een andere code', nieuwDoel?.text === gekozenTekst && nieuwDoel?.code !== eersteCode);
+  check('de cursus wijst nog naar dat leerplan', cursus?.curriculumId === voor.id);
+  // Het nieuwe doel is meteen te kiezen op een sectie: het staat in de lijst met suggesties.
+  const nieuweCode = nieuwDoel.code;
+  check('het nieuwe doel staat in de suggesties van "Leerplandoelen (codes)"', (await page.locator('datalist option').evaluateAll((o, c) => o.some((x) => x.getAttribute('value') === c), nieuweCode)));
+  await page.getByLabel('Leerplandoelen (codes)').fill(nieuweCode);
+  await page.getByLabel('Leerplandoelen (codes)').press('Enter');
+  const chip = page.getByLabel('Gekoppelde leerplandoelen').locator('li').first();
+  check('het nieuwe doel is aan een sectie te hangen, met zijn tekst', (await chip.count()) === 1 && !(await chip.innerText()).includes('onbekende code'));
+  await sleep(1200); // de autosave
+  check('de autosave van de editor liet het uitgebreide leerplan en de cursus ongemoeid',
+    (await leerplannen(page)).find((l) => l.id === voor.id)?.goals.length === 2
+    && (await cursussen(page)).find((c) => c.id === cursusId)?.curriculumId === voor.id
+    && (await cursussen(page)).find((c) => c.id === cursusId)?.chapters.some((h) => h.sections.some((x) => (x.goalCodes ?? []).includes(nieuweCode))));
+  // Alles wat kan, erbij: daarna de melding dat alles erin zit is niet vereist; wel: geen fouten.
+  await browser.close();
+}
+
+{
+  // Twee cursussen delen een leerplan: een kopie voor de cursus waarin het doel komt.
+  const { browser, page } = await openMetMatrix();
+  const goClean = async (h) => { await page.goto(`${BASE}/#${h}`, { waitUntil: 'networkidle' }); await sleep(400); };
+  const a = await maakCursusMet1Doel(page, goClean);
+  const b = await maakCursusMet1Doel(page, goClean);
+  const cs = await cursussen(page);
+  const ca = cs.find((c) => c.id === a);
+  const cb = cs.find((c) => c.id === b);
+  check('opstelling: twee cursussen delen één leerplan met 1 doel', a !== b && !!ca?.curriculumId && ca.curriculumId === cb?.curriculumId && (await leerplannen(page)).find((l) => l.id === ca.curriculumId)?.goals.length === 1);
+  const gedeeld = ca.curriculumId;
+  await goClean(`/cursus/bewerk/${a}`);
+  await page.getByRole('button', { name: 'Doel toevoegen' }).click();
+  const dialoog = page.getByRole('dialog', { name: 'Een doel toevoegen' });
+  await dialoog.locator('.dt-doel').first().waitFor({ timeout: 15000 });
+  await dialoog.locator('.dt-doel input').first().check();
+  await dialoog.getByRole('button', { name: 'Toevoegen' }).click();
+  await sleep(600);
+  const toasts = (await page.locator('.toast').allInnerTexts()).join(' | ');
+  check('de melding vertelt dat de andere cursus blijft zoals ze was', toasts.includes('1 doel toegevoegd.') && toasts.includes('Een andere cursus gebruikte dezelfde doelen. Die cursus blijft zoals ze was.'));
+  await sleep(1200);
+  const na = await cursussen(page);
+  const lp = await leerplannen(page);
+  const nieuweA = na.find((c) => c.id === a);
+  const nieuweB = na.find((c) => c.id === b);
+  const lpA = lp.find((l) => l.id === nieuweA?.curriculumId);
+  const lpB = lp.find((l) => l.id === nieuweB?.curriculumId);
+  check('cursus A heeft een eigen leerplan (ander id) met 2 doelen', nieuweA?.curriculumId !== gedeeld && lpA?.goals.length === 2);
+  check('de kopie draagt de titel "leerplan · cursus"', typeof lpA?.title === 'string' && lpA.title.includes(' · ') && lp.filter((l) => l.title === lpA.title).length === 1);
+  check('cursus B houdt haar leerplan met 1 doel', nieuweB?.curriculumId === gedeeld && lpB?.goals.length === 1);
+  check('het oorspronkelijke doel staat in de kopie met dezelfde code en tekst', !!lpA?.goals.some((g) => g.code === lpB?.goals[0]?.code && g.text === lpB?.goals[0]?.text));
+
+  // 390 pixels: het venster scrolt niet zijwaarts.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await sleep(300);
+  await page.getByRole('button', { name: 'Doel toevoegen' }).click();
+  await page.getByRole('dialog', { name: 'Een doel toevoegen' }).locator('.dt-doel').first().waitFor({ timeout: 15000 }).catch(() => {});
+  check('venster op 390 px: geen zijwaarts scrollen', await geenZijwaarts(page));
+  check('venster op 390 px: de inhoud past in het venster', await page.evaluate(() => {
+    const m = document.querySelector('[role="dialog"]');
+    return !!m && m.scrollWidth <= m.clientWidth + 1;
+  }));
+  await page.keyboard.press('Escape');
+  await sleep(300);
   await browser.close();
 }
 

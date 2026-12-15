@@ -26,7 +26,7 @@ import { doelgroepTekst, sanitizeDoelgroep } from '../lib/doelgroep';
 import { werkDoelenKadertjeBij } from '../lib/doelenKadertje';
 import { hasAIKey } from '../lib/ai';
 import { neemWelkom } from '../lib/nieuwWelkom';
-import { KNOP_GEEF_AAN_JE_KLAS } from '../lib/nieuweCursusTeksten';
+import { KNOP_DOEL_TOEVOEGEN, KNOP_GEEF_AAN_JE_KLAS } from '../lib/nieuweCursusTeksten';
 import { getWidgets, onStorageChange } from '../lib/storage';
 import { downloadFile, makeCode, uid } from '../lib/utils';
 import { CheckRow, ConfirmModal, EmptyState, Field, Modal, useToast } from '../components/ui';
@@ -38,6 +38,7 @@ import {
 } from '../components/course/editorSync';
 import { GoalCodeInput } from '../components/curriculum/GoalCodeInput';
 import { GoalCoverage } from '../components/course/GoalCoverage';
+import type { DoelToevoegenUitkomst } from '../components/course/DoelToevoegen';
 import type { RichtingKiezerModalProps } from '../components/richting/RichtingKiezerModal';
 import type { OptimizePreset } from '../lib/aiCourse';
 import {
@@ -57,6 +58,10 @@ const AI_VENSTER_LAADT_NIET = 'Het AI-venster kon niet geladen worden. Controlee
 const laadDeelVenster = () => import('../components/course/CourseShareModal');
 const CourseShareModal = lazy(() => laadDeelVenster().then((m) => ({ default: m.CourseShareModal })));
 const DEEL_VENSTER_LAADT_NIET = 'Het deelvenster kon niet geladen worden. Controleer je verbinding en probeer het opnieuw.';
+// "Een doel toevoegen" (NC-5): een eigen chunk, pas geladen bij de klik. Alleen het type komt statisch binnen.
+const laadDoelVenster = () => import('../components/course/DoelToevoegen');
+const DoelToevoegen = lazy(() => laadDoelVenster().then((m) => ({ default: m.DoelToevoegen })));
+const DOEL_VENSTER_LAADT_NIET = 'Het venster kon niet geladen worden. Controleer je verbinding en probeer het opnieuw.';
 const laadWelkom = () => import('../components/course/NieuwWelkom');
 const NieuwWelkom = lazy(() => laadWelkom().then((m) => ({ default: m.NieuwWelkom })));
 
@@ -221,6 +226,8 @@ export function CourseEditorPage() {
   useEffect(() => {
     if (welkomId && neemWelkom(welkomId)) laadWelkom().then(() => setWelkom(true), () => { /* geen balk is geen ramp */ });
   }, [welkomId]);
+  const [doelVenster, setDoelVenster] = useState(false);
+  const doelKnopRef = useRef<HTMLButtonElement>(null);
   const [paletteAt, setPaletteAt] = useState<number | null>(null);
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
   /** Laatste ernstige opslagmelding (de editor valt buiten Layout en toont ze zelf). */
@@ -365,6 +372,33 @@ export function CourseEditorPage() {
     }
     const bewaard = getCourse(course.id) ?? course;
     laadDeelVenster().then(() => setDeelCursus(bewaard), () => toast(DEEL_VENSTER_LAADT_NIET, 'err'));
+  };
+
+  const openDoelVenster = () => {
+    laadDoelVenster().then(() => setDoelVenster(true), () => toast(DOEL_VENSTER_LAADT_NIET, 'err'));
+  };
+  const sluitDoelVenster = () => {
+    setDoelVenster(false);
+    // Safari geeft een knop bij een klik geen focus: de focus gaat dus uitdrukkelijk terug naar de knop.
+    requestAnimationFrame(() => doelKnopRef.current?.focus());
+  };
+  /**
+   * Na het bewaren van het uitgebreide leerplan. Bij een kopie wijst de cursus naar het nieuwe leerplan: dat zet de editor zelf
+   * (via de bewaarmotor, anders overschrijft de volgende autosave het). Lukt bewaren niet, dan keert alles terug.
+   */
+  const doelenKlaar = (u: DoelToevoegenUitkomst): boolean => {
+    if (u.kopie) {
+      const vorig = draft.current()?.curriculumId;
+      edit((c) => ({ ...c, curriculumId: u.leerplan.id }));
+      if (draft.save() !== 'bewaard') {
+        edit((c) => ({ ...c, curriculumId: vorig }));
+        return false;
+      }
+    }
+    setLeerplanStand((n) => n + 1);
+    toast(u.melding, 'ok');
+    sluitDoelVenster();
+    return true;
   };
 
   const retrySave = () => {
@@ -546,6 +580,17 @@ export function CourseEditorPage() {
         >
           <GoalIcon size={16} /> Doelendekking
         </button>
+        {curriculum && (
+          <button
+            ref={doelKnopRef}
+            type="button"
+            className="btn btn-sm btn-ghost"
+            onClick={openDoelVenster}
+            title="Neem een officieel doel van hetzelfde vak of beroep bij je leerplan."
+          >
+            <AddIcon size={16} aria-hidden /> {KNOP_DOEL_TOEVOEGEN}
+          </button>
+        )}
         <Link to={`/cursus/volg/${course.id}`} className="btn btn-sm btn-ghost" title="Voortgang van je leerlingen">
           <ResultsIcon size={16} /> Voortgang
         </Link>
@@ -592,6 +637,7 @@ export function CourseEditorPage() {
             chapter={selected.chapter}
             section={selected.section}
             curriculumId={course.curriculumId}
+            leerplanStand={leerplanStand}
             onPatch={(fn) => mutateSection(selected.section.id, fn)}
             onOpenAI={() => openAi({ mode: 'section', sectionId: selected.section.id })}
             onOpenExercises={() => openAi({ mode: 'exercises', sectionId: selected.section.id })}
@@ -652,6 +698,12 @@ export function CourseEditorPage() {
           onConfirm={() => doDelete(pendingDelete)}
           onClose={() => setPendingDelete(null)}
         />
+      )}
+
+      {doelVenster && curriculum && (
+        <Suspense fallback={null}>
+          <DoelToevoegen cursus={course} leerplan={curriculum} onKlaar={doelenKlaar} onClose={sluitDoelVenster} />
+        </Suspense>
       )}
 
       {deelCursus && (
@@ -919,12 +971,14 @@ function StructurePane({
 // ── Rechterkolom: de geselecteerde sectie ───────────────────────────────────
 
 function SectionPane({
-  chapter, section, curriculumId, onPatch, onOpenAI, onOpenExercises, onOpenPalette, onAskDeleteBlock, onPdfReleased,
+  chapter, section, curriculumId, leerplanStand, onPatch, onOpenAI, onOpenExercises, onOpenPalette, onAskDeleteBlock, onPdfReleased,
 }: {
   chapter: CourseChapter;
   section: CourseSection;
   /** Leerplan van de cursus: bepaalt de suggesties bij de doelcodes. */
   curriculumId?: string;
+  /** Verandert als het leerplan van de cursus intussen groeide: de lijst met doelcodes leest dan opnieuw. */
+  leerplanStand: number;
   onPatch: (fn: (s: CourseSection) => CourseSection) => void;
   onOpenAI: () => void;
   onOpenExercises: () => void;
@@ -971,6 +1025,7 @@ function SectionPane({
           />
         </div>
         <GoalCodeInput
+          key={leerplanStand}
           value={section.goalCodes ?? []}
           curriculumId={curriculumId}
           // Het kadertje "Doelen in deze sectie" dat het geraamte zette, volgt de doelen van de sectie. Een kadertje dat de

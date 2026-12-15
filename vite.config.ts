@@ -116,6 +116,10 @@ const BUDGETS: { test: RegExp; label: string; maxKb: number }[] = [
   { test: /^assets\/widget-icons-[\w-]+\.js$/, label: 'widget-icons (lui geladen)', maxKb: 80 },
   { test: /^assets\/pdf-[\w-]+\.js$/, label: 'pdf.js (lui geladen)', maxKb: 560 },
   { test: /mammoth/i, label: 'mammoth (.docx-import, lui geladen)', maxKb: 720 },
+  // De cursuseditor (dec. 2026): 80,5 kB gemeten na "Geef aan je klas", de welkomstbalk en "Doel toevoegen" (elk venster is
+  // zelf een lui chunk; in de editor blijven de knop, de state en de lazy-regel). Het AI-venster ging er eerder al uit. Budget
+  // ±0,5 kB boven de meting; wat erbij komt, hoort in een eigen chunk.
+  { test: /^assets\/CourseEditorPage-[\w-]+\.js$/, label: 'cursuseditor (lui geladen)', maxKb: 81 },
   { test: /jsqr/i, label: 'jsQR (QR-scanner, lui geladen)', maxKb: 140 },
   // De kijkdoos van de Lichtkamer (LK-5): three r162 met RoundedBoxGeometry en RoomEnvironment, en apart de gloed van het bord.
   { test: /^assets\/three-(?!gloed-)[\w-]+\.js$/, label: 'three r162 (kijkdoos, lui geladen)', maxKb: 690 },
