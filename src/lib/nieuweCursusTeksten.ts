@@ -219,3 +219,43 @@ export function importMelding(doelen: number): string {
 }
 /** De rij onder de kopknoppen van de cursuspagina. */
 export const GEVORDERD_RIJ = 'Gevorderd:';
+
+// ── Later een doel toevoegen (NC-5, `leerplanUitbreiden.ts`) ────────────────────────────────────────────────────────
+
+export const KNOP_DOEL_TOEVOEGEN = 'Doel toevoegen';
+export const DOEL_TOEVOEGEN_KOP = 'Een doel toevoegen';
+export const DOEL_TOEVOEGEN_INLEIDING = 'Dit zijn de andere officiële doelen voor dit vak en deze klas. Vink aan wat je er later bij neemt.';
+export const COMPETENTIE_TOEVOEGEN_INLEIDING = 'Dit zijn de andere competenties van dit beroep. Vink aan wat je er later bij neemt.';
+/** De teller, voorgelezen: "2 van 14 doelen gekozen" (zoals `doelenTeller`). */
+export function toevoegenTeller(gekozen: number, totaal: number): string {
+  return doelenTeller(gekozen, totaal);
+}
+/** De teller bij praktijk: "2 van 14 competenties gekozen". */
+export function competentiesTeller(gekozen: number, totaal: number): string {
+  return `${gekozen} van ${aantal(totaal, 'competentie', 'competenties')} gekozen`;
+}
+export const KNOP_TOEVOEGEN = 'Toevoegen';
+export const KNOP_ANNULEREN = 'Annuleren';
+/** "3 doelen toegevoegd. Ze staan bij 'nog niet' tot je ze aan een sectie hangt." */
+export function doelenToegevoegd(n: number): string {
+  return n === 1
+    ? "1 doel toegevoegd. Het staat bij 'nog niet' tot je het aan een sectie hangt."
+    : `${n} doelen toegevoegd. Ze staan bij 'nog niet' tot je ze aan een sectie hangt.`;
+}
+/** "3 competenties toegevoegd. Ze staan bij 'nog niet' tot je ze aan een sectie hangt." */
+export function competentiesToegevoegd(n: number): string {
+  return n === 1
+    ? "1 competentie toegevoegd. Ze staat bij 'nog niet' tot je ze aan een sectie hangt."
+    : `${n} competenties toegevoegd. Ze staan bij 'nog niet' tot je ze aan een sectie hangt.`;
+}
+export const ALLE_DOELEN_AL_IN_CURSUS = 'Alle doelen van dit vak staan al in je cursus.';
+export const ALLE_COMPETENTIES_AL_IN_CURSUS = 'Alle competenties van dit beroep staan al in je cursus.';
+export const FOUT_KIES_EEN_DOEL = 'Vink eerst een doel aan.';
+export const FOUT_KIES_EEN_COMPETENTIE = 'Vink eerst een competentie aan.';
+/** Na een kopie omdat een andere cursus dezelfde doelen gebruikte. */
+export const ANDERE_CURSUS_BLIJFT = 'Een andere cursus gebruikte dezelfde doelen. Die cursus blijft zoals ze was.';
+// Waarom de knop er niet is (`kanUitbreiden`). Daar is de gewone pagina Leerplannen de weg.
+export const UITBREIDEN_GEEN_DOELEN = 'Deze cursus heeft nog geen officiële doelen.';
+export const UITBREIDEN_NIET_OFFICIEEL = 'De doelen van deze cursus komen niet rechtstreeks uit de officiële doelen. Pas ze aan op de pagina Leerplannen.';
+export const UITBREIDEN_AANGEPAST = 'De doelen van deze cursus zijn met de hand aangepast. Pas ze aan op de pagina Leerplannen.';
+export const UITBREIDEN_ONLEESBAAR = 'De doelen van deze cursus konden niet veilig gelezen worden. Er is niets veranderd.';
