@@ -18,8 +18,8 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
   overzicht "Klopt dit?"; C (één zin) later als versneller. Het bouwplan staat in § 6 (pakketten NC-1 tot NC-5).
 - **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4), gebouwd, gereviewd en **live sinds 15 december 2026** (pakketten
   CB-1 tot CB-3). Wat de review opleverde en wat bij de eigenaar ligt: § 4.9.
-- **Ingang B:** de kern (NC-1) is klaar; het scherm (NC-2) is in aanbouw. De stand per pakket staat in de tabel "Stand van
-  zaken".
+- **Ingang B:** de kern (NC-1) en het scherm (NC-2, `#/cursussen/nieuw`) zijn klaar en live; het aankomen na de wizard
+  (NC-3) is in aanbouw. De stand per pakket staat in de tabel "Stand van zaken"; wat na NC-2 afwijkt en nog openstaat in § 6.7.
 
 ### Waar we staan
 
@@ -94,8 +94,9 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Voorstellen voor de ingang "Nieuwe cursus" (met schetsen) | **Klaar** (15 december 2026): drie klikbare schetsen, § 5. **De eigenaar koos B** (stap voor stap) | eigenaar |
 | Ingang B: bouwplan (§ 6) | **Klaar** (15 december 2026): vijf pakketten NC-1 tot NC-5 | hoofdsessie |
 | Ingang B: NC-1 (kern: klas zoeken, onderwerp naar doelen, de wizardlogica, meer dan één klas, één bewaarkern) | **Klaar** (15 december 2026): `klasZoek.ts`, `onderwerpDoelen.ts`, `nieuweCursus.ts`, `cursusMaken.ts`, `nieuweCursusTeksten.ts`, het veld `ook` op de doelgroep; de twee bestaande vensters bewaren via de kern. Nog door geen scherm gebruikt. Afwijkingen van § 6.3 in § 6.6 | kernbouwer |
-| Ingang B: NC-2 (het scherm: route, de vijf stappen, menu Nieuw, startpagina, `tests/nieuwe-cursus.mjs`) | **In aanbouw** (15 december 2026) | bouwer |
-| Ingang B: NC-3 (aankomen), NC-4 (praktijk), NC-5 (later een doel toevoegen), daarna review en rechter | **Wacht** op NC-2 | bouwers |
+| Ingang B: NC-2 (het scherm: route, de vijf stappen, menu Nieuw, startpagina, `tests/nieuwe-cursus.mjs`) | **Klaar en live** (15 december 2026): `NieuweCursusPage.tsx` (eigen chunk, 40 kB), de stappen in `src/components/nieuwecursus/`, "Nieuwe cursus" bovenaan het menu Nieuw met de groep "Gevorderd", de knop op de startpagina. Afwijkingen en wat nog niet getest is in § 6.7. Nog niet gereviewd (de review komt na NC-3) | bouwer, hoofdsessie |
+| Ingang B: NC-3 (aankomen: Word of pdf met klas en doelen, welkom en "Geef aan je klas" in de editor, Gevorderd op de cursuspagina) | **In aanbouw** (15 december 2026) | bouwer |
+| Ingang B: NC-4 (praktijk), NC-5 (later een doel toevoegen), daarna review en rechter | **Wacht** op NC-3 | bouwers |
 | Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
@@ -728,3 +729,41 @@ oefeningen, het opruimen van ongebruikte leerplannen.
 **Voor de review van de ingang (na NC-3):** `RichtingCursussen.tsx` filtert alleen op de eerste klas, en "Haal weg uit deze
 richting" wist daar de hele doelgroep: een cursus die via `ook` in een tweede klas zit, staat niet in de cursuslijst van die klas
 (wel in de dekking en in Mijn richtingen). Andere code die een doelgroep opnieuw opbouwt, kan `ook` verliezen.
+
+### 6.7 Na NC-2: het scherm, afwijkingen en wat openstaat (15 december 2026)
+
+Het scherm staat op `#/cursussen/nieuw`. De stappen 1 tot 4 tonen "Stap n van 4"; het overzicht heet "Laatste controle" en telt
+niet mee. De browsertest `tests/nieuwe-cursus.mjs` dekt de scenario's (a) tot (h), "1B" op de echte matrix en de start met Word.
+
+**Afwijkingen van § 6.1 en § 6.2 (zelf beslist; de eigenaar kan elk punt terugdraaien):**
+
+- De link "Doelen van een ander vak erbij" is er nog niet. De kern kan het (`extraSets`), maar het kader van 1A heeft 104 sets:
+  dat vraagt een eigen zoekscherm. Komt mee met de review of later.
+- De regel met de titel op het overzicht heeft geen "Wijzig": het veld is daar meteen aanpasbaar.
+- "Alles aanvinken" vinkt de zichtbare doelen aan (wat past bij het zoekveld), behalve de STEM-doelen; "Niets aanvinken" wist alles.
+- De klas zoeken is een veld met gewone knoppen eronder, geen combobox. Enter kiest het eerste voorstel als dat al een jaar heeft;
+  anders staan er jaarknoppen.
+- "Zoek in alle richtingen" gaat naar `/cursussen/richtingen`; de keuzes blijven bewaard.
+- Zonder klas slaat de wizard de stap met de doelen over. Een doelenkeuze die niet aangeraakt is, volgt het onderwerp; "geen doelen"
+  is een bewuste lege keuze.
+- Wijzigt de leerkracht via "Wijzig" de klas of het vak, dan komen eerst de doelen opnieuw (ze zijn dan anders), en dan pas het
+  overzicht.
+- "Je was bezig met ..." verschijnt bij elk openen van de pagina met een onafgewerkte keuze.
+- Een keuze voor de AI zonder AI-sleutel valt terug op de lege opbouw. Mislukt de overdracht naar de AI, dan wordt een net nieuw
+  bewaard leerplan weer gewist.
+- "Met oefeningen die je al hebt" toont alleen eigen oefeningen (niet de voorbeelden van de app) en is uit zonder eigen oefeningen.
+- Startpagina: bij een eerste bezoek is "Nieuwe cursus" de eerste, primaire knop ("Zelf een oefening maken" is een gewone knop
+  geworden); bij terugkeer staat er een brede knop boven "Snel maken".
+- Menu Nieuw: "Nieuwe cursus" bovenaan; onder de kop "Gevorderd": "Lege cursus zonder doelen", "Cursus voor een studierichting",
+  "Leerplan". `Menu.tsx` kent daarvoor een kop per groep (`MenuItem.kop`).
+
+**Bundel.** Het kritieke leerlingpad staat na NC-2 precies op het budget (336,8 van 336,8 kB): het menu en de kop kosten ±0,5 kB.
+Elke volgende toevoeging in de hoofdbundel (`Layout.tsx`, `Menu.tsx`, `App.tsx`, `ui.tsx`) geeft de budgetwaarschuwing. Houd nieuwe
+code in lui geladen pagina's, of verhoog het budget bewust in `vite.config.ts` (alleen de hoofdsessie).
+
+**Niet in een browser getest:** de start met de AI en de start "Met oefeningen die je al hebt" met echte oefeningen (de test heeft
+geen sleutel en geen eigen oefeningen), een schermlezer, het donkere thema.
+
+**Voor de review (na NC-3):** de keuzes blijven na een start met Word of AI in `wf.nieuwecursus.v1` staan (alleen bij een gemaakte
+cursus worden ze gewist): nagaan dat ze na de import en na de overdracht aan de AI verdwijnen. Een start met Word zonder doelen
+draagt de klas en de titel niet mee (`importStartUitState` eist een leerplan).

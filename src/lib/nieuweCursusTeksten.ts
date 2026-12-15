@@ -183,3 +183,29 @@ export function cursusGemaakt(t: { doelen: number; uitgewerkt: number; gepland: 
 export const WELKOM_BALK = "Je cursus staat klaar. Vul de secties in; je doelen staan er al bij. Klaar? Klik op 'Geef aan je klas'.";
 export const KNOP_SLUITEN = 'Sluiten';
 export const KNOP_GEEF_AAN_JE_KLAS = 'Geef aan je klas';
+
+// ── Aanvullingen van het scherm (NC-2): kleine zinnen die § 6.2 niet letterlijk geeft ───────────────────────────────
+
+export const LAATSTE_CONTROLE = 'Laatste controle';
+export const VOORSTELLEN = 'Voorstellen';
+export const GEKOZEN_KLASSEN = 'Gekozen klassen';
+export const KLASSEN_LADEN = 'De klassen worden geladen …';
+export const DOELEN_ZOEKEN = 'Doelen zoeken …';
+export const DOELEN_LADEN = 'De doelen worden geladen …';
+/** Voor een schermlezer, bij het typen van een klas: "3 voorstellen". */
+export function aantalVoorstellen(n: number): string {
+  return n === 1 ? '1 voorstel' : `${n} voorstellen`;
+}
+/** In de stap met de doelen, als geen enkele set het vak noemt (de zin van de stap met het vak verwijst daar naar "de volgende stap"). */
+export function geenDoelenVoorVakHier(vak: string): string {
+  return `We vonden geen doelen die '${vak}' noemen. Ga terug om je vak aan te passen, of ga verder zonder doelen.`;
+}
+export const GEEN_KLAS = 'Geen klas';
+export const KIES_OEFENINGEN = 'Kies je oefeningen';
+export const FOUT_KIES_OEFENING = 'Kies minstens één oefening.';
+export const FOUT_ONVERWACHT = 'De cursus kon niet gemaakt worden. Probeer het opnieuw.';
+export const FOUT_OVERDRACHT_AI = 'De overdracht naar de AI is niet gelukt. Kies een andere manier om te beginnen.';
+/** Als het zoekveld bij de doelen niets vindt. */
+export function geenDoelenBijZoek(zoek: string): string {
+  return `Geen doel noemt '${zoek}'.`;
+}

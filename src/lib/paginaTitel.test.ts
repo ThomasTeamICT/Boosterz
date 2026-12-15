@@ -10,6 +10,7 @@ describe('paginaTitel', () => {
       ['/bewerk/abc123', 'Oefening bewerken'],
       ['/print/abc123', 'Afdrukken'],
       ['/cursussen', 'Cursussen'],
+      ['/cursussen/nieuw', 'Nieuwe cursus'],
       ['/cursussen/richtingen', 'Studierichtingen'],
       ['/cursussen/richtingen/G-0193', 'Studierichtingen'],
       ['/cursus/lees/ABC123', 'Cursus'],
@@ -85,6 +86,7 @@ describe('paginaTitel', () => {
     expect(paginaTitel('/cursussen/richtingen')).toBe('Studierichtingen · Boosterz');
     expect(paginaTitel('/cursussen/richtingen/')).toBe('Studierichtingen · Boosterz');
     expect(paginaTitel('/cursussen/richtingen/G-0307')).toBe('Studierichtingen · Boosterz');
+    expect(paginaTitel('/cursussen/nieuw')).toBe('Nieuwe cursus · Boosterz');
     expect(paginaTitel('/cursussen')).toBe('Cursussen · Boosterz');
     expect(paginaTitel('/cursussen/andere')).toBe('Cursussen · Boosterz');
     expect(paginaTitel('/cursussenlijst')).toBe('Meedoen · Boosterz');

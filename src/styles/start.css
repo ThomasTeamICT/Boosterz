@@ -116,7 +116,7 @@
 /* ── Eerste bezoek: vertrekpunten ─────────────────────────────────────── */
 
 .start-ctas {
-  display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr);
+  display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr);
   max-width: 980px; margin: 0 auto 18px;
 }
 .start-ctas .btn { width: 100%; }
@@ -158,6 +158,12 @@
   max-width: 980px; margin: 30px auto 0; text-align: center;
   color: var(--text-faint); font-size: 0.88rem;
 }
+
+/* ── Terugkeer: de grote knop "Nieuwe cursus" boven "Snel maken" ──────── */
+
+.start-nieuwecursus-blok { margin: 0 0 22px; }
+.start-nieuwecursus { width: 100%; justify-content: flex-start; flex-wrap: wrap; gap: 4px 12px; text-align: left; }
+.start-nieuwecursus small { font-family: var(--font); font-weight: 400; font-size: 0.88rem; opacity: 0.92; }
 
 /* ── Klein scherm ─────────────────────────────────────────────────────── */
 

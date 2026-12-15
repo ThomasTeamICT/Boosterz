@@ -12,7 +12,7 @@ function alleTeksten(): string[] {
     T.stapTekst(1, 4), T.bezigMet('Wiskunde · 1ste leerjaar B'), T.kiesHetJaar('Onthaal en recreatie'), T.verwijderKlas('1B'),
     T.geenKlasGevonden('xyz'), T.doelenGevonden(47, 'wiskunde'), T.geenDoelenVoorVak('x'), T.doelenInleiding('wiskunde', ['1B']),
     T.doelenPassenBijOnderwerp(3, 'breuken'), T.geenDoelBijOnderwerp('x'), T.doelenTeller(12, 47), T.groepAndereDoelen('wiskunde'),
-    T.alleenVoor(['5de jaar · Onthaal']), T.doelenGekozen(12), T.cursusGemaakt({ doelen: 12, uitgewerkt: 0, gepland: 12, nogNiet: 0 }),
+    T.alleenVoor(['5de jaar · Onthaal']), T.doelenGekozen(12), T.aantalVoorstellen(3), T.geenDoelenBijZoek('x'), T.geenDoelenVoorVakHier('x'), T.cursusGemaakt({ doelen: 12, uitgewerkt: 0, gepland: 12, nogNiet: 0 }),
   );
   return uit;
 }
@@ -41,6 +41,16 @@ describe('de teksten van "Nieuwe cursus"', () => {
     expect(T.cursusGemaakt({ doelen: 0, uitgewerkt: 0, gepland: 0, nogNiet: 0 })).toBe('Cursus gemaakt.');
     expect(T.FOUT_OPSLAG_VOL).toBe('Niet gemaakt: de opslag van dit toestel is vol. Maak ruimte en probeer opnieuw.');
     expect(T.HOOFDSTUK_OEFENINGEN).toBe('Oefeningen om mee te starten');
+  });
+
+  it('de aanvullingen van het scherm', () => {
+    expect(T.aantalVoorstellen(1)).toBe('1 voorstel');
+    expect(T.aantalVoorstellen(0)).toBe('0 voorstellen');
+    expect(T.aantalVoorstellen(3)).toBe('3 voorstellen');
+    expect(T.geenDoelenVoorVakHier('x')).toBe("We vonden geen doelen die 'x' noemen. Ga terug om je vak aan te passen, of ga verder zonder doelen.");
+    expect(T.FOUT_KIES_OEFENING).toBe('Kies minstens één oefening.');
+    expect(T.GEEN_KLAS).toBe('Geen klas');
+    expect(T.geenDoelenBijZoek('x')).toBe("Geen doel noemt 'x'.");
   });
 
   it('geen gedachtestreepjes, geen "widget", geen set-id, groepnummer of dubbele spatie', () => {

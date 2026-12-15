@@ -1,0 +1,130 @@
+/* ── Nieuwe cursus: de ingang, stap voor stap ──────────────────────────────── */
+/*
+ * De pagina /cursussen/nieuw (NieuweCursusPage en src/components/nieuwecursus/, docs/NIEUWE-CURSUS.md § 6). Voorvoegsel nc-.
+ * Alleen tokens uit global.css; nooit witte tekst op --brand (gebruik --brand-fill). Een status staat altijd ook in tekst.
+ * Alles werkt op 390 px zonder horizontaal scrollen en elk tikdoel is minstens 44 px hoog. Voor Safari 14: geen :has(), geen
+ * color-mix, :focus-visible nooit in een selectorlijst en overflow-wrap: break-word vóór anywhere.
+ */
+
+.nc-pagina { min-width: 0; }
+.nc-pagina .page-head { margin-bottom: 10px; }
+.nc-stapnummer { min-height: 1.4em; font-weight: 600; }
+.nc-vraag { margin: 14px 0 14px; font-size: 1.35rem; overflow-wrap: break-word; }
+.nc-vraag:focus { outline: none; }
+.nc-vraag:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; border-radius: var(--radius-s); }
+
+.nc-stap-inhoud { min-width: 0; }
+.nc-pagina .btn { min-height: 44px; }
+.nc-pagina .btn-sm { min-height: 44px; padding: 6px 12px; }
+.nc-pagina .input { min-height: 44px; }
+.nc-pagina a { overflow-wrap: break-word; overflow-wrap: anywhere; }
+.nc-pagina .field .hint { overflow-wrap: break-word; }
+
+.nc-fout { margin: 4px 0 0; color: var(--err-text); font-weight: 600; overflow-wrap: break-word; }
+.nc-melding { margin: 0 0 12px; color: var(--text-soft); overflow-wrap: break-word; }
+.nc-intro { margin: 0 0 8px; color: var(--text-soft); max-width: 72ch; overflow-wrap: break-word; }
+.nc-uitleg { margin: 10px 0 0; color: var(--text-soft); font-size: 0.9rem; text-align: right; }
+.nc-telling { min-height: 1.5em; margin: -4px 0 14px; }
+.nc-telling .kz-status, .nc-telling .callout { margin-bottom: 0; }
+.nc-kopje { margin: 0 0 6px; font-weight: 700; color: var(--text-soft); font-size: 0.9rem; }
+
+/* Onderaan: Terug links, Verder rechts */
+.nc-knoppen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+.nc-verder { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 14px; margin-left: auto; min-width: 0; }
+.nc-verder-uitleg { color: var(--text-soft); font-size: 0.88rem; overflow-wrap: break-word; }
+.nc-begonnen { justify-content: flex-start; margin-top: 8px; }
+
+/* Stap 1: klas */
+.nc-etiketten { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nc-etiket {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 0 0 16px; max-width: 100%;
+  border: 1.5px solid var(--brand); border-radius: 999px; background: var(--brand-soft); font-weight: 700;
+}
+.nc-etiket > span { min-width: 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
+.nc-etiket-weg {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin-left: 2px;
+  border: 0; border-radius: 999px; background: transparent; color: var(--text-soft); cursor: pointer;
+}
+.nc-etiket-weg:hover { color: var(--text); background: var(--bg-sunken); }
+.nc-etiket-weg:focus { outline: none; }
+.nc-etiket-weg:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+
+.nc-voorstellen { margin: 0 0 12px; }
+.nc-lijst { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.nc-lijst > li { min-width: 0; }
+.nc-voorstel {
+  display: block; width: 100%; min-height: 44px; padding: 10px 14px; text-align: left; font: inherit; color: var(--text); cursor: pointer;
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-m); background: var(--bg-raised); overflow-wrap: break-word;
+}
+.nc-voorstel:hover { border-color: var(--brand); background: var(--brand-soft); }
+.nc-voorstel:focus { outline: none; }
+.nc-voorstel:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.nc-jaarkeuze {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px; min-width: 0;
+  border: 1.5px solid var(--line-strong); border-radius: var(--radius-m); background: var(--bg-raised);
+}
+.nc-jaarkeuze > span:first-child { min-width: 0; overflow-wrap: break-word; }
+.nc-jaren { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.nc-uitweg { margin-left: -12px; text-align: left; height: auto; white-space: normal; }
+
+/* Uitklappers: meer keuzes, de doelen van STEM, "Toon de doelen" */
+.nc-meer { margin: 8px 0 14px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--bg-raised); }
+.nc-meer > summary { min-height: 44px; display: flex; align-items: center; padding: 8px 14px; cursor: pointer; font-weight: 600; overflow-wrap: break-word; }
+.nc-meer > summary:focus { outline: none; }
+.nc-meer > summary:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; border-radius: var(--radius-m); }
+.nc-meer-inhoud { padding: 4px 14px 10px; min-width: 0; }
+.nc-meer-inhoud a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.nc-toon { margin: 6px 0 0; }
+.nc-doellijst { margin: 0; padding: 0 14px 10px 32px; display: grid; gap: 6px; overflow-wrap: break-word; }
+
+/* Stap 3: de doelen */
+.nc-gereedschap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 6px 0 12px; }
+.nc-knoprij { display: flex; flex-wrap: wrap; gap: 8px; }
+.nc-teller { margin: 0; font-weight: 700; }
+.nc-groep { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+.nc-groep > legend { padding: 0; margin-bottom: 6px; font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; }
+.nc-doelen { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.nc-doelen > li { min-width: 0; }
+.nc-doel {
+  display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 10px 12px; cursor: pointer; line-height: 1.4;
+  border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--bg-raised);
+}
+.nc-doel:hover { border-color: var(--line-strong); }
+.nc-doel input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--brand-fill); cursor: pointer; }
+.nc-doel:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; }
+.nc-doel-tekst { display: grid; gap: 4px; min-width: 0; overflow-wrap: break-word; overflow-wrap: anywhere; }
+.nc-doel-rubriek { color: var(--text-soft); font-size: 0.82rem; }
+.nc-doel-etiket { justify-self: start; }
+
+/* Stap 4: hoe begin je? */
+.nc-keuzes { display: grid; gap: 10px; }
+.nc-keuze { border: 1.5px solid var(--line-strong); border-radius: var(--radius-m); background: var(--bg-raised); min-width: 0; }
+.nc-keuze.is-gekozen { border-color: var(--brand); background: var(--brand-soft); }
+.nc-keuze-rij { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 12px 14px; cursor: pointer; }
+.nc-keuze-rij input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--brand-fill); cursor: pointer; }
+.nc-keuze-rij:focus-within { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-m); }
+.nc-keuze-titel { font-family: var(--font-display); font-weight: 700; min-width: 0; overflow-wrap: break-word; }
+.nc-keuze-zin { margin: -6px 14px 12px 46px; color: var(--text-soft); font-size: 0.9rem; max-width: 72ch; overflow-wrap: break-word; }
+.nc-oefeningen { margin: 0 14px 14px; }
+
+/* Stap 5: klopt dit? */
+.nc-overzicht { margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.nc-regel {
+  display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) auto; align-items: center; gap: 6px 12px; padding: 10px 14px; min-width: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--bg-raised);
+}
+.nc-regel dt { margin: 0; color: var(--text-soft); font-weight: 600; font-size: 0.9rem; }
+.nc-regel dt label { font-weight: 600; font-size: 0.9rem; color: var(--text-soft); }
+.nc-regel dd { margin: 0; min-width: 0; overflow-wrap: break-word; overflow-wrap: anywhere; font-weight: 600; }
+.nc-regel-titel { grid-template-columns: 8.5rem minmax(0, 1fr); }
+
+@media (max-width: 560px) {
+  .nc-regel, .nc-regel-titel { grid-template-columns: minmax(0, 1fr) auto; }
+  .nc-regel dt { grid-column: 1 / -1; }
+  .nc-regel-titel dd { grid-column: 1 / -1; }
+  .nc-keuze-zin { margin-left: 14px; }
+  .nc-knoppen { gap: 10px; }
+  .nc-verder { width: 100%; margin-left: 0; justify-content: flex-end; }
+  .nc-uitleg { text-align: left; }
+}

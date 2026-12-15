@@ -183,6 +183,14 @@ function Dashboard({
         </section>
       </div>
 
+      <div className="start-nieuwecursus-blok">
+        <Link to="/cursussen/nieuw" className="btn btn-primary btn-lg start-nieuwecursus">
+          <CourseIcon size={20} aria-hidden="true" />
+          <span>Nieuwe cursus</span>
+          <small>Stap voor stap: klas, vak en doelen</small>
+        </Link>
+      </div>
+
       <section aria-label="Snel maken">
         <h2 style={{ fontSize: '1.05rem', margin: '0 0 10px' }}>Snel maken</h2>
         <div className="start-quick">
@@ -260,8 +268,9 @@ function FirstVisit() {
       </section>
 
       <div className="start-ctas">
+        <Link to="/cursussen/nieuw" className="btn btn-primary btn-lg"><CourseIcon size={18} aria-hidden="true" /> Nieuwe cursus</Link>
         <Link to="/ai-studio" className="btn btn-ai btn-lg"><AIIcon size={18} aria-hidden="true" /> Maak iets met AI</Link>
-        <Link to="/nieuw" className="btn btn-primary btn-lg">Zelf een oefening maken</Link>
+        <Link to="/nieuw" className="btn btn-ghost btn-lg">Zelf een oefening maken</Link>
         <Link to="/cursussen?voorbeeld=1" className="btn btn-ghost btn-lg"><CourseIcon size={18} aria-hidden="true" /> Bekijk de voorbeeldcursus</Link>
       </div>
 

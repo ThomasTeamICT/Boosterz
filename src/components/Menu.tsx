@@ -15,6 +15,11 @@ export interface MenuItem {
   keepOpen?: boolean;
   /** Scheidingslijn boven dit item. */
   separator?: boolean;
+  /**
+   * Een niet-klikbare kop boven dit item ("Gevorderd"). De items vanaf dit item tot de volgende kop vormen een groep
+   * (`role="group"`) met deze kop als naam.
+   */
+  kop?: string;
 }
 
 /**
@@ -46,6 +51,13 @@ export function MenuButton({
   const btnRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
+
+  // Items met een `kop` beginnen een nieuwe groep.
+  const segmenten: { kop?: string; items: { item: MenuItem; i: number }[] }[] = [];
+  items.forEach((item, i) => {
+    if (item.kop !== undefined || segmenten.length === 0) segmenten.push({ kop: item.kop, items: [] });
+    segmenten[segmenten.length - 1].items.push({ item, i });
+  });
 
   const itemEls = () => Array.from(menuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
 
@@ -108,30 +120,40 @@ export function MenuButton({
           className={`menu menu-${align}`}
           onKeyDown={onMenuKey}
         >
-          {items.map((item, i) => {
-            const body = (
-              <>
-                {item.Icon ? <item.Icon size={18} /> : <span className="menu-icon-gap" />}
-                <span className="menu-text">
-                  <span>{item.label}</span>
-                  {item.hint && <small>{item.hint}</small>}
-                </span>
-              </>
-            );
-            const cls = `menu-item${item.danger ? ' menu-item-danger' : ''}`;
-            return (
-              <React.Fragment key={i}>
-                {item.separator && <div className="menu-sep" role="separator" />}
-                {item.to ? (
-                  <Link to={item.to} role="menuitem" tabIndex={-1} className={cls} onClick={() => choose(item)}>
-                    {body}
-                  </Link>
-                ) : (
-                  <button type="button" role="menuitem" tabIndex={-1} className={cls} onClick={() => choose(item)}>
-                    {body}
-                  </button>
-                )}
-              </React.Fragment>
+          {segmenten.map((seg, si) => {
+            const lijst = seg.items.map(({ item, i }) => {
+              const body = (
+                <>
+                  {item.Icon ? <item.Icon size={18} /> : <span className="menu-icon-gap" />}
+                  <span className="menu-text">
+                    <span>{item.label}</span>
+                    {item.hint && <small>{item.hint}</small>}
+                  </span>
+                </>
+              );
+              const cls = `menu-item${item.danger ? ' menu-item-danger' : ''}`;
+              return (
+                <React.Fragment key={i}>
+                  {item.separator && <div className="menu-sep" role="separator" />}
+                  {item.to ? (
+                    <Link to={item.to} role="menuitem" tabIndex={-1} className={cls} onClick={() => choose(item)}>
+                      {body}
+                    </Link>
+                  ) : (
+                    <button type="button" role="menuitem" tabIndex={-1} className={cls} onClick={() => choose(item)}>
+                      {body}
+                    </button>
+                  )}
+                </React.Fragment>
+              );
+            });
+            return seg.kop === undefined ? (
+              <React.Fragment key={si}>{lijst}</React.Fragment>
+            ) : (
+              <div key={si} role="group" aria-labelledby={`${menuId}-kop-${si}`}>
+                <div className="menu-kop" id={`${menuId}-kop-${si}`} role="presentation">{seg.kop}</div>
+                {lijst}
+              </div>
             );
           })}
         </div>
