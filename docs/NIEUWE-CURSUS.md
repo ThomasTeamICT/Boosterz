@@ -7,10 +7,18 @@ begrijpend lezen", niet in sets, minimumdoelen, leerplannen of beroepskwalificat
 Afgesproken werkwijze: (1) proefleerkrachten in de echte app, (2) voorstellen voor de ingang met schetsen, de eigenaar kiest,
 (3) bouwen in stappen met review en rechter. Daarnaast: de AI-cursusbouwer in etappes (eerst het kader, dan per hoofdstuk), zie § 3.
 
-## Hervatten (geparkeerd op 15 oktober 2026)
+## Hervatten (hervat op 15 december 2026)
 
-De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen. Dit blok is het startpunt voor de volgende sessie: lees het
-eerst, samen met `CLAUDE.md`.
+De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf op 15 december 2026 het teken om verder te gaan
+("Start cursusbouwer"). Dit blok is het startpunt voor elke volgende sessie: lees het eerst, samen met `CLAUDE.md`.
+
+**Waar het werk nu staat (15 december 2026):**
+
+- **Stap 1, de ingang:** drie klikbare voorstellen liggen bij de eigenaar (§ 5; A één blad, B stap voor stap, C één zin; advies van
+  de hoofdsessie: B, afgesloten met het overzicht van A, en C later als versneller). **Wacht op de keuze van de eigenaar.** Bouwen
+  begint pas daarna.
+- **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4) en in aanbouw in drie pakketten (CB-1 logica, CB-2 venster, CB-3
+  review en uitrol). De stand per pakket staat in de tabel "Stand van zaken".
 
 ### Waar we staan
 
@@ -65,7 +73,7 @@ dezelfde "19 tegenover 24" bij de minimumdoelen als bij de competenties; de over
 "klascode" op de klaspagina's en in de Hulp) gelijktrekken met "link voor je leerlingen"; de kopbalk van de cursuseditor op de gsm;
 een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen de Titel en de eerste Kop 1 een inleidend hoofdstuk met de naam van de cursus); de regressiescripts in `tests/herstel/` zoeken nog op oude schermteksten met "widget" (mechanisch aanpassen en één keer draaien; ze vallen buiten de poort); de nieuwe hoofdstuknamen van het geraamte: een cursus die met de oude namen gemaakt werd, krijgt bij "gaten dichten" een tweede hoofdstuk naast het oude, en eigen thema's met " · " in een eigen kopie van een samengestelde lijst worden nu ook ingekort (beperken tot labels waarvan een doel refs heeft, `richtingCursus.ts` `hoofdstukTitels`).
 
-**Laatste controle bij het parkeren (commit a08f292):** 6.033 unittests, de rooktest twee keer groen (1.254 checks), AI-cursus en AI-studio met nagebootste AI groen, lint 0 fouten (47 waarschuwingen). **Let op het budget:** het kritieke leerlingpad is 334,5 kB tegen een grens van 334,6 kB. Wie iets toevoegt op het leerlingpad, verplaatst eerst code of verhoogt het budget bewust in `vite.config.ts`, met een geschiedenisregel.
+**Laatste controle bij het parkeren (commit a08f292):** 6.033 unittests, de rooktest twee keer groen (1.254 checks), AI-cursus en AI-studio met nagebootste AI groen, lint 0 fouten (47 waarschuwingen). **Basislijn bij het hervatten (commit 4e9a7e8, 15 december 2026):** 9.151 unittests, `tests/ai/mock-cursus.mjs` en `tests/ai/mock-studio.mjs` groen. **Let op het budget:** het kritieke leerlingpad is 336,3 kB tegen een grens van 336,8 kB (bij het parkeren 334,5 tegen 334,6). Wie iets toevoegt op het leerlingpad, verplaatst eerst code of verhoogt het budget bewust in `vite.config.ts`, met een geschiedenisregel.
 
 ### Zo begin je de volgende sessie
 
@@ -73,7 +81,7 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 2. Draai de kwaliteitspoort uit `CLAUDE.md` (lint, typecheck, unit tests, build, de rooktest twee keer na elkaar, `tests/ai/mock-studio.mjs`).
 3. Geef elke bouwagent de regels uit `docs/werkwijze/regels-bouwagents.md` mee (eigen worktree met een symlink naar `node_modules`,
    geen git stash/checkout/reset/commit, alleen de genoemde bestanden, poorten groen vóór opleveren, verslag in het Nederlands).
-4. Begin met stap 1 van de lijn: de voorstellen voor "Nieuwe cursus".
+4. Kijk in de tabel "Stand van zaken" welk pakket wacht, en op wie.
 
 ## Stand van zaken
 
@@ -82,7 +90,12 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Proefleerkrachten (vier personas, zonder AI-sleutel) en synthese | **Klaar** (15 oktober 2026): § 2 | agents |
 | Verkenning AI-cursusbouwer (waarom hij vastloopt) | **Klaar** (15 oktober 2026): § 3 | agents |
 | Snelle verbeteringen uit § 2.5 | **Klaar en live** (15 oktober 2026): vier pakketten, review en rechter per pakket, daarna de bevestigde punten hersteld (o.a. "gepland" als eigen status in de dekkingstabel, de namen van het geraamte bepaald over het hele leerplan zodat gaten dichten nooit in het verkeerde hoofdstuk schrijft, één naam per link bij delen, "LO" en "lichamelijke opvoeding" overal vindbaar). De telling van code 0000 bewust apart (zie Hervatten) | bouwers, reviewers, rechter, hoofdsessie |
-| Voorstellen voor de ingang "Nieuwe cursus" (met schetsen) | **Geparkeerd** (15 oktober 2026): stap 1 van de lijn bij het hervatten | hoofdsessie |
+| Voorstellen voor de ingang "Nieuwe cursus" (met schetsen) | **Klaar, wacht op de keuze** (15 december 2026): drie klikbare schetsen, § 5 | eigenaar |
+| De gekozen ingang bouwen | **Wacht** op de keuze van de eigenaar | eigenaar, daarna bouwers |
+| AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
+| AI-cursusbouwer in etappes: CB-1 (logica met tests) | **In aanbouw** (15 december 2026) | kernbouwer |
+| AI-cursusbouwer in etappes: CB-2 (venster, aansluiting, nagebootste AI) | **Wacht** op CB-1 | bouwer |
+| AI-cursusbouwer in etappes: CB-3 (review, rechter, poort, uitrol) | **Wacht** op CB-2 | reviewers, rechter, hoofdsessie |
 | Beslissing: "widget" of "oefening" in de schermen van de leerkracht (§ 2.3) | **Klaar en live** (15 oktober 2026): "oefening" overal op het scherm (214 teksten; Playwright vond in de belangrijkste schermen geen "widget" meer). Bewust gebleven: routes, opslagsleutels, JSON-velden, AI-prompts, en de exportbestandsnamen `.widget.json` en `.widgetpak.json` (zichtbaar op het importscherm; hernoemen kan zonder formaatwijziging, beslissing van de eigenaar) | eigenaar; bouwers |
 | Sturender samenstellen en de brug naar een cursus (LEERPLANNEN.md § 16) | **Klaar en live** (15 oktober 2026) | bouwers, hoofdsessie |
 
@@ -335,3 +348,152 @@ Tijdens deze synthese is er niets gewijzigd in /home/user/Bookwidgetzzz.
 - Herbruikbaar voor werken in etappes: `runBatch` (`aiBatch.ts`: wachtrij, fout per item, één item opnieuw), optimaliseren
   per hoofdstuk (`buildOptimizeChapterPrompt`, 16.000 tokens per hoofdstuk), sectie vullen (8.000) en oefeningen per sectie
   (12.000), het geraamte met doelcodes (`geraamteHoofdstukken`), en de nagebootste AI in `tests/ai/mock-cursus.mjs`.
+
+
+## 4. De AI-cursusbouwer in etappes: ontwerp (15 december 2026)
+
+Dit is de spec voor de bouwpakketten CB-1 tot CB-3. Het lost de vijf oorzaken uit § 3 op: één te grote vraag, geen redding van een
+half antwoord, de bron die verdwijnt, de pagina die traag wordt, en geen manier om verder te gaan na een fout.
+
+### 4.1 Wat de leerkracht ziet
+
+Eén venster "AI-cursusbouwer" met drie stappen (bovenaan zichtbaar: 1 Wat wil je, 2 Opbouw, 3 Inhoud).
+
+1. **Wat wil je.** Het bestaande formulier (bron, doelen uit een leerplan of in eigen woorden, vak, doelgroep, titel, wensen,
+   richtaantal hoofdstukken, quiz per hoofdstuk). De knop heet "Stel een opbouw voor". Komt alles al ingevuld binnen (vanuit
+   "Voor een studierichting", de importpagina of straks de ingang "Nieuwe cursus"), dan blijft dit scherm hetzelfde: de leerkracht
+   ziet wat er gevraagd wordt en klikt één keer.
+2. **Opbouw.** De AI geeft alleen het kader: hoofdstukken en secties met hun doelen, nog geen lestekst. Dat antwoord is klein
+   (seconden, geen minuten). De leerkracht ziet:
+   - de hoofdstukken en secties, met titels die hij kan aanpassen, en een knop om een hoofdstuk of sectie te schrappen;
+   - per sectie de doelen (code en volledige zin), elk los te halen;
+   - één zin over de dekking: "Alle 24 gekozen doelen hebben een plaats" of "2 doelen hebben nog geen plaats", met per doel een
+     keuzelijst "Zet bij sectie …";
+   - een schatting ("8 hoofdstukken, 31 secties: reken op 4 à 6 minuten");
+   - de knoppen "Terug", "Vraag een andere opbouw" en "Maak de cursus".
+   Mislukt het kader en is er een leerplan gekozen, dan staat er naast "Opnieuw proberen" ook "Verder met de standaardopbouw
+   (per thema, zonder AI)": het geraamte van `geraamteHoofdstukken`.
+3. **Inhoud.** Bij "Maak de cursus" bestaat de cursus meteen (titels, secties, doelen; nog zonder tekst) en staat ze bij de
+   cursussen. Daarna schrijft de AI hoofdstuk per hoofdstuk, twee tegelijk. De leerkracht ziet een voortgangsbalk ("3 van 8
+   hoofdstukken klaar") en per hoofdstuk: wacht, bezig (met een teller van de geschreven tekens als teken van leven, niet de tekst
+   zelf), klaar, of mislukt met de reden en "Opnieuw proberen". **Elk hoofdstuk dat klaar is, is al bewaard.** "Stop" breekt af;
+   wat klaar is, blijft. Aan het einde: "Open de cursus".
+
+Sluit de leerkracht het venster of de browser halverwege, dan staat de cursus er met de hoofdstukken die klaar zijn; de andere
+hebben hun secties en doelen maar nog geen tekst (in de dekking: "gepland"). Op het kaartje van die cursus staat dan "AI-bouw niet
+af: 5 van 8 hoofdstukken" met de knop "Verder bouwen" (en "Niet meer verder bouwen").
+
+### 4.2 Etappe 1: het kader
+
+- **Vraag.** `buildKaderPrompt`: dezelfde gegevens als vandaag, maar het antwoord bevat geen blokken:
+  `{"course":{"title","subtitle","coverEmoji","chapters":[{"title","emoji","bron":[eerste,laatste],"sections":[{"title","goalCodes":[…],"goals":[…],"optional":false}]}]}}`.
+  "goals" (doelzinnen in leerlingtaal) alleen als er geen leerplandoelen zijn; met een leerplan komen die pas in etappe 2.
+  Regels in de vraag: elk gekozen doel in minstens één sectie die niet "optional" is; hoogstens zes secties per hoofdstuk; bij
+  een leerplan sluit elk hoofdstuk af met een sectie "Samenvatting van dit hoofdstuk". Uitvoer hoogstens 8.000 tokens.
+- **Bron in alinea's.** `bronAlineas` knipt de bron (al begrensd op `MAX_SOURCE_CHARS`) op witregels, voegt korte stukjes samen en
+  houdt hoogstens 300 alinea's over. De vraag toont ze genummerd (`[1] …`). Het kader geeft per hoofdstuk "bron": de eerste en de
+  laatste alinea die bij dat hoofdstuk horen. Zo krijgt etappe 2 per hoofdstuk alleen zijn eigen stuk bron. Is "bron" ongeldig of
+  ontbreekt het, dan krijgt dat hoofdstuk de hele bron (werkt altijd, kost alleen meer). Alinea's die bij geen enkel hoofdstuk
+  horen, geven een waarschuwing op het scherm Opbouw.
+- **Nakijken.** `sanitizeKader`: geldige structuur, alleen codes uit de gekozen lijst (met de bestaande tolerantie voor "NW7.1"),
+  lege hoofdstukken en secties weg, eigen id's voor elk hoofdstuk en elke sectie. `kaderDekking` telt de doelen in secties die niet
+  optioneel zijn.
+- **Zonder AI.** `kaderUitGeraamte` maakt hetzelfde soort kader uit `geraamteHoofdstukken`.
+
+### 4.3 Etappe 2: de inhoud per hoofdstuk
+
+- **Eerst de cursus.** `cursusUitKader` maakt de cursus met de id's uit het kader, `curriculumId`, de doelgroep uit de overdracht en
+  lege secties. Ze wordt meteen bewaard, samen met de **bouwstand** (zie 4.4).
+- **Eén vraag per hoofdstuk** (`buildHoofdstukInhoudPrompt`, hoogstens 16.000 tokens uitvoer): de hele opbouw als context (alleen
+  titels), het hoofdstuk met zijn secties (id, titel, doelen met code en volledige tekst), het stuk bron van dat hoofdstuk, de wensen,
+  en het blokschema. Antwoord: `{"secties":[{"id","goals":["Ik kan …"],"blocks":[…]}],"quiz":{"title","config"}}`. De quiz alleen als
+  de leerkracht dat vroeg.
+- **De dekking ligt vast.** Titels, id's en doelcodes komen uit het kader dat de leerkracht goedkeurde; de AI vult alleen `blocks`
+  (en `goals`). `sanitizeHoofdstukInhoud` koppelt op id (op positie als de id's ontbreken en het aantal klopt), houdt alleen
+  tekstblokken over en meldt secties die leeg bleven.
+- **Bewaren per hoofdstuk, zonder iets te overschrijven.** Na elk hoofdstuk: de cursus opnieuw uit de opslag lezen, alleen de
+  secties van dat hoofdstuk vullen die nog leeg zijn, bewaren. Een sectie waar de leerkracht intussen zelf iets in zette, blijft
+  onaangeroerd. Bestaat de cursus niet meer, dan stopt de bouw.
+- **De quiz hoort bij zijn hoofdstuk** (op id, niet op positie): bewaard als oefening en als blok achteraan de laatste sectie, alleen
+  als die sectie in hetzelfde antwoord inhoud kreeg. De bouwstand onthoudt welke hoofdstukken hun quiz hebben.
+- **Te groot?** Wordt een antwoord afgekapt of is de JSON onvolledig en vroeg de vraag meer dan één sectie, dan wordt ze vanzelf in
+  twee helften opnieuw gesteld (hoogstens twee keer splitsen). Een tijdelijke fout van de dienst (429, 500, 502, 503, 529 of de
+  verbinding) krijgt na enkele seconden één nieuwe poging. Pas daarna is het hoofdstuk "mislukt".
+- **Opnieuw proberen** van een hoofdstuk = "vul de secties van dit hoofdstuk die nog leeg zijn". Dat is hetzelfde na een fout, na
+  "Stop" en na "Verder bouwen", en het is altijd af te breken.
+- **Twee tegelijk** met `runBatch`. `checkMissingTopics` blijft als zachte controle aan het einde.
+
+### 4.4 De bouwstand (verder bouwen)
+
+Een eigen sleutel in localStorage (`wf.aibouw.v1`), per cursus-id: de vraag (met de bron in alinea's), het kader (met het stuk
+bron per hoofdstuk), de status en de fout per hoofdstuk en de quizzen. Niet op de cursus zelf: een cursus wordt gedeeld en
+uitgevoerd, de bron van de leerkracht hoort daar niet in. De bron blijft op het toestel van de leerkracht, zoals de overdracht uit
+de importpagina vandaag al. Lukt het bewaren van de bouwstand niet (opslag vol), dan werkt de bouw gewoon verder, alleen zonder
+"Verder bouwen". De stand verdwijnt als alle hoofdstukken klaar zijn, als de leerkracht "Niet meer verder bouwen" kiest, en als de
+cursus niet meer bestaat.
+
+### 4.5 De pagina blijft vlot
+
+- De nieuwe bouwer toont nooit de meestromende tekst, alleen een teller per hoofdstuk, hoogstens twee keer per seconde bijgewerkt.
+- De andere AI-vensters (herwerken, hiaten, sectie vullen, oefeningen, de AI-editor, leerplannen) houden hun meestromende tekst,
+  maar via één gedeelde hulp: de tekst verzamelt buiten de state, het scherm krijgt hoogstens vijf keer per seconde het laatste stuk
+  (de laatste ±3.000 tekens) en het totaal aantal tekens.
+
+### 4.6 Waar de code komt
+
+| Bestand | Wat |
+|---|---|
+| `src/lib/aiBouw.ts` (+ test) | Zuiver, zonder React: bron in alinea's, kader (vraag, nakijken, dekking, bewerkingen, uit geraamte), cursus uit kader, inhoud per hoofdstuk (vraag, nakijken, invullen), de bouw zelf met een ingespoten omgeving (AI-vraag, cursus lezen en bewaren, oefening bewaren, wachten), en de bouwstand |
+| `src/lib/ai.ts` | `AIError` krijgt een vlag `afgekapt` (gezet door `truncatedError`) |
+| `src/components/course/CursusBouwer.tsx` + `src/styles/cursusbouwer.css` | Het venster met de drie stappen; lui geladen vanuit `CoursesPage` |
+| `src/components/course/CourseAIModal.tsx` | Verliest de modus 'new' (het formulier verhuist) |
+| `src/components/aiCommon.tsx` | De gedeelde hulp voor de meestromende tekst |
+| `src/pages/CoursesPage.tsx` | Opent de bouwer; "Verder bouwen" op het kaartje |
+| `tests/ai/mock-cursus.mjs` | Stap 4 en 5 met een kader-antwoord en antwoorden per hoofdstuk; nieuw: een hoofdstuk dat mislukt en apart opnieuw lukt, de cursus die al bewaard is terwijl er nog hoofdstukken lopen, stoppen en verder bouwen |
+
+### 4.7 Bouwplan
+
+| Pakket | Wat | Wie |
+|---|---|---|
+| CB-1 | `aiBouw.ts` met unittests, de vlag op `AIError` | kernbouwer |
+| CB-2 | Het venster, de aansluiting in `CoursesPage`, de gedeelde hulp voor de stroom, `mock-cursus.mjs` | bouwer |
+| CB-3 | Review per invalshoek (correctheid, toegankelijkheid, taal, opslag), rechter, herstel, poort, uitrol | reviewers, rechter, hoofdsessie |
+
+### 4.8 Zelf beslist door de hoofdsessie (de eigenaar kan elk punt terugdraaien)
+
+1. De AI mag in etappe 2 de opbouw en de doelen niet meer wijzigen: wat de leerkracht goedkeurde, staat vast.
+2. De bron wordt in alinea's genummerd zodat elk hoofdstuk alleen zijn eigen stuk meekrijgt (goedkoper en gerichter), met de hele
+   bron als terugval.
+3. Een te groot hoofdstuk wordt vanzelf gesplitst; een tijdelijke fout krijgt vanzelf één nieuwe poging.
+4. "Verder bouwen" na het sluiten van het venster, met de bouwstand (en dus de bron) in de opslag van het toestel.
+5. De meestromende tekst is weg uit de nieuwe bouwer (teller in de plaats) en begrensd in de andere AI-vensters.
+6. De nieuwe cursus met AI wordt een eigen venster; `CourseAIModal` houdt herwerken, optimaliseren, sectie vullen en oefeningen.
+
+
+## 5. De ingang "Nieuwe cursus": drie voorstellen (15 december 2026)
+
+De klikbare schetsen staan in een Artifact van de eigenaar (titel "Ingang Nieuwe cursus"; bron buiten de repo). Alle drie doen wat
+§ 2.5 vraagt: een grote knop op de startpagina, drie vragen in gewone taal (voor wie, waarover, hoe begin je), de officiële doelen
+als volledige zinnen met een vinkje, één telling, en "Geef aan je klas" als einde. Ze verschillen alleen in de vorm.
+
+| | A · Eén blad | B · Stap voor stap | C · Eén zin |
+|---|---|---|---|
+| Vorm | De drie vragen onder elkaar, rechts een samenvatting met "Maak de cursus" | Eén vraag per scherm (klas, vak en onderwerp, doelen, start), dan "Klopt dit?" | Eén tekstveld; de app toont wat ze begreep als aanpasbare keuzes |
+| Sterk | Overzicht, snelst voor wie het kent | Nooit meer dan één vraag, goed op een gsm, uitleg op het juiste moment | Sluit aan bij hoe een leerkracht het zegt |
+| Zwak | De eerste keer veel tegelijk | Meer klikken | De zin verkeerd begrijpen; een onderwerp aan doelen koppelen is nieuw werk |
+| Bouwwerk | Klein tot middelgroot | Middelgroot | Het grootst, vraagt een proef met echte zinnen |
+
+**Advies van de hoofdsessie:** B bouwen, afsluiten met het overzicht van A ("Klopt dit?", elke regel te wijzigen), en C later als
+versneller bovenaan stap 1.
+
+**In alle drie gelijk, en dus al vast voor het bouwen:**
+- Klas kiezen in gewone woorden. "1B" en "2B" moeten gevonden worden (vandaag vindt het zoeken alleen "Eerste leerjaar B":
+  een eigen vertaling naar G-0308, G-0355, G-0307 en G-0311 is nodig).
+- Meer dan één klas. Klassen met hetzelfde kader (1B en 2B) geven één lijst; anders krijgen doelen die maar voor één klas gelden
+  een etiket. Het model heeft vandaag één richting per cursus (`Doelgroep.groep`): dat is een modelkeuze voor het bouwplan.
+- Bij een richting met beroepskwalificaties de vraag "algemeen vak of praktijk?".
+- Het onderwerp is optioneel; doelen waarvan de tekst een woord uit het onderwerp bevat, staan bovenaan en zijn aangevinkt.
+  Meer dan dat (een woordenlijst per vak) is later werk.
+- Kiezen per doel in het venster zelf (vandaag alleen per set, of via de samenstelwizard).
+- Start: lege opbouw met de doelen, uit Word of pdf (de doelen gaan mee; vandaag kan de importpagina alleen een leerplan
+  meekrijgen), een kant-en-klare oefening, of de AI-cursusbouwer van § 4 (alleen met sleutel).

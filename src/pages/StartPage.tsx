@@ -188,7 +188,7 @@ function Dashboard({
         <div className="start-quick">
           <Link to="/nieuw" className="start-quick-tile">
             <span className="icon" aria-hidden="true"><Shapes size={18} /></span>
-            <span><b>Oefening</b><small>Quiz, spel of hulpmiddel · 38 soorten</small></span>
+            <span><b>Oefening</b><small>Quiz, spel of hulpmiddel · {WIDGET_TYPES.length} soorten</small></span>
           </Link>
           <Link to="/cursussen?nieuw=1" className="start-quick-tile">
             <span className="icon" aria-hidden="true"><CourseIcon size={18} /></span>
@@ -222,7 +222,7 @@ function BasisKader() {
 const HOW_IT_WORKS = [
   {
     Icon: Shapes, title: 'Materiaal maken',
-    text: 'Oefeningen en spelletjes (38 soorten), cursussen (hoofdstukken met uitleg en oefeningen erin) en leerplannen (doelen waar je materiaal aan hangt).',
+    text: `Oefeningen en spelletjes (${WIDGET_TYPES.length} soorten), cursussen (hoofdstukken met uitleg en oefeningen erin) en leerplannen (doelen waar je materiaal aan hangt).`,
   },
   {
     Icon: ShareIcon, title: 'Delen',
@@ -288,7 +288,7 @@ function FirstVisit() {
           </div>
         ))}
         <p style={{ textAlign: 'center', marginTop: 6 }}>
-          <Link to="/nieuw" className="btn btn-sm btn-ghost">Alle 38 soorten</Link>
+          <Link to="/nieuw" className="btn btn-sm btn-ghost">Alle {WIDGET_TYPES.length} soorten</Link>
         </p>
       </section>
 

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ChartColumn, Inbox, Library, type LucideIcon } from 'lucide-react';
 import { AIIcon, AssignIcon, InfoIcon, PrivacyIcon, StudentIcon } from '../components/icons';
+import { WIDGET_TYPES } from '../widgets/registry';
 import '../styles/start.css';
 
 /**
@@ -80,7 +81,7 @@ export function HelpPage() {
 const PARTS: { title: string; Icon: LucideIcon; text: string }[] = [
   {
     title: 'Materiaal: oefeningen, cursussen en leerplannen', Icon: Library,
-    text: 'Oefeningen zijn er in 38 soorten, van quiz tot spel of hulpmiddel. Een cursus bundelt hoofdstukken met uitleg en oefeningen erin. Een leerplan legt doelen vast waar je materiaal aan koppelt, zodat de dekking en de scores per doel kloppen.',
+    text: `Oefeningen zijn er in ${WIDGET_TYPES.length} soorten, van quiz tot spel of hulpmiddel. Een cursus bundelt hoofdstukken met uitleg en oefeningen erin. Een leerplan legt doelen vast waar je materiaal aan koppelt, zodat de dekking en de scores per doel kloppen.`,
   },
   {
     title: 'Klassen', Icon: AssignIcon,

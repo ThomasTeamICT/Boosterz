@@ -10,6 +10,7 @@ import { BRAND, BrandMark } from './Brand';
 import { MenuButton, type MenuItem } from './Menu';
 import { RichtingIcon } from './icons';
 import { getPrefs, getSubmissions, onStorageChange } from '../lib/storage';
+import { WIDGET_TYPES } from '../widgets/registry';
 import {
   clearBackupHint, formatPct, onStorageNotice, pendingBackupHint, readStorageHealth,
   type StorageNotice,
@@ -176,7 +177,7 @@ const NAV: NavItem[] = [
 ];
 
 const NEW_ITEMS: MenuItem[] = [
-  { label: 'Oefening', hint: 'Quiz, spel of hulpmiddel · 38 soorten', Icon: Shapes, to: '/nieuw' },
+  { label: 'Oefening', hint: `Quiz, spel of hulpmiddel · ${WIDGET_TYPES.length} soorten`, Icon: Shapes, to: '/nieuw' },
   { label: 'Met AI, uit je leerstof', hint: 'Plak tekst of kies een pdf', Icon: Sparkles, to: '/ai-studio' },
   { label: 'Cursus', hint: 'Hoofdstukken met uitleg en oefeningen', Icon: BookOpen, to: '/cursussen?nieuw=1' },
   { label: 'Cursus voor een studierichting', hint: 'Met de officiële doelen van een richting en een jaar', Icon: RichtingIcon, to: '/cursussen/richtingen' },
