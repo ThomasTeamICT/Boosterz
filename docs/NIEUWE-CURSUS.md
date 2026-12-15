@@ -93,7 +93,7 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Ingang B: bouwplan (§ 6) | **Klaar** (15 december 2026): vijf pakketten NC-1 tot NC-5 | hoofdsessie |
 | Ingang B: NC-1 (kern: klas zoeken, onderwerp naar doelen, de wizardlogica, meer dan één klas, één bewaarkern) | **In aanbouw** (15 december 2026) | kernbouwer |
 | Ingang B: NC-2 (het scherm), NC-3 (aankomen), NC-4 (praktijk), NC-5 (later een doel toevoegen) | **Wacht** op NC-1; `CoursesPage.tsx` pas na CB-2 | bouwers |
-| Review van CB-1 | **Klaar** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); herstel samen met de review van CB-2 | reviewers, rechter |
+| Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
 | AI-cursusbouwer in etappes: CB-2 (venster, aansluiting, nagebootste AI) | **In aanbouw** (15 december 2026) | bouwer |

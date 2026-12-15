@@ -63,6 +63,9 @@ export const FOUT_CURSUS_WEG = 'De cursus bestaat niet meer.';
 const FOUT_OPSLAG_VOL = 'Dit hoofdstuk kon niet bewaard worden: de opslag van dit toestel is vol. Maak eerst wat plaats vrij.';
 const FOUT_TE_LANG = 'Het antwoord van de AI was te lang of onvolledig, ook in kleinere stukken.';
 const FOUT_NIETS_GESCHREVEN = 'De AI schreef niets voor de andere secties.';
+const FOUT_NIETS_VOOR_HOOFDSTUK = 'De AI schreef niets voor dit hoofdstuk.';
+const GEEN_QUIZ_GEMAAKT = 'De AI maakte geen oefenquiz bij dit hoofdstuk. Je kan er zelf een toevoegen.';
+const NUMMERS_NIET_OVERNEMEN = 'De nummers [n] dienen alleen om te verwijzen; neem ze nooit over in je tekst.';
 const KADER_ONBRUIKBAAR = 'De AI gaf geen bruikbare opbouw terug. Probeer het opnieuw.';
 
 // ── 1. Bron in alinea's ─────────────────────────────────────────────────────
@@ -165,7 +168,7 @@ export interface BouwVraag {
   /** De doelgroep als tekst voor in de vraag, bv. "2de jaar, Latijn". */
   doelgroepTekst: string;
   wensen: string;
-  /** Doelen in eigen woorden (als er geen leerplandoelen gekozen zijn). */
+  /** Doelen in eigen woorden. Gaan altijd mee in de vragen, ook naast gekozen leerplandoelen. */
   vrijeDoelen: string;
   leerplanId?: string;
   /** De gekozen leerplandoelen (met code). */
@@ -306,14 +309,18 @@ export function buildKaderPrompt(vraag: BouwVraag): { system: string; prompt: st
       `- Elk van de ${codes.length} doelen staat in minstens één sectie die NIET "optional" is. Een doel mag in meer dan één sectie terugkomen.`,
       `- Sluit elk hoofdstuk af met een sectie "${SAMENVATTING_TITEL}". Die sectie hoeft geen eigen code te hebben.`,
     ].join('\n'));
-  } else if (vraag.vrijeDoelen?.trim()) {
-    delen.push(`Deze DOELEN vormen het skelet van de cursus. Dek ze allemaal en verwijs ernaar in de "goals" van de secties:\n${vraag.vrijeDoelen.trim()}`);
+  }
+  if (vraag.vrijeDoelen?.trim()) {
+    delen.push(metLeerplan
+      ? `Extra doelen van de leerkracht (zonder code). Geef ze een plaats in de opbouw, in de secties waar ze passen:\n${vraag.vrijeDoelen.trim()}`
+      : `Deze DOELEN vormen het skelet van de cursus. Dek ze allemaal en verwijs ernaar in de "goals" van de secties:\n${vraag.vrijeDoelen.trim()}`);
   }
 
   if (bron.length) {
     delen.push([
       `BRONMATERIAAL van de leerkracht, in ${bron.length} genummerde alinea's. Volg de opbouw van het materiaal voor de hoofdstukken en secties en voeg geen leerstof toe die er niet in staat.`,
       'Geef elk hoofdstuk een veld "bron": [eerste, laatste], de nummers van de eerste en de laatste alinea die bij dat hoofdstuk horen. Elke alinea hoort bij een hoofdstuk.',
+      NUMMERS_NIET_OVERNEMEN,
       `<<<BRON\n${genummerdeBron(bron)}\nBRON>>>`,
     ].join('\n'));
   }
@@ -667,19 +674,25 @@ export function buildHoofdstukInhoudPrompt(v: HoofdstukInhoudVraag): { system: s
       alGevuld.push(`- ${s.titel}`);
       continue;
     }
-    const regels = [`- id: "${s.id}" — titel: "${s.titel}"${s.optioneel ? ' (verdieping, niet voor elke leerling)' : ''}`];
+    const aard = s.titel.trim() === SAMENVATTING_TITEL
+      ? ' (vat de kern van het hoofdstuk samen in enkele zinnen of een lijstje, geen nieuwe leerstof)'
+      : s.optioneel ? ' (verdieping, niet voor elke leerling)' : '';
+    const regels = [`- id: "${s.id}" — titel: "${s.titel}"${aard}`];
     if (s.doelCodes.length) regels.push('  Leerplandoelen:', ...doelRegels(s.doelCodes, doelen));
     if (s.doelen?.length) regels.push(`  Doelen in leerlingtaal: ${s.doelen.join(' · ')}`);
     sectieRegels.push(regels.join('\n'));
   }
   delen.push(`SCHRIJF DEZE SECTIES (${sectieRegels.length}), in deze volgorde:\n${sectieRegels.join('\n')}`);
-  if (alGevuld.length) delen.push(`Deze secties van het hoofdstuk hebben al inhoud; schrijf ze NIET opnieuw:\n${alGevuld.join('\n')}`);
-  if (!doelen.length && vraag.vrijeDoelen?.trim()) delen.push(`Doelen van de hele cursus (context):\n${vraag.vrijeDoelen.trim()}`);
+  if (alGevuld.length) delen.push(`Deze secties schrijf je nu niet (ze zijn al klaar of komen apart):\n${alGevuld.join('\n')}`);
+  if (vraag.vrijeDoelen?.trim()) {
+    delen.push(`${doelen.length ? 'Extra doelen van de leerkracht (zonder code)' : 'Doelen van de hele cursus'} (context):\n${vraag.vrijeDoelen.trim()}`);
+  }
 
   const bron = vraag.bronAlineas ?? [];
   if (bron.length) {
     delen.push(
       'BRONMATERIAAL van de leerkracht voor dit hoofdstuk. Baseer je UITSLUITEND hierop: herschrijf in leerlingtaal, laat niets essentieels weg en voeg géén leerstof toe die er niet in staat.'
+      + ` ${NUMMERS_NIET_OVERNEMEN}`
       + `\n<<<BRON\n${bronFragment(bron, h.bron)}\nBRON>>>`,
     );
   }
@@ -730,6 +743,14 @@ function aiBlokken(ruw: unknown, waarschuwingen: string[]): CourseBlock[] {
   return sanitizeAIBlocks({ blocks: zonderId }, waarschuwingen);
 }
 
+const idSleutel = (id: string): string => id.trim().toLowerCase();
+
+/** Is dit blok echte inhoud? Een doelkader, een kop of een scheidingslijn alleen is dat niet. */
+function isEchteInhoud(b: CourseBlock): boolean {
+  if (b.type === 'divider' || b.type === 'heading') return false;
+  return !(b.type === 'callout' && b.kind === 'goal');
+}
+
 /**
  * Het antwoord voor één hoofdstuk → blokken per sectie en de quiz. Koppelt op id; herkent het geen enkel id en klopt het
  * aantal, dan op positie. Alleen tekstblokken (zoals `keepAITextBlocks`); een sectie zonder blokken komt niet in het
@@ -744,17 +765,20 @@ export function sanitizeHoofdstukInhoud(
   const ruweSecties = lijst(
     Array.isArray(json) ? json : (envelop.secties ?? envelop.sections ?? object(envelop.chapter ?? envelop.hoofdstuk).sections),
   ).map(object);
-  const gevraagd = new Set(opties.sectieIds);
-  const herkend = ruweSecties.some((s) => typeof s.id === 'string' && gevraagd.has(s.id));
+  // Id's vergelijken zonder spaties en hoofdletters: de AI tikt ze soms net anders over.
+  const opSleutel = new Map(opties.sectieIds.map((id) => [idSleutel(id), id] as const));
+  const echtId = (v: unknown): string => (typeof v === 'string' ? opSleutel.get(idSleutel(v)) ?? '' : '');
+  const herkend = ruweSecties.some((s) => !!echtId(s.id));
   const opPositie = !herkend && ruweSecties.length === opties.sectieIds.length;
 
   const blokWaarschuwingen: string[] = [];
   const secties: HoofdstukInhoud['secties'] = {};
   ruweSecties.forEach((s, i) => {
-    const id = opPositie ? opties.sectieIds[i] : typeof s.id === 'string' ? s.id : '';
-    if (!gevraagd.has(id) || secties[id]) return;
+    const id = opPositie ? opties.sectieIds[i] : echtId(s.id);
+    if (!id || secties[id]) return;
     const blocks = aiBlokken(s.blocks ?? s.blokken, blokWaarschuwingen);
-    if (blocks.length === 0) return;
+    // Alleen een doelkader, een kop of een lijn is geen inhoud: de sectie blijft leeg en wordt opnieuw gevraagd.
+    if (!blocks.some(isEchteInhoud)) return;
     const goals = doelZinnen(s.goals ?? s.doelen);
     secties[id] = { ...(goals.length ? { goals } : {}), blocks };
   });
@@ -972,6 +996,7 @@ export async function bouwHoofdstuk(
   const gevuld: string[] = [];
   const fouten: string[] = [];
   let quizId: string | undefined = bestaandeQuiz;
+  let quizNietBewaard = false;
   let tekensKlaar = 0;
 
   /** Lees-wijzig-bewaar van één geslaagd antwoord. */
@@ -981,13 +1006,15 @@ export async function bouwHoofdstuk(
     // Eerst zonder quiz uitrekenen: alleen een quiz die echt geplaatst wordt, wordt als oefening bewaard.
     const proef = vulHoofdstuk(nu, hoofdstukId, inhoud.secties, inhoud.quiz);
     let resultaat = proef;
+    let nieuweQuiz: string | undefined;
     if (proef.quizGeplaatst && inhoud.quiz) {
       const oefening: Widget = nu.curriculumId ? { ...inhoud.quiz, curriculumId: nu.curriculumId } : inhoud.quiz;
       if (omg.bewaarOefening(oefening) === false) {
         resultaat = vulHoofdstuk(nu, hoofdstukId, inhoud.secties, null);
         waarschuwingen.push('De oefenquiz kon niet bewaard worden: de opslag van dit toestel is vol.');
+        quizNietBewaard = true;
       } else {
-        quizId = oefening.id;
+        nieuweQuiz = oefening.id;
       }
     }
     if (resultaat.overgeslagen.length) {
@@ -997,6 +1024,8 @@ export async function bouwHoofdstuk(
     }
     if (resultaat.gevuld.length === 0) return;
     if (!omg.bewaarCursus(resultaat.cursus)) throw new Error(FOUT_OPSLAG_VOL);
+    // Pas nu staat de quiz echt in de cursus. Eerder toekennen zou een quiz onthouden die nergens staat.
+    if (nieuweQuiz) quizId = nieuweQuiz;
     gevuld.push(...resultaat.gevuld);
   };
 
@@ -1019,6 +1048,11 @@ export async function bouwHoofdstuk(
       try {
         json = extractJson(antwoord);
       } catch (e) {
+        // Zonder één accolade of haak is er niets om in kleinere stukken te redden: meteen de fout.
+        if (!/[{[]/.test(antwoord)) {
+          fouten.push(foutTekst(e));
+          return;
+        }
         splitsbaar = e; // onvolledige of kapotte JSON
       }
     } catch (e) {
@@ -1059,17 +1093,22 @@ export async function bouwHoofdstuk(
   if (!eind) throw new CursusWegFout();
   const eindHoofdstuk = eind.chapters.find((c) => c.id === hoofdstukId);
   const leeg = legeSecties(eind, hoofdstukId);
+  const eindQuiz = hoofdstukQuizId(eind, hoofdstukId) ?? quizId;
+  // De quiz was gevraagd en haar sectie is geschreven, maar de AI gaf er geen (of een onbruikbare) mee.
+  if (quizGevraagd && !eindQuiz && !quizNietBewaard && !!laatsteSectie && gevuld.includes(laatsteSectie)) {
+    waarschuwingen.push(GEEN_QUIZ_GEMAAKT);
+  }
   const uniekeWaarschuwingen = [...new Set(waarschuwingen)];
   if (leeg.length === 0) {
-    return { gevuld, leeg, quizId: hoofdstukQuizId(eind, hoofdstukId) ?? quizId, waarschuwingen: uniekeWaarschuwingen, klaar: true };
+    return { gevuld, leeg, quizId: eindQuiz, waarschuwingen: uniekeWaarschuwingen, klaar: true };
   }
   const totaal = eindHoofdstuk?.sections.length ?? 0;
   const metInhoud = totaal - leeg.length;
-  const reden = fouten[0] ?? FOUT_NIETS_GESCHREVEN;
+  const reden = fouten[0] ?? (metInhoud === 0 ? FOUT_NIETS_VOOR_HOOFDSTUK : FOUT_NIETS_GESCHREVEN);
   return {
     gevuld,
     leeg,
-    quizId: hoofdstukQuizId(eind, hoofdstukId) ?? quizId,
+    quizId: eindQuiz,
     waarschuwingen: uniekeWaarschuwingen,
     klaar: false,
     fout: `${metInhoud} van ${totaal} secties kregen inhoud. ${reden}`,

@@ -578,7 +578,7 @@ describe('buildHoofdstukInhoudPrompt', () => {
   it('alleen de gevraagde secties staan met id; de andere als "al inhoud"', () => {
     const { prompt } = buildHoofdstukInhoudPrompt({ vraag, kader, hoofdstukId: h2.id, sectieIds: [h2.secties[3].id], metQuiz: false });
     expect(idsUit(prompt)).toEqual([h2.secties[3].id]);
-    expect(prompt).toContain('schrijf ze NIET opnieuw');
+    expect(prompt).toContain('Deze secties schrijf je nu niet (ze zijn al klaar of komen apart):');
     expect(prompt).toContain('- Verdampen');
   });
 
@@ -604,7 +604,7 @@ describe('sanitizeHoofdstukInhoud', () => {
     const r = sanitizeHoofdstukInhoud({
       secties: [
         { id: 'b', goals: ['Ik kan B.', '…'], blocks: [{ id: 'dubbel', type: 'text', markdown: 'B' }, { type: 'image', url: 'https://x/y.png' }] },
-        { id: 'a', blocks: [{ id: 'dubbel', type: 'heading', text: 'A' }] },
+        { id: 'a', blocks: [{ id: 'dubbel', type: 'heading', text: 'A' }, { type: 'text', markdown: 'A' }] },
         { id: 'c', blocks: [{ type: 'widget', widgetId: 'verzonnen' }] },
         { id: 'vreemd', blocks: [{ type: 'text', markdown: 'weg' }] },
       ],
@@ -1169,5 +1169,128 @@ describe('wachtMs', () => {
     ctrl.abort();
     await expect(p).rejects.toMatchObject({ name: 'AbortError' });
     await expect(wachtMs(1, ctrl.signal)).rejects.toMatchObject({ name: 'AbortError' });
+  });
+});
+
+// ── Herstelronde na de review van CB-1 ──────────────────────────────────────
+
+describe('herstelronde: de quiz', () => {
+  it('raakt de cursus niet bewaard, dan wordt de quiz niet onthouden en later opnieuw gevraagd', async () => {
+    const { proef, stand, ids, lees } = metCursus();
+    const echtBewaren = proef.omg.bewaarCursus;
+    proef.omg.bewaarCursus = () => false;
+    const r1 = await bouwHoofdstuk(proef.omg, stand, ids[0], signaal());
+    expect(r1.klaar).toBe(false);
+    expect(r1.quizId).toBeUndefined();
+    expect(stand.quizzen[ids[0]]).toBeUndefined();
+    expect(quizBlokken(lees(), ids[0])).toHaveLength(0);
+
+    proef.omg.bewaarCursus = echtBewaren;
+    const r2 = await bouwHoofdstuk(proef.omg, stand, ids[0], signaal());
+    expect(r2.klaar).toBe(true);
+    expect(laatste(proef.vragen)!.quiz).toBe(true);
+    expect(quizBlokken(lees(), ids[0])).toHaveLength(1);
+    expect(r2.quizId).toBe(laatste(proef.oefeningen)!.id);
+  });
+
+  it('meldt het als de AI de gevraagde quiz niet maakte', async () => {
+    const { proef, stand, ids } = metCursus((v) => JSON.stringify({ secties: JSON.parse(goedAntwoord(v.prompt)).secties }));
+    const r = await bouwHoofdstuk(proef.omg, stand, ids[0], signaal());
+    expect(r.klaar).toBe(true);
+    expect(r.quizId).toBeUndefined();
+    expect(r.waarschuwingen).toContain('De AI maakte geen oefenquiz bij dit hoofdstuk. Je kan er zelf een toevoegen.');
+  });
+
+  it('meldt niets over de quiz als er geen gevraagd was of als ze er staat', async () => {
+    const zonder = metCursus(undefined, vraagMet({ metQuiz: false }));
+    const r1 = await bouwHoofdstuk(zonder.proef.omg, zonder.stand, zonder.ids[0], signaal());
+    expect(r1.waarschuwingen.join(' ')).not.toContain('oefenquiz');
+    const met = metCursus();
+    const r2 = await bouwHoofdstuk(met.proef.omg, met.stand, met.ids[0], signaal());
+    expect(r2.waarschuwingen.join(' ')).not.toContain('oefenquiz');
+  });
+});
+
+describe('herstelronde: de vragen aan de AI', () => {
+  it('geeft doelen in eigen woorden ook mee naast leerplandoelen', () => {
+    const vraag = vraagMet({ vrijeDoelen: 'Ik kan een proef veilig uitvoeren.' });
+    const kader = maakKader();
+    const kaderPrompt = buildKaderPrompt(vraag).prompt;
+    expect(kaderPrompt).toContain('Extra doelen van de leerkracht (zonder code)');
+    expect(kaderPrompt).toContain('Ik kan een proef veilig uitvoeren.');
+    expect(kaderPrompt).toContain('NW 1.1');
+    const h = kader.hoofdstukken[0];
+    const hoofdstukPrompt = buildHoofdstukInhoudPrompt({ vraag, kader, hoofdstukId: h.id, sectieIds: h.secties.map((x) => x.id), metQuiz: false }).prompt;
+    expect(hoofdstukPrompt).toContain('Extra doelen van de leerkracht (zonder code)');
+    expect(hoofdstukPrompt).toContain('Ik kan een proef veilig uitvoeren.');
+  });
+
+  it('zonder leerplandoelen blijven de eigen doelen het skelet', () => {
+    const prompt = buildKaderPrompt(vraagMet({ doelen: [], vrijeDoelen: 'Ik kan water zuiveren.' })).prompt;
+    expect(prompt).toContain('Deze DOELEN vormen het skelet van de cursus.');
+    expect(prompt).not.toContain('Extra doelen van de leerkracht');
+  });
+
+  it('zegt bij een bron dat de alineanummers niet in de tekst mogen komen, en zonder bron niet', () => {
+    const zin = 'De nummers [n] dienen alleen om te verwijzen; neem ze nooit over in je tekst.';
+    const kader = maakKader();
+    const h = kader.hoofdstukken[0];
+    const sectieIds = h.secties.map((x) => x.id);
+    const met = vraagMet({ bronAlineas: BRON });
+    expect(buildKaderPrompt(met).prompt).toContain(zin);
+    expect(buildHoofdstukInhoudPrompt({ vraag: met, kader, hoofdstukId: h.id, sectieIds, metQuiz: false }).prompt).toContain(zin);
+    expect(buildKaderPrompt(vraagMet()).prompt).not.toContain(zin);
+    expect(buildHoofdstukInhoudPrompt({ vraag: vraagMet(), kader, hoofdstukId: h.id, sectieIds, metQuiz: false }).prompt).not.toContain(zin);
+  });
+
+  it('legt uit wat de samenvattingssectie moet zijn', () => {
+    const kader = maakKader();
+    const h = kader.hoofdstukken[0];
+    const prompt = buildHoofdstukInhoudPrompt({ vraag: vraagMet(), kader, hoofdstukId: h.id, sectieIds: h.secties.map((x) => x.id), metQuiz: false }).prompt;
+    const regels = prompt.split('\n').filter((r) => r.startsWith('- id: "'));
+    expect(regels).toHaveLength(2);
+    expect(regels[0]).not.toContain('vat de kern');
+    expect(regels[1]).toContain('(vat de kern van het hoofdstuk samen in enkele zinnen of een lijstje, geen nieuwe leerstof)');
+  });
+});
+
+describe('herstelronde: het antwoord nakijken', () => {
+  it('een antwoord zonder JSON wordt niet in stukken opnieuw gevraagd', async () => {
+    const { proef, stand, ids } = metCursus(() => 'Sorry, dat kan ik niet schrijven.');
+    const r = await bouwHoofdstuk(proef.omg, stand, ids[1], signaal());
+    expect(proef.vragen).toHaveLength(1);
+    expect(r.klaar).toBe(false);
+    expect(r.fout).toBe('0 van 4 secties kregen inhoud. De AI gaf geen bruikbare JSON terug. Probeer het opnieuw.');
+  });
+
+  it('een sectie met alleen een doelkader, een kop of een lijn telt als leeg', () => {
+    const r = sanitizeHoofdstukInhoud({
+      secties: [
+        { id: 'a', blocks: [{ type: 'callout', kind: 'goal', text: 'Je leert A.' }, { type: 'divider' }, { type: 'heading', text: 'A' }] },
+        { id: 'b', blocks: [{ type: 'callout', kind: 'goal', text: 'Je leert B.' }, { type: 'text', markdown: 'B' }] },
+        { id: 'c', blocks: [{ type: 'callout', kind: 'tip', text: 'Een tip is wel inhoud.' }] },
+      ],
+    }, { sectieIds: ['a', 'b', 'c'] });
+    expect(Object.keys(r.secties).sort()).toEqual(['b', 'c']);
+    expect(r.secties.b.blocks).toHaveLength(2);
+    expect(r.leeg).toEqual(['a']);
+  });
+
+  it('herkent een id met andere hoofdletters of spaties errond', () => {
+    const r = sanitizeHoofdstukInhoud({
+      secties: [
+        { id: ' S-ABC ', blocks: [{ type: 'text', markdown: '1' }] },
+        { id: 's-def', blocks: [{ type: 'text', markdown: '2' }] },
+      ],
+    }, { sectieIds: ['s-abc', 'S-Def', 's-ghi'] });
+    expect(Object.keys(r.secties).sort()).toEqual(['S-Def', 's-abc']);
+    expect(r.leeg).toEqual(['s-ghi']);
+  });
+
+  it('schreef de AI niets, dan zegt de melding dat voor het hele hoofdstuk', async () => {
+    const { proef, stand, ids } = metCursus(() => '{"secties":[]}');
+    const r = await bouwHoofdstuk(proef.omg, stand, ids[1], signaal());
+    expect(r.klaar).toBe(false);
+    expect(r.fout).toBe('0 van 4 secties kregen inhoud. De AI schreef niets voor dit hoofdstuk.');
   });
 });
