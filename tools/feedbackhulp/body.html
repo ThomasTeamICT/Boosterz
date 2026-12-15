@@ -66,12 +66,9 @@ main{max-width:1312px;margin:auto;padding:22px 16px 60px}
       <select id="vakSel"></select>
       <button type="button" class="link" id="vakEditBtn">Doelen bekijken</button>
     </div>
-    <p class="muted" id="vakInfo"></p>
-    <div class="row vakActs">
-      <button type="button" id="vakNewBtn">Nieuw vak uit een leerplan</button>
-      <button type="button" class="link" id="vakOpenBtn">Vak van een collega openen</button>
-      <input type="file" id="vakFile" accept=".json,application/json" hidden>
-    </div>
+    <p class="muted" id="vakInfo" role="status"></p>
+    <p class="vakMore muted"><span>Staat je vak er niet bij?</span><button type="button" class="link" id="vakNewBtn">Maak het uit je leerplan</button><button type="button" class="link" id="vakOpenBtn">Open het vak van een collega</button>
+      <input type="file" id="vakFile" accept=".json,application/json" hidden></p>
     <div id="vakOpenErr" class="err" role="alert" hidden></div>
   </div>
   <h2 id="startTitle">Laad je toetsmatrijs</h2>
@@ -96,7 +93,7 @@ main{max-width:1312px;margin:auto;padding:22px 16px 60px}
   </div>
   <div id="loadErr" class="err" role="alert" hidden></div>
 
-  <p class="tpl"><a href="sjabloon-toetsmatrijs.xlsx" download="Sjabloon toetsmatrijs Feedbackhulp.xlsx">Sjabloon voor de toetsmatrijs downloaden</a><span class="muted">Nog geen matrijs? In het sjabloon kies je per vraag het denkniveau en het leerplandoel uit een keuzelijst.</span></p>
+  <p class="tpl"><a href="sjabloon-toetsmatrijs.xlsx" download="Sjabloon toetsmatrijs Feedbackhulp.xlsx">Sjabloon voor de toetsmatrijs downloaden</a><span class="muted">Nog geen matrijs? Het sjabloon werkt voor elk vak: per vraag kies je het denkniveau en typ je de code van het leerplandoel. <a href="voorbeeld-toetsmatrijs-engels.xlsx" download="Voorbeeld toetsmatrijs Engels.xlsx">Bekijk een ingevuld voorbeeld (Engels)</a>.</span></p>
 
   <details class="box" id="format"><summary>Hoe moet de matrijs eruitzien?</summary>
     <p class="muted">Eén rij per vraag, met bovenaan deze kolommen. Na "Max punt" komt één kolom per leerling. De tool stopt bij de rij "Totaal".</p>
@@ -112,57 +109,73 @@ main{max-width:1312px;margin:auto;padding:22px 16px 60px}
 </section>
 
 <style>
-.vakbar{margin-bottom:22px;display:grid;gap:6px}
+.vakbar{margin-bottom:22px;padding:14px 18px}
 .vakRow{display:flex;flex-wrap:wrap;align-items:center;margin:-4px}
 .vakRow>*{margin:4px}
 .vakRow label{font-weight:700;font-size:16px;margin-right:4px}
 .vakRow select{flex:1 1 220px;max-width:460px}
-.vakActs{margin-top:2px}
-#vakInfo{margin:0}
+#vakInfo{margin:6px 0 0}
+.vakMore{margin:2px -8px -6px;display:flex;flex-wrap:wrap;align-items:center}
+.vakMore>span{margin:0 0 0 8px}
+.vakMore button.link{min-height:44px;font-size:14px;padding-left:8px;padding-right:8px}
+.tpl span a{font-weight:400;display:inline;padding:0}
 .aiSlot{margin-top:18px}
 #vakScreen{max-width:980px;margin:auto}
 #vakScreen>h2{font-size:24px;line-height:1.2;margin:6px 0 2px;font-weight:700}
+#vakScreen>h2:focus{outline:none}
 #vakScreen .lead{color:var(--mute);margin:2px 0 16px;max-width:66ch}
-#vakScreen .box{margin-bottom:16px}
-.fld{display:grid;gap:4px;margin:0 0 10px;font-weight:600;font-size:15px}
+#vakScreen>.box,#vakAiSlot>.box{margin-bottom:16px}
+#vakAiSlot{margin-top:0}
+.vakFlds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px}
+@media(max-width:700px){.vakFlds{grid-template-columns:minmax(0,1fr)}}
+.fld{display:grid;gap:4px;margin:0 0 6px;font-weight:600;font-size:15px;align-content:start}
 .fld input{font-weight:400}
 .fld small{font-weight:400;color:var(--mute)}
-#lpState{margin-top:8px}
+#lpBox p{margin:0 0 10px;max-width:74ch}
+#lpState{margin-top:10px}
+#lpState:empty{display:none}
 #lpState.w{color:var(--warn-ink);background:var(--warn);border:1px solid var(--warn-line);border-radius:10px;padding:8px 12px}
-.doel{border-top:1px solid var(--line);padding:14px 0 6px}
-.doel:first-child{border-top:0;padding-top:4px}
-.dhead{display:flex;flex-wrap:wrap;align-items:center;margin:-4px -4px 6px}
+#doelBox>p{max-width:74ch}
+/* een doel: code en controle, de officiële tekst klein, daaronder de twee velden die in de feedback komen */
+.doel{border-top:1px solid var(--line);padding:10px 0 12px}
+.doel:first-child{border-top:0}
+.dhead{display:flex;flex-wrap:wrap;align-items:center;margin:-4px}
 .dhead>*{margin:4px}
-.dhead .dcode{width:130px;font-weight:700}
+.dhead .dcode{width:120px;font-weight:700}
 .chk{font-size:13px;border-radius:999px;padding:3px 10px}
 .chk.ok{background:var(--tint);color:var(--green-ink)}
 .chk.no{background:var(--warn);color:var(--warn-ink);border:1px solid var(--warn-line)}
-.dhead .ddel{margin-left:auto}
-.doel label{display:grid;gap:4px;font-size:14px;font-weight:600;margin:6px 0}
+.dhead .ddel{margin-left:auto;font-size:14px}
+.doff{font-size:14px;color:var(--mute);margin:2px 0 6px}
+.doff button.link{font-size:14px;min-height:0;padding:0 4px}
+.dflds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:0 14px}
+@media(max-width:700px){.dflds{grid-template-columns:minmax(0,1fr)}.doff button.link{min-height:44px}}
+.doel label{display:grid;gap:3px;font-size:14px;font-weight:600;margin:4px 0;align-content:start}
 .doel label small{font-weight:400;color:var(--mute)}
-.doel textarea,.doel input{font-weight:400}
+.doel textarea{font-weight:400;font-size:15px;padding:8px 10px}
 .vakSaveRow{position:-webkit-sticky;position:sticky;bottom:0;background:var(--bg);padding:10px 0;border-top:1px solid var(--line);z-index:2}
 #vakBack{margin:0 0 6px -6px}
 </style>
 <section id="vakScreen" hidden aria-labelledby="vakTitle">
   <button type="button" class="link" id="vakBack">← Terug</button>
-  <h2 id="vakTitle">Nieuw vak</h2>
-  <p class="lead" id="vakLead">Eén keer per vak: kies het leerplan, laat de tool de doelen eruit halen en kijk ze na. Daarna kies je bij elk examen gewoon het vak.</p>
-  <div class="box">
+  <h2 id="vakTitle" tabindex="-1">Nieuw vak</h2>
+  <p class="lead" id="vakLead"></p>
+  <div class="box vakFlds">
     <label class="fld" for="vakNaam">Naam van het vak<input id="vakNaam" type="text" autocomplete="off" placeholder="bv. Geschiedenis 2de graad"></label>
-    <label class="fld" for="vakLp">Leerplan <small>code, net en datum, zoals op het leerplan</small><input id="vakLp" type="text" autocomplete="off" placeholder="bv. II-Gesc-b, KOV, 2023"></label>
+    <label class="fld" for="vakLp">Leerplan<input id="vakLp" type="text" autocomplete="off" placeholder="code, net en datum, bv. II-Gesc-b, KOV, 2023"></label>
   </div>
   <div class="box" id="lpBox">
     <h3 style="margin:0 0 4px">Doelen uit het leerplan halen</h3>
-    <p class="muted" style="margin:0 0 10px">Kies het leerplan als pdf of Word-bestand. De tool haalt de doelen eruit en kijkt na of elke doeltekst letterlijk in het leerplan staat. Met AI-hulp stelt ze ook voor wat elk doel betekent voor een leerling, en een aanpak volgens het schrijfkader. Het leerplan bevat geen leerlinggegevens.</p>
+    <p class="muted">Kies het leerplan als pdf of Word-bestand. De tool haalt de doelen eruit en kijkt na of elke doeltekst letterlijk in het leerplan staat.</p>
+    <p class="muted" id="lpAiNote"></p>
     <input type="file" id="lpFile" accept=".pdf,.docx,application/pdf" hidden>
     <div class="row"><button type="button" class="pri" id="lpPick">Leerplan kiezen</button><button type="button" id="lpSuggest" hidden>Lege velden laten voorstellen met AI</button></div>
     <div id="lpState" role="status" aria-live="polite"></div>
-    <div id="vakAiSlot" class="aiSlot"></div>
   </div>
+  <div id="vakAiSlot" class="aiSlot"></div>
   <div class="box" id="doelBox">
-    <h3 style="margin:0 0 4px">Doelen <span class="muted" id="doelN"></span></h3>
-    <p class="muted" style="margin:0 0 6px">"Het doel is dat je …" komt in de feed-up. De aanpak komt in de feed-forward; laat je hem leeg, dan kiest de tool een aanpak volgens het denkniveau van de vraag. Gebruik dezelfde codes als in de kolom Leerplandoel van je matrijs.</p>
+    <h3 style="margin:0 0 4px">Doelen <span class="muted" id="doelN" style="font-weight:400"></span></h3>
+    <p class="muted" style="margin:0 0 6px">"Het doel is dat je …" komt in de feed-up. De aanpak komt in de feed-forward; laat je hem leeg, dan kiest de tool een aanpak volgens het denkniveau van de vraag. Gebruik in de kolom Leerplandoel van je matrijs dezelfde codes.</p>
     <div id="doelList"></div>
     <button type="button" id="doelAdd">Doel toevoegen</button>
   </div>
@@ -233,15 +246,17 @@ main{max-width:1312px;margin:auto;padding:22px 16px 60px}
 
 <style>
 #examList{margin-top:10px}
-#examList table{width:100%;border-collapse:collapse;font-size:14px}
-#examList td,#examList th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
-#examList td input{width:100%}
-#examList .diff{color:var(--warn-ink);font-weight:700}
+#examList>p{margin:0 0 6px}
+.exq{display:grid;grid-template-columns:170px minmax(0,1fr);gap:2px 12px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.exq label{font-size:14px;font-weight:600}
+.exq label small{display:block;font-weight:400;color:var(--mute);font-variant-numeric:tabular-nums}
+.exq label small.diff{color:var(--warn-ink);font-weight:700}
+@media(max-width:640px){.exq{grid-template-columns:minmax(0,1fr)}.exq label small{display:inline;margin-left:8px}}
 #examMsg{margin-top:8px}
 #examMsg.w{color:var(--warn-ink);background:var(--warn);border:1px solid var(--warn-line);border-radius:10px;padding:8px 12px}
 </style>
     <details class="box" id="exam"><summary>Examen erbij <span class="muted" id="examState">optioneel</span></summary>
-      <p class="muted">Laad het lege examen of de versie met de verbetersleutel (Word of pdf), geen examens van leerlingen. De tool zoekt per vraag wat er gevraagd werd: zo wordt de feed-up concreter. Ze legt ook de punten van je matrijs naast die van het examen.</p>
+      <p class="muted">De feedback komt uit je matrijs. Met het examen erbij zegt de feed-up ook wat een vraag precies vroeg, en legt de tool de punten van je matrijs naast die van het examen. Laad het lege examen of de versie met de verbetersleutel (Word of pdf), geen examens van leerlingen.</p>
       <p class="muted" id="examNoAi" hidden>Hiervoor is AI-hulp nodig: stel eerst een sleutel in bij "AI-hulp".</p>
       <input type="file" id="examFile" accept=".docx,.pdf,application/pdf" hidden>
       <div class="row"><button type="button" id="examPick">Examen kiezen</button><button type="button" class="link" id="examOff" hidden>Examen loskoppelen</button></div>
@@ -382,11 +397,21 @@ main{max-width:1312px;margin:auto;padding:22px 16px 60px}
 #settings table{width:100%;border-collapse:collapse;font-size:14px}
 #settings td,#settings th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
 #settings td select,#settings td input{min-width:120px}
+#settings td small{display:block;color:var(--mute)}
+#setState.todo{color:var(--warn-ink);font-weight:600}
+#checksList button.link{font-size:14px;min-height:0;padding:0 4px;color:inherit;font-weight:600}
+@media(max-width:640px){
+  #settings table,#settings tbody,#settings tr,#settings td{display:block}
+  #settings thead,#settings td:nth-child(3){display:none}
+  #settings tr{border-bottom:1px solid var(--line);padding:6px 0}
+  #settings td{border:0;padding:2px 0}
+  #checksList button.link{min-height:44px}
+}
 </style>
-    <details class="box" id="settings"><summary>Koppeling met het leerplan <span class="muted">zelden nodig</span></summary>
+    <details class="box" id="settings"><summary>Koppeling met het leerplan <span class="muted" id="setState">zelden nodig</span></summary>
       <p class="muted" id="setInfo"></p>
       <div class="scroll"><table class="stack"><thead><tr><th>Onderdeel</th><th>Leerplandoel</th><th>Klasgem.</th></tr></thead><tbody id="mapBody"></tbody></table></div>
-      <div class="row" style="margin-top:10px"><button id="vakEditWork" type="button">Doelen van het vak bewerken</button></div>
+      <div class="row" style="margin-top:10px"><button id="vakEditWork" type="button">Doelen van het vak bekijken of aanpassen</button></div>
     </details>
   </div>
 
@@ -408,7 +433,7 @@ main{max-width:1312px;margin:auto;padding:22px 16px 60px}
       <div class="muted">Eén rij per leerling, met de drie teksten in aparte kolommen.</div>
     </div>
     <details class="box" id="aiBox"><summary>AI-hulp <span class="muted" id="aiState">niet ingesteld</span></summary>
-      <p class="muted">Optioneel. De AI herschrijft een tekst in vlottere taal; de inhoud en de cijfers blijven. Jij leest altijd na.</p>
+      <p class="muted">Optioneel. De AI maakt een tekst vlotter, haalt de doelen uit een leerplan en leest een examen. De punten komen altijd uit je matrijs, en jij leest alles na.</p>
       <p class="muted">Je hebt een eigen sleutel nodig van Claude (begint met sk-ant-) of Gemini (begint met AIza). Hij blijft alleen in deze browser. Naar de AI gaan enkel de tekst en de punten, nooit de naam.</p>
       <label for="aiKey">Sleutel</label>
       <input id="aiKey" type="password" autocomplete="off" placeholder="Plak hier je sleutel">
