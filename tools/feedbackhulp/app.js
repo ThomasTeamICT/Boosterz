@@ -758,7 +758,7 @@ $('vakFile').addEventListener('change', async () => {
     const own = ownVakken(), had = Object.prototype.hasOwnProperty.call(own, v.id), eigen = had ? own[v.id] : v.id === FB.ENGELS.id ? FB.ENGELS : null;
     if (eigen && !confirm('Je hebt het vak "' + eigen.naam + '" al. De versie uit het bestand vervangt de jouwe, met je eigen aanpassingen. Doorgaan?')) return;
     if (!storeVak(v)) throw new Error('Bewaren lukte niet: de opslag van je browser is vol of geblokkeerd.');
-    setVak(v.id); steps();
+    setVak(v.id); steps(); $('vakMore').open = false;
     $('vakInfo').textContent = 'Vak "' + v.naam + '" ' + (had ? 'bijgewerkt' : 'toegevoegd') + '. ' + vakInfoTxt(v);
   } catch (e) {
     err.innerHTML = '<b>Dit bestand kan de tool niet openen.</b>' + esc(/JSON|Unexpected|token/i.test(String(e.message)) ? 'Kies het bestand dat je collega deelde via "Delen als bestand" (het eindigt op .json).' : e.message);

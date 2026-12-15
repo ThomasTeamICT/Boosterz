@@ -67,8 +67,21 @@ main{max-width:1312px;margin:auto;padding:22px 16px 60px}
       <button type="button" class="link" id="vakEditBtn">Doelen bekijken</button>
     </div>
     <p class="muted" id="vakInfo" role="status"></p>
-    <p class="vakMore muted"><span>Staat je vak er niet bij?</span><button type="button" class="link" id="vakNewBtn">Maak het uit je leerplan</button><button type="button" class="link" id="vakOpenBtn">Open het vak van een collega</button>
-      <input type="file" id="vakFile" accept=".json,application/json" hidden></p>
+    <details class="vakMore" id="vakMore">
+      <summary>Geef je een ander vak? Voeg het toe</summary>
+      <p class="muted vakWhy">De tool moet de leerplandoelen van je vak kennen. Dat regel je één keer, op een van deze twee manieren.</p>
+      <div class="vakOpts">
+        <div class="vakOpt">
+          <p><b>Zelf maken</b> Je laadt het leerplan van je vak op (pdf of Word). De tool zoekt er de leerplandoelen in en jij kijkt ze na.</p>
+          <button type="button" id="vakNewBtn">Vak maken uit een leerplan</button>
+        </div>
+        <div class="vakOpt">
+          <p><b>Overnemen van een collega</b> Maakte een collega dit vak al? Vraag het bestand (het heet "Vak … .json") en open het hier. Dan hoef je niets opnieuw te maken.</p>
+          <button type="button" id="vakOpenBtn">Bestand van een collega openen</button>
+          <input type="file" id="vakFile" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    </details>
     <div id="vakOpenErr" class="err" role="alert" hidden></div>
   </div>
   <h2 id="startTitle">Laad je toetsmatrijs</h2>
@@ -115,9 +128,16 @@ main{max-width:1312px;margin:auto;padding:22px 16px 60px}
 .vakRow label{font-weight:700;font-size:16px;margin-right:4px}
 .vakRow select{flex:1 1 220px;max-width:460px}
 #vakInfo{margin:6px 0 0}
-.vakMore{margin:2px -8px -6px;display:flex;flex-wrap:wrap;align-items:center}
-.vakMore>span{margin:0 0 0 8px}
-.vakMore button.link{min-height:44px;font-size:14px;padding-left:8px;padding-right:8px}
+.vakMore{margin:4px 0 -6px}
+.vakMore>summary{font-size:14px;font-weight:400;color:var(--green-ink)}
+.vakMore[open]>summary{font-weight:600}
+.vakWhy{margin:0 0 10px}
+.vakOpts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.vakOpt{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start}
+.vakOpt p{margin:0 0 10px;font-size:14px;flex:1}
+.vakOpt p b{display:block;font-size:15px;margin-bottom:2px}
+.vakOpt button{min-height:44px}
+@media(max-width:700px){.vakOpts{grid-template-columns:minmax(0,1fr)}}
 .tpl span a{font-weight:400;display:inline;padding:0}
 .aiSlot{margin-top:18px}
 #vakScreen{max-width:980px;margin:auto}
