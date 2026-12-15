@@ -23,6 +23,8 @@ export default tseslint.config(
       'tools/**', // bouwscripts (node + playwright), net als de rooktest
       // gemaakte proefpagina's (tools/prototypes/*/maak-proef.mjs): three.js en de modules van het prototype, geen app-code
       'public/proef/**',
+      // Feedbackhulp: losstaande pagina (eigen script + SheetJS), geen app-code
+      'public/feedbackhulp/**',
     ],
   },
   js.configs.recommended,
