@@ -178,8 +178,9 @@ export function storageBreakdown(): StorageSlice[] {
       else if (key === 'wf.courseprogress.v1' || key === 'wf.attempts.v1' || key === 'wf.live.v1') add('Voortgang en pogingen', bytes);
       else if (key === 'wf.classes.v1' || key === 'wf.assignments.v1' || key === 'wf.classpacks.v1' || key === 'wf.student.v1') add('Klassen en opdrachten', bytes);
       else if (key === 'wf.curricula.v1') add('Leerplannen', bytes);
+      // wf.aibouw.v1: de bouwstand van de AI-cursusbouwer (met de bron van de leerkracht), voor "Verder bouwen".
       else if (key.startsWith('wf.autosave.') || key.startsWith('wf.coursenotes.')
-        || key.startsWith('wf.coursename.') || key.startsWith('wf.deadline.')) add('Tussentijds werk en notities', bytes);
+        || key.startsWith('wf.coursename.') || key.startsWith('wf.deadline.') || key === 'wf.aibouw.v1') add('Tussentijds werk en notities', bytes);
       else add('Overige (instellingen, AI-logboek…)', bytes);
     }
   } catch {

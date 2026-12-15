@@ -1,0 +1,121 @@
+/* ── De AI-cursusbouwer in etappes (CursusBouwer.tsx, docs/NIEUWE-CURSUS.md § 4.1) ───────────────────────────── */
+/*
+ * Voorvoegsel cb-. Alleen tokens uit global.css; nooit witte tekst op --brand (knoppen gebruiken --brand-fill via
+ * .btn-primary). Een status staat altijd ook in woorden. Werkt op 390 px zonder zijwaarts scrollen: alles mag krimpen
+ * (min-width: 0) en lange woorden breken af. Knoppen in het venster zijn tikdoelen van minstens 44 px. Geen :has().
+ */
+
+.cb { min-width: 0; }
+/* Wat in een flex- of rasterrij staat, mag krimpen: anders duwt een lang woord het venster breder dan 390 px. */
+.cb .field, .cb .input, .cb .textarea, .cb section, .cb-doel-tekst, .cb-rij-titel, .cb-ontbreekt, .cb-zet { min-width: 0; }
+.cb .input, .cb .textarea { max-width: 100%; }
+
+/* De drie stappen bovenaan */
+.cb-stappen {
+  list-style: none; margin: 0 0 14px; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 6px 10px;
+}
+.cb-stap {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 4px; border-radius: 999px;
+  color: var(--text-soft); background: var(--bg-sunken); font-size: 0.9rem;
+}
+.cb-stap-nr {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--bg-raised); border: 1px solid var(--line-strong); font-weight: 700;
+}
+.cb-stap-nu { background: var(--brand-soft); color: var(--text); font-weight: 700; }
+.cb-stap-nu .cb-stap-nr { background: var(--brand-fill); border-color: var(--brand-fill); color: #fff; }
+.cb-stap-klaar .cb-stap-nr { border-color: var(--ok); color: var(--ok-text); }
+
+.cb-kop { margin: 0 0 10px; font-size: 1.05rem; }
+.cb-kop:focus { outline: none; }
+.cb-kop:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+
+.cb-uitleg { margin: 0 0 12px; max-width: 72ch; overflow-wrap: break-word; }
+.cb-melding { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 12px; overflow-wrap: break-word; }
+.cb-melding > svg { flex: none; margin-top: 3px; }
+.cb-reden { margin: 6px 0 0; text-align: right; }
+.cb-rij { display: flex; align-items: center; gap: 6px; }
+
+/* Knoppen: tikdoelen van 44 px, en ze lopen door op een smal scherm */
+.cb-knop { min-height: 44px; }
+.cb-knoppen { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+.cb-icoonknop { flex: none; min-width: 44px; min-height: 44px; align-self: flex-end; margin-bottom: 14px; }
+.cb-fout { display: grid; gap: 8px; margin-top: 8px; justify-items: start; }
+
+/* Stap 1 */
+.cb-formulier { display: grid; gap: 4px; }
+.cb-twee { display: grid; gap: 4px 14px; grid-template-columns: 1fr 1fr; }
+.cb-twee-smal { grid-template-columns: minmax(0, 10rem) 1fr; align-items: end; }
+@media (max-width: 560px) {
+  .cb-twee, .cb-twee-smal { grid-template-columns: 1fr; }
+}
+.cb-bronrij { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.cb-leerplan { margin-bottom: 14px; }
+.cb-gekozen { margin: 8px 0 0; }
+.cb-vink { align-items: flex-start; min-height: 44px; }
+.cb-vink input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--brand-fill); }
+.cb-vink span { overflow-wrap: break-word; }
+
+.cb-bezig { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px; margin: 4px 0 8px; }
+.cb-bezig p { flex: 1 1 14rem; margin: 0; overflow-wrap: break-word; }
+
+/* Stap 2 */
+.cb-dekking { display: block; margin: 0 0 12px; }
+.cb-dekking-zin { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 700; }
+.cb-dekking-zin > svg { flex: none; }
+.cb-ontbrekend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 10px; }
+.cb-ontbreekt { display: grid; gap: 6px; }
+.cb-zet { display: grid; gap: 4px; }
+.cb-zet label { font-weight: 600; font-size: 0.9rem; }
+.cb-zet select { min-height: 44px; max-width: 100%; }
+.cb-code { font-family: var(--font-display); white-space: nowrap; }
+.cb-doel-tekst { overflow-wrap: break-word; }
+
+.cb-details { margin: 0 0 12px; font-size: 0.9rem; }
+.cb-details > summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.cb-details ul { margin: 4px 0 0; padding-left: 18px; color: var(--warn-text); overflow-wrap: break-word; }
+
+.cb-schatting { margin: 0 0 12px; font-weight: 600; overflow-wrap: break-word; }
+
+.cb-hoofdstukken { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cb-hoofdstuk { padding: 12px 12px 4px; }
+.cb-titelrij { display: flex; align-items: flex-end; gap: 6px; }
+.cb-titelrij > .field { flex: 1 1 auto; }
+.cb-titelrij .input { width: 100%; }
+.cb-secties { list-style: none; margin: 0 0 8px; padding: 0 0 0 12px; border-left: 3px solid var(--line); display: grid; gap: 8px; }
+.cb-sectie { padding: 2px 0 6px; }
+.cb-etiket { display: inline-block; margin: -8px 0 8px; }
+.cb-doelen { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 4px; }
+.cb-doel { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 0.9rem; }
+.cb-doel .cb-doel-tekst { flex: 1 1 14rem; }
+.cb-haalweg { padding-left: 10px; padding-right: 10px; }
+.cb-leerlingdoelen { margin: 2px 0 4px; overflow-wrap: break-word; }
+
+/* Stap 3 */
+.cb-voortgang { display: grid; gap: 6px; margin: 0 0 12px; }
+.cb-voortgang progress { width: 100%; height: 12px; accent-color: var(--brand-fill); }
+.cb-voortgang-zin { margin: 0; font-weight: 700; }
+.cb-rijen { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.cb-rij-h {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-m); background: var(--bg-raised);
+}
+.cb-rij-titel { flex: 1 1 12rem; font-weight: 600; overflow-wrap: break-word; }
+.cb-rij-status { display: inline-flex; align-items: center; gap: 6px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.cb-rij-status > svg { flex: none; }
+.cb-rij-fout { flex: 1 1 100%; color: var(--err-text); font-size: 0.9rem; overflow-wrap: break-word; }
+.cb-st-klaar .cb-rij-status { color: var(--ok-text); }
+.cb-st-mislukt { border-color: var(--err); }
+.cb-st-mislukt .cb-rij-status { color: var(--err-text); }
+
+/* Het kaartje van een cursus die nog niet af is (CoursesPage) */
+.cb-kaart-bouw {
+  margin: 0 0 10px; padding: 10px 12px; border-radius: var(--radius-m);
+  background: var(--warn-soft); color: var(--warn-text);
+}
+.cb-kaart-bouw p { margin: 0 0 8px; font-weight: 700; overflow-wrap: break-word; }
+.cb-kaart-knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
+.cb-kaart-knoppen .btn { min-height: 44px; }

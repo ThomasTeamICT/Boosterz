@@ -26,7 +26,7 @@ import { Field, EmptyState, Modal, useToast } from './ui';
 import {
   AddIcon, AIIcon, BackIcon, CheckIcon, GoalIcon, TipIcon, WarningIcon,
 } from './icons';
-import { AIErrorBox, AIGate, AIReviewNote, AIWorkingBox } from './aiCommon';
+import { AIErrorBox, AIGate, AIReviewNote, AIWorkingBox, useAIStroom } from './aiCommon';
 import { PdfImportButton } from './PdfImportButton';
 
 // ── Hulpjes ─────────────────────────────────────────────────────────────────
@@ -307,7 +307,7 @@ export function AIEditorPanel({ widget, onClose, onApply }: {
 
   const [mode, setMode] = useState<'menu' | 'form-questions' | 'form-items' | 'form-video' | 'form-goals'>('menu');
   const [busy, setBusy] = useState(false);
-  const [stream, setStream] = useState('');
+  const stroom = useAIStroom();
   const [error, setError] = useState<string | null>(null);
   const [preview, setPreview] = useState<PreviewData | null>(null);
   const ctrlRef = useRef<AbortController | null>(null);
@@ -333,11 +333,10 @@ export function AIEditorPanel({ widget, onClose, onApply }: {
       setBusy(true);
       setError(null);
       setPreview(null);
-      setStream('');
-      let acc = '';
+      stroom.wis();
       askAI({
         system, prompt, task, signal: ctrl.signal,
-        onDelta: (t) => { acc += t; setStream(acc); },
+        onDelta: stroom.opDelta,
       })
         .then((full) => { setPreview(handle(full)); })
         .catch((e) => {
@@ -360,7 +359,7 @@ export function AIEditorPanel({ widget, onClose, onApply }: {
     onApply(preview.config, preview.summary);
     toast(`Toegepast: ${preview.summary}`, 'ok');
     setPreview(null);
-    setStream('');
+    stroom.wis();
     setMode('menu'); // terug naar de actielijst — vaak volgen er meerdere acties
   }
 
@@ -994,7 +993,7 @@ ${source.trim()}
       </EmptyState>
     );
   } else if (busy) {
-    body = <AIWorkingBox streamText={stream} label="De AI werkt aan een voorstel…" onCancel={cancel} />;
+    body = <AIWorkingBox streamText={stroom.tekst} tekens={stroom.tekens} label="De AI werkt aan een voorstel…" onCancel={cancel} />;
   } else if (error) {
     body = (
       <div style={{ display: 'grid', gap: 10 }}>

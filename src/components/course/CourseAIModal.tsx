@@ -9,22 +9,21 @@ import { getCurriculum, normalizeGoalCode } from '../../lib/curriculum';
 import { computeCoverage, geplandeRijen } from '../../lib/coverage';
 import { uitwerkTelling, uitwerkZin } from '../../lib/uitwerkZinnen';
 import {
-  buildNewCoursePrompt, buildOptimizeChapterPrompt, buildOptimizePrompt, buildReworkPrompt,
-  buildSectionExercisesPrompt, buildSectionPrompt, checkMissingTopics, compactCourseLength, MAX_SOURCE_CHARS,
+  buildOptimizeChapterPrompt, buildOptimizePrompt, buildReworkPrompt,
+  buildSectionExercisesPrompt, buildSectionPrompt, compactCourseLength,
   OPTIMIZE_PRESETS, sanitizeAIBlocks, sanitizeAIChapter, sanitizeAICourse, sanitizeSectionExercises,
   type OptimizePreset,
 } from '../../lib/aiCourse';
 import { AIError, askAI, effectiveMaxTokens, extractJson, getAISettings } from '../../lib/ai';
 import { runBatch } from '../../lib/aiBatch';
 import type { BatchItemStatus } from '../../lib/aiBatch';
-import { AIErrorBox, AIGate, AIReviewNote, AIWorkingBox } from '../aiCommon';
-import { CurriculumPicker, type CurriculumSelection } from '../curriculum/CurriculumPicker';
+import { AIErrorBox, AIGate, AIReviewNote, AIWorkingBox, useAIStroom } from '../aiCommon';
 import { PdfImportButton } from '../PdfImportButton';
 import { Field, Modal, useToast } from '../ui';
 import { downloadFile, uid } from '../../lib/utils';
 import { getWidgets, saveWidget } from '../../lib/storage';
 import {
-  AIIcon, BackIcon, CheckIcon, DownloadIcon, GoalIcon, ImportIcon, RetryIcon, WarningIcon,
+  AIIcon, BackIcon, CheckIcon, DownloadIcon, GoalIcon, RetryIcon, WarningIcon,
 } from '../icons';
 
 /** Hoogstens dit veel hoofdstukken tegelijk optimaliseren (per hoofdstuk één aanroep). */
@@ -49,10 +48,11 @@ function tooBigForOneAnswer(course: Course): boolean {
 
 const TOO_BIG_MESSAGE = 'Te groot om in één keer te herwerken — kies Optimaliseren (per hoofdstuk).';
 
-type Mode = 'new' | 'rework' | 'optimize' | 'section' | 'exercises';
+// Een nieuwe cursus met AI maakt de AI-cursusbouwer (CursusBouwer.tsx), in etappes: dit venster werkt op een cursus die
+// al bestaat.
+type Mode = 'rework' | 'optimize' | 'section' | 'exercises';
 
 const TITLES: Record<Mode, string> = {
-  new: 'AI-cursusbouwer',
   rework: 'Cursus herwerken met AI',
   optimize: 'Cursus optimaliseren',
   section: 'Sectie vullen met AI',
@@ -77,53 +77,17 @@ interface PreviewState {
 }
 
 export function CourseAIModal({
-  mode, course, sectionId, onClose, onResult,
-  initialSource, initialCurriculumId, initialGoalCodes, initialTitle, initialSubject, initialAudience,
-  focus = 'source', initialPreset, originNote,
+  mode, course, sectionId, onClose, onResult, initialPreset,
 }: {
   mode: Mode;
   course?: Course;
   sectionId?: string;
   onClose: () => void;
   onResult: (course: Course) => void;
-  /** Bronmateriaal dat al klaarstaat (bv. uit de importpagina). */
-  initialSource?: string;
-  /** Voorgekozen leerplan. */
-  initialCurriculumId?: string;
-  /** Voorgekozen leerplandoelen (codes). */
-  initialGoalCodes?: string[];
-  /** Voorgestelde cursustitel. */
-  initialTitle?: string;
-  /** Vooraf ingevuld "Vak / onderwerp" (bv. het vak uit een cursus voor een studierichting). */
-  initialSubject?: string;
-  /** Vooraf ingevulde "Doelgroep" (bv. "Natuurwetenschappen · 4de jaar"). */
-  initialAudience?: string;
-  /** Welk vertrekpunt bovenaan staat in modus 'new'. */
-  focus?: 'source' | 'curriculum';
   /** Voorgeselecteerde optimalisatie (bv. 'hiaten' vanuit de doelendekking). */
   initialPreset?: OptimizePreset;
-  /** Korte melding bovenaan, bv. "bron uit hoofdstuk-3.docx". */
-  originNote?: string;
 }) {
   const toast = useToast();
-  // invoer (mode 'new')
-  const [subject, setSubject] = useState(initialSubject ?? '');
-  const [audience, setAudience] = useState(initialAudience ?? '');
-  const [goals, setGoals] = useState('');
-  const [chapterCount, setChapterCount] = useState(0);
-  const [extraWishes, setExtraWishes] = useState('');
-  const [withQuizzes, setWithQuizzes] = useState(true);
-  const [sourceNew, setSourceNew] = useState(initialSource ?? '');
-  const [title, setTitle] = useState(initialTitle ?? '');
-  const [selection, setSelection] = useState<CurriculumSelection>(() => {
-    const cur = initialCurriculumId ? getCurriculum(initialCurriculumId) : undefined;
-    const codes = (initialGoalCodes ?? []).map(normalizeGoalCode).filter(Boolean);
-    return {
-      curriculumId: cur?.id,
-      goalCodes: codes,
-      goals: (cur?.goals ?? []).filter((g) => codes.includes(normalizeGoalCode(g.code))),
-    };
-  });
   // invoer (mode 'rework' / 'section' / 'optimize' / 'exercises')
   const [wishes, setWishes] = useState('');
   const [source, setSource] = useState('');
@@ -131,7 +95,7 @@ export function CourseAIModal({
   const [exerciseCount, setExerciseCount] = useState(1);
 
   const [busy, setBusy] = useState(false);
-  const [stream, setStream] = useState('');
+  const stroom = useAIStroom();
   const [error, setError] = useState('');
   const [preview, setPreview] = useState<PreviewState | null>(null);
   // Optimaliseren gebeurt per hoofdstuk (behalve preset 'hiaten', zie generate()):
@@ -177,8 +141,7 @@ export function CourseAIModal({
   }, [section, curriculum]);
 
   const canGenerate =
-    mode === 'new' ? goals.trim().length > 0 || sourceNew.trim().length > 0 || selection.goals.length > 0
-    : mode === 'rework' || mode === 'optimize' ? Boolean(course)
+    mode === 'rework' || mode === 'optimize' ? Boolean(course)
     : Boolean(course && section);
 
   /** Eén AI-aanroep voor precies één hoofdstuk — de bouwsteen voor het per-hoofdstuk optimaliseren. */
@@ -255,38 +218,13 @@ export function CourseAIModal({
   const generate = async () => {
     setError('');
     setPreview(null);
-    setStream('');
+    stroom.wis();
     setBusy(true);
     const ctrl = new AbortController();
     ctrlRef.current = ctrl;
     try {
-      let acc = '';
-      const onDelta = (t: string) => { acc += t; setStream(acc); };
-      if (mode === 'new') {
-        const p = buildNewCoursePrompt({
-          goals, sourceText: sourceNew, audience, subject, extraWishes, chapterCount, withQuizzes,
-          curriculumGoals: selection.goals, title,
-        });
-        const full = await askAI({ ...p, task: 'cursus bouwen', maxTokens: 32000, onDelta, signal: ctrl.signal });
-        const res = sanitizeAICourse(extractJson(full), {
-          curriculumId: selection.curriculumId,
-          allowedGoalCodes: selection.goalCodes,
-        });
-        // Zachte controle: mist de gegenereerde cursus een kernwoord uit de titel
-        // of de opdracht? (bv. "massadichtheid" in een cursus over "Massa, volume
-        // en massadichtheid" waarvan de brontekst dat deel niet bevatte.)
-        const topicCheck = checkMissingTopics(
-          [title, subject, extraWishes].filter((s) => s.trim()).join(' '),
-          res.course
-        );
-        const warnings = topicCheck.missing.length
-          ? [
-            ...res.warnings,
-            `Kwam mogelijk niet aan bod in de gegenereerde cursus: ${topicCheck.missing.join(', ')}. Controleer of de brontekst (of de opdracht) dit onderdeel wel bevatte.`,
-          ]
-          : res.warnings;
-        setPreview({ ...res, warnings });
-      } else if (mode === 'optimize' && course && preset !== 'hiaten') {
+      const onDelta = stroom.opDelta;
+      if (mode === 'optimize' && course && preset !== 'hiaten') {
         // Per hoofdstuk optimaliseren (zie runChapterOptimize): één aanroep per
         // hoofdstuk houdt elk antwoord klein genoeg, ook bij een lange cursus.
         await runChapterOptimize(course, ctrl.signal);
@@ -406,7 +344,7 @@ export function CourseAIModal({
       onClose();
       return;
     }
-    // 'new' / 'rework' / 'optimize': eerst quizzes bewaren en per hoofdstuk
+    // 'rework' / 'optimize': eerst quizzes bewaren en per hoofdstuk
     // inbedden (positioneel: quiz i hoort bij hoofdstuk i; null = afgekeurd)
     const result: Course = JSON.parse(JSON.stringify(preview.course));
     preview.quizzes.forEach((quiz, i) => {
@@ -420,8 +358,7 @@ export function CourseAIModal({
     });
     onResult(result);
     toast(
-      mode === 'new' ? 'Cursus aangemaakt — kijk alles na'
-      : mode === 'optimize' && failedChapterCount > 0
+      mode === 'optimize' && failedChapterCount > 0
         ? `Optimalisatie toegepast op ${chapterTotal - failedChapterCount} van ${chapterTotal} hoofdstukken — kijk alles na`
       : mode === 'optimize' ? 'Optimalisatie toegepast — kijk alles na'
       : 'Herwerking toegepast — kijk alles na',
@@ -432,119 +369,11 @@ export function CourseAIModal({
 
   const secCount = (c: Course) => c.chapters.reduce((a, ch) => a + ch.sections.length, 0);
 
-  /** Welke gekozen leerplandoelen komen (niet) terug in de voorvertoning? */
-  const previewGoalCheck = useMemo(() => {
-    if (!preview || selection.goals.length === 0) return null;
-    const used = new Set<string>();
-    for (const ch of preview.course.chapters) {
-      for (const se of ch.sections) {
-        if (se.optional) continue;
-        for (const c of se.goalCodes ?? []) used.add(normalizeGoalCode(c));
-      }
-    }
-    const missing = selection.goals.filter((g) => !used.has(normalizeGoalCode(g.code)));
-    return { total: selection.goals.length, covered: selection.goals.length - missing.length, missing };
-  }, [preview, selection.goals]);
-
-  // ── Invoervelden van 'new', in de volgorde die bij het vertrekpunt past ────
-  const sourceField = (
-    <Field
-      key="source"
-      label="Bronmateriaal (aanbevolen)"
-      hint="Plak je cursustekst, een hoofdstuk uit het handboek of lees een pdf in. De AI bouwt de hoofdstukken en secties op uit dít materiaal en verzint er niets bij."
-    >
-      <textarea className="textarea" rows={7} value={sourceNew} onChange={(e) => setSourceNew(e.target.value)}
-        placeholder="Plak hier je eigen tekst — of kies hieronder een pdf." />
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', marginTop: 6 }}>
-        <PdfImportButton onText={(t) => {
-          if (sourceNew.trim().length > 200 && !window.confirm('Het bronveld bevat al tekst. Vervangen door de tekst uit de pdf?')) return;
-          setSourceNew(t);
-        }} />
-        <span className="hint">
-          {sourceNew.length > 0
-            ? `${sourceNew.length.toLocaleString('nl-BE')} tekens${sourceNew.length > MAX_SOURCE_CHARS ? ` — alleen de eerste ${MAX_SOURCE_CHARS.toLocaleString('nl-BE')} gaan mee; knip lange boeken per hoofdstuk` : ''}`
-            : 'Werkt met tekst-pdf’s; een gescande pdf (foto’s) bevat geen leesbare tekst.'}
-        </span>
-      </div>
-    </Field>
-  );
-
-  const curriculumField = (
-    <div key="curriculum" className="card card-pad" style={{ marginBottom: 14 }}>
-      <strong style={{ display: 'flex', alignItems: 'center', gap: 6 }}><GoalIcon size={16} /> Blanco vanuit leerplan</strong>
-      <p className="hint" style={{ margin: '2px 0 10px' }}>
-        Kies je doelen: de AI bouwt een cursus die ze allemaal dekt en zet de doelcodes op elke
-        sectie. Zo zie je achteraf meteen de dekking — en werkt het klasoverzicht per doel.
-      </p>
-      <CurriculumPicker
-        curriculumId={selection.curriculumId}
-        goalCodes={selection.goalCodes}
-        onChange={setSelection}
-        compact
-      />
-      {selection.goals.length > 0 && (
-        <p className="hint" style={{ margin: '8px 0 0', display: 'flex', alignItems: 'center', gap: 6 }} aria-live="polite">
-          <CheckIcon size={14} aria-hidden /> {selection.goals.length} doel(en) gaan mee in de opdracht.
-        </p>
-      )}
-    </div>
-  );
-
-  const freeGoalsField = (
-    <Field
-      key="freegoals"
-      label={sourceNew.trim() || selection.goals.length ? 'Extra leerdoelen in vrije tekst (optioneel)' : 'Leerplandoelen (verplicht zonder bronmateriaal)'}
-      hint="Voor doelen die (nog) niet in een leerplanlijst staan. Ze komen in de “goals” van de secties terecht, maar dragen geen code."
-    >
-      <textarea className="textarea" rows={selection.goals.length ? 3 : 7} value={goals} onChange={(e) => setGoals(e.target.value)}
-        placeholder={'bv.\n• De leerlingen kunnen de fasen van de waterkringloop benoemen en uitleggen.\n• De leerlingen kunnen verdamping en condensatie onderzoeken met een eenvoudige proef.'} />
-    </Field>
-  );
-
   return (
     <Modal title={TITLES[mode]} onClose={onClose} wide>
       <AIGate wegZonderAi={mode === 'exercises' ? ZONDER_AI_OEFENINGEN : undefined}>
-        {originNote && !preview && (
-          <p className="callout" style={{ marginTop: 0 }}><ImportIcon size={16} aria-hidden /> {originNote}</p>
-        )}
         {!busy && !preview && (
           <div style={{ display: 'grid', gap: 4 }}>
-            {mode === 'new' && (
-              <>
-                <div style={{ display: 'grid', gap: 4, gridTemplateColumns: '1fr 1fr' }}>
-                  <Field label="Vak / onderwerp">
-                    <input className="input" value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="bv. Natuurwetenschappen — de waterkringloop" />
-                  </Field>
-                  <Field label="Doelgroep">
-                    <input className="input" value={audience} onChange={(e) => setAudience(e.target.value)} placeholder="bv. 1e graad A-stroom" />
-                  </Field>
-                </div>
-                {title.trim().length > 0 && (
-                  <Field label="Voorgestelde titel">
-                    <input className="input" value={title} onChange={(e) => setTitle(e.target.value)} />
-                  </Field>
-                )}
-                {focus === 'curriculum'
-                  ? [curriculumField, sourceField, freeGoalsField]
-                  : [sourceField, curriculumField, freeGoalsField]}
-                <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'flex-end' }}>
-                  <Field label="Aantal hoofdstukken" hint="0 = AI kiest">
-                    <input className="input input-sm" type="number" min={0} max={12} style={{ maxWidth: 100 }}
-                      value={chapterCount} onChange={(e) => setChapterCount(Math.max(0, parseInt(e.target.value) || 0))} />
-                  </Field>
-                  <Field label="Extra wensen (optioneel)">
-                    <input className="input" value={extraWishes} onChange={(e) => setExtraWishes(e.target.value)}
-                      placeholder="bv. veel voorbeelden uit het dagelijks leven" />
-                  </Field>
-                </div>
-                <label className="checkbox-row">
-                  <input type="checkbox" checked={withQuizzes} onChange={(e) => setWithQuizzes(e.target.checked)} />
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                    <CheckIcon size={14} aria-hidden /> Per hoofdstuk ook een oefenquiz maken (aparte oefeningen, automatisch ingebed in de cursus)
-                  </span>
-                </label>
-              </>
-            )}
             {mode === 'rework' && course && (
               <>
                 <p className="hint" style={{ margin: 0 }}>
@@ -686,7 +515,8 @@ export function CourseAIModal({
           />
         ) : busy && (
           <AIWorkingBox
-            streamText={stream}
+            streamText={stroom.tekst}
+            tekens={stroom.tekens}
             label={
               mode === 'section' ? 'De AI schrijft de sectie…'
               : mode === 'exercises' ? 'De AI maakt oefeningen…'
@@ -785,17 +615,6 @@ export function CourseAIModal({
                     Controleer het resultaat; via je back-upbestand kan je altijd terug.
                   </p>
                 )}
-                {previewGoalCheck && (
-                  <p style={{ margin: '0 0 8px', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: 6 }} aria-live="polite">
-                    <GoalIcon size={14} aria-hidden />
-                    <span>
-                      {previewGoalCheck.covered} van {previewGoalCheck.total} gekozen doelen staan op een gewone sectie.
-                      {previewGoalCheck.missing.length > 0 && (
-                        <span className="hint"> Nog open: {previewGoalCheck.missing.map((g) => g.code).join(', ')}.</span>
-                      )}
-                    </span>
-                  </p>
-                )}
                 <ol style={{ margin: 0, paddingLeft: 20 }}>
                   {preview.course.chapters.map((ch) => (
                     <li key={ch.id} style={{ marginBottom: 6 }}>
@@ -845,8 +664,7 @@ export function CourseAIModal({
                 aria-describedby={applyBlockedReason ? 'course-ai-apply-reason' : undefined}
               >
                 <CheckIcon size={16} />
-                {mode === 'new' ? 'Cursus aanmaken'
-                  : mode === 'rework' ? 'Herwerking toepassen'
+                {mode === 'rework' ? 'Herwerking toepassen'
                   : mode === 'optimize' ? 'Optimalisatie toepassen'
                   : mode === 'exercises' ? 'Oefeningen toevoegen'
                   : 'Toepassen'}

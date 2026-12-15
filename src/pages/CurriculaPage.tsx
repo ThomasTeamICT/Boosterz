@@ -26,7 +26,7 @@ import { leesNiveau } from '../lib/leerplanNiveau';
 import { isGeldigSetId } from '../lib/minimumdoelenBron';
 import { buildCurriculumPrompt, MAX_CURRICULUM_CHARS, sanitizeAICurriculum } from '../lib/aiCurriculum';
 import { askAI, extractJson } from '../lib/ai';
-import { AIErrorBox, AIGate, AIReviewNote, AIWorkingBox } from '../components/aiCommon';
+import { AIErrorBox, AIGate, AIReviewNote, AIWorkingBox, useAIStroom } from '../components/aiCommon';
 import { PdfImportButton } from '../components/PdfImportButton';
 import { ConfirmModal, EmptyState, Field, Modal, useToast } from '../components/ui';
 import { downloadFile, formatDateShort, uid } from '../lib/utils';
@@ -755,7 +755,7 @@ function CurriculumAIModal({
   const [wishes, setWishes] = useState('');
 
   const [busy, setBusy] = useState(false);
-  const [stream, setStream] = useState('');
+  const stroom = useAIStroom();
   const [error, setError] = useState('');
   const [preview, setPreview] = useState<{ goals: CurriculumGoal[]; warnings: string[] } | null>(null);
   const ctrlRef = useRef<AbortController | null>(null);
@@ -764,18 +764,17 @@ function CurriculumAIModal({
   const generate = async () => {
     setError('');
     setPreview(null);
-    setStream('');
+    stroom.wis();
     setBusy(true);
     const ctrl = new AbortController();
     ctrlRef.current = ctrl;
     try {
       const p = buildCurriculumPrompt({ text, subject, level, wishes });
-      let acc = '';
       const full = await askAI({
         ...p,
         task: 'leerplan structureren',
         maxTokens: 16000,
-        onDelta: (t) => { acc += t; setStream(acc); },
+        onDelta: stroom.opDelta,
         signal: ctrl.signal,
       });
       const res = sanitizeAICurriculum(extractJson(full), { subject });
@@ -875,7 +874,7 @@ function CurriculumAIModal({
         )}
 
         {busy && (
-          <AIWorkingBox streamText={stream} label="De AI leest je leerplantekst…" onCancel={() => ctrlRef.current?.abort()} />
+          <AIWorkingBox streamText={stroom.tekst} tekens={stroom.tekens} label="De AI leest je leerplantekst…" onCancel={() => ctrlRef.current?.abort()} />
         )}
 
         {!busy && preview && (

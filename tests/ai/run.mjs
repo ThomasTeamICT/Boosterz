@@ -102,6 +102,32 @@ async function runBatchAIStep(page, aiCalls, flow, task, clickFn, settled, { tim
   return { settled: ok, durationMs };
 }
 
+/**
+ * De AI-cursusbouwer in etappes (docs/NIEUWE-CURSUS.md § 4): na "Opbouw" klikt deze stap op "Maak de cursus" en wacht tot
+ * "Open de cursus" verschijnt (alle hoofdstukken klaar of mislukt). Elke aanroep (één per hoofdstuk, plus de splitsingen)
+ * komt in het logboek. Mislukte hoofdstukken krijgen één keer "Probeer de overige opnieuw", zoals een leerkracht zou doen.
+ */
+async function runBouwStap(page, aiCalls, flow, dialog, { timeout = AI_TIMEOUT * 3 } = {}) {
+  const before = await usageCount(page);
+  const t0 = Date.now();
+  await dialog.getByRole('button', { name: 'Maak de cursus' }).click();
+  const open = dialog.getByRole('button', { name: 'Open de cursus' });
+  let ok = await open.waitFor({ timeout }).then(() => true).catch(() => false);
+  const opnieuw = dialog.getByRole('button', { name: 'Probeer de overige opnieuw' });
+  if (ok && await opnieuw.isVisible().catch(() => false)) {
+    await opnieuw.click();
+    ok = await open.waitFor({ timeout }).then(() => true).catch(() => false);
+  }
+  const durationMs = Date.now() - t0;
+  const all = await readLS(page, 'wf.aiusage.v1', []); // nieuwste eerst (zie lib/ai.ts: logUsage)
+  const fresh = all.slice(0, Math.max(0, all.length - before)).reverse();
+  for (const u of fresh) {
+    aiCalls.push({ flow, task: u.task ?? 'cursus: hoofdstuk', model: u.model ?? null, inputTokens: u.inputTokens ?? null, outputTokens: u.outputTokens ?? null, durationMs });
+  }
+  const voortgang = ok ? await dialog.locator('.cb-voortgang-zin').innerText().catch(() => '') : '';
+  return { ok, voortgang, durationMs };
+}
+
 async function readLS(page, key, fallback = null) {
   return page.evaluate(({ key, fallback }) => {
     try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
@@ -672,31 +698,29 @@ async function flowCursus(page, report, aiCalls, ctx, texts) {
     const withQuizzesChecked = await dNew.locator('input[type=checkbox]').last().isChecked().catch(() => false);
     report.check(flow, '5a: "oefenquiz maken" staat standaard aan', withQuizzesChecked);
 
-    await runAIStep(page, aiCalls, flow, 'cursus bouwen', () => dNew.getByRole('button', { name: 'Genereren' }).click());
-    // "✔ Cursus aanmaken" verschijnt pas als er een voorstel is; bij een te
-    // lang afgekapt AI-antwoord (zie ook 5d) geeft de app een foutmelding met
-    // een "Opnieuw proberen"-knop — dat proberen we eenmaal, zoals een
-    // leerkracht ook zou doen, vóór we het als mislukt melden. De voorvertoning
-    // moet nog blijven staan om ze na te lezen, dus niet meteen wegklikken.
-    const goalTextBefore = () => dNew.locator('text=/gekozen doelen/').first().textContent().catch(() => '');
-    let previewOk = await dNew.getByRole('button', { name: 'Cursus aanmaken' }).isVisible({ timeout: 20000 }).catch(() => false);
+    // Etappe 1: de opbouw (alleen het kader). "Maak de cursus" verschijnt pas als er een opbouw is; bij een fout geeft de app
+    // een melding met "Opnieuw proberen": dat proberen we één keer, zoals een leerkracht ook zou doen.
+    await runAIStep(page, aiCalls, flow, 'cursus: opbouw', () => dNew.getByRole('button', { name: 'Stel een opbouw voor' }).click());
+    let previewOk = await dNew.getByRole('button', { name: 'Maak de cursus' }).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
     if (!previewOk) {
       const retryBtn = dNew.getByRole('button', { name: 'Opnieuw proberen' });
-      if (await retryBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await runAIStep(page, aiCalls, flow, 'cursus bouwen', () => retryBtn.click());
-        previewOk = await dNew.getByRole('button', { name: 'Cursus aanmaken' }).isVisible({ timeout: 20000 }).catch(() => false);
+      if (await retryBtn.isVisible().catch(() => false)) {
+        await runAIStep(page, aiCalls, flow, 'cursus: opbouw', () => retryBtn.click());
+        previewOk = await dNew.getByRole('button', { name: 'Maak de cursus' }).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
       }
     }
     const detailA = previewOk ? '' : await failureDetail(page);
-    report.check(flow, '5a: voorvertoning verschenen', previewOk, detailA);
-    if (!previewOk) await shot(page, `${flow}-5a-geen-voorvertoning`);
+    report.check(flow, '5a: opbouw verschenen', previewOk, detailA);
+    if (!previewOk) await shot(page, `${flow}-5a-geen-opbouw`);
 
     if (previewOk) {
-      const goalText = await goalTextBefore();
-      const gm = (goalText ?? '').match(/(\d+) van (\d+) gekozen doelen/);
-      report.check(flow, '5a: "3 van 3 gekozen doelen"', !!gm && gm[1] === '3' && gm[2] === '3', goalText ?? '');
+      const goalText = await dNew.locator('[role="status"]', { hasText: /plaats/ }).first().innerText().catch(() => '');
+      report.check(flow, '5a: "Alle 3 gekozen doelen hebben een plaats."', goalText.includes('Alle 3 gekozen doelen hebben een plaats.'), goalText);
 
-      await dNew.getByRole('button', { name: 'Cursus aanmaken' }).click();
+      // Etappe 2: de inhoud per hoofdstuk.
+      const bouw = await runBouwStap(page, aiCalls, flow, dNew);
+      report.check(flow, '5a: alle hoofdstukken klaar', bouw.ok && /^(\d+) van \1 hoofdstukken klaar\.$/.test(bouw.voortgang), bouw.voortgang);
+      if (bouw.ok) await dNew.getByRole('button', { name: 'Open de cursus' }).click();
       await page.waitForURL(/#\/cursus\/bewerk\//, { timeout: 15000 }).catch(() => {});
       await sleep(500);
 
@@ -738,21 +762,23 @@ async function flowCursus(page, report, aiCalls, ctx, texts) {
     await page.getByRole('button', { name: 'Cursus bouwen met AI' }).click();
     await page.waitForURL(/#\/cursussen/, { timeout: 10000 }).catch(() => {});
     const dImport = page.getByRole('dialog', { name: 'AI-cursusbouwer' });
-    await dImport.getByRole('button', { name: 'Genereren' }).waitFor({ timeout: 10000 });
-    await runAIStep(page, aiCalls, flow, 'cursus bouwen', () => dImport.getByRole('button', { name: 'Genereren' }).click());
-    let previewOkB = await dImport.getByRole('button', { name: 'Cursus aanmaken' }).isVisible({ timeout: 20000 }).catch(() => false);
+    await dImport.getByRole('button', { name: 'Stel een opbouw voor' }).waitFor({ timeout: 10000 });
+    await runAIStep(page, aiCalls, flow, 'cursus: opbouw', () => dImport.getByRole('button', { name: 'Stel een opbouw voor' }).click());
+    let previewOkB = await dImport.getByRole('button', { name: 'Maak de cursus' }).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
     if (!previewOkB) {
       const retryBtnB = dImport.getByRole('button', { name: 'Opnieuw proberen' });
-      if (await retryBtnB.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await runAIStep(page, aiCalls, flow, 'cursus bouwen', () => retryBtnB.click());
-        previewOkB = await dImport.getByRole('button', { name: 'Cursus aanmaken' }).isVisible({ timeout: 20000 }).catch(() => false);
+      if (await retryBtnB.isVisible().catch(() => false)) {
+        await runAIStep(page, aiCalls, flow, 'cursus: opbouw', () => retryBtnB.click());
+        previewOkB = await dImport.getByRole('button', { name: 'Maak de cursus' }).waitFor({ timeout: 20000 }).then(() => true).catch(() => false);
       }
     }
     const detailB = previewOkB ? '' : await failureDetail(page);
-    report.check(flow, '5b: voorvertoning verschenen', previewOkB, detailB);
-    if (!previewOkB) await shot(page, `${flow}-5b-geen-voorvertoning`);
+    report.check(flow, '5b: opbouw verschenen', previewOkB, detailB);
+    if (!previewOkB) await shot(page, `${flow}-5b-geen-opbouw`);
     if (previewOkB) {
-      await dImport.getByRole('button', { name: 'Cursus aanmaken' }).click();
+      const bouwB = await runBouwStap(page, aiCalls, flow, dImport);
+      report.check(flow, '5b: alle hoofdstukken klaar', bouwB.ok && /^(\d+) van \1 hoofdstukken klaar\.$/.test(bouwB.voortgang), bouwB.voortgang);
+      if (bouwB.ok) await dImport.getByRole('button', { name: 'Open de cursus' }).click();
       await page.waitForURL(/#\/cursus\/bewerk\//, { timeout: 15000 }).catch(() => {});
       await sleep(500);
       const coursesAfter = await readLS(page, 'wf.courses.v1', []);

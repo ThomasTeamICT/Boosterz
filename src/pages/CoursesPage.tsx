@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { FileBraces, FlaskConical, Hash, LoaderCircle } from 'lucide-react';
 import type { Course } from '../lib/courseTypes';
@@ -14,7 +14,10 @@ import { getCurricula } from '../lib/curriculum';
 import { computeCoverage, geplandeRijen } from '../lib/coverage';
 import { uitwerkKaartje, uitwerkTelling, uitwerkZin, type UitwerkTelling } from '../lib/uitwerkZinnen';
 import { doelgroepTekst, doelgroepVoorCursus, sanitizeDoelgroep, type Doelgroep } from '../lib/doelgroep';
-import { takeHandoff } from '../lib/handoff';
+import { setHandoff, takeHandoff } from '../lib/handoff';
+import {
+  bouwSamenvatting, bouwStanden, leesBouwStand, ruimBouwStandenOp, wisBouwStand, type BouwStand,
+} from '../lib/aiBouwStand';
 import { EXAMPLE_COURSE_ID } from '../lib/library';
 import { onStorageChange, getPrefs, getWidgets } from '../lib/storage';
 import { downloadFile, formatDateShort, makeCode, uid } from '../lib/utils';
@@ -25,10 +28,16 @@ import {
   ResultsIcon, RetryIcon, RichtingIcon, ShareIcon, StudentIcon,
 } from '../components/icons';
 import { CourseShareModal } from '../components/course/CourseShareModal';
-import { CourseAIModal } from '../components/course/CourseAIModal';
 import { useNewParam } from '../lib/useNewParam';
 import '../styles/materiaal.css';
 import '../styles/richtingcursus.css';
+import '../styles/cursusbouwer.css';
+
+// De AI-cursusbouwer is een eigen chunk: pas geladen als de leerkracht hem opent. We laden hem eerst los in (`laadBouwer`):
+// lukt dat niet (de verbinding viel weg), dan blijft de pagina staan met een melding, in plaats van een foutpagina.
+const laadBouwer = () => import('../components/course/CursusBouwer');
+const CursusBouwer = lazy(() => laadBouwer().then((m) => ({ default: m.CursusBouwer })));
+const BOUWER_LAADT_NIET = 'De AI-cursusbouwer kon niet geladen worden. Controleer je verbinding en laad de pagina opnieuw.';
 
 /** Alles wat de AI-cursusbouwer vooringevuld kan krijgen. */
 interface AIStart {
@@ -40,6 +49,13 @@ interface AIStart {
   originNote?: string;
   /** Studierichting (en jaar) uit de overdracht van "Voor een studierichting": komt op de cursus die de AI maakt. */
   doelgroep?: Doelgroep;
+  /** "Verder bouwen": de bouwstand van een cursus die nog niet af is. */
+  hervat?: BouwStand;
+}
+
+/** Per cursus-id de bouwstand van een AI-bouw die niet af is. */
+function leesStanden(): Map<string, BouwStand> {
+  return new Map(bouwStanden().map((st) => [st.cursusId, st]));
 }
 
 function n(count: number, one: string, many: string): string {
@@ -57,6 +73,9 @@ export function CoursesPage() {
   const [newOpen, setNewOpen] = useState(false);
   useNewParam(() => setNewOpen(true));
   const [aiStart, setAiStart] = useState<AIStart | null>(null);
+  const [standen, setStanden] = useState<Map<string, BouwStand>>(leesStanden);
+  const [stopBouwTarget, setStopBouwTarget] = useState<Course | null>(null);
+  const bouwerLaadt = useRef(false);
   const [shareTarget, setShareTarget] = useState<Course | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Course | null>(null);
   const [reloadExampleAsk, setReloadExampleAsk] = useState(false);
@@ -72,6 +91,17 @@ export function CoursesPage() {
     setCourses(getCourses());
     setCurricula(getCurricula());
     setWidgets(getWidgets());
+    setStanden(leesStanden());
+  };
+
+  /** Opent de AI-cursusbouwer, nadat zijn chunk geladen is. `bijFout` loopt als dat niet lukt. */
+  const openBouwer = (start: AIStart, bijFout?: () => void) => {
+    if (bouwerLaadt.current) return;
+    bouwerLaadt.current = true;
+    laadBouwer().then(
+      () => { bouwerLaadt.current = false; setAiStart(start); },
+      () => { bouwerLaadt.current = false; bijFout?.(); toast(BOUWER_LAADT_NIET, 'err'); },
+    );
   };
   useEffect(() => {
     reload();
@@ -80,7 +110,12 @@ export function CoursesPage() {
     void import('../lib/seed')
       .then((m) => m.ensureExampleCurriculum())
       .catch(() => { /* zonder voorbeeldleerplan werkt alles gewoon verder */ })
-      .then(() => { ensureDemoCourse(); reload(); });
+      .then(() => {
+        ensureDemoCourse();
+        // Een bouwstand van een cursus die niet meer bestaat, hoort weg (de bron van de leerkracht blijft niet slingeren).
+        ruimBouwStandenOp(getCourses().map((c) => c.id));
+        reload();
+      });
     return onStorageChange(reload);
   }, []);
 
@@ -92,7 +127,7 @@ export function CoursesPage() {
     if (handoffDone.current || searchParams.get('ai') !== 'nieuw') return;
     handoffDone.current = true;
     const h = takeHandoff();
-    setAiStart({
+    const start: AIStart = {
       focus: h?.source?.trim() ? 'source' : 'curriculum',
       source: h?.source,
       title: h?.title,
@@ -101,13 +136,25 @@ export function CoursesPage() {
       // Zonder `kader`, `kaderVolledig` en `volgtKader`: die horen bij een leerplan, niet bij een cursus.
       doelgroep: doelgroepVoorCursus(h?.doelgroep),
       originNote: h?.origin ? `Bron uit ${h.origin}` : h?.source ? 'Bron uit de importpagina' : undefined,
-    });
-    if (h?.origin) toast(`Bron uit ${h.origin} overgenomen`, 'ok');
-    setSearchParams((prev) => {
+    };
+    const wisParameter = () => setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
       next.delete('ai');
       return next;
     }, { replace: true });
+    laadBouwer().then(
+      () => {
+        setAiStart(start);
+        if (h?.origin) toast(`Bron uit ${h.origin} overgenomen`, 'ok');
+        wisParameter();
+      },
+      () => {
+        // De bron niet verliezen: de overdracht en de parameter blijven, zodat herladen het venster alsnog opent.
+        if (h) setHandoff(h);
+        handoffDone.current = false;
+        toast(BOUWER_LAADT_NIET, 'err');
+      },
+    );
   }, [searchParams, setSearchParams, toast]);
 
   /**
@@ -304,7 +351,7 @@ export function CoursesPage() {
           <button
             type="button"
             className="btn btn-ghost"
-            onClick={() => setAiStart({ focus: 'curriculum' })}
+            onClick={() => openBouwer({ focus: 'curriculum' })}
             title="Kies je leerplandoelen; de AI bouwt een cursus die ze allemaal dekt"
           >
             <GoalIcon size={18} /> Blanco vanuit leerplan
@@ -339,7 +386,7 @@ export function CoursesPage() {
             <div className="card card-pad">
               <strong><GoalIcon size={18} /> Blanco vanuit leerplan</strong>
               <p className="hint">Kies je leerplandoelen; de AI bouwt een dekkende cursus met de doelcodes al op de secties.</p>
-              <button type="button" className="btn btn-sm btn-ghost" onClick={() => setAiStart({ focus: 'curriculum' })}>Doelen kiezen</button>
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => openBouwer({ focus: 'curriculum' })}>Doelen kiezen</button>
             </div>
             <div className="card card-pad">
               <strong><AddIcon size={18} /> Zelf bouwen</strong>
@@ -368,6 +415,8 @@ export function CoursesPage() {
             const richting = dg ? doelgroepTekst(dg) : '';
             // Een cursus uit de richtingenhulp heet vaak al zo: dan hoort de regel niet nog eens onder de titel.
             const toonRichting = richting !== '' && richting !== course.title.trim();
+            const bouw = standen.get(course.id);
+            const bouwTelling = bouw ? bouwSamenvatting(bouw) : null;
             return (
               <li key={course.id}>
                 <article className="card mat-card" id={`cursus-${course.id}`}>
@@ -411,6 +460,23 @@ export function CoursesPage() {
                       <span>{n(readers, 'lezer', 'lezers')}</span>
                     </li>
                   </ul>
+                  {bouwTelling && (
+                    <div className="cb-kaart-bouw">
+                      <p>AI-bouw niet af: {bouwTelling.klaar} van {bouwTelling.totaal} hoofdstukken klaar</p>
+                      <div className="cb-kaart-knoppen">
+                        <button type="button" className="btn btn-sm btn-primary" onClick={() => {
+                          const st = leesBouwStand(course.id);
+                          if (st) openBouwer({ focus: 'source', hervat: st });
+                          else reload();
+                        }}>
+                          Verder bouwen<span className="sr-only">: {course.title}</span>
+                        </button>
+                        <button type="button" className="btn btn-sm btn-ghost" onClick={() => setStopBouwTarget(course)}>
+                          Niet meer verder bouwen<span className="sr-only">: {course.title}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                   <div className="mat-card-actions">
                     <Link to={`/cursus/bewerk/${course.id}`} className="btn btn-sm btn-primary">
                       <EditIcon size={16} /> Bewerken
@@ -441,22 +507,31 @@ export function CoursesPage() {
         />
       )}
       {aiStart && (
-        <CourseAIModal
-          mode="new"
-          focus={aiStart.focus}
-          initialSource={aiStart.source}
-          initialTitle={aiStart.title}
-          initialSubject={aiStart.doelgroep?.vak}
-          initialAudience={aiStart.doelgroep ? doelgroepTekst(aiStart.doelgroep, { zonderVak: true }) : undefined}
-          initialCurriculumId={aiStart.curriculumId}
-          initialGoalCodes={aiStart.goalCodes}
-          originNote={aiStart.originNote}
-          onClose={() => setAiStart(null)}
-          onResult={(course) => {
+        <Suspense fallback={null}>
+          <CursusBouwer
+            focus={aiStart.focus}
+            initialSource={aiStart.source}
+            initialTitle={aiStart.title}
+            initialSubject={aiStart.doelgroep?.vak}
+            initialAudience={aiStart.doelgroep ? doelgroepTekst(aiStart.doelgroep, { zonderVak: true }) : undefined}
+            initialCurriculumId={aiStart.curriculumId}
+            initialGoalCodes={aiStart.goalCodes}
+            originNote={aiStart.originNote}
             // De AI zet nooit een studierichting: die komt uit de overdracht van "Voor een studierichting".
-            saveCourse(aiStart.doelgroep ? { ...course, doelgroep: aiStart.doelgroep } : course);
-            navigate(`/cursus/bewerk/${course.id}`);
-          }}
+            doelgroep={aiStart.doelgroep}
+            hervat={aiStart.hervat}
+            onClose={() => { setAiStart(null); reload(); }}
+            onOpen={(id) => { setAiStart(null); navigate(`/cursus/bewerk/${id}`); }}
+          />
+        </Suspense>
+      )}
+      {stopBouwTarget && (
+        <ConfirmModal
+          title="Niet meer verder bouwen?"
+          message={`"${stopBouwTarget.title}" blijft staan zoals ze nu is. De hoofdstukken zonder inhoud blijven leeg: je kan ze zelf vullen in de editor. Wat de AI-cursusbouwer van je bron bewaarde, wordt van dit toestel gewist.`}
+          confirmLabel="Niet meer verder bouwen"
+          onConfirm={() => { wisBouwStand(stopBouwTarget.id); reload(); toast('De AI-bouw is gestopt. De cursus blijft staan.', 'ok'); }}
+          onClose={() => setStopBouwTarget(null)}
         />
       )}
       {importConflict && (
@@ -484,7 +559,7 @@ export function CoursesPage() {
         <ConfirmModal
           title="Cursus verwijderen?"
           message={`"${deleteTarget.title}" en de bijhorende leesvoortgang van leerlingen worden definitief verwijderd. De oefeningen uit de cursus blijven bestaan bij Oefeningen.`}
-          onConfirm={() => { deleteCourse(deleteTarget.id); toast('Cursus verwijderd', 'ok'); }}
+          onConfirm={() => { deleteCourse(deleteTarget.id); wisBouwStand(deleteTarget.id); toast('Cursus verwijderd', 'ok'); }}
           onClose={() => setDeleteTarget(null)}
         />
       )}

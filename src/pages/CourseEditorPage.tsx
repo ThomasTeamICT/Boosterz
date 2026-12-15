@@ -9,7 +9,7 @@
 // eerlijk "Niet bewaard" bij een volle opslag, en pdf-bestanden pas opruimen
 // na een geslaagde bewaring.
 
-import React, { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType } from 'react';
 import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom';
 import { Blocks, ExternalLink } from 'lucide-react';
 import type { Course, CourseBlock, CourseBlockType, CourseChapter, CourseSection } from '../lib/courseTypes';
@@ -34,7 +34,6 @@ import {
   coursePreviewHash, createCourseDraft, pdfIdsInBlocks, sectionHasContent,
   type DraftSnapshot, type DraftStore, type EditorConflict,
 } from '../components/course/editorSync';
-import { CourseAIModal } from '../components/course/CourseAIModal';
 import { GoalCodeInput } from '../components/curriculum/GoalCodeInput';
 import { GoalCoverage } from '../components/course/GoalCoverage';
 import type { RichtingKiezerModalProps } from '../components/richting/RichtingKiezerModal';
@@ -45,6 +44,12 @@ import {
 } from '../components/icons';
 import '../styles/cursus.css';
 import '../styles/richtingcursus.css';
+
+// Het AI-venster is een eigen chunk: pas geladen als de leerkracht het opent. We laden het eerst los in (`laadAiVenster`):
+// lukt dat niet (de verbinding viel weg), dan blijft de editor staan met een melding, in plaats van een foutpagina.
+const laadAiVenster = () => import('../components/course/CourseAIModal');
+const CourseAIModal = lazy(() => laadAiVenster().then((m) => ({ default: m.CourseAIModal })));
+const AI_VENSTER_LAADT_NIET = 'Het AI-venster kon niet geladen worden. Controleer je verbinding en probeer het opnieuw.';
 
 /** De echte opslag achter de bewaarmotor. */
 const COURSE_STORE: DraftStore = {
@@ -193,6 +198,10 @@ export function CourseEditorPage() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [goalsOpen, setGoalsOpen] = useState(false);
   const [aiModal, setAiModal] = useState<AIModalState>(null);
+  /** Opent het AI-venster, nadat zijn chunk geladen is. */
+  const openAi = (venster: NonNullable<AIModalState>) => {
+    laadAiVenster().then(() => setAiModal(venster), () => toast(AI_VENSTER_LAADT_NIET, 'err'));
+  };
   const heeftSleutel = useHeeftAIKey();
   const [paletteAt, setPaletteAt] = useState<number | null>(null);
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
@@ -488,13 +497,13 @@ export function CourseEditorPage() {
         >
           <PrintIcon size={16} /> Afdrukken
         </a>
-        <AIKnop heeftSleutel={heeftSleutel} titel="Laat AI de hele cursus herwerken of uitbreiden." onClick={() => setAiModal({ mode: 'rework' })}>
+        <AIKnop heeftSleutel={heeftSleutel} titel="Laat AI de hele cursus herwerken of uitbreiden." onClick={() => openAi({ mode: 'rework' })}>
           Herwerk met AI
         </AIKnop>
         <AIKnop
           heeftSleutel={heeftSleutel}
           titel="Taal vereenvoudigen, differentiëren, controlevragen toevoegen of de hiaten t.o.v. het leerplan vullen."
-          onClick={() => setAiModal({ mode: 'optimize' })}
+          onClick={() => openAi({ mode: 'optimize' })}
         >
           Optimaliseer
         </AIKnop>
@@ -547,8 +556,8 @@ export function CourseEditorPage() {
             section={selected.section}
             curriculumId={course.curriculumId}
             onPatch={(fn) => mutateSection(selected.section.id, fn)}
-            onOpenAI={() => setAiModal({ mode: 'section', sectionId: selected.section.id })}
-            onOpenExercises={() => setAiModal({ mode: 'exercises', sectionId: selected.section.id })}
+            onOpenAI={() => openAi({ mode: 'section', sectionId: selected.section.id })}
+            onOpenExercises={() => openAi({ mode: 'exercises', sectionId: selected.section.id })}
             onOpenPalette={setPaletteAt}
             onAskDeleteBlock={(blockId) => askDelete({ kind: 'block', sectionId: selected.section.id, blockId })}
             onPdfReleased={draft.releasePdf}
@@ -572,7 +581,7 @@ export function CourseEditorPage() {
             course={course}
             curriculum={curriculum}
             widgets={widgets}
-            onFillGaps={() => { setGoalsOpen(false); setAiModal({ mode: 'optimize', preset: 'hiaten' }); }}
+            onFillGaps={() => { setGoalsOpen(false); openAi({ mode: 'optimize', preset: 'hiaten' }); }}
             onOpenSettings={() => { setGoalsOpen(false); setSettingsOpen(true); }}
             onEdit={edit}
           />
@@ -609,6 +618,7 @@ export function CourseEditorPage() {
       )}
 
       {aiModal && (
+        <Suspense fallback={null}>
         <CourseAIModal
           mode={aiModal.mode}
           course={course}
@@ -621,6 +631,7 @@ export function CourseEditorPage() {
             toast('Cursus bijgewerkt — kijk alles even na', 'ok');
           }}
         />
+        </Suspense>
       )}
     </div>
   );

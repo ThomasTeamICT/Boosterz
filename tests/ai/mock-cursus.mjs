@@ -15,6 +15,11 @@
 // - de competenties van een beroepskwalificatie (docs/STUDIERICHTINGEN.md § 23.7.3), op de nagebootste matrix en de nagebootste
 //   beroepskwalificaties van tests/fixtures: kiezen, één competentie uitvinken (één doel minder), het leerplan en de cursus,
 //   hergebruik, het geraamte van een BK-leerplan dat al op het toestel staat en de overdracht naar de AI.
+// - de AI-cursusbouwer in etappes (docs/NIEUWE-CURSUS.md § 4): de nagebootste AI kiest op de markering in de vraag
+//   (`=== OPBOUW (alleen het kader) ===` of `=== HOOFDSTUK: … ===`) een kader-antwoord of een hoofdstuk-antwoord. Nagekeken:
+//   de dekkingszin en een vergeten doel bij een sectie zetten, de cursus die al bewaard is terwijl een later hoofdstuk nog
+//   loopt, een hoofdstuk dat twee keer 503 krijgt en apart opnieuw lukt, een afgekapt antwoord dat vanzelf gesplitst wordt,
+//   de quiz in de laatste sectie van zijn eigen hoofdstuk, stoppen en "Verder bouwen", en 390 px zonder zijwaarts scrollen.
 import { readFileSync } from 'node:fs';
 import pw from 'playwright-core';
 const { chromium } = pw;
@@ -42,6 +47,43 @@ const sse = (text) =>
   + `data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: 'stop' }], usage: { prompt_tokens: 100, completion_tokens: 50 } })}\n\n`
   + 'data: [DONE]\n\n';
 
+/** Een stroom die de aanbieder afkapt op de tokenlimiet (finish_reason "length", wat Gemini's OpenAI-laag geeft voor MAX_TOKENS). */
+const sseAfgekapt = (text) =>
+  `data: ${JSON.stringify({ choices: [{ index: 0, delta: { content: text } }] })}\n\n`
+  + `data: ${JSON.stringify({ choices: [{ index: 0, delta: {}, finish_reason: 'length' }] })}\n\n`
+  + 'data: [DONE]\n\n';
+
+// ── De nagebootste AI voor de cursusbouwer in etappes (de markeringen staan in src/lib/aiBouw.ts) ──
+const OPBOUW = '=== OPBOUW (alleen het kader) ===';
+const isKaderVraag = (prompt) => prompt.includes(OPBOUW);
+/** De titel uit `=== HOOFDSTUK: <titel> ===`, of null als het geen vraag naar een hoofdstuk is. */
+const hoofdstukVan = (prompt) => prompt.match(/=== HOOFDSTUK: (.*) ===/)?.[1] ?? null;
+/** De id's van de secties die de vraag wil laten schrijven (`- id: "…" — titel: "…"`). */
+const sectieIds = (prompt) => [...prompt.matchAll(/- id: "([^"]+)" — titel: "/g)].map((m) => m[1]);
+/** Een geldig hoofdstuk-antwoord: per gevraagde sectie een tekstblok, en een quiz als de vraag er een vroeg. */
+const hoofdstukAntwoord = (prompt) => {
+  const titel = hoofdstukVan(prompt);
+  const uit = {
+    secties: sectieIds(prompt).map((id) => ({
+      id, goals: ['Ik kan dit uitleggen.'],
+      blocks: [
+        { type: 'callout', kind: 'goal', title: 'Doel', text: `Je leert iets over ${titel}.` },
+        { type: 'text', markdown: `Inhoud van sectie ${id} in ${titel}.` },
+      ],
+    })),
+  };
+  if (prompt.includes('Maak ook één oefenquiz')) {
+    uit.quiz = {
+      title: `Quiz: ${titel}`,
+      config: { layout: 'single', questions: [
+        { type: 'mc', prompt: `Waarover gaat ${titel}?`, options: ['dit', 'iets anders'], correctIndex: 0 },
+        { type: 'mc', prompt: 'Nog een vraag?', options: ['ja', 'nee'], correctIndex: 0 },
+      ] },
+    };
+  }
+  return uit;
+};
+
 const checks = [];
 const check = (naam, ok) => { checks.push([naam, ok]); console.log(`${ok ? '✓' : '✗'} ${naam}`); };
 
@@ -54,7 +96,7 @@ const check = (naam, ok) => { checks.push([naam, ok]); console.log(`${ok ? '✓'
  */
 async function setup(course, answer, extra = {}) {
   const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined });
-  const ctx = await browser.newContext({ viewport: { width: 1280, height: 1000 }, ...(extra.fixtures ? { serviceWorkers: 'block' } : {}) });
+  const ctx = await browser.newContext({ viewport: extra.viewport ?? { width: 1280, height: 1000 }, ...(extra.fixtures ? { serviceWorkers: 'block' } : {}) });
   if (extra.fixtures) {
     // Een bestand dat er niet is, geeft een 404, zoals de echte server.
     const serveer = (map, prefix) => (route) => {
@@ -85,14 +127,22 @@ async function setup(course, answer, extra = {}) {
     state.requests++;
     const prompt = JSON.parse(req.postData() || '{}').messages.map((m) => m.content).join('\n');
     const out = await state.answer(prompt);
-    if (out && out.status) {
-      return route.fulfill({ status: out.status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify({ error: { message: 'overloaded' } }) });
-    }
-    return route.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'text/event-stream' }, body: sse(JSON.stringify(out)) });
+    // Een vraag die de app intussen afbrak ("Stop", venster dicht), kan niet meer beantwoord worden: dat is geen fout.
+    try {
+      if (out && out.status) {
+        return await route.fulfill({ status: out.status, headers: { ...CORS, 'content-type': 'application/json' }, body: JSON.stringify({ error: { message: 'overloaded' } }) });
+      }
+      if (out && out.afgekapt) {
+        return await route.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'text/event-stream' }, body: sseAfgekapt('{"secties":[{"id":"x","blocks":[{"type":"text","markdown":"Een lang ') });
+      }
+      return await route.fulfill({ status: 200, headers: { ...CORS, 'content-type': 'text/event-stream' }, body: sse(JSON.stringify(out)) });
+    } catch { /* afgebroken door de app */ }
   });
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
+  // Ook fouten in de console, behalve de netwerkregel die de browser zelf schrijft bij een nagebootste 503.
+  if (extra.console) page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
   await page.goto(BASE + (extra.hash ?? '/#/cursus/bewerk/c1'), { waitUntil: 'networkidle' });
   return { browser, page, state, errs };
 }
@@ -235,19 +285,23 @@ async function waitForStored(page, pred, ms = 6000) {
       kader: 'a'.repeat(64), kaderVolledig: 'b'.repeat(64), volgtKader: true,
     },
   };
-  // De AI zet zelf een studierichting en een ander leerplan in zijn antwoord: dat mag nooit doorwerken.
-  const aiCursus = {
+  // De AI zet zelf een studierichting en een ander leerplan in haar opbouw: dat mag nooit doorwerken. En ze vergeet B1.2:
+  // de leerkracht zet dat doel zelf bij een sectie, met de keuzelijst op het scherm Opbouw.
+  const aiKader = {
     course: {
       title: 'De bouw van de cel', subtitle: '', coverEmoji: '🔬',
       curriculumId: 'verzonnen', doelgroep: { groep: 'G-9999', titel: 'Verzonnen richting', soort: 'so' },
       chapters: [{ title: 'De cel', emoji: '🔬', sections: [
-        { title: 'Bouw van de cel', goals: ['Ik kan de cel beschrijven.'], goalCodes: ['B1.1'], optional: false, blocks: [{ type: 'text', markdown: 'Een cel heeft een kern.' }] },
-        { title: 'Celorganellen', goals: ['Ik kan celorganellen uitleggen.'], goalCodes: ['B1.2'], optional: false, blocks: [{ type: 'text', markdown: 'Mitochondriën leveren energie.' }] },
+        { title: 'Bouw van de cel', goalCodes: ['B1.1'], optional: false },
+        { title: 'Celorganellen', goalCodes: [], optional: false },
       ] }],
     },
   };
   let gezienPrompt = '';
-  const { browser, page, state, errs } = await setup(null, (prompt) => { gezienPrompt = prompt; return aiCursus; }, {
+  const { browser, page, state, errs } = await setup(null, (prompt) => {
+    gezienPrompt = prompt;
+    return isKaderVraag(prompt) ? aiKader : hoofdstukAntwoord(prompt);
+  }, {
     hash: '/#/cursussen?ai=nieuw',
     curricula: [leerplan],
     handoff: { source: '', title: 'Biologie · Natuurwetenschappen · 4de jaar', curriculumId: 'lp1', goalCodes: ['B1.1', 'B1.2'], doelgroep },
@@ -255,14 +309,29 @@ async function waitForStored(page, pred, ms = 6000) {
   const modal = page.getByRole('dialog', { name: 'AI-cursusbouwer' });
   await modal.waitFor({ timeout: 10000 });
   check('studierichting: de AI-cursusbouwer opent met de overdracht', await modal.isVisible());
+  check('studierichting: stap 1 "Wat wil je" is de huidige stap', (await modal.locator('[aria-current="step"]').innerText()).includes('Wat wil je'));
   check('studierichting: "Vak / onderwerp" vooraf ingevuld met het vak', (await modal.getByLabel('Vak / onderwerp').inputValue()) === 'Biologie');
   check('studierichting: "Doelgroep" vooraf ingevuld met de studierichting en het jaar, zonder het vak', (await modal.getByLabel('Doelgroep').inputValue()) === 'Natuurwetenschappen · 4de jaar');
   check('studierichting: voorgestelde titel en leerplan overgenomen', (await modal.getByLabel('Voorgestelde titel').inputValue()) === 'Biologie · Natuurwetenschappen · 4de jaar'
     && await modal.getByText('2 van 2 doelen').first().isVisible());
-  await modal.getByRole('button', { name: /Genereren/ }).click();
-  await modal.getByRole('button', { name: /Cursus aanmaken/ }).waitFor({ timeout: 15000 });
-  check('studierichting: vak en doelgroep gaan mee in de opdracht aan de AI', /Vak\/onderwerp: Biologie/.test(gezienPrompt) && /Doelgroep: Natuurwetenschappen · 4de jaar/.test(gezienPrompt));
-  await modal.getByRole('button', { name: /Cursus aanmaken/ }).click();
+  await modal.getByRole('button', { name: /Stel een opbouw voor/ }).click();
+  await modal.getByRole('heading', { name: 'Opbouw' }).waitFor({ timeout: 15000 });
+  check('studierichting: vak en doelgroep gaan mee in de vraag naar de opbouw', isKaderVraag(gezienPrompt) && /Vak\/onderwerp: Biologie/.test(gezienPrompt) && /Doelgroep: Natuurwetenschappen · 4de jaar/.test(gezienPrompt));
+  check('opbouw: de focus staat op de kop van de stap', await page.evaluate(() => document.activeElement?.tagName === 'H3' && document.activeElement.textContent === 'Opbouw'));
+  // (a) De dekkingszin, en het vergeten doel met de keuzelijst bij een sectie zetten.
+  const dekking = modal.locator('[role="status"]').filter({ hasText: /plaats/ });
+  check('opbouw (a): de dekkingszin zegt dat één doel nog geen plaats heeft', (await dekking.innerText()).includes('1 doel heeft nog geen plaats.'));
+  await modal.getByLabel(/Zet bij sectie/).selectOption({ label: 'De cel › Celorganellen' });
+  check('opbouw (a): na de keuzelijst hebben alle 2 gekozen doelen een plaats', (await dekking.innerText()).includes('Alle 2 gekozen doelen hebben een plaats.'));
+  check('opbouw (a): het doel staat nu met code en volledige zin in de sectie',
+    await modal.getByText('De leerlingen kunnen de functie van celorganellen uitleggen.').isVisible()
+    && await modal.getByRole('button', { name: 'Haal B1.2 uit de sectie Celorganellen' }).isVisible());
+  check('opbouw: een schatting van de duur', await modal.getByText('1 hoofdstuk, 2 secties: reken op ongeveer 1 à 2 minuten.').isVisible());
+  await modal.getByRole('button', { name: /Maak de cursus/ }).click();
+  await modal.getByRole('button', { name: /Open de cursus/ }).waitFor({ timeout: 15000 });
+  check('studierichting: vak en doelgroep gaan ook mee in de vraag naar de inhoud van het hoofdstuk', hoofdstukVan(gezienPrompt) === 'De cel' && /Vak\/onderwerp: Biologie/.test(gezienPrompt) && /Doelgroep: Natuurwetenschappen · 4de jaar/.test(gezienPrompt));
+  check('inhoud: "1 van 1 hoofdstukken klaar."', (await modal.locator('.cb-voortgang-zin').innerText()) === '1 van 1 hoofdstukken klaar.');
+  await modal.getByRole('button', { name: /Open de cursus/ }).click();
   await page.waitForURL(/#\/cursus\/bewerk\//, { timeout: 15000 });
   const bewaard = await waitForStored(page, (c) => c !== undefined && c.title === 'De bouw van de cel');
   check('studierichting: de cursus draagt de doelgroep van de overdracht (G-0193, 4de jaar, vak Biologie)',
@@ -438,11 +507,32 @@ async function waitForStored(page, pred, ms = 6000) {
   check('AI: de cursusbouwer opent met de titel van het voorstel en het nieuwe BK-leerplan met 13 van 13 doelen',
     (await bouwer.getByLabel('Voorgestelde titel').inputValue()) === 'Recreatief medewerker · Assistent dierlijke productie · 3de jaar'
     && await bouwer.getByText('13 van 13 doelen').first().isVisible());
-  await bouwer.getByRole('button', { name: /Genereren/ }).click();
+  await bouwer.getByRole('button', { name: /Stel een opbouw voor/ }).click();
   await page.waitForTimeout(1500);
-  check('AI: de opdracht aan de AI noemt de doelcodes van de competenties (BK-0464-1.01 …)', /BK-0464-1\.01/.test(gezienPrompt) && /BK-0464-1\.13/.test(gezienPrompt), gezienPrompt.slice(0, 300));
+  check('AI: de vraag naar de opbouw noemt de doelcodes van de competenties (BK-0464-1.01 …)', isKaderVraag(gezienPrompt) && /BK-0464-1\.01/.test(gezienPrompt) && /BK-0464-1\.13/.test(gezienPrompt), gezienPrompt.slice(0, 300));
   check('AI: geen competentiecode (bkc…) in de opdracht aan de AI', !/bkc\d/.test(gezienPrompt));
+  // De nagebootste AI geeft hier altijd 503: na één nieuwe poging (4 seconden later) toont het venster de fout. Er is dan nog
+  // geen cursus: die ontstaat pas bij "Maak de cursus" in stap 2. Deze controle blijft dus inhoudelijk dezelfde.
   check('AI: er is voor de AI geen cursus bijgemaakt', (await lees()).cursussen.filter((c) => c.doelgroep?.groep === 'G-0008').length === 3);
+  const standaard = bouwer.getByRole('button', { name: 'Verder met de standaardopbouw (per thema, zonder AI)' });
+  await standaard.waitFor({ timeout: 15000 });
+  check('AI mislukt: de fout met "Opnieuw proberen" en de standaardopbouw zonder AI', await bouwer.getByRole('alert').getByRole('button', { name: 'Opnieuw proberen' }).isVisible()
+    && (await bouwer.getByLabel('Voorgestelde titel').inputValue()) === 'Recreatief medewerker · Assistent dierlijke productie · 3de jaar');
+  await standaard.click();
+  await bouwer.getByRole('heading', { name: 'Opbouw' }).waitFor({ timeout: 5000 });
+  // `kaderUitGeraamte` volgt `geraamteHoofdstukken`: een sectie per rubriek. Bij dit BK-leerplan is dat één sectie met alle 13
+  // codes (niet een sectie per competentie zoals het geraamte van het venster "Voor een studierichting"): gemeld voor de review.
+  check('standaardopbouw: alle 13 gekozen doelen hebben een plaats',
+    (await bouwer.locator('[role="status"]').filter({ hasText: /plaats/ }).innerText()).includes('Alle 13 gekozen doelen hebben een plaats.')
+    && (await bouwer.getByLabel(/^Titel van sectie /).count()) >= 1);
+  // Sluiten met een opbouw die nog niet bewaard is: eerst bevestigen.
+  await bouwer.getByRole('button', { name: 'Sluiten' }).first().click();
+  const vraagSluit = page.getByRole('dialog', { name: 'Venster sluiten?' });
+  await vraagSluit.waitFor({ timeout: 5000 });
+  check('sluiten in stap 2: eerst een bevestiging', await vraagSluit.isVisible() && await bouwer.isVisible());
+  await vraagSluit.locator('.modal-footer').getByRole('button', { name: 'Sluiten' }).click();
+  await bouwer.waitFor({ state: 'detached', timeout: 5000 });
+  check('sluiten in stap 2: daarna is het venster dicht, zonder cursus', (await lees()).cursussen.filter((c) => c.doelgroep?.groep === 'G-0008').length === 3);
   check('geen paginafouten (competenties)', errs.length === 0, errs);
   console.log('  aanvragen:', state.requests);
   await browser.close();
@@ -547,6 +637,165 @@ async function waitForStored(page, pred, ms = 6000) {
     check('geen paginafouten (opnieuw proberen)', errs.length === 0, errs);
     await browser.close();
   }
+}
+
+// ── 7. De AI-cursusbouwer in etappes (docs/NIEUWE-CURSUS.md § 4) ─────────────
+// Een leerplan met zes doelen, een bron van zes alinea's en een opbouw van drie hoofdstukken met elk twee secties. Alles op
+// 390 px breed, met ook de fouten in de console.
+const LP7 = {
+  id: 'lp7', title: 'Licht', net: 'eigen', subject: 'Fysica', level: '2de graad', createdAt: 1, updatedAt: 1,
+  goals: [1, 2, 3, 4, 5, 6].map((i) => ({ id: `g${i}`, code: `L${i}`, text: `De leerlingen kunnen deel ${i} over licht uitleggen.`, theme: 'Licht' })),
+};
+const BRON7 = [1, 2, 3, 4, 5, 6].map((i) => `Alinea ${i}: ${longText(200, `alinea ${i}`)}`).join('\n\n');
+const KADER7 = {
+  course: {
+    title: 'Licht en schaduw', subtitle: '', coverEmoji: '💡',
+    chapters: [
+      { title: 'Eerste hoofdstuk', emoji: '1️⃣', bron: [1, 2], sections: [{ title: 'Sectie A', goalCodes: ['L1'] }, { title: 'Sectie B', goalCodes: ['L2'] }] },
+      { title: 'Tweede hoofdstuk', emoji: '2️⃣', bron: [3, 4], sections: [{ title: 'Sectie C', goalCodes: ['L3'] }, { title: 'Sectie D', goalCodes: ['L4'] }] },
+      { title: 'Derde hoofdstuk', emoji: '3️⃣', bron: [5, 6], sections: [{ title: 'Sectie E', goalCodes: ['L5'] }, { title: 'Sectie F', goalCodes: ['L6'] }] },
+    ],
+  },
+};
+const HANDOFF7 = { source: BRON7, title: 'Licht en schaduw', curriculumId: 'lp7', goalCodes: LP7.goals.map((g) => g.code), origin: 'licht.docx' };
+const geenZijwaartsScrollen = (page) => page.evaluate(() => {
+  const body = document.querySelector('[role="dialog"] .modal-body');
+  return document.documentElement.scrollWidth <= window.innerWidth && !!body && body.scrollWidth <= body.clientWidth;
+});
+const bouwStand = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('wf.aibouw.v1') || 'null'));
+const hoofdstukVanCursus = (c, titel) => c?.chapters.find((h) => h.title === titel);
+const gevuld = (h) => !!h && h.sections.every((x) => x.blocks.length > 0);
+const leeg = (h) => !!h && h.sections.every((x) => x.blocks.length === 0);
+/** De quiz van een hoofdstuk staat als oefening in zijn laatste sectie, en nergens anders. */
+const quizGoed = (h, widgets) => {
+  const quizBlokken = h.sections.flatMap((x, i) => x.blocks.filter((b) => b.type === 'widget').map((b) => ({ i, b })));
+  const laatste = h.sections[h.sections.length - 1].blocks.at(-1);
+  return quizBlokken.length === 1 && quizBlokken[0].i === h.sections.length - 1 && laatste?.type === 'widget'
+    && laatste.note === 'Oefenquiz bij dit hoofdstuk' && widgets.some((w) => w.id === laatste.widgetId && w.type === 'quiz' && w.curriculumId === 'lp7');
+};
+
+// 7a. De cursus staat al bewaard terwijl een later hoofdstuk loopt; 503 twee keer; een afgekapt antwoord; opnieuw proberen.
+{
+  const vragen = {};
+  const prompts = {};
+  let tweedeFaalt = true;
+  let laatDerdeLos;
+  const derdeTegen = new Promise((r) => { laatDerdeLos = r; });
+  const { browser, page, state, errs } = await setup(null, async (prompt) => {
+    if (isKaderVraag(prompt)) return KADER7;
+    const titel = hoofdstukVan(prompt);
+    vragen[titel] = (vragen[titel] ?? 0) + 1;
+    (prompts[titel] ??= []).push(prompt);
+    if (titel === 'Tweede hoofdstuk' && tweedeFaalt) return { status: 503 };
+    if (titel === 'Derde hoofdstuk') {
+      // De hele vraag (twee secties) wordt afgekapt; de eerste helft houden we even tegen.
+      if (sectieIds(prompt).length > 1) return { afgekapt: true };
+      if (vragen[titel] === 2) await derdeTegen;
+    }
+    return hoofdstukAntwoord(prompt);
+  }, { hash: '/#/cursussen?ai=nieuw', curricula: [LP7], handoff: HANDOFF7, viewport: { width: 390, height: 844 }, console: true });
+  const bouwer = page.getByRole('dialog', { name: 'AI-cursusbouwer' });
+  await bouwer.waitFor({ timeout: 10000 });
+  check('etappes: de melding over de bron uit de importpagina', await bouwer.getByText('Bron uit licht.docx').isVisible());
+  await bouwer.getByRole('button', { name: /Stel een opbouw voor/ }).click();
+  await bouwer.getByRole('heading', { name: 'Opbouw' }).waitFor({ timeout: 15000 });
+  check('etappes: stap 2 "Opbouw" is de huidige stap', (await bouwer.locator('[aria-current="step"]').innerText()).includes('Opbouw'));
+  check('etappes: alle 6 gekozen doelen hebben een plaats', (await bouwer.locator('[role="status"]').filter({ hasText: /plaats/ }).innerText()).includes('Alle 6 gekozen doelen hebben een plaats.'));
+  check('etappes: 3 hoofdstukken, 6 secties: reken op ongeveer 2 à 3 minuten', await bouwer.getByText('3 hoofdstukken, 6 secties: reken op ongeveer 2 à 3 minuten.').isVisible());
+  check('etappes (g): stap 2 op 390 px zonder zijwaarts scrollen', await geenZijwaartsScrollen(page));
+  const knoppenHoog = await bouwer.locator('.cb-icoonknop, .cb-knop').evaluateAll((els) => els.filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().height));
+  check('etappes: de knoppen van stap 2 zijn minstens 44 px hoog', knoppenHoog.length > 5 && Math.min(...knoppenHoog) >= 44);
+  check('etappes: nog geen cursus vóór "Maak de cursus"', (await page.evaluate(() => JSON.parse(localStorage.getItem('wf.courses.v1') || '[]'))).length === 0);
+  await bouwer.getByRole('button', { name: /Maak de cursus/ }).click();
+  await bouwer.getByRole('heading', { name: 'Inhoud' }).waitFor({ timeout: 5000 });
+  check('etappes: de zin "Elk hoofdstuk dat klaar is, staat al bewaard in je cursus."', await bouwer.getByText('Elk hoofdstuk dat klaar is, staat al bewaard in je cursus.').isVisible());
+  // (b) Het derde hoofdstuk loopt nog (de eerste helft wordt tegengehouden): de cursus staat al bewaard, met het eerste hoofdstuk.
+  for (let i = 0; i < 80 && (vragen['Derde hoofdstuk'] ?? 0) < 2; i++) await page.waitForTimeout(100);
+  const tussen = await waitForStored(page, (c) => gevuld(hoofdstukVanCursus(c, 'Eerste hoofdstuk')));
+  check('etappes (b): terwijl het derde hoofdstuk nog loopt, staat de cursus bewaard met de inhoud van het eerste',
+    (vragen['Derde hoofdstuk'] ?? 0) === 2 && gevuld(hoofdstukVanCursus(tussen, 'Eerste hoofdstuk')) && leeg(hoofdstukVanCursus(tussen, 'Derde hoofdstuk'))
+    && tussen.curriculumId === 'lp7' && (await bouwStand(page))?.[tussen.id] !== undefined);
+  check('etappes (b): het derde hoofdstuk staat op "bezig"', (await bouwer.locator('.cb-rij-h', { hasText: 'Derde hoofdstuk' }).innerText()).includes('bezig'));
+  check('etappes (b): de bron reist niet mee op de cursus', !JSON.stringify(tussen).includes('Alinea 3:'));
+  laatDerdeLos();
+  const open = bouwer.getByRole('button', { name: /Open de cursus/ });
+  await open.waitFor({ timeout: 30000 });
+  const rij = (titel) => bouwer.locator('.cb-rij-h', { hasText: titel });
+  check('etappes (c): het tweede hoofdstuk (twee keer 503) is mislukt, met een knop om het opnieuw te proberen',
+    (await rij('Tweede hoofdstuk').innerText()).includes('mislukt') && vragen['Tweede hoofdstuk'] === 2
+    && await bouwer.getByRole('button', { name: 'Opnieuw proberen: Tweede hoofdstuk' }).isVisible());
+  check('etappes (c): de andere hoofdstukken zijn klaar', (await rij('Eerste hoofdstuk').innerText()).includes('klaar') && (await rij('Derde hoofdstuk').innerText()).includes('klaar'));
+  check('etappes (c): "2 van 3 hoofdstukken klaar, 1 mislukt."', (await bouwer.locator('.cb-voortgang-zin').innerText()) === '2 van 3 hoofdstukken klaar, 1 mislukt.');
+  check('etappes (c): "Probeer de overige opnieuw" staat erbij', await bouwer.getByRole('button', { name: /Probeer de overige opnieuw/ }).isVisible());
+  check('etappes (d): het afgekapte derde hoofdstuk is vanzelf in twee gesplitst en gelukt (1 + 2 vragen)', vragen['Derde hoofdstuk'] === 3
+    && prompts['Derde hoofdstuk'].slice(1).every((p) => sectieIds(p).length === 1));
+  check('etappes: elk hoofdstuk kreeg alleen zijn eigen stuk bron', prompts['Tweede hoofdstuk'].every((p) => /\[3\] Alinea 3/.test(p) && /\[4\] Alinea 4/.test(p) && !/\[1\] Alinea 1/.test(p) && !/\[5\] Alinea 5/.test(p)));
+  const voor = await storedCourse(page);
+  // (c) Opnieuw proberen: nu lukt het tweede hoofdstuk, en de andere blijven precies zoals ze waren.
+  tweedeFaalt = false;
+  await bouwer.getByRole('button', { name: 'Opnieuw proberen: Tweede hoofdstuk' }).click();
+  await bouwer.locator('.cb-voortgang-zin', { hasText: '3 van 3 hoofdstukken klaar.' }).waitFor({ timeout: 15000 });
+  const na = await storedCourse(page);
+  check('etappes (c): "Opnieuw proberen" maakt het tweede hoofdstuk klaar', gevuld(hoofdstukVanCursus(na, 'Tweede hoofdstuk')) && vragen['Tweede hoofdstuk'] === 3);
+  check('etappes (c): het eerste en het derde hoofdstuk zijn niet gewijzigd',
+    JSON.stringify(hoofdstukVanCursus(na, 'Eerste hoofdstuk')) === JSON.stringify(hoofdstukVanCursus(voor, 'Eerste hoofdstuk'))
+    && JSON.stringify(hoofdstukVanCursus(na, 'Derde hoofdstuk')) === JSON.stringify(hoofdstukVanCursus(voor, 'Derde hoofdstuk')));
+  const widgets = await page.evaluate(() => JSON.parse(localStorage.getItem('wf.widgets.v1') || '[]'));
+  check('etappes (f): de quiz van elk hoofdstuk staat als oefening in de laatste sectie van dát hoofdstuk',
+    na.chapters.length === 3 && na.chapters.every((h) => quizGoed(h, widgets)) && widgets.filter((w) => w.type === 'quiz').length === 3);
+  check('etappes: de doelcodes uit de opbouw staan op de secties', JSON.stringify(na.chapters.flatMap((h) => h.sections.map((x) => x.goalCodes))) === JSON.stringify([['L1'], ['L2'], ['L3'], ['L4'], ['L5'], ['L6']]));
+  check('etappes: alles klaar, dus geen bouwstand meer', (await bouwStand(page)) === null);
+  check('etappes (g): stap 3 op 390 px zonder zijwaarts scrollen', await geenZijwaartsScrollen(page));
+  await open.click();
+  await page.waitForURL(/#\/cursus\/bewerk\//, { timeout: 15000 });
+  check('etappes (g): geen fouten in de console of op de pagina', errs.length === 0, errs);
+  console.log('  aanvragen:', state.requests);
+  await browser.close();
+}
+
+// 7b. (e) "Stop" halverwege, het venster sluiten, en "Verder bouwen" op het kaartje maakt de cursus af.
+{
+  let fase = 1;
+  const { browser, page, errs } = await setup(null, async (prompt) => {
+    if (isKaderVraag(prompt)) return KADER7;
+    // In fase 1 antwoordt alleen het eerste hoofdstuk meteen; de andere blijven hangen tot de leerkracht stopt.
+    if (fase === 1 && hoofdstukVan(prompt) !== 'Eerste hoofdstuk') await new Promise((r) => setTimeout(r, 8000));
+    return hoofdstukAntwoord(prompt);
+  }, { hash: '/#/cursussen?ai=nieuw', curricula: [LP7], handoff: HANDOFF7, viewport: { width: 390, height: 844 }, console: true });
+  const bouwer = page.getByRole('dialog', { name: 'AI-cursusbouwer' });
+  await bouwer.waitFor({ timeout: 10000 });
+  await bouwer.getByRole('button', { name: /Stel een opbouw voor/ }).click();
+  await bouwer.getByRole('button', { name: /Maak de cursus/ }).click();
+  await bouwer.locator('.cb-voortgang-zin', { hasText: '1 van 3 hoofdstukken klaar' }).waitFor({ timeout: 15000 });
+  await bouwer.getByRole('button', { name: 'Stop' }).click();
+  await bouwer.getByRole('button', { name: /Probeer de overige opnieuw/ }).waitFor({ timeout: 5000 });
+  check('stoppen (e): na "Stop" zijn het tweede en het derde hoofdstuk gestopt',
+    (await bouwer.locator('.cb-rij-h', { hasText: 'Tweede hoofdstuk' }).innerText()).includes('gestopt')
+    && (await bouwer.locator('.cb-rij-h', { hasText: 'Derde hoofdstuk' }).innerText()).includes('gestopt'));
+  const eerste = hoofdstukVanCursus(await storedCourse(page), 'Eerste hoofdstuk');
+  await bouwer.getByRole('button', { name: 'Sluiten' }).click();
+  await bouwer.waitFor({ state: 'detached', timeout: 5000 });
+  check('stoppen (e): sluiten zegt waar de cursus staat en hoe je verder bouwt',
+    (await page.locator('.toast-stack').innerText()).includes("De cursus staat bij je cursussen. 2 hoofdstukken wachten nog op inhoud: kies 'Verder bouwen' op het kaartje."));
+  const kaart = page.locator('article', { hasText: 'Licht en schaduw' });
+  check('stoppen (e): het kaartje zegt "AI-bouw niet af: 1 van 3 hoofdstukken klaar"', await kaart.getByText('AI-bouw niet af: 1 van 3 hoofdstukken klaar').isVisible());
+  const kaartKnoppen = await kaart.locator('.cb-kaart-knoppen .btn').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
+  check('stoppen (e): de knoppen op het kaartje zijn minstens 44 px hoog', kaartKnoppen.length === 2 && Math.min(...kaartKnoppen) >= 44);
+  fase = 2;
+  await kaart.getByRole('button', { name: /^Verder bouwen/ }).click();
+  const verder = page.getByRole('dialog', { name: 'AI-cursusbouwer' });
+  await verder.getByRole('heading', { name: 'Inhoud' }).waitFor({ timeout: 10000 });
+  check('verder bouwen (e): het venster opent meteen op stap 3', (await verder.locator('[aria-current="step"]').innerText()).includes('Inhoud'));
+  await verder.locator('.cb-voortgang-zin', { hasText: '3 van 3 hoofdstukken klaar.' }).waitFor({ timeout: 20000 });
+  const af = await storedCourse(page);
+  check('verder bouwen (e): de cursus is af en het eerste hoofdstuk bleef ongewijzigd',
+    af.chapters.every(gevuld) && JSON.stringify(hoofdstukVanCursus(af, 'Eerste hoofdstuk')) === JSON.stringify(eerste));
+  check('verder bouwen (e): de bouwstand is weg', (await bouwStand(page)) === null);
+  await verder.getByRole('button', { name: 'Sluiten' }).click();
+  await verder.waitFor({ state: 'detached', timeout: 5000 });
+  check('verder bouwen (e): het kaartje toont geen "AI-bouw niet af" meer', (await page.getByText(/AI-bouw niet af/).count()) === 0);
+  check('geen fouten in de console of op de pagina (stoppen en verder bouwen)', errs.length === 0, errs);
+  await browser.close();
 }
 
 const mislukt = checks.filter(([, ok]) => !ok);

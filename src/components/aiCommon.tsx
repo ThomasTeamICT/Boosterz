@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { hasAIKey } from '../lib/ai';
+import { maakStroomVerzamelaar, type StroomStand, type StroomVerzamelaar } from '../lib/aiStroom';
 import { AIIcon, InfoIcon, SettingsIcon, WarningIcon } from './icons';
 
 /**
@@ -36,12 +37,35 @@ export function AIGate({ children, uitleg, wegZonderAi }: { children: React.Reac
 }
 
 /**
+ * De meestromende tekst van de AI, begrensd (docs/NIEUWE-CURSUS.md § 4.5): de tekst verzamelt buiten de state, het scherm
+ * krijgt hoogstens vijf keer per seconde het laatste stuk (±3.000 tekens) en het totaal aantal tekens. `opDelta` en `wis`
+ * blijven dezelfde functies; de timer wordt opgeruimd bij unmount.
+ */
+export function useAIStroom(): { tekst: string; tekens: number; opDelta: (stukje: string) => void; wis: () => void } {
+  const [stand, setStand] = useState<StroomStand>({ tekst: '', tekens: 0 });
+  const verzamelaar = useRef<StroomVerzamelaar | null>(null);
+  if (verzamelaar.current === null) verzamelaar.current = maakStroomVerzamelaar(setStand);
+  useEffect(() => {
+    // Na een unmount en een nieuwe mount (StrictMode) een verse verzamelaar: de oude is gestopt.
+    if (verzamelaar.current === null) verzamelaar.current = maakStroomVerzamelaar(setStand);
+    return () => {
+      verzamelaar.current?.stop();
+      verzamelaar.current = null;
+    };
+  }, []);
+  const opDelta = useCallback((stukje: string) => verzamelaar.current?.voegToe(stukje), []);
+  const wis = useCallback(() => verzamelaar.current?.wis(), []);
+  return { tekst: stand.tekst, tekens: stand.tekens, opDelta, wis };
+}
+
+/**
  * Toont live wat de AI aan het schrijven is (meestromende tekst) met een
- * annuleerknop. Puur presentatie: de aanroeper beheert de stream.
+ * annuleerknop. Puur presentatie: de aanroeper beheert de stream (met
+ * `useAIStroom`). `tekens`: het totaal, als "N tekens geschreven".
  */
 export function AIWorkingBox({
-  streamText, label = 'De AI schrijft…', onCancel,
-}: { streamText: string; label?: string; onCancel?: () => void }) {
+  streamText, label = 'De AI schrijft…', onCancel, tekens,
+}: { streamText: string; label?: string; onCancel?: () => void; tekens?: number }) {
   const boxRef = useRef<HTMLPreElement>(null);
   useEffect(() => {
     const el = boxRef.current;
@@ -49,7 +73,7 @@ export function AIWorkingBox({
   }, [streamText]);
   return (
     <div style={{ display: 'grid', gap: 8 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
         <span className="ai-pulse" aria-hidden><AIIcon size={18} /></span>
         <strong aria-live="polite">{label}</strong>
         <span style={{ flex: 1 }} />
@@ -57,6 +81,9 @@ export function AIWorkingBox({
           <button className="btn btn-sm btn-ghost" onClick={onCancel}>Annuleren</button>
         )}
       </div>
+      {tekens !== undefined && tekens > 0 && (
+        <p className="hint" style={{ margin: 0 }}>{tekens.toLocaleString('nl-BE')} tekens geschreven</p>
+      )}
       <pre
         ref={boxRef}
         style={{
