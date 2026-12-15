@@ -25,6 +25,8 @@ import { getCurricula, getCurriculum } from '../lib/curriculum';
 import { doelgroepTekst, sanitizeDoelgroep } from '../lib/doelgroep';
 import { werkDoelenKadertjeBij } from '../lib/doelenKadertje';
 import { hasAIKey } from '../lib/ai';
+import { neemWelkom } from '../lib/nieuwWelkom';
+import { KNOP_GEEF_AAN_JE_KLAS } from '../lib/nieuweCursusTeksten';
 import { getWidgets, onStorageChange } from '../lib/storage';
 import { downloadFile, makeCode, uid } from '../lib/utils';
 import { CheckRow, ConfirmModal, EmptyState, Field, Modal, useToast } from '../components/ui';
@@ -40,7 +42,7 @@ import type { RichtingKiezerModalProps } from '../components/richting/RichtingKi
 import type { OptimizePreset } from '../lib/aiCourse';
 import {
   AddIcon, AIIcon, BackIcon, CheckIcon, CourseIcon, DeleteIcon, DownloadIcon, DuplicateIcon, GoalIcon, InfoIcon,
-  MoveDownIcon, MoveUpIcon, PreviewIcon, PrintIcon, ResultsIcon, RetryIcon, SettingsIcon, WarningIcon,
+  MoveDownIcon, MoveUpIcon, PreviewIcon, PrintIcon, ResultsIcon, RetryIcon, SettingsIcon, ShareIcon, WarningIcon,
 } from '../components/icons';
 import '../styles/cursus.css';
 import '../styles/richtingcursus.css';
@@ -50,6 +52,13 @@ import '../styles/richtingcursus.css';
 const laadAiVenster = () => import('../components/course/CourseAIModal');
 const CourseAIModal = lazy(() => laadAiVenster().then((m) => ({ default: m.CourseAIModal })));
 const AI_VENSTER_LAADT_NIET = 'Het AI-venster kon niet geladen worden. Controleer je verbinding en probeer het opnieuw.';
+
+// "Geef aan je klas" en de welkomstbalk na "Nieuwe cursus" zijn ook eigen chunks, op dezelfde manier geladen.
+const laadDeelVenster = () => import('../components/course/CourseShareModal');
+const CourseShareModal = lazy(() => laadDeelVenster().then((m) => ({ default: m.CourseShareModal })));
+const DEEL_VENSTER_LAADT_NIET = 'Het deelvenster kon niet geladen worden. Controleer je verbinding en probeer het opnieuw.';
+const laadWelkom = () => import('../components/course/NieuwWelkom');
+const NieuwWelkom = lazy(() => laadWelkom().then((m) => ({ default: m.NieuwWelkom })));
 
 /** De echte opslag achter de bewaarmotor. */
 const COURSE_STORE: DraftStore = {
@@ -203,6 +212,15 @@ export function CourseEditorPage() {
     laadAiVenster().then(() => setAiModal(venster), () => toast(AI_VENSTER_LAADT_NIET, 'err'));
   };
   const heeftSleutel = useHeeftAIKey();
+  /** Het deelvenster "Geef aan je klas", met de bewaarde cursus. */
+  const [deelCursus, setDeelCursus] = useState<Course | null>(null);
+  // De welkomstbalk na "Nieuwe cursus": de vlag wordt één keer genomen (in het effect, zodat een dubbele render ze niet
+  // opeet); de balk toont pas als haar chunk er is.
+  const [welkom, setWelkom] = useState(false);
+  const welkomId = initial?.id;
+  useEffect(() => {
+    if (welkomId && neemWelkom(welkomId)) laadWelkom().then(() => setWelkom(true), () => { /* geen balk is geen ramp */ });
+  }, [welkomId]);
   const [paletteAt, setPaletteAt] = useState<number | null>(null);
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
   /** Laatste ernstige opslagmelding (de editor valt buiten Layout en toont ze zelf). */
@@ -336,6 +354,17 @@ export function CourseEditorPage() {
     if (out === 'mislukt' || out === 'conflict') {
       toast('Let op: je laatste wijzigingen zijn nog niet bewaard. Het nieuwe tabblad toont de bewaarde versie.', 'err');
     }
+  };
+
+  /** Eerst bewaren (zoals bij "Als leerling"), dan het deelvenster openen met de bewaarde cursus. */
+  const geefAanJeKlas = () => {
+    if (!course) return;
+    const out = draft.save();
+    if (out === 'mislukt' || out === 'conflict') {
+      toast('Let op: je laatste wijzigingen zijn nog niet bewaard. Het deelvenster toont de bewaarde versie.', 'err');
+    }
+    const bewaard = getCourse(course.id) ?? course;
+    laadDeelVenster().then(() => setDeelCursus(bewaard), () => toast(DEEL_VENSTER_LAADT_NIET, 'err'));
   };
 
   const retrySave = () => {
@@ -477,6 +506,9 @@ export function CourseEditorPage() {
         <SaveIndicator snap={snap} />
         <div className="topbar-spacer" />
         <span className="badge" title="Cursuscode" style={{ fontFamily: 'monospace', letterSpacing: '0.15em' }}>{course.code}</span>
+        <button type="button" className="btn btn-sm btn-primary" onClick={geefAanJeKlas}>
+          <ShareIcon size={16} aria-hidden /> {KNOP_GEEF_AAN_JE_KLAS}
+        </button>
         <a
           className="btn btn-sm btn-ghost"
           href={coursePreviewHash(course.code)}
@@ -523,6 +555,11 @@ export function CourseEditorPage() {
       </header>
 
       <main id="main" className="course-editor-main">
+        {welkom && (
+          <Suspense fallback={null}>
+            <NieuwWelkom onSluit={() => { setWelkom(false); focusTitle(); }} />
+          </Suspense>
+        )}
         {snap.conflict ? (
           <ConflictBanner
             conflict={snap.conflict}
@@ -615,6 +652,12 @@ export function CourseEditorPage() {
           onConfirm={() => doDelete(pendingDelete)}
           onClose={() => setPendingDelete(null)}
         />
+      )}
+
+      {deelCursus && (
+        <Suspense fallback={null}>
+          <CourseShareModal course={deelCursus} onClose={() => setDeelCursus(null)} />
+        </Suspense>
       )}
 
       {aiModal && (

@@ -28,6 +28,7 @@ import {
   ResultsIcon, RetryIcon, RichtingIcon, ShareIcon, StudentIcon,
 } from '../components/icons';
 import { CourseShareModal } from '../components/course/CourseShareModal';
+import { GEVORDERD_RIJ, TITEL as NIEUWE_CURSUS } from '../lib/nieuweCursusTeksten';
 import { useNewParam } from '../lib/useNewParam';
 import '../styles/materiaal.css';
 import '../styles/richtingcursus.css';
@@ -360,41 +361,53 @@ export function CoursesPage() {
           <p className="sub">Digitale cursussen die je per hoofdstuk deelt en opvolgt, met oefeningen erin.</p>
         </div>
         <div className="page-head-actions">
-          <Link to="/importeren" className="btn btn-ghost" title="Vertrek van een document, pdf of presentatie die je al hebt">
-            <ImportIcon size={18} /> Uit bestaand materiaal
+          <Link to="/cursussen/nieuw" className="btn btn-primary" title="Stap voor stap: je klas, je vak, je doelen">
+            <AddIcon size={18} /> {NIEUWE_CURSUS}
           </Link>
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => openBouwer({ focus: 'curriculum' })}
-            title="Kies je leerplandoelen; de AI bouwt een cursus die ze allemaal dekt"
-          >
-            <GoalIcon size={18} /> Blanco vanuit leerplan
-          </button>
-          <Link to="/cursussen/richtingen" className="btn btn-ghost" title="Kies een richting en een jaar: de cursus hangt meteen aan de juiste doelen">
-            <RichtingIcon size={18} /> Voor een studierichting
+          <Link to="/importeren" className="btn btn-ghost" title="Vertrek van een Word-document, een pdf of een presentatie die je al hebt">
+            <ImportIcon size={18} /> Uit Word of pdf
           </Link>
-          <button type="button" className="btn btn-quiet" onClick={() => fileRef.current?.click()} title="Een cursusbestand (.json) terugzetten">
-            <FileBraces size={18} /> JSON openen
-          </button>
           {!exampleInstalled && courses.length > 0 && exampleButton('btn btn-quiet')}
-          <button type="button" className="btn btn-primary" onClick={() => setNewOpen(true)}>
-            <AddIcon size={18} /> Zelf bouwen
-          </button>
-          <input ref={fileRef} type="file" accept="application/json,.json" hidden
-            onChange={(e) => { const f = e.target.files?.[0]; if (f) void importFile(f); e.target.value = ''; }} />
         </div>
+      </div>
+
+      <div className="mat-gevorderd" role="group" aria-labelledby="mat-gevorderd-kop">
+        <span id="mat-gevorderd-kop" className="mat-gevorderd-kop">{GEVORDERD_RIJ}</span>
+        <button type="button" className="btn btn-quiet btn-sm" onClick={() => setNewOpen(true)} title="Begin met een leeg hoofdstuk, zonder officiële doelen">
+          <AddIcon size={16} /> Lege cursus
+        </button>
+        <button
+          type="button"
+          className="btn btn-quiet btn-sm"
+          onClick={() => openBouwer({ focus: 'curriculum' })}
+          title="Kies je leerplandoelen; de AI bouwt een cursus die ze allemaal dekt"
+        >
+          <GoalIcon size={16} /> Blanco vanuit leerplan
+        </button>
+        <Link to="/cursussen/richtingen" className="btn btn-quiet btn-sm" title="Kies een richting en een jaar: de cursus hangt meteen aan de juiste doelen">
+          <RichtingIcon size={16} /> Voor een studierichting
+        </Link>
+        <button type="button" className="btn btn-quiet btn-sm" onClick={() => fileRef.current?.click()} title="Een cursusbestand (.json) terugzetten">
+          <FileBraces size={16} /> JSON openen
+        </button>
+        <input ref={fileRef} type="file" accept="application/json,.json" hidden
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) void importFile(f); e.target.value = ''; }} />
       </div>
 
       {courses.length === 0 ? (
         <EmptyState icon={<CourseIcon size={40} />} title="Nog geen cursussen">
           <p>
-            Er zijn vier manieren om te starten. Kies er een: je kan achteraf altijd alles zelf
-            aanpassen, en de AI blijft een voorzet die jij nakijkt.
+            Begin met &lsquo;Nieuwe cursus&rsquo;: stap voor stap kies je je klas, je vak en je doelen. De andere
+            manieren staan hieronder. Je kan achteraf altijd alles zelf aanpassen, en de AI blijft een voorzet die jij nakijkt.
           </p>
           <div className="mat-starts">
             <div className="card card-pad">
-              <strong><ImportIcon size={18} /> Uit bestaand materiaal</strong>
+              <strong><AddIcon size={18} /> {NIEUWE_CURSUS}</strong>
+              <p className="hint">Je klas, je vak en je doelen, stap voor stap. Daarna kom je in je cursus en geef je ze aan je klas.</p>
+              <Link to="/cursussen/nieuw" className="btn btn-sm btn-primary">Beginnen</Link>
+            </div>
+            <div className="card card-pad">
+              <strong><ImportIcon size={18} /> Uit Word of pdf</strong>
               <p className="hint">Je hebt al een cursustekst, een pdf of een presentatie? Lees ze in en laat er een digitale cursus van maken.</p>
               <Link to="/importeren" className="btn btn-sm btn-ghost">Materiaal inlezen</Link>
             </div>
@@ -404,9 +417,9 @@ export function CoursesPage() {
               <button type="button" className="btn btn-sm btn-ghost" onClick={() => openBouwer({ focus: 'curriculum' })}>Doelen kiezen</button>
             </div>
             <div className="card card-pad">
-              <strong><AddIcon size={18} /> Zelf bouwen</strong>
+              <strong><AddIcon size={18} /> Lege cursus</strong>
               <p className="hint">Begin met een leeg hoofdstuk en bouw sectie per sectie, met of zonder AI-hulp onderweg.</p>
-              <button type="button" className="btn btn-sm btn-primary" onClick={() => setNewOpen(true)}>Lege cursus</button>
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => setNewOpen(true)}>Leeg beginnen</button>
             </div>
             <div className="card card-pad">
               <strong><RichtingIcon size={18} /> Voor een studierichting</strong>

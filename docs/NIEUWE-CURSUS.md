@@ -18,8 +18,9 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
   overzicht "Klopt dit?"; C (één zin) later als versneller. Het bouwplan staat in § 6 (pakketten NC-1 tot NC-5).
 - **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4), gebouwd, gereviewd en **live sinds 15 december 2026** (pakketten
   CB-1 tot CB-3). Wat de review opleverde en wat bij de eigenaar ligt: § 4.9.
-- **Ingang B:** de kern (NC-1) en het scherm (NC-2, `#/cursussen/nieuw`) zijn klaar en live; het aankomen na de wizard
-  (NC-3) is in aanbouw. De stand per pakket staat in de tabel "Stand van zaken"; wat na NC-2 afwijkt en nog openstaat in § 6.7.
+- **Ingang B:** de kern (NC-1), het scherm (NC-2, `#/cursussen/nieuw`) en het aankomen na de wizard (NC-3) zijn klaar en
+  live; praktijk (NC-4) en later een doel toevoegen (NC-5) zijn in aanbouw, daarna volgt de review. De stand per pakket staat in
+  de tabel "Stand van zaken"; wat afwijkt en nog openstaat in § 6.7 en § 6.8.
 
 ### Waar we staan
 
@@ -95,8 +96,10 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Ingang B: bouwplan (§ 6) | **Klaar** (15 december 2026): vijf pakketten NC-1 tot NC-5 | hoofdsessie |
 | Ingang B: NC-1 (kern: klas zoeken, onderwerp naar doelen, de wizardlogica, meer dan één klas, één bewaarkern) | **Klaar** (15 december 2026): `klasZoek.ts`, `onderwerpDoelen.ts`, `nieuweCursus.ts`, `cursusMaken.ts`, `nieuweCursusTeksten.ts`, het veld `ook` op de doelgroep; de twee bestaande vensters bewaren via de kern. Nog door geen scherm gebruikt. Afwijkingen van § 6.3 in § 6.6 | kernbouwer |
 | Ingang B: NC-2 (het scherm: route, de vijf stappen, menu Nieuw, startpagina, `tests/nieuwe-cursus.mjs`) | **Klaar en live** (15 december 2026): `NieuweCursusPage.tsx` (eigen chunk, 40 kB), de stappen in `src/components/nieuwecursus/`, "Nieuwe cursus" bovenaan het menu Nieuw met de groep "Gevorderd", de knop op de startpagina. Afwijkingen en wat nog niet getest is in § 6.7. Nog niet gereviewd (de review komt na NC-3) | bouwer, hoofdsessie |
-| Ingang B: NC-3 (aankomen: Word of pdf met klas en doelen, welkom en "Geef aan je klas" in de editor, Gevorderd op de cursuspagina) | **In aanbouw** (15 december 2026) | bouwer |
-| Ingang B: NC-4 (praktijk), NC-5 (later een doel toevoegen), daarna review en rechter | **Wacht** op NC-3 | bouwers |
+| Ingang B: NC-3 (aankomen: Word of pdf met klas en doelen, welkom en "Geef aan je klas" in de editor, Gevorderd op de cursuspagina) | **Klaar en live** (15 december 2026): `ImportPage.tsx` leest de klas, de doelen en de titel van de wizard; de editor heeft altijd de knop "Geef aan je klas" en één keer de welkomstbalk (`nieuwWelkom.ts`, `NieuwWelkom.tsx`); de cursuspagina heeft "Nieuwe cursus" als hoofdknop en een rij "Gevorderd:". Browsertest `tests/nieuwe-cursus-aankomen.mjs`. Afwijkingen in § 6.8. Nog niet gereviewd | bouwer, hoofdsessie |
+| Ingang B: NC-4 (praktijk: de competenties van het beroep) | **In aanbouw** (15 december 2026) | bouwer |
+| Ingang B: NC-5 (later een doel toevoegen) | **In aanbouw** (15 december 2026): eerst de zuivere kern `src/lib/leerplanUitbreiden.ts`, daarna het venster in de editor | kernbouwer, bouwer |
+| Ingang B: review per invalshoek, rechter, herstel | **Wacht** op NC-4 en NC-5 | reviewers, rechter, hoofdsessie |
 | Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
@@ -767,3 +770,26 @@ geen sleutel en geen eigen oefeningen), een schermlezer, het donkere thema.
 **Voor de review (na NC-3):** de keuzes blijven na een start met Word of AI in `wf.nieuwecursus.v1` staan (alleen bij een gemaakte
 cursus worden ze gewist): nagaan dat ze na de import en na de overdracht aan de AI verdwijnen. Een start met Word zonder doelen
 draagt de klas en de titel niet mee (`importStartUitState` eist een leerplan).
+
+### 6.8 Na NC-3: aankomen, afwijkingen en wat openstaat (15 december 2026)
+
+- **Importpagina.** Komt de leerkracht uit de wizard, dan staat bovenaan "Je klas en je N doelen gaan mee naar de cursus die je uit
+  dit bestand maakt." en is het leerplan al gekozen in het veld "Leerplan (optioneel)". De cursus krijgt het leerplan, de doelgroep
+  en de titel van de wizard, bij "Omzetten naar cursus" en bij "Samenvoegen"; de overdracht aan de AI krijgt ze ook. Kiest de
+  leerkracht daar een ander leerplan, dan vervallen de klas en de titel van de wizard (ze horen bij dat leerplan). De titel van de
+  wizard wint van "Titel van deze bron". Zodra de cursus gemaakt of overgedragen is, worden de routerstate en de keuzes van de
+  wizard (`wf.nieuwecursus.v1`) gewist. Bij een volle opslag blijven ze staan, zodat de leerkracht opnieuw kan proberen.
+- **Editor.** "Geef aan je klas" staat altijd in de kop: eerst bewaren (zoals "Als leerling"), dan het deelvenster met de bewaarde
+  cursus. Het deelvenster en de welkomstbalk zijn eigen chunks. De welkomstbalk verschijnt één keer, alleen na "Maak de cursus" in
+  de wizard (niet na Word, pdf of AI: daar klopt "je doelen staan er al bij" niet). De knop is 32 px hoog op een smal scherm, zoals
+  de andere kopknoppen van de editor (een leerkrachtscherm).
+- **Cursuspagina.** "Uit bestaand materiaal" heet nu "Uit Word of pdf"; "Zelf bouwen" heet "Lege cursus" en staat in de rij
+  "Gevorderd:" naast "Blanco vanuit leerplan", "Voor een studierichting" en "JSON openen". In de lege toestand is de eerste kaart
+  "Nieuwe cursus" met de knop "Beginnen". Het venster achter "Lege cursus" heeft nog de titel "Nieuwe cursus": voor de review.
+- **Bundel.** Het kritieke leerlingpad staat op 337,0 kB; het budget is bewust verhoogd naar 337,5 kB (`vite.config.ts`): elk
+  nieuw lui of gedeeld chunk verlengt de preloadlijst in de hoofdbundel. Het chunk van de editor staat op 79,1 van 80 kB: NC-5
+  moet lui laden, anders moet dat budget ook omhoog.
+- **Na een start met de AI** blijven de keuzes van de wizard staan (zoals § 6.3 zegt): wie daarna "Nieuwe cursus" opent, ziet "Je
+  was bezig met ...". Voor de review: is dat gewenst, of wissen bij de overdracht?
+- **Niet in een browser getest:** een echt Word- of pdf-bestand na de wizard (wel geplakte tekst), het deelvenster op 390 px
+  (alleen: geen zijwaarts scrollen), de terugweg met de browserknop na een mislukte opslag.

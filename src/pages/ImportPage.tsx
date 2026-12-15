@@ -10,7 +10,7 @@
 // vertrekt de tekst naar je gekozen AI-aanbieder.
 
 import React, { useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FileText, type LucideIcon, Package, Puzzle } from 'lucide-react';
 import {
   describeCourseImport, describePackImport, extractFromFile, findCourseImportConflicts, fromPastedText,
@@ -24,6 +24,8 @@ import { conflictKey, type SharedChoice, type SharedConflict } from '../lib/cour
 import { deriveExercises, describeDerived } from '../lib/deriveExercises';
 import { setHandoff } from '../lib/handoff';
 import { getCurricula } from '../lib/curriculum';
+import { importStartUitState, wisStand } from '../lib/nieuweCursus';
+import { importMelding } from '../lib/nieuweCursusTeksten';
 import { suggestCourseTitle } from '../lib/importTitle';
 import { EmptyState, Field, Modal, useToast } from '../components/ui';
 import { uid } from '../lib/utils';
@@ -57,6 +59,11 @@ const KIND_META: Record<ExtractedSource['kind'], { icon: LucideIcon; label: stri
 export function ImportPage() {
   const toast = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
+  const curricula = useMemo(() => getCurricula(), []);
+  // Komt de leerkracht uit "Nieuwe cursus" (Word of pdf), dan reizen haar klas, haar doelen en haar titel mee in de
+  // routerstate. We lezen ze één keer; zodra de cursus gemaakt of overgedragen is, wissen we ze uit de geschiedenis.
+  const [start] = useState(() => importStartUitState(location.state, curricula));
 
   const [items, setItems] = useState<SourceItem[]>([]);
   const [paste, setPaste] = useState('');
@@ -64,7 +71,7 @@ export function ImportPage() {
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState('');
   const [dragOver, setDragOver] = useState(false);
-  const [curriculumId, setCurriculumId] = useState('');
+  const [curriculumId, setCurriculumId] = useState(() => start?.curriculumId ?? '');
   const [sectionLevel, setSectionLevel] = useState<2 | 3>(2);
   const [mergeTitle, setMergeTitle] = useState('');
   const [deriveOn, setDeriveOn] = useState(true);
@@ -74,7 +81,21 @@ export function ImportPage() {
   const [courseConflict, setCourseConflict] = useState<{ item: SourceItem; conflicts: SharedConflict[] } | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
-  const curricula = useMemo(() => getCurricula(), []);
+  /** Alleen zolang het leerplan van de wizard gekozen blijft, horen de klas en de titel erbij. */
+  const metStart = start && curriculumId === start.curriculumId ? start : undefined;
+  /**
+   * Een volgende, andere import mag de routerstate niet meer erven (ze overleeft een herlading). De keuzes van de wizard
+   * zijn nu ook verbruikt: "Nieuwe cursus" begint daarna weer leeg.
+   */
+  const wisStart = () => {
+    if (!start) return;
+    try {
+      wisStand(window.sessionStorage);
+    } catch {
+      /* geen sessieopslag: dan was er ook niets bewaard */
+    }
+    navigate(location.pathname, { replace: true, state: null });
+  };
 
   const patch = (key: string, next: Partial<SourceItem>) =>
     setItems((list) => list.map((it) => (it.key === key ? { ...it, ...next } : it)));
@@ -138,16 +159,20 @@ export function ImportPage() {
       toast('Er staat nog geen tekst in deze bron.', 'err');
       return;
     }
+    const goalCodes = metStart ? curricula.find((c) => c.id === metStart.curriculumId)?.goals.map((g) => g.code) : undefined;
     const ok = setHandoff({
       source,
-      title: item.title.trim() || undefined,
+      title: metStart?.titel || item.title.trim() || undefined,
       curriculumId: curriculumId || undefined,
+      ...(goalCodes ? { goalCodes } : {}),
+      ...(metStart?.doelgroep ? { doelgroep: metStart.doelgroep } : {}),
       origin: item.origin,
     });
     if (!ok) {
       toast('De tekst kon niet doorgegeven worden (de sessieopslag zit vol). Kopieer ze zelf naar de AI-pagina.', 'err');
       return;
     }
+    wisStart();
     navigate(target === 'cursus' ? '/cursussen?ai=nieuw' : '/ai-studio');
   }
 
@@ -163,10 +188,11 @@ export function ImportPage() {
       toast('Er staat nog geen tekst in deze bron.', 'err');
       return;
     }
-    const chosenTitle = item.title.trim() || item.origin;
+    const chosenTitle = metStart?.titel || item.title.trim() || item.origin;
     const built = markdownToCourse(item.text, chosenTitle, { sectionLevel });
     built.title = chosenTitle;
     if (curriculumId) built.curriculumId = curriculumId;
+    if (metStart?.doelgroep) built.doelgroep = metStart.doelgroep;
     const done = finishCourse(built);
     if (!done) return;
     const { course, note } = done;
@@ -175,6 +201,7 @@ export function ImportPage() {
       `Cursus “${course.title}” aangemaakt — ${course.chapters.length} hoofdstuk${course.chapters.length === 1 ? '' : 'ken'}, ${sections} sectie${sections === 1 ? '' : 's'}${note}`,
       done.failedNote
     );
+    wisStart();
     navigate(`/cursus/bewerk/${course.id}`);
   }
 
@@ -213,18 +240,20 @@ export function ImportPage() {
       toast('Voeg minstens twee bronnen met tekst toe om ze samen te voegen.', 'err');
       return;
     }
-    const title = mergeTitle.trim() || 'Cursus';
+    const title = mergeTitle.trim() || metStart?.titel || 'Cursus';
     const built = mergeSourcesToCourse(
       texts.map((it) => ({ title: it.title.trim() || it.origin, text: it.text })),
       title,
       { sectionLevel }
     );
     if (curriculumId) built.curriculumId = curriculumId;
+    if (metStart?.doelgroep) built.doelgroep = metStart.doelgroep;
     const done = finishCourse(built);
     if (!done) return;
     const { course, note } = done;
     const sections = course.chapters.reduce((n, ch) => n + ch.sections.length, 0);
     reportCourse(`Cursus “${course.title}” aangemaakt — ${course.chapters.length} hoofdstukken, ${sections} secties${note}`, done.failedNote);
+    wisStart();
     navigate(`/cursus/bewerk/${course.id}`);
   }
 
@@ -359,6 +388,15 @@ export function ImportPage() {
           <Link to="/widgets" className="btn btn-ghost"><BackIcon size={16} /> Mijn oefeningen</Link>
         </div>
       </div>
+
+      {start && (
+        <div className="callout" role="status" data-testid="nieuwe-cursus-melding" style={{ marginBottom: 18 }}>
+          <CheckIcon size={18} aria-hidden style={{ flex: 'none' }} />
+          <div style={{ minWidth: 0 }}>
+            {importMelding(curricula.find((c) => c.id === start.curriculumId)?.goals.length ?? 0)}
+          </div>
+        </div>
+      )}
 
       <div className="callout" style={{ marginBottom: 18 }}>
         {/* Eén flex-kind i.p.v. vier: anders zet .callout (display: flex) elk

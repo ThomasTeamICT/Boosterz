@@ -19,6 +19,7 @@ import { useWizardGegevens, vandaagLokaal } from '../components/nieuwecursus/use
 import { VakStap } from '../components/nieuwecursus/VakStap';
 import { useToast } from '../components/ui';
 import { hasAIKey } from '../lib/ai';
+import { zetWelkom } from '../lib/nieuwWelkom';
 import {
   bewaarStand, cursusTitel, eersteOpenStap, isBegonnen, laadStand, legeStand, STAPPEN, stapToegelaten, wisStand, type Stap, type WizardStand,
 } from '../lib/nieuweCursus';
@@ -182,6 +183,7 @@ export function NieuweCursusPage() {
     if (uitkomst.soort === 'klaar') {
       // De stand wordt gewist zodra de cursus gemaakt is; bij Word en AI blijft ze staan.
       wisStand(opslag());
+      zetWelkom(uitkomst.cursusId);
       toast(uitkomst.melding, 'ok');
       navigate(`/cursus/bewerk/${uitkomst.cursusId}`);
     } else if (uitkomst.soort === 'import') {

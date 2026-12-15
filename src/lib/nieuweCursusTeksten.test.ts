@@ -13,11 +13,19 @@ function alleTeksten(): string[] {
     T.geenKlasGevonden('xyz'), T.doelenGevonden(47, 'wiskunde'), T.geenDoelenVoorVak('x'), T.doelenInleiding('wiskunde', ['1B']),
     T.doelenPassenBijOnderwerp(3, 'breuken'), T.geenDoelBijOnderwerp('x'), T.doelenTeller(12, 47), T.groepAndereDoelen('wiskunde'),
     T.alleenVoor(['5de jaar · Onthaal']), T.doelenGekozen(12), T.aantalVoorstellen(3), T.geenDoelenBijZoek('x'), T.geenDoelenVoorVakHier('x'), T.cursusGemaakt({ doelen: 12, uitgewerkt: 0, gepland: 12, nogNiet: 0 }),
+    T.importMelding(12), T.importMelding(1), T.importMelding(0),
   );
   return uit;
 }
 
 describe('de teksten van "Nieuwe cursus"', () => {
+  it('aankomen: de melding op de importpagina', () => {
+    expect(T.importMelding(12)).toBe('Je klas en je 12 doelen gaan mee naar de cursus die je uit dit bestand maakt.');
+    expect(T.importMelding(1)).toBe('Je klas en je 1 doel gaan mee naar de cursus die je uit dit bestand maakt.');
+    expect(T.importMelding(0)).toBe('Je klas gaat mee naar de cursus die je uit dit bestand maakt.');
+    expect(T.GEVORDERD_RIJ).toBe('Gevorderd:');
+  });
+
   it('letterlijk zoals in het ontwerp (§ 6.2)', () => {
     expect(T.TITEL).toBe('Nieuwe cursus');
     expect(T.stapTekst(1, 4)).toBe('Stap 1 van 4');

@@ -208,3 +208,11 @@
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
   }
 }
+
+/* Welkomstbalk na "Nieuwe cursus": over de volle breedte van de editor. */
+.course-editor-welkom {
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  margin-bottom: 0;
+  min-width: 0;
+}

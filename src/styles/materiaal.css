@@ -328,3 +328,10 @@ details.mat-details { display: block; padding: 0; }
 /* Draaiend laadicoon (knop "Voorbeeldcursus laden") */
 .mat-spin { animation: matSpin 0.9s linear infinite; }
 @keyframes matSpin { to { transform: rotate(360deg); } }
+
+/* De rij "Gevorderd:" onder de kopknoppen van de cursuspagina */
+.mat-gevorderd {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+  margin: -6px 0 16px;
+}
+.mat-gevorderd-kop { font-weight: 700; font-size: 0.9rem; color: var(--text-soft); margin-right: 2px; }

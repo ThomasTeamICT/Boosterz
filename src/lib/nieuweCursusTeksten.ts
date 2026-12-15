@@ -209,3 +209,13 @@ export const FOUT_OVERDRACHT_AI = 'De overdracht naar de AI is niet gelukt. Kies
 export function geenDoelenBijZoek(zoek: string): string {
   return `Geen doel noemt '${zoek}'.`;
 }
+
+// ── Aankomen: de importpagina en de cursuspagina ────────────────────────────
+
+/** "Je klas en je 12 doelen gaan mee naar de cursus die je uit dit bestand maakt." Zonder doelen: alleen de klas. */
+export function importMelding(doelen: number): string {
+  const mee = doelen > 0 ? `Je klas en je ${aantal(doelen, 'doel', 'doelen')} gaan mee` : 'Je klas gaat mee';
+  return `${mee} naar de cursus die je uit dit bestand maakt.`;
+}
+/** De rij onder de kopknoppen van de cursuspagina. */
+export const GEVORDERD_RIJ = 'Gevorderd:';

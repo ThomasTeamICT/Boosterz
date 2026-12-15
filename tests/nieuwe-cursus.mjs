@@ -120,6 +120,12 @@ console.log('(a) 1A, wiskunde, breuken: lege opbouw');
   check('de cursus draagt de doelgroep van 1A en een leerplan met 1 doel', cs[0]?.doelgroep?.groep === 'G-0307' && !cs[0].doelgroep.ook && cs[0].curriculumId && (await leerplannen(p)).some((l) => l.id === cs[0].curriculumId && l.goals.length === 1));
   check('de stand in sessionStorage is gewist', await p.evaluate(() => sessionStorage.getItem('wf.nieuwecursus.v1')) === null);
   check('een melding met de telling verscheen', /Cursus gemaakt\. 1 doel: 0 uitgewerkt, 1 gepland, 0 nog niet\./.test(toastTekst));
+  // Aankomen (NC-3): de welkomstbalk één keer, en "Geef aan je klas" in de kop van de editor.
+  await p.getByText(/Je cursus staat klaar\./).waitFor({ timeout: 15000 }).catch(() => {});
+  check('in de editor staat één keer de welkomstbalk', (await p.getByText(/Je cursus staat klaar\./).count()) === 1);
+  check('de knop "Geef aan je klas" staat in de editor', (await p.getByRole('button', { name: 'Geef aan je klas' }).count()) === 1);
+  await p.getByRole('button', { name: 'Sluiten' }).first().click();
+  check('"Sluiten" haalt de balk weg', (await p.getByText(/Je cursus staat klaar\./).count()) === 0);
   // (h) de startpagina bij terugkeer
   await go('/#/');
   const groot = p.getByRole('link', { name: /Nieuwe cursus/ }).first();
@@ -272,6 +278,9 @@ console.log('Word of pdf');
   await p.getByRole('button', { name: 'Kies je bestand' }).click();
   await p.waitForURL(/#\/importeren/, { timeout: 15000 });
   check('Word of pdf: de importpagina opent en het leerplan met de doelen is bewaard', (await leerplannen(p)).some((l) => l.goals.length >= 1) && (await cursussen(p)).every((c) => c.title !== 'Breuken'));
+  // Aankomen (NC-3): de importpagina weet van de klas en de doelen.
+  await p.getByTestId('nieuwe-cursus-melding').waitFor({ timeout: 15000 }).catch(() => {});
+  check('Word of pdf: de importpagina meldt dat de klas en de doelen meegaan', /Je klas en je \d+ doel(en)? gaan mee/.test(await p.getByTestId('nieuwe-cursus-melding').innerText().catch(() => '')));
   await ctx.close();
 }
 
