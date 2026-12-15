@@ -16,8 +16,10 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
 
 - **Stap 1, de ingang:** de eigenaar koos op 15 december 2026 voor **voorstel B, stap voor stap** (§ 5), afgesloten met het
   overzicht "Klopt dit?"; C (één zin) later als versneller. Het bouwplan staat in § 6 (pakketten NC-1 tot NC-5).
-- **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4) en in aanbouw in drie pakketten (CB-1 logica, CB-2 venster, CB-3
-  review en uitrol). De stand per pakket staat in de tabel "Stand van zaken".
+- **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4), gebouwd, gereviewd en **live sinds 15 december 2026** (pakketten
+  CB-1 tot CB-3). Wat de review opleverde en wat bij de eigenaar ligt: § 4.9.
+- **Ingang B:** de kern (NC-1) is klaar; het scherm (NC-2) is in aanbouw. De stand per pakket staat in de tabel "Stand van
+  zaken".
 
 ### Waar we staan
 
@@ -91,13 +93,14 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Snelle verbeteringen uit § 2.5 | **Klaar en live** (15 oktober 2026): vier pakketten, review en rechter per pakket, daarna de bevestigde punten hersteld (o.a. "gepland" als eigen status in de dekkingstabel, de namen van het geraamte bepaald over het hele leerplan zodat gaten dichten nooit in het verkeerde hoofdstuk schrijft, één naam per link bij delen, "LO" en "lichamelijke opvoeding" overal vindbaar). De telling van code 0000 bewust apart (zie Hervatten) | bouwers, reviewers, rechter, hoofdsessie |
 | Voorstellen voor de ingang "Nieuwe cursus" (met schetsen) | **Klaar** (15 december 2026): drie klikbare schetsen, § 5. **De eigenaar koos B** (stap voor stap) | eigenaar |
 | Ingang B: bouwplan (§ 6) | **Klaar** (15 december 2026): vijf pakketten NC-1 tot NC-5 | hoofdsessie |
-| Ingang B: NC-1 (kern: klas zoeken, onderwerp naar doelen, de wizardlogica, meer dan één klas, één bewaarkern) | **In aanbouw** (15 december 2026) | kernbouwer |
-| Ingang B: NC-2 (het scherm), NC-3 (aankomen), NC-4 (praktijk), NC-5 (later een doel toevoegen) | **Wacht** op NC-1; `CoursesPage.tsx` pas na CB-2 | bouwers |
+| Ingang B: NC-1 (kern: klas zoeken, onderwerp naar doelen, de wizardlogica, meer dan één klas, één bewaarkern) | **Klaar** (15 december 2026): `klasZoek.ts`, `onderwerpDoelen.ts`, `nieuweCursus.ts`, `cursusMaken.ts`, `nieuweCursusTeksten.ts`, het veld `ook` op de doelgroep; de twee bestaande vensters bewaren via de kern. Nog door geen scherm gebruikt. Afwijkingen van § 6.3 in § 6.6 | kernbouwer |
+| Ingang B: NC-2 (het scherm: route, de vijf stappen, menu Nieuw, startpagina, `tests/nieuwe-cursus.mjs`) | **In aanbouw** (15 december 2026) | bouwer |
+| Ingang B: NC-3 (aankomen), NC-4 (praktijk), NC-5 (later een doel toevoegen), daarna review en rechter | **Wacht** op NC-2 | bouwers |
 | Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
-| AI-cursusbouwer in etappes: CB-2 (venster, aansluiting, nagebootste AI) | **In aanbouw** (15 december 2026) | bouwer |
-| AI-cursusbouwer in etappes: CB-3 (review, rechter, poort, uitrol) | **Wacht** op CB-2 | reviewers, rechter, hoofdsessie |
+| AI-cursusbouwer in etappes: CB-2 (venster, aansluiting, nagebootste AI) | **Klaar en live** (15 december 2026): `CursusBouwer.tsx` (eigen chunk), "Verder bouwen" op het kaartje, de modus 'new' is uit `CourseAIModal`, de meestromende tekst is overal begrensd (`aiStroom.ts`), `tests/ai/mock-cursus.mjs` met de scenario's (a) tot (g) | bouwer |
+| AI-cursusbouwer in etappes: CB-3 (review, rechter, poort, uitrol) | **Klaar** (15 december 2026): drie reviewers (22 kandidaten, geen hoge), de rechter bevestigde er 9; alle hersteld (§ 4.9). Twee keuzes liggen bij de eigenaar (§ 4.9). Niet getest: een echte AI-sleutel (`tests/ai/run.mjs`) en een echt toestel | reviewers, rechter, hoofdsessie |
 | Beslissing: "widget" of "oefening" in de schermen van de leerkracht (§ 2.3) | **Klaar en live** (15 oktober 2026): "oefening" overal op het scherm (214 teksten; Playwright vond in de belangrijkste schermen geen "widget" meer). Bewust gebleven: routes, opslagsleutels, JSON-velden, AI-prompts, en de exportbestandsnamen `.widget.json` en `.widgetpak.json` (zichtbaar op het importscherm; hernoemen kan zonder formaatwijziging, beslissing van de eigenaar) | eigenaar; bouwers |
 | Sturender samenstellen en de brug naar een cursus (LEERPLANNEN.md § 16) | **Klaar en live** (15 oktober 2026) | bouwers, hoofdsessie |
 
@@ -472,6 +475,44 @@ cursus niet meer bestaat.
 6. De nieuwe cursus met AI wordt een eigen venster; `CourseAIModal` houdt herwerken, optimaliseren, sectie vullen en oefeningen.
 
 
+### 4.9 Na de bouw en de review (15 december 2026)
+
+**Wat er nu staat.** Het venster "AI-cursusbouwer" (`src/components/course/CursusBouwer.tsx`, een eigen chunk dat pas laadt als de
+leerkracht het opent) met de drie stappen. De bouwstand staat in een eigen licht bestand (`src/lib/aiBouwStand.ts`), zodat de
+cursuspagina het kaartje "AI-bouw niet af" toont zonder de AI-code te laden; `aiBouw.ts` geeft alles van daar opnieuw door. Het
+AI-venster van de editor (`CourseAIModal`) wordt lui geladen, zodat het chunk van de editor binnen zijn budget blijft.
+
+**Review van CB-2.** Drie reviewers (correctheid en gegevensverlies; toegankelijkheid en taal; opslag, privacy en performantie)
+vonden 22 kandidaten, geen enkele met hoge ernst. De rechter bevestigde er 9; alle zijn hersteld:
+
+1. De focus blijft in het venster als een knop verdwijnt (schrappen, "Haal weg", "Stop", "Opnieuw proberen").
+2. Een hoofdstuk of sectie schrappen wordt gemeld en kan met "Ongedaan maken" terug (tot de volgende wijziging).
+3. Een bouwstand die halverwege niet bewaard raakt (opslag vol), wordt gemeld, ook bij "Verder bouwen".
+4. De toegankelijke naam van "Haal weg" bevat de zichtbare tekst.
+5. Enkelvoud waar het hoort ("1 van 1 hoofdstuk klaar", "1 doelcode … stond"), en geen schatting bij een lege opbouw.
+6. Na het sluiten of na "Niet meer verder bouwen" gaat de focus naar "Bewerken" op het kaartje.
+7. De privacypagina vermeldt dat de bron en de wensen op het toestel staan zolang de bouw niet af is.
+8. Sluiten met bevestiging werkt ook na een dubbele mount (alleen in ontwikkeling).
+9. De cursuspagina en de editor laden de AI-code niet meer mee (bundel).
+
+Nagegaan en in orde: een oude bouw kan het scherm van een nieuwe niet bijwerken; "Verder bouwen" overschrijft nooit een sectie
+met inhoud; de bron gaat niet verloren als het chunk niet laadt; er gaat niets naar de AI dat niet nodig is; de bouwstand komt
+in geen enkele export of back-up.
+
+**Bij de eigenaar (geen haast):**
+- Tijdens het schrijven stopt een klik naast het venster of Escape de bouw (wat klaar is, blijft bewaard, en "Verder bouwen" maakt
+  de rest af). Wil je dat een klik naast het venster tijdens de bouw niets doet?
+- De bron in een bouw die niet af is, blijft op het toestel staan tot de cursus af is, tot "Niet meer verder bouwen" of tot de
+  cursus verwijderd wordt. Wil je dat ze vanzelf vervalt, bijvoorbeeld na 30 dagen?
+
+**Bewust laten liggen:** een bevestiging vóór het schrappen (er is nu "Ongedaan maken"); `window.confirm` bij het vervangen van de
+brontekst (staat zo in vier andere schermen); opruimen van bouwstanden bij een onleesbare cursuslijst (dan zijn de cursussen zelf al
+onbereikbaar); `kaderUitGeraamte` bij een BK-leerplan geeft één sectie met alle competenties (het venster "Voor een studierichting"
+maakt er een per competentie).
+
+**Niet getest:** een echte AI (er is geen sleutel in de tests; `tests/ai/run.mjs` is mechanisch aangepast maar nooit gedraaid),
+een echt toestel, een schermlezer, en in de browser: een volle opslag, een chunk dat niet laadt, "Niet meer verder bouwen".
+
 ## 5. De ingang "Nieuwe cursus": drie voorstellen (15 december 2026)
 
 De klikbare schetsen staan in een Artifact van de eigenaar (titel "Ingang Nieuwe cursus"; bron buiten de repo). Alle drie doen wat
@@ -667,3 +708,23 @@ hebben.
 
 **Uitgesteld:** voorstel C (één zin), een woordenlijst per vak, doelen voorstellen per sectie, een galerij met kant-en-klare
 oefeningen, het opruimen van ongebruikte leerplannen.
+
+### 6.6 Na NC-1: afwijkingen van § 6.3 en wat de bouwer vond (15 december 2026)
+
+- `KlasKeuze.onderdeel` en `KlasVerwijzing.onderdeel` zijn een getal (zoals op de bestaande `Doelgroep`), geen tekst.
+- `WizardStand` heeft een extra veld `bereikt: Stap`, zodat `eersteOpenStap` weet of de stap met de doelen al bekeken is.
+- `leesKlas` geeft ook een `graad` terug ("3de graad" is een graad, geen jaar).
+- Extra exports: `legeStand`, `laadStand`, `bewaarStand`, `wisStand`, `isBegonnen`, `stapToegelaten`, `STAPPEN`,
+  `doelgroepVoorWizard`, `klasKort`, `bewaarLeerplan`, `BewaarProbleem`, `MAX_OOK`.
+- `overdrachtNaarAI` heeft een optionele parameter `codes` (het venster met een bestaand leerplan geeft er geen door).
+- In `importStartUitState` blijft `curriculumId` verplicht: een start vanuit Word zonder doelen draagt de klas niet mee.
+- **Wiskunde in 1A en 1B bestaat alleen als STEM-set** ("Wiskunde, natuurwetenschappen, technologie, STEM"). Heeft een kader voor
+  het gekozen vak alleen STEM-sets, dan tellen die als vak, zodat ze vooraf aangevinkt kunnen worden.
+- De doelen van de 1ste graad hebben geen rubrieken: de score op de rubriek telt daar nooit mee.
+- De stammer is ruw ("vraag" en "vragen" komen niet samen): goed genoeg als voorstel, de leerkracht vinkt zelf aan.
+- Gedrag dat verandert in de twee bestaande vensters, alleen bij een onverwachte fout: het nieuwe leerplan wordt nu teruggedraaid
+  en de melding is "De cursus kon niet gemaakt worden. Probeer het opnieuw."
+
+**Voor de review van de ingang (na NC-3):** `RichtingCursussen.tsx` filtert alleen op de eerste klas, en "Haal weg uit deze
+richting" wist daar de hele doelgroep: een cursus die via `ook` in een tweede klas zit, staat niet in de cursuslijst van die klas
+(wel in de dekking en in Mijn richtingen). Andere code die een doelgroep opnieuw opbouwt, kan `ook` verliezen.
