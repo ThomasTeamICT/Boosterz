@@ -4,7 +4,8 @@ import {
   BOUWSTAND_SLEUTEL, bewaarBouwStand, bouwCursus, bouwHoofdstuk, bouwSamenvatting, bouwStanden, bronAlineas,
   bronFragment, bronZonderHoofdstuk, buildHoofdstukInhoudPrompt, buildKaderPrompt, cursusUitKader, genummerdeBron,
   haalDoelUitSectie, HOOFDSTUK_MAX_TOKENS, hoofdstukQuizId, isTijdelijkeFout, KADER_MAX_TOKENS, kaderDekking,
-  kaderTelling, kaderUitCursus, kaderUitGeraamte, legeSecties, leesBouwStand, MAX_ALINEAS, nieuweBouwStand,
+  kaderTelling, kaderUitCursus, kaderUitGeraamte, legeSecties, leesBouwStand, maakBouwOmgeving, MAX_ALINEAS,
+  nieuweBouwStand,
   QUIZ_NOTITIE, ruimBouwStandenOp, sanitizeHoofdstukInhoud, sanitizeKader, schrapHoofdstuk, schrapSectie, vraagKader,
   vulHoofdstuk, wachtMs, wijzigHoofdstukTitel, wijzigKaderTitel, wijzigSectieTitel, wisBouwStand, zetDoelBijSectie,
   type BouwOmgeving, type BouwStand, type BouwVraag, type BouwVoortgang, type CursusKader,
@@ -356,7 +357,7 @@ describe('sanitizeKader', () => {
       course: { title: 'T', chapters: [{ title: 'H', sections: [{ title: 'S', goalCodes: ['NW 1.1', 'ZZ 9.9', '…', '-'] }] }] },
     }, { toegelatenCodes: toegelaten, aantalAlineas: 0 });
     expect(kader!.hoofdstukken[0].secties[0].doelCodes).toEqual(['NW 1.1']);
-    expect(waarschuwingen).toEqual(['1 doelcode(s) van de AI stonden niet in je leerplan en zijn weggelaten.']);
+    expect(waarschuwingen).toEqual(['1 doelcode van de AI stond niet in je leerplan en is weggelaten.']);
   });
 
   it('lege secties en hoofdstukken weg; een plaatshoudertitel met codes wordt "Sectie n"', () => {
@@ -1292,5 +1293,36 @@ describe('herstelronde: het antwoord nakijken', () => {
     const r = await bouwHoofdstuk(proef.omg, stand, ids[1], signaal());
     expect(r.klaar).toBe(false);
     expect(r.fout).toBe('0 van 4 secties kregen inhoud. De AI schreef niets voor dit hoofdstuk.');
+  });
+});
+
+describe('herstelronde na de review van CB-2', () => {
+  it('de echte omgeving meldt of de bouwstand bewaard raakte, ook als de opslag vol is', () => {
+    const uitslagen: boolean[] = [];
+    const omg = maakBouwOmgeving((gelukt) => uitslagen.push(gelukt));
+    const stand = nieuweBouwStand('c1', vraagMet(), maakKader(), 1000);
+    omg.bewaarStand?.(stand);
+    expect(uitslagen).toEqual([true]);
+    expect(leesBouwStand('c1')?.cursusId).toBe('c1');
+    opslag.vol = true;
+    omg.bewaarStand?.({ ...stand, begonnen: 2000 });
+    expect(uitslagen).toEqual([true, false]);
+    // Wat er al stond, blijft staan.
+    expect(leesBouwStand('c1')?.begonnen).toBe(1000);
+  });
+
+  it('zonder terugmelding werkt de echte omgeving zoals voorheen', () => {
+    const omg = maakBouwOmgeving();
+    opslag.vol = true;
+    expect(() => omg.bewaarStand?.(nieuweBouwStand('c2', vraagMet(), maakKader(), 1000))).not.toThrow();
+  });
+
+  it('de melding over weggelaten doelcodes klopt in enkelvoud en meervoud', () => {
+    const een = sanitizeKader({ chapters: [{ title: 'H', sections: [{ title: 'S', goalCodes: ['NW 1.1', 'XX 9.9'] }] }] },
+      { toegelatenCodes: ['NW 1.1'], aantalAlineas: 0 });
+    expect(een.waarschuwingen).toContain('1 doelcode van de AI stond niet in je leerplan en is weggelaten.');
+    const twee = sanitizeKader({ chapters: [{ title: 'H', sections: [{ title: 'S', goalCodes: ['NW 1.1', 'XX 9.9', 'YY 8.8'] }] }] },
+      { toegelatenCodes: ['NW 1.1'], aantalAlineas: 0 });
+    expect(twee.waarschuwingen).toContain('2 doelcodes van de AI stonden niet in je leerplan en zijn weggelaten.');
   });
 });

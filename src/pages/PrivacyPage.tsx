@@ -152,6 +152,7 @@ export function PrivacyPage() {
           <li><strong>Leerplannen</strong>: doelenlijsten die je invoerde of inlas, en bij een nagekeken leerplan de naam die je bij het nakijken invulde (die gaat mee als je exporteert).</li>
           <li><strong>Inzendingen</strong> ({subs.length}, van {names.size} {names.size === 1 ? 'naam' : 'verschillende namen'}): naam, antwoorden, score, tijdstip en duur.</li>
           <li><strong>Tussentijds werk</strong>: automatisch opgeslagen antwoorden (ook een ingeleverd bestand dat nog niet ingediend is), zodat leerlingen kunnen hervatten. Na zeven dagen vervalt het.</li>
+          <li><strong>AI-cursusbouwer</strong>: zolang een cursus die de AI bouwt niet af is, staan de bron en de wensen die je plakte op dit toestel, zodat je verder kan bouwen. Ze verdwijnen als de cursus af is, als je &lsquo;Niet meer verder bouwen&rsquo; kiest of als je de cursus verwijdert.</li>
           <li><strong>Notities, markeringen &amp; deadlines</strong>: privénotities van leerlingen bij cursussen, markeringen in een gesplitst werkblad, voortgang bij flitskaarten en de einddeadline per leerling bij oefeningen met tijdslimiet.</li>
           <li><strong>Voorkeuren</strong>: thema en weergave-instellingen, en in het deel basisonderwijs het leerjaar dat je koos (gewoon of buitengewoon).</li>
         </ul>

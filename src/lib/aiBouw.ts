@@ -330,7 +330,11 @@ export function sanitizeKader(json: unknown, opties: SanitizeKaderOpties): { kad
     hoofdstukken.push(h);
   }
 
-  if (teller.weg > 0) waarschuwingen.push(`${teller.weg} doelcode(s) van de AI stonden niet in je leerplan en zijn weggelaten.`);
+  if (teller.weg > 0) {
+    waarschuwingen.push(teller.weg === 1
+      ? '1 doelcode van de AI stond niet in je leerplan en is weggelaten.'
+      : `${teller.weg} doelcodes van de AI stonden niet in je leerplan en zijn weggelaten.`);
+  }
   if (hoofdstukken.length === 0) return { kader: null, waarschuwingen: [...waarschuwingen, KADER_ONBRUIKBAAR] };
   if (zonderBron > 0) {
     waarschuwingen.push(zonderBron === 1
@@ -1205,7 +1209,7 @@ export function wachtMs(ms: number, signal: AbortSignal): Promise<void> {
 }
 
 /** De omgeving met de echte AI (de sleutel van de leerkracht), de cursusopslag en de bouwstand in localStorage. */
-export function maakBouwOmgeving(): BouwOmgeving {
+export function maakBouwOmgeving(opStandBewaard?: (gelukt: boolean) => void): BouwOmgeving {
   return {
     vraagAI: ({ system, prompt, maxTokens, taak, signal, onTekens }) => {
       let tekens = 0;
@@ -1218,7 +1222,7 @@ export function maakBouwOmgeving(): BouwOmgeving {
     bewaarCursus: (cursus) => saveCourse(cursus),
     bewaarOefening: (oefening) => saveWidget(oefening),
     wacht: wachtMs,
-    bewaarStand: (stand) => { bewaarBouwStand(stand); },
+    bewaarStand: (stand) => { opStandBewaard?.(bewaarBouwStand(stand)); },
     wisStand: (cursusId) => wisBouwStand(cursusId),
   };
 }

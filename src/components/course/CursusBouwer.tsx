@@ -134,7 +134,8 @@ function BouwerInhoud({
   focus = 'source', originNote, doelgroep, hervat, onOpen, onClose, sluitRef,
 }: CursusBouwerProps & { sluitRef: MutableRefObject<(() => void) | null> }) {
   const toast = useToast();
-  const omgeving = useMemo(() => maakBouwOmgeving(), []);
+  // Elke bewaring van de bouwstand meldt of ze lukte: zo klopt de melding "opslag vol" ook halverwege en bij "Verder bouwen".
+  const omgeving = useMemo(() => maakBouwOmgeving((ok) => setStandVol(!ok)), []);
   const kopId = useId();
 
   // ── Stap 1: de invoer ──
@@ -164,6 +165,8 @@ function BouwerInhoud({
   const [kaderFout, setKaderFout] = useState('');
   const [kader, setKader] = useState<CursusKader | null>(null);
   const [kaderBewerkt, setKaderBewerkt] = useState(false);
+  /** Het laatste dat geschrapt is, met de opbouw van net ervoor: voor "Ongedaan maken". Elke andere wijziging wist het. */
+  const [geschrapt, setGeschrapt] = useState<{ vorig: CursusKader; bewerkt: boolean; tekst: string } | null>(null);
   const [kaderWaarschuwingen, setKaderWaarschuwingen] = useState<string[]>([]);
   /** De vraag waarmee het huidige kader gevraagd is (gaat mee in de bouwstand). */
   const [vraag, setVraag] = useState<BouwVraag | null>(hervat?.vraag ?? null);
@@ -183,6 +186,7 @@ function BouwerInhoud({
   const begrenzer = useRef<Begrenzer | null>(null);
 
   const kopRef = useRef<HTMLHeadingElement>(null);
+  const ongedaanRef = useRef<HTMLButtonElement>(null);
   const eersteRender = useRef(true);
 
   // Bij elke stapwissel gaat de focus naar de kop van de stap (ook bij het openen op stap 3).
@@ -193,6 +197,17 @@ function BouwerInhoud({
     }
     kopRef.current?.focus();
   }, [stap]);
+
+  // Een knop die verdwijnt zodra je erop klikt (schrappen, "Haal weg", "Stop", "Opnieuw proberen") laat de focus op de
+  // pagina achter het venster vallen: dan gaat ze naar "Ongedaan maken" als die er staat, anders naar de kop van de stap.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const actief = document.activeElement;
+      if (actief && actief !== document.body && actief.isConnected) return;
+      (ongedaanRef.current ?? kopRef.current)?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [kader, bouwBezig]);
 
   // Bij het sluiten: alles afbreken.
   useEffect(() => () => {
@@ -316,6 +331,7 @@ function BouwerInhoud({
       setKader(res.kader);
       setKaderWaarschuwingen(res.waarschuwingen);
       setKaderBewerkt(false);
+      setGeschrapt(null);
       setStap(2);
     } catch (e) {
       if (ctrl.signal.aborted || (e as Error)?.name === 'AbortError') return;
@@ -363,6 +379,7 @@ function BouwerInhoud({
     setKader(k);
     setKaderWaarschuwingen([]);
     setKaderBewerkt(false);
+    setGeschrapt(null);
     setKaderFout('');
     setStap(2);
   };
@@ -371,6 +388,22 @@ function BouwerInhoud({
   const bewerk = (f: (k: CursusKader) => CursusKader) => {
     setKader((k) => (k ? f(k) : k));
     setKaderBewerkt(true);
+    setGeschrapt(null);
+  };
+
+  /** Schrapt een hoofdstuk of een sectie en onthoudt de opbouw van net ervoor. `tekst` is de melding, bv. "Hoofdstuk 2 geschrapt: Water." */
+  const schrap = (tekst: string, f: (k: CursusKader) => CursusKader) => {
+    if (!kader) return;
+    setGeschrapt({ vorig: kader, bewerkt: kaderBewerkt, tekst });
+    setKader(f(kader));
+    setKaderBewerkt(true);
+  };
+
+  const maakOngedaan = () => {
+    if (!geschrapt) return;
+    setKader(geschrapt.vorig);
+    setKaderBewerkt(geschrapt.bewerkt);
+    setGeschrapt(null);
   };
 
   const andereOpbouw = () => {
@@ -431,7 +464,6 @@ function BouwerInhoud({
     onClose();
   };
   sluitRef.current = vraagSluiten;
-  useEffect(() => () => { sluitRef.current = null; }, [sluitRef]);
 
   // ── Weergave ──
   const stappen = (
@@ -515,7 +547,8 @@ function BouwerInhoud({
             <BezigMelding tekst="De AI stelt een andere opbouw voor. Dat duurt meestal maar enkele seconden." onAnnuleer={annuleerKader} />
           ) : (
             <StapTweeOpbouw
-              kader={kader} vraag={vraag} waarschuwingen={kaderWaarschuwingen} bewerk={bewerk}
+              kader={kader} vraag={vraag} waarschuwingen={kaderWaarschuwingen} bewerk={bewerk} schrap={schrap}
+              geschrapt={geschrapt?.tekst ?? ''} onOngedaan={maakOngedaan} ongedaanRef={ongedaanRef}
             />
           )}
           {kaderFout && !kaderBezig && <AIErrorBox error={kaderFout} onRetry={() => void vraagOpbouw(vraag)} />}
@@ -673,12 +706,17 @@ function StapEenFormulier(p: {
 }
 
 function StapTweeOpbouw({
-  kader, vraag, waarschuwingen, bewerk,
+  kader, vraag, waarschuwingen, bewerk, schrap, geschrapt, onOngedaan, ongedaanRef,
 }: {
   kader: CursusKader;
   vraag: BouwVraag;
   waarschuwingen: string[];
   bewerk: (f: (k: CursusKader) => CursusKader) => void;
+  schrap: (tekst: string, f: (k: CursusKader) => CursusKader) => void;
+  /** De melding over wat net geschrapt is ('' als er niets ongedaan te maken valt). */
+  geschrapt: string;
+  onOngedaan: () => void;
+  ongedaanRef: React.RefObject<HTMLButtonElement>;
 }) {
   const telling = kaderTelling(kader);
   const doelen = vraag.doelen ?? [];
@@ -729,7 +767,19 @@ function StapTweeOpbouw({
         </details>
       )}
 
-      <p className="cb-schatting">{bouwSchatting(telling.hoofdstukken, telling.secties)}</p>
+      {telling.secties > 0 && <p className="cb-schatting">{bouwSchatting(telling.hoofdstukken, telling.secties)}</p>}
+
+      {/* De regio staat er altijd, zodat een schermlezer de melding voorleest zodra ze verschijnt. */}
+      <div className="cb-geschrapt" role="status">
+        {geschrapt && (
+          <>
+            <span>{geschrapt}</span>
+            <button type="button" ref={ongedaanRef} className="btn btn-ghost cb-knop" onClick={onOngedaan}>
+              <RetryIcon size={16} aria-hidden /> Ongedaan maken
+            </button>
+          </>
+        )}
+      </div>
 
       <ol className="cb-hoofdstukken">
         {kader.hoofdstukken.map((h, i) => (
@@ -740,7 +790,7 @@ function StapTweeOpbouw({
               </Field>
               <button type="button" className="btn btn-quiet btn-icon cb-icoonknop" title="Schrap dit hoofdstuk"
                 aria-label={`Schrap dit hoofdstuk: ${h.titel || `hoofdstuk ${i + 1}`}`}
-                onClick={() => bewerk((k) => schrapHoofdstuk(k, h.id))}>
+                onClick={() => schrap(`Hoofdstuk ${i + 1} geschrapt${h.titel.trim() ? `: ${h.titel.trim()}` : ''}.`, (k) => schrapHoofdstuk(k, h.id))}>
                 <DeleteIcon size={18} aria-hidden />
               </button>
             </div>
@@ -753,7 +803,7 @@ function StapTweeOpbouw({
                     </Field>
                     <button type="button" className="btn btn-quiet btn-icon cb-icoonknop" title="Schrap deze sectie"
                       aria-label={`Schrap deze sectie: ${s.titel || `sectie ${i + 1}.${j + 1}`}`}
-                      onClick={() => bewerk((k) => schrapSectie(k, s.id))}>
+                      onClick={() => schrap(`Sectie ${i + 1}.${j + 1} geschrapt${s.titel.trim() ? `: ${s.titel.trim()}` : ''}.`, (k) => schrapSectie(k, s.id))}>
                       <DeleteIcon size={18} aria-hidden />
                     </button>
                   </div>
@@ -766,7 +816,7 @@ function StapTweeOpbouw({
                           <li key={c} className="cb-doel">
                             <span className="cb-doel-tekst"><strong className="cb-code">{c}</strong> {doel?.text ?? ''}</span>
                             <button type="button" className="btn btn-quiet cb-knop cb-haalweg"
-                              aria-label={`Haal ${c} uit de sectie ${s.titel || `${i + 1}.${j + 1}`}`}
+                              aria-label={`Haal weg: ${c} uit sectie ${s.titel || `${i + 1}.${j + 1}`}`}
                               onClick={() => bewerk((k) => haalDoelUitSectie(k, s.id, c))}>
                               Haal weg
                             </button>
@@ -849,7 +899,7 @@ function StapDrieInhoud({
   const mislukt = hoofdstukken.filter((h) => rijen[h.id]?.status === 'mislukt').length;
   const overige = hoofdstukken.filter((h) => rijen[h.id]?.status !== 'klaar').map((h) => h.id);
   const waarschuwingen = [...new Set(hoofdstukken.flatMap((h) => rijen[h.id]?.waarschuwingen ?? []))];
-  const voortgangZin = `${klaar} van ${totaal} hoofdstukken klaar${mislukt > 0 ? `, ${mislukt} mislukt` : ''}${!bezig && ooitGebouwd && overige.length > 0 && mislukt === 0 ? ', de rest is gestopt' : ''}.`;
+  const voortgangZin = `${klaar} van ${totaal} ${totaal === 1 ? 'hoofdstuk' : 'hoofdstukken'} klaar${mislukt > 0 ? `, ${mislukt} mislukt` : ''}${!bezig && ooitGebouwd && overige.length > 0 && mislukt === 0 ? ', de rest is gestopt' : ''}.`;
 
   return (
     <div className="cb-inhoud">

@@ -706,6 +706,18 @@ const quizGoed = (h, widgets) => {
   const knoppenHoog = await bouwer.locator('.cb-icoonknop, .cb-knop').evaluateAll((els) => els.filter((e) => e.getClientRects().length).map((e) => e.getBoundingClientRect().height));
   check('etappes: de knoppen van stap 2 zijn minstens 44 px hoog', knoppenHoog.length > 5 && Math.min(...knoppenHoog) >= 44);
   check('etappes: nog geen cursus vóór "Maak de cursus"', (await page.evaluate(() => JSON.parse(localStorage.getItem('wf.courses.v1') || '[]'))).length === 0);
+  // Schrappen: de knop verdwijnt, de focus blijft in het venster (op "Ongedaan maken"), en ongedaan maken zet het hoofdstuk terug.
+  const inVenster = () => page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'));
+  await bouwer.getByRole('button', { name: 'Schrap dit hoofdstuk: Tweede hoofdstuk' }).click();
+  await bouwer.getByRole('button', { name: 'Ongedaan maken' }).waitFor({ timeout: 5000 });
+  check('etappes: na het schrappen staan er 2 hoofdstukken en een melding', await bouwer.locator('.cb-hoofdstuk').count() === 2
+    && (await bouwer.locator('.cb-geschrapt').innerText()).includes('Hoofdstuk 2 geschrapt: Tweede hoofdstuk.'));
+  await page.waitForFunction(() => document.activeElement?.textContent?.includes('Ongedaan maken'), null, { timeout: 5000 }).catch(() => {});
+  check('etappes: na het schrappen staat de focus op "Ongedaan maken"', await page.evaluate(() => !!document.activeElement?.textContent?.includes('Ongedaan maken')));
+  await bouwer.getByRole('button', { name: 'Ongedaan maken' }).click();
+  await page.waitForFunction(() => document.activeElement !== document.body, null, { timeout: 5000 }).catch(() => {});
+  check('etappes: ongedaan maken zet het hoofdstuk terug en de focus blijft in het venster', await bouwer.locator('.cb-hoofdstuk').count() === 3
+    && await bouwer.getByText('Alle 6 gekozen doelen hebben een plaats.').isVisible() && await inVenster());
   await bouwer.getByRole('button', { name: /Maak de cursus/ }).click();
   await bouwer.getByRole('heading', { name: 'Inhoud' }).waitFor({ timeout: 5000 });
   check('etappes: de zin "Elk hoofdstuk dat klaar is, staat al bewaard in je cursus."', await bouwer.getByText('Elk hoofdstuk dat klaar is, staat al bewaard in je cursus.').isVisible());
@@ -769,6 +781,8 @@ const quizGoed = (h, widgets) => {
   await bouwer.locator('.cb-voortgang-zin', { hasText: '1 van 3 hoofdstukken klaar' }).waitFor({ timeout: 15000 });
   await bouwer.getByRole('button', { name: 'Stop' }).click();
   await bouwer.getByRole('button', { name: /Probeer de overige opnieuw/ }).waitFor({ timeout: 5000 });
+  await page.waitForFunction(() => document.activeElement !== document.body, null, { timeout: 5000 }).catch(() => {});
+  check('stoppen (e): na "Stop" blijft de focus in het venster', await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]')));
   check('stoppen (e): na "Stop" zijn het tweede en het derde hoofdstuk gestopt',
     (await bouwer.locator('.cb-rij-h', { hasText: 'Tweede hoofdstuk' }).innerText()).includes('gestopt')
     && (await bouwer.locator('.cb-rij-h', { hasText: 'Derde hoofdstuk' }).innerText()).includes('gestopt'));

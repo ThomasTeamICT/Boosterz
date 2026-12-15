@@ -94,6 +94,21 @@ export function CoursesPage() {
     setStanden(leesStanden());
   };
 
+  /**
+   * Na het sluiten van de bouwer of na "Niet meer verder bouwen" kan het blok "AI-bouw niet af" weg zijn, en dan valt de
+   * focus op de pagina: ze gaat naar "Bewerken" op het kaartje van die cursus, anders naar de kop van de pagina.
+   */
+  const focusNaBouw = (cursusId?: string) => {
+    requestAnimationFrame(() => {
+      const actief = document.activeElement;
+      if (actief && actief !== document.body && actief.isConnected) return;
+      const kaart = cursusId ? document.getElementById(`cursus-${cursusId}`) : null;
+      const doel = kaart?.querySelector<HTMLElement>('.mat-card-actions a') ?? document.querySelector<HTMLElement>('main h1');
+      if (doel && !doel.hasAttribute('tabindex') && doel.tagName === 'H1') doel.setAttribute('tabindex', '-1');
+      doel?.focus();
+    });
+  };
+
   /** Opent de AI-cursusbouwer, nadat zijn chunk geladen is. `bijFout` loopt als dat niet lukt. */
   const openBouwer = (start: AIStart, bijFout?: () => void) => {
     if (bouwerLaadt.current) return;
@@ -462,7 +477,7 @@ export function CoursesPage() {
                   </ul>
                   {bouwTelling && (
                     <div className="cb-kaart-bouw">
-                      <p>AI-bouw niet af: {bouwTelling.klaar} van {bouwTelling.totaal} hoofdstukken klaar</p>
+                      <p>AI-bouw niet af: {bouwTelling.klaar} van {bouwTelling.totaal} {bouwTelling.totaal === 1 ? 'hoofdstuk' : 'hoofdstukken'} klaar</p>
                       <div className="cb-kaart-knoppen">
                         <button type="button" className="btn btn-sm btn-primary" onClick={() => {
                           const st = leesBouwStand(course.id);
@@ -520,7 +535,7 @@ export function CoursesPage() {
             // De AI zet nooit een studierichting: die komt uit de overdracht van "Voor een studierichting".
             doelgroep={aiStart.doelgroep}
             hervat={aiStart.hervat}
-            onClose={() => { setAiStart(null); reload(); }}
+            onClose={() => { const id = aiStart.hervat?.cursusId; setAiStart(null); reload(); focusNaBouw(id); }}
             onOpen={(id) => { setAiStart(null); navigate(`/cursus/bewerk/${id}`); }}
           />
         </Suspense>
@@ -530,7 +545,7 @@ export function CoursesPage() {
           title="Niet meer verder bouwen?"
           message={`"${stopBouwTarget.title}" blijft staan zoals ze nu is. De hoofdstukken zonder inhoud blijven leeg: je kan ze zelf vullen in de editor. Wat de AI-cursusbouwer van je bron bewaarde, wordt van dit toestel gewist.`}
           confirmLabel="Niet meer verder bouwen"
-          onConfirm={() => { wisBouwStand(stopBouwTarget.id); reload(); toast('De AI-bouw is gestopt. De cursus blijft staan.', 'ok'); }}
+          onConfirm={() => { wisBouwStand(stopBouwTarget.id); reload(); toast('De AI-bouw is gestopt. De cursus blijft staan.', 'ok'); focusNaBouw(stopBouwTarget.id); }}
           onClose={() => setStopBouwTarget(null)}
         />
       )}
