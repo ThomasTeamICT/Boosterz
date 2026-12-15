@@ -166,6 +166,7 @@ textarea{resize:vertical;line-height:1.5}
         </div>
       </details>
 
+      <p id="basis" class="muted" style="border-left:3px solid var(--line);padding-left:10px;margin:12px 0 0"></p>
       <div class="luik"><label for="t_feedback">Feedback <small>resultaat · wat ging goed en wat niet</small></label><textarea id="t_feedback" rows="3"></textarea></div>
       <div class="luik"><label for="t_feedup">Feed-up <small>doel · leerplan</small></label><textarea id="t_feedup" rows="2"></textarea></div>
       <div class="luik"><label for="t_feedforward">Feed-forward <small>strategie · wat doe je nu</small></label><textarea id="t_feedforward" rows="2"></textarea></div>
@@ -189,7 +190,7 @@ textarea{resize:vertical;line-height:1.5}
       <p class="muted">Standaard: leerplan Engels 3de graad D (III-Eng-d, Katholiek Onderwijs Vlaanderen, jan. 2024). Volgt de school een ander leerplan, pas de doelen hier aan. Teksten die je nog niet zelf wijzigde, worden opnieuw opgesteld.</p>
       <div class="scroll"><table class="stack"><thead><tr><th>Onderdeel</th><th>Leerplandoel</th><th>Klasgem.</th></tr></thead><tbody id="mapBody"></tbody></table></div>
       <h3 style="margin-top:16px">Leerplandoelen</h3>
-      <div class="scroll"><table class="stack"><thead><tr><th style="width:90px">Code</th><th>"Het doel is dat je …"</th></tr></thead><tbody id="lpdBody"></tbody></table></div>
+      <div class="scroll"><table class="stack"><thead><tr><th style="width:90px">Code</th><th>"Het doel is dat je …" (in leerlingtaal)</th></tr></thead><tbody id="lpdBody"></tbody></table></div>
       <div class="row" style="margin-top:10px"><input id="newCode" placeholder="Nieuwe code, bv. LPD 4" style="max-width:220px"><button id="addLpd">Doel toevoegen</button></div>
     </details>
   </div>
@@ -202,30 +203,40 @@ textarea{resize:vertical;line-height:1.5}
    Shute (kort, specifiek, max. 2 punten), schrijfkader van de school
    (Feedback = resultaat/taak, Feed-up = doelen, Feed-forward = strategieën). */
 var FB = (function () {
-  // Leerplandoelen (Engels 3e graad D, III-Eng-d, jan. 2024) – aanpasbaar in de tool
+  // Leerplandoelen (Engels 3e graad D, III-Eng-d, jan. 2024), in leerlingtaal ("Het doel is dat je …").
+  // De code blijft zichtbaar voor de leerkracht in de onderbouwing, niet in de leerlingtekst. Aanpasbaar in de tool.
+  var LPD_OFF = {
+    'LPD 1': 'onderwerp, hoofdgedachte en hoofdpunten bepalen',
+    'LPD 2': 'relevante informatie selecteren',
+    'LPD 3': 'doelgericht spreken en schrijven',
+    'LPD 5': 'doelgericht deelnemen aan interactie',
+    'LPD 6': 'overeenkomsten en verschillen tussen culturen',
+    'LPD 8': 'woordenschat inzetten',
+    'LPD 9': 'inzicht in het taalsysteem toepassen'
+  };
   var LPD = {
-    'LPD 1': 'de hoofdgedachte van een tekst kan bepalen',
-    'LPD 2': 'relevante informatie uit een tekst kan halen',
-    'LPD 3': 'doelgericht kan schrijven',
-    'LPD 5': 'doelgericht kan deelnemen aan schriftelijke interactie',
-    'LPD 6': 'overeenkomsten en verschillen met andere culturen kan aangeven',
-    'LPD 8': 'je woordenschat correct kan inzetten',
-    'LPD 9': 'de grammatica correct kan toepassen'
+    'LPD 1': 'de hoofdgedachte van een tekst kan vinden',
+    'LPD 2': 'de juiste informatie in een tekst kan terugvinden',
+    'LPD 3': 'een tekst kan schrijven die doet wat de opdracht vraagt',
+    'LPD 5': 'vlot kan reageren in een schriftelijk gesprek',
+    'LPD 6': 'je eigen cultuur kan vergelijken met die van Engelstalige landen',
+    'LPD 8': 'de woorden die je leerde juist kan gebruiken',
+    'LPD 9': 'de grammatica juist kan toepassen'
   };
 
   // Koppeling type/onderwerp -> onderdeel (in gewone taal), leerplandoel, soort strategie.
   // Volgorde telt: de eerste regel die past, wint.
   var RULES = [
-    [/main idea/i, null, 'de hoofdgedachte van een tekst', 'LPD 1', 'kern'],
+    [/main idea/i, null, 'de hoofdgedachte van een tekst vinden', 'LPD 1', 'kern'],
     [/compare/i, null, 'vergelijken met je eigen cultuur', 'LPD 6', 'vergelijk'],
-    [/making questions|questions/i, null, 'vraagzinnen vormen', 'LPD 9', 'vraag'],
+    [/making questions|questions/i, null, 'vragen stellen in het Engels', 'LPD 9', 'vraag'],
     [/opinion/i, null, 'je mening schrijven (e-mail)', 'LPD 3', 'schrijf'],
-    [/report/i, null, 'een politierapport schrijven', 'LPD 3', 'schrijf'],
-    [/vocabulary/i, /reading/i, 'woordenschat in de leesteksten', 'LPD 8', 'leeswoord'],
+    [/report/i, null, 'het politierapport', 'LPD 3', 'schrijf'],
+    [/vocabulary/i, /reading/i, 'woorden uit de leesteksten', 'LPD 8', 'leeswoord'],
     [/true or false|multiple choice|select|explain/i, /reading/i, 'informatie zoeken in een tekst', 'LPD 2', 'lees'],
-    [/crossword/i, /voc/i, 'woordenschat kruiswoordraadsel', 'LPD 8', 'vocrep'],
-    [/./, /voc.*reprod/i, 'woordenschat {o} (kennen)', 'LPD 8', 'vocrep'],
-    [/./, /voc.*toep/i, 'woordenschat {o} (gebruiken)', 'LPD 8', 'voctoe'],
+    [/crossword/i, /voc/i, 'het kruiswoordraadsel', 'LPD 8', 'vocrep'],
+    [/./, /voc.*reprod/i, "de woorden van '{o}' kennen", 'LPD 8', 'vocrep'],
+    [/./, /voc.*toep/i, "de woorden van '{o}' gebruiken", 'LPD 8', 'voctoe'],
     [/./, /gram/i, '{o}', 'LPD 9', 'gram'],
     [/./, /writing/i, 'schrijven: {o}', 'LPD 3', 'schrijf'],
     [/./, /reading/i, 'lezen: {o}', 'LPD 2', 'lees']
@@ -240,7 +251,7 @@ var FB = (function () {
     leeswoord: 'Leid de betekenis van een onbekend woord af uit de zin errond en controleer of je woord daar past.',
     lees: 'Lees elke vraag grondig, onderstreep de kernwoorden en zoek het antwoord letterlijk terug in de tekst.',
     vocrep: 'Leer de woorden van {o} met flashcards en toets jezelf schriftelijk, ook op spelling.',
-    voctoe: 'Gebruik de woorden van {o} in eigen zinnen, niet alleen herkennen maar ook zelf toepassen.',
+    voctoe: 'Schrijf met de woorden van {o} zelf zinnen: herkennen is niet genoeg, je moet ze ook kunnen gebruiken.',
     gram: 'Herhaal de regel van {o} en hermaak de oefeningen uit de les; verbeter jezelf met de sleutel.',
     andere: 'Herhaal {o} en hermaak de oefeningen uit de les; controleer jezelf zonder hulp.'
   };
@@ -294,7 +305,8 @@ var FB = (function () {
     for (var i = 0; i < RULES.length; i++) {
       var R = RULES[i];
       if (R[0].test(q.topic) && (!R[1] || R[1].test(q.type))) {
-        return { unit: R[2].replace('{o}', o), lpd: R[3], kind: R[4], o: /crossword/i.test(q.topic) ? 'het kruiswoordraadsel' : o };
+        var so = /crossword/i.test(q.topic) ? 'het kruiswoordraadsel' : /^voc/.test(R[4]) ? "'" + o + "'" : o;
+        return { unit: R[2].replace('{o}', o), lpd: R[3], kind: R[4], o: so };
       }
     }
     return { unit: o, lpd: '', kind: 'andere', o: o };
@@ -327,7 +339,7 @@ var FB = (function () {
   }
 
   function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' en ' + a[a.length - 1]; }
-  var PART = { COMM: 'communicatie', BOUW: 'bouwstenen' };
+  var PART = { COMM: 'communicatie (lezen en schrijven)', BOUW: 'woordenschat en grammatica' };
 
   // Feedback, feed-up en feed-forward voor één leerling. Kort: max. 2 punten per luik.
   function feedbackFor(s, A, self) {
@@ -353,14 +365,14 @@ var FB = (function () {
     // FEEDBACK – resultaat, taakniveau
     var f = 'Je behaalde ' + fmt(s.total) + '/' + fmt(A.total) + ' (' + tp + '%)' + (partTxt.length ? ': ' + list(partTxt) : '') + '.';
     if (strong.length) f += ' Sterk: ' + list(strong.map(lab)) + '.';
-    if (weak.length) f += (soft ? ' Hier valt nog winst te halen: ' : ' Hier liep het mis: ') + list(weak.map(lab)) + '.';
+    if (weak.length) f += (soft ? ' Hier kan het nog beter: ' : ' Minder goed: ') + list(weak.map(lab)) + '.';
 
     // FEED-UP – doelen (leerplan): welk doel, en waar zit de kloof
     var up;
     var goals = []; weak.forEach(function (x) { if (x.u.lpd && goals.indexOf(x.u.lpd) < 0) goals.push(x.u.lpd); });
     if (weak.length && goals.length) {
-      up = 'Het doel is dat je ' + list(goals.map(function (g) { return (LPD[g] || g) + ' (' + g + ')'; })) + '. ' +
-        'Bij ' + list(weak.map(function (x) { return x.u.name; })) + (soft ? ' zit je daar dicht bij, maar nog niet helemaal.' : ' lukt dat nog onvoldoende.');
+      up = 'Het doel is dat je ' + list(goals.map(function (g) { return LPD[g] || g; })) + '. ' +
+        'Bij ' + list(weak.map(function (x) { return x.u.name; })) + (soft ? ' zit je daar dicht bij, maar nog niet helemaal.' : ' lukt dat nog niet.');
     } else if (weak.length) {
       up = 'Op dat onderdeel bereik je het doel nog niet volledig.';
     } else {
@@ -384,14 +396,20 @@ var FB = (function () {
     if (self.study === 'min of meer' || self.study === 'slecht') ff.unshift('Plan je studie over meerdere dagen in plaats van alles op het laatste moment.');
     ff = ff.slice(0, 2);
 
-    return { feedback: f, feedup: up, feedforward: ff.join(' '), warn: warn, strong: strong, weak: weak, pct: tp };
+    // ONDERBOUWING voor de leerkracht (niet voor de leerling): codes en punten achter de tekst
+    var pts = function (x) { return x.u.name + ' ' + fmt(x.r.got) + '/' + fmt(x.r.max) + (x.u.lpd ? ' (' + x.u.lpd + (LPD_OFF[x.u.lpd] ? ': ' + LPD_OFF[x.u.lpd] : '') + ')' : ''); };
+    var klas = keys.filter(function (k) { return U[k].classWeak; }).map(function (k) { return U[k].name + ' (klasgem. ' + U[k].avg + '%)'; });
+    var basis = (weak.length ? (soft ? 'Aandachtspunt: ' : 'Zwak: ') + weak.map(pts).join('; ') + '. ' : '') +
+      (strong.length ? 'Sterk: ' + strong.map(pts).join('; ') + '. ' : '') +
+      (klas.length ? 'Klaspatroon, niet individueel vermeld: ' + klas.join(', ') + '.' : '');
+    return { feedback: f, feedup: up, feedforward: ff.join(' '), warn: warn, strong: strong, weak: weak, pct: tp, basis: basis.trim() };
   }
 
   function classSummary(A) {
     return Object.keys(A.units).map(function (k) { return A.units[k]; }).filter(function (u) { return u.classWeak; });
   }
 
-  return { parse: parse, analyse: analyse, feedbackFor: feedbackFor, classSummary: classSummary, LPD: LPD, STRAT: STRAT, pct: pct, fmt: fmt };
+  return { parse: parse, analyse: analyse, feedbackFor: feedbackFor, classSummary: classSummary, LPD: LPD, LPD_OFF: LPD_OFF, STRAT: STRAT, pct: pct, fmt: fmt };
 })();
 if (typeof module !== 'undefined') module.exports = FB;
 
@@ -466,7 +484,7 @@ function recompute() {
 function gen(s) { return FB.feedbackFor(s, A, st.self[s.name] || {}) }
 function texts(s) {
   const g = gen(s), t = st.texts[s.name];
-  return t && t.edited ? Object.assign({}, g, t) : g;
+  return t && t.edited ? Object.assign({}, g, t, { basis: g.basis, warn: g.warn }) : g;
 }
 
 // --- lijst ---
@@ -500,6 +518,7 @@ function show(i) {
   const rows = Object.keys(A.units).map(k => ({ u: A.units[k], r: s.unit[k] })).sort((a, b) => a.r.pct - b.r.pct);
   $('bars').innerHTML = rows.map(x => `<div class="bar ${x.r.pct < 55 ? 'low' : ''} ${x.u.classWeak ? 'klas' : ''}"><span>${esc(x.u.name)}${x.u.classWeak ? ' · klas' : ''}</span><span class="t"><i style="width:${x.r.pct}%"></i><span class="avg" style="left:${x.u.avg}%"></span></span><span>${FB.fmt(x.r.got)}/${FB.fmt(x.r.max)}</span></div>`).join('');
   $('warns').innerHTML = t.warn.map(w => `<div class="warn">⚠ ${esc(w)}</div>`).join('');
+  $('basis').textContent = t.basis ? 'Onderbouwing voor jou, wordt niet gekopieerd. ' + t.basis : '';
   $('s_study').value = self.study || ''; $('s_prep').value = self.prep || ''; $('s_expect').value = self.expect || '';
   L.forEach(l => { $('t_' + l).value = t[l]; fit($('t_' + l)) });
   const tx = st.texts[s.name];
@@ -555,7 +574,8 @@ function anon(s) {
   const t = texts(s), re = new RegExp(s.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
   const rows = Object.keys(A.units).map(k => `- ${A.units[k].name}: ${FB.fmt(s.unit[k].got)}/${FB.fmt(s.unit[k].max)} (${s.unit[k].pct}%, klas ${A.units[k].avg}%)`).join('\n');
   const draft = {}; L.forEach(l => draft[l] = String(t[l]).replace(re, 'de leerling'));
-  return 'Herschrijf deze examenfeedback voor één leerling tot vlot, natuurlijk Nederlands. Regels:\n' +
+  return 'Herschrijf deze examenfeedback voor één leerling tot vlot, natuurlijk Nederlands. De lezer is de leerling zelf (16-17 jaar). Regels:\n' +
+    '- Eenvoudige, concrete woorden die een leerling meteen snapt. Geen leerplancodes (zoals LPD 3) en geen vakjargon.\n' +
     '- Vlaams-Nederlands ("kan", niet "kunt"). Spreek de leerling aan met "je". Gebruik geen naam.\n- Drie luiken: feedback (resultaat), feed-up (leerplandoel), feed-forward (concrete strategie).\n' +
     '- Elk luik maximaal twee korte zinnen. Liever korter dan het concept.\n- Behoud elk getal, percentage en elke code (bv. LPD 8) exact.\n' +
     '- Voeg geen feiten, oorzaken of lof toe die niet in de gegevens staan. Geen "Goed gedaan!" of "Super".\n' +
@@ -654,7 +674,7 @@ $('aiAll').onclick = async () => {
 function renderSettings() {
   const codes = Object.keys(FB.LPD);
   $('mapBody').innerHTML = Object.keys(A.units).map((k, i) => { const u = A.units[k]; return `<tr><td>${esc(u.name)}</td><td><select data-u="${i}"><option value="">geen</option>${codes.map(c => `<option ${c === u.lpd ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></td><td>${u.avg}%</td></tr>` }).join('');
-  $('lpdBody').innerHTML = codes.map(c => `<tr><td>${esc(c)}</td><td><input data-c="${esc(c)}" value="${esc(FB.LPD[c])}"></td></tr>`).join('');
+  $('lpdBody').innerHTML = codes.map(c => `<tr><td>${esc(c)}${FB.LPD_OFF[c] ? `<br><small class="muted">${esc(FB.LPD_OFF[c])}</small>` : ''}</td><td><input data-c="${esc(c)}" value="${esc(FB.LPD[c])}" aria-label="Doel ${esc(c)} in leerlingtaal"></td></tr>`).join('');
 }
 $('mapBody').addEventListener('change', e => {
   const k = Object.keys(A.units)[+e.target.dataset.u]; if (k == null) return;
