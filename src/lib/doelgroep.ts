@@ -43,12 +43,31 @@ export interface Doelgroep {
    * met een geldig `kader`, alleen op een leerplan, hoogstens 50 sets. Verander het formaat nooit.
    */
   setAfdrukken?: Record<string, string>;
+  /**
+   * Nieuw (december 2026, docs/NIEUWE-CURSUS.md § 6.1 punt 2): de andere klassen van een cursus die aan meer dan één klas
+   * gegeven wordt. De eerste klas blijft de doelgroep zelf (`groep`, `jaar`, …); hier staan de andere, hoogstens 8, zonder
+   * dubbels en nooit de eerste klas nog eens. Alleen op een cursus: `doelgroepVoorLeerplan` en `doelgroepVoorKlas` halen het
+   * weg. Wie alle klassen nodig heeft, gebruikt `doelgroepenVan`.
+   */
+  ook?: KlasVerwijzing[];
+}
+
+/** Eén andere klas van een cursus (`Doelgroep.ook`): alleen wat een klas beschrijft, geen vak en geen kadervelden. */
+export interface KlasVerwijzing {
+  groep: string;
+  titel: string;
+  graad?: 1 | 2 | 3;
+  jaar?: number;
+  soort: 'so' | 'buso';
+  onderdeel?: number;
 }
 
 export const MAX_DOELGROEP_TITEL = 160;
 export const MAX_DOELGROEP_VAK = 80;
 /** Hoogstens zoveel sets in `setAfdrukken`: zoveel sets kan één leerplan bevatten (`MAX_SETS` in curriculum.ts). */
 export const MAX_SET_AFDRUKKEN = 50;
+/** Hoogstens zoveel andere klassen in `ook` (samen met de eerste klas dus 9). */
+export const MAX_OOK = 8;
 
 const GROEP = /^G-\d{4,6}$/;
 const KADER = /^[0-9a-f]{64}$/;
@@ -117,6 +136,51 @@ function leesSetAfdrukken(v: unknown): Record<string, string> | undefined {
   return uit;
 }
 
+/** De sleutel van een klas: dezelfde richting, hetzelfde soort onderwijs en hetzelfde jaar is dezelfde klas. */
+function klasSleutel(k: { groep: string; soort: string; jaar?: number }): string {
+  return `${k.groep}|${k.soort}|${k.jaar ?? ''}`;
+}
+
+/** Eén klas uit onbetrouwbare invoer, met dezelfde regels als de doelgroep zelf; `undefined` als het groepnummer niet klopt. */
+function leesKlasVerwijzing(raw: unknown): KlasVerwijzing | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+  const groep = eigen(raw, 'groep');
+  if (typeof groep !== 'string' || !GROEP.test(groep)) return undefined;
+  const uit: KlasVerwijzing = {
+    groep,
+    titel: eenRegel(eigen(raw, 'titel'), MAX_DOELGROEP_TITEL) || groep,
+    soort: eigen(raw, 'soort') === 'buso' ? 'buso' : 'so',
+  };
+  const graad = leesGraad(eigen(raw, 'graad'));
+  if (graad !== undefined) uit.graad = graad;
+  const jaar = leesJaar(eigen(raw, 'jaar'), graad);
+  if (jaar !== undefined) uit.jaar = jaar;
+  const onderdeel = eigen(raw, 'onderdeel');
+  if (typeof onderdeel === 'number' && Number.isInteger(onderdeel) && onderdeel >= 1 && onderdeel <= MAX_ONDERDEEL) {
+    uit.onderdeel = onderdeel;
+  }
+  return uit;
+}
+
+/**
+ * De andere klassen uit onbetrouwbare invoer: alleen een array, elke klas gesaneerd (`leesKlasVerwijzing`), zonder dubbels
+ * (zelfde groep, soort en jaar) en zonder de eerste klas, hoogstens `MAX_OOK` (de eerste die overblijven). `undefined` als er
+ * niets overblijft.
+ */
+function leesOok(v: unknown, eerste: { groep: string; soort: string; jaar?: number }): KlasVerwijzing[] | undefined {
+  if (!Array.isArray(v)) return undefined;
+  const gezien = new Set<string>([klasSleutel(eerste)]);
+  const uit: KlasVerwijzing[] = [];
+  for (const ruw of v as readonly unknown[]) {
+    if (uit.length >= MAX_OOK) break;
+    const k = leesKlasVerwijzing(ruw);
+    if (!k || gezien.has(klasSleutel(k))) continue;
+    gezien.add(klasSleutel(k));
+    uit.push(k);
+  }
+  return uit.length > 0 ? uit : undefined;
+}
+
 /**
  * Een doelgroep uit onbetrouwbare invoer (bestand, link, pakket, overdracht, opslag), of `undefined` als het geen
  * object is of het groepnummer niet klopt. Altijd een nieuw object met alleen de gekende sleutels. Idempotent.
@@ -129,6 +193,7 @@ function leesSetAfdrukken(v: unknown): Record<string, string> | undefined {
  *   `volgtKader`: alleen `true`.
  * - `setAfdrukken`: alleen samen met een geldig `kader` en als gewoon object, en niet als alles erin ongeldig was;
  *   zie `leesSetAfdrukken`.
+ * - `ook`: zie `leesOok`; zonder geldige andere klas valt het weg. Een doelgroep zonder `ook` blijft precies wat ze was.
  */
 export function sanitizeDoelgroep(raw: unknown): Doelgroep | undefined {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
@@ -162,6 +227,8 @@ export function sanitizeDoelgroep(raw: unknown): Doelgroep | undefined {
     if (setAfdrukken !== undefined) uit.setAfdrukken = setAfdrukken;
   }
   if (eigen(raw, 'volgtKader') === true) uit.volgtKader = true;
+  const ook = leesOok(eigen(raw, 'ook'), uit);
+  if (ook !== undefined) uit.ook = ook;
   return uit;
 }
 
@@ -174,6 +241,8 @@ export function doelgroepVoorLeerplan(raw: unknown): Doelgroep | undefined {
   const d = sanitizeDoelgroep(raw);
   if (!d) return undefined;
   delete d.jaar;
+  // Een leerplan hoort bij één richting: de andere klassen van een cursus horen er niet op.
+  delete d.ook;
   return d;
 }
 
@@ -211,6 +280,18 @@ export function doelgroepVoorKlas(raw: unknown): Doelgroep | undefined {
   if (d.jaar !== undefined) uit.jaar = d.jaar;
   if (d.onderdeel !== undefined) uit.onderdeel = d.onderdeel;
   return uit;
+}
+
+/**
+ * Alle klassen van een doelgroep, gesaneerd: eerst de doelgroep zelf (zonder `ook`), dan elke klas uit `ook` als eigen
+ * doelgroep (met alleen de velden van een klas). Leeg zonder (geldige) doelgroep. Een doelgroep zonder `ook` geeft precies
+ * `[sanitizeDoelgroep(d)]`, zodat code die hiermee over de klassen loopt, voor één klas niets anders doet dan vroeger.
+ */
+export function doelgroepenVan(d: Doelgroep | undefined): Doelgroep[] {
+  const g = sanitizeDoelgroep(d);
+  if (!g) return [];
+  const { ook, ...eerste } = g;
+  return [eerste, ...(ook ?? []).map((k): Doelgroep => ({ ...k }))];
 }
 
 /** Rangtelwoord in cijfers: 1ste, 2de, …, 8ste, …, 20ste. */

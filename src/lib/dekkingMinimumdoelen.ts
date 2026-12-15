@@ -24,7 +24,7 @@
 import type { Course } from './courseTypes';
 import { computeCoverage, geplandeRijen } from './coverage';
 import type { Curriculum, CurriculumGoal } from './curriculumTypes';
-import { doelgroepVoorLeerplan, sanitizeDoelgroep, type Doelgroep } from './doelgroep';
+import { doelgroepenVan, doelgroepVoorLeerplan, type Doelgroep } from './doelgroep';
 import { htmlNaarTekst, type Minimumdoel, type MinimumdoelenSetBestand } from './minimumdoelen';
 import { isOptioneel, themaVanDoel } from './minimumdoelenLeerplan';
 import { isUitbreidingsSet, type RichtingKader } from './richtingKader';
@@ -422,7 +422,8 @@ function geldigJaar(jaar: number | undefined): number | undefined {
  * De cursussen van een richting, elk met haar leerplan (als het op dit toestel staat), in de volgorde van `courses`.
  *
  * - De doelgroep is die van de cursus (gesaneerd), anders die van haar leerplan (gesaneerd en zonder jaar: een leerplan
- *   geldt voor de hele graad). Zonder doelgroep hoort een cursus nergens bij.
+ *   geldt voor de hele graad). Zonder doelgroep hoort een cursus nergens bij. Een cursus voor meer klassen (`ook`) hoort
+ *   erbij als één van haar klassen erbij hoort (`doelgroepenVan`), en komt er dan één keer in.
  * - `hoort` beslist of een doelgroep bij de richting hoort; het scherm vergelijkt de `kaderGroepSleutel`, zodat in de
  *   1ste graad het 1ste en het 2de leerjaar van een stroom samen tellen.
  * - `jaar`: alleen cursussen met dat jaar of zonder jaar. Een jaar dat geen geheel getal van 1 tot 7 is, filtert niet.
@@ -441,9 +442,13 @@ export function cursussenVoorRichting(
     if (!course) continue;
     const cid = typeof course.curriculumId === 'string' ? course.curriculumId : '';
     const leerplan = cid !== '' ? leerplanVan.get(cid) : undefined;
-    const doelgroep = sanitizeDoelgroep(course.doelgroep) ?? doelgroepVoorLeerplan(leerplan?.doelgroep);
-    if (!doelgroep || !hoort(doelgroep)) continue;
-    if (filterJaar !== undefined && doelgroep.jaar !== undefined && doelgroep.jaar !== filterJaar) continue;
+    // Een cursus voor meer klassen (`ook`) hoort bij de richting zodra één van haar klassen erbij hoort (en bij het jaar past).
+    const eigen = doelgroepenVan(course.doelgroep);
+    const vanLeerplan = doelgroepVoorLeerplan(leerplan?.doelgroep);
+    const doelgroepen = eigen.length > 0 ? eigen : vanLeerplan ? [vanLeerplan] : [];
+    const past = doelgroepen.some((d) => hoort(d)
+      && (filterJaar === undefined || d.jaar === undefined || d.jaar === filterJaar));
+    if (!past) continue;
     uit.push(leerplan ? { course, leerplan } : { course });
   }
   return uit;

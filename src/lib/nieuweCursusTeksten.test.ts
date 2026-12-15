@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+import * as T from './nieuweCursusTeksten';
+
+/** Alle teksten: de constanten, en de functies met een voorbeeld. */
+function alleTeksten(): string[] {
+  const uit: string[] = [];
+  for (const [, waarde] of Object.entries(T)) {
+    if (typeof waarde === 'string') uit.push(waarde);
+    else if (typeof waarde === 'object' && waarde !== null) uit.push(...Object.values(waarde as Record<string, string>));
+  }
+  uit.push(
+    T.stapTekst(1, 4), T.bezigMet('Wiskunde · 1ste leerjaar B'), T.kiesHetJaar('Onthaal en recreatie'), T.verwijderKlas('1B'),
+    T.geenKlasGevonden('xyz'), T.doelenGevonden(47, 'wiskunde'), T.geenDoelenVoorVak('x'), T.doelenInleiding('wiskunde', ['1B']),
+    T.doelenPassenBijOnderwerp(3, 'breuken'), T.geenDoelBijOnderwerp('x'), T.doelenTeller(12, 47), T.groepAndereDoelen('wiskunde'),
+    T.alleenVoor(['5de jaar · Onthaal']), T.doelenGekozen(12), T.cursusGemaakt({ doelen: 12, uitgewerkt: 0, gepland: 12, nogNiet: 0 }),
+  );
+  return uit;
+}
+
+describe('de teksten van "Nieuwe cursus"', () => {
+  it('letterlijk zoals in het ontwerp (§ 6.2)', () => {
+    expect(T.TITEL).toBe('Nieuwe cursus');
+    expect(T.stapTekst(1, 4)).toBe('Stap 1 van 4');
+    expect(T.bezigMet('Wiskunde · 1ste leerjaar B')).toBe("Je was bezig met 'Wiskunde · 1ste leerjaar B'.");
+    expect(T.KLAS_KOP).toBe('Voor welke klas?');
+    expect(T.KLAS_VOORBEELD).toBe('bv. 1B, 5 Onthaal, 3 Economische wetenschappen');
+    expect(T.kiesHetJaar('Onthaal en recreatie')).toBe('Onthaal en recreatie: kies het jaar');
+    expect(T.verwijderKlas('1B')).toBe('Verwijder 1B');
+    expect(T.geenKlasGevonden('xyz')).toBe("We vonden geen klas bij 'xyz'. Probeer het jaar en een woord van de richting, bv. '5 onthaal'.");
+    expect(T.doelenGevonden(47, 'wiskunde')).toBe('We vonden 47 doelen voor wiskunde.');
+    expect(T.doelenGevonden(1, 'LO')).toBe('We vonden 1 doel voor LO.');
+    expect(T.doelenInleiding('wiskunde', ['1B'])).toBe('Dit zijn de officiële doelen voor wiskunde in 1B. Vink aan wat je in deze cursus behandelt.');
+    expect(T.doelenInleiding('wiskunde', ['1B', '2B'])).toBe('Dit zijn de officiële doelen voor wiskunde in 1B en 2B. Vink aan wat je in deze cursus behandelt.');
+    expect(T.doelenPassenBijOnderwerp(3, 'breuken')).toBe("3 doelen noemen 'breuken': die staan bovenaan en zijn aangevinkt.");
+    expect(T.doelenPassenBijOnderwerp(1, 'breuken')).toBe("1 doel noemt 'breuken': dat staat bovenaan en is aangevinkt.");
+    expect(T.doelenTeller(12, 47)).toBe('12 van 47 doelen gekozen');
+    expect(T.alleenVoor(['5de jaar · Onthaal'])).toBe('alleen 5de jaar · Onthaal');
+    expect(T.doelenGekozen(12)).toBe('12 doelen gekozen');
+    expect(T.WIJZIG_NAAM.klas).toBe('Wijzig de klas');
+    expect(T.cursusGemaakt({ doelen: 12, uitgewerkt: 0, gepland: 12, nogNiet: 0 })).toBe('Cursus gemaakt. 12 doelen: 0 uitgewerkt, 12 gepland, 0 nog niet.');
+    expect(T.cursusGemaakt({ doelen: 0, uitgewerkt: 0, gepland: 0, nogNiet: 0 })).toBe('Cursus gemaakt.');
+    expect(T.FOUT_OPSLAG_VOL).toBe('Niet gemaakt: de opslag van dit toestel is vol. Maak ruimte en probeer opnieuw.');
+    expect(T.HOOFDSTUK_OEFENINGEN).toBe('Oefeningen om mee te starten');
+  });
+
+  it('geen gedachtestreepjes, geen "widget", geen set-id, groepnummer of dubbele spatie', () => {
+    for (const t of alleTeksten()) {
+      expect(t).not.toMatch(/[–—]/);
+      expect(t).not.toMatch(/widget/i);
+      expect(t).not.toMatch(/ODS_|G-\d/);
+      expect(t).not.toMatch(/ {2}/);
+      expect(t.trim()).toBe(t);
+    }
+  });
+});

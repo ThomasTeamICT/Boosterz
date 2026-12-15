@@ -7,7 +7,7 @@
 import type { ClassGroup } from './classTypes';
 import type { Course } from './courseTypes';
 import type { Curriculum } from './curriculumTypes';
-import { doelgroepVoorLeerplan, sanitizeDoelgroep, type Doelgroep } from './doelgroep';
+import { doelgroepenVan, doelgroepVoorLeerplan, sanitizeDoelgroep, type Doelgroep } from './doelgroep';
 
 /**
  * De doelgroep van een cursus: die van de cursus zelf, anders die van haar leerplan (§ 10.2). Altijd gesaneerd.
@@ -26,14 +26,22 @@ export function doelgroepVanCursus(
 /**
  * Past een cursus bij een klas? Dezelfde richting (groepnummer en soort onderwijs), en het jaar ontbreekt bij één van de
  * twee of is gelijk. Het 1ste leerjaar A (G-0307) en het 2de leerjaar A (G-0311) zijn twee richtingen: die passen dus
- * niet bij elkaar (V9). Vak en onderdeel tellen niet mee. Een ongeldige doelgroep past nergens.
+ * niet bij elkaar (V9). Vak en onderdeel tellen niet mee. Een ongeldige doelgroep past nergens. Een cursus voor meer
+ * klassen (`ook`) past als één van haar klassen past.
  */
 export function pastBijKlas(klas: Doelgroep, cursus: Doelgroep): boolean {
+  return passendeKlassen(klas, cursus).length > 0;
+}
+
+/**
+ * De klassen van de cursus (`doelgroepenVan`: de eerste en die uit `ook`) die bij de klas passen, zoals `pastBijKlas` ze
+ * vergelijkt. Alleen de eerste klas van `klas` telt (een klas heeft geen `ook`). Leeg als er één ongeldig is.
+ */
+function passendeKlassen(klas: Doelgroep, cursus: Doelgroep): Doelgroep[] {
   const k = sanitizeDoelgroep(klas);
-  const c = sanitizeDoelgroep(cursus);
-  if (!k || !c) return false;
-  if (k.groep !== c.groep || k.soort !== c.soort) return false;
-  return k.jaar === undefined || c.jaar === undefined || k.jaar === c.jaar;
+  if (!k) return [];
+  return doelgroepenVan(cursus).filter((c) => k.groep === c.groep && k.soort === c.soort
+    && (k.jaar === undefined || c.jaar === undefined || k.jaar === c.jaar));
 }
 
 /**
@@ -53,8 +61,9 @@ export function cursussenVoorToewijzen(
   const andere: Course[] = [];
   for (const course of courses) {
     const d = k ? doelgroepVanCursus(course, curricula) : undefined;
-    if (!k || !d || !pastBijKlas(k, d)) andere.push(course);
-    else if (k.jaar !== undefined && d.jaar === k.jaar) zelfdeJaar.push(course);
+    const passend = k && d ? passendeKlassen(k, d) : [];
+    if (!k || passend.length === 0) andere.push(course);
+    else if (k.jaar !== undefined && passend.some((p) => p.jaar === k.jaar)) zelfdeJaar.push(course);
     else restPassend.push(course);
   }
   return { passend: [...zelfdeJaar, ...restPassend], andere };

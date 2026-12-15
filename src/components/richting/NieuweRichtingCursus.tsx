@@ -36,6 +36,7 @@ import type { Curriculum } from '../../lib/curriculumTypes';
 import { hasAIKey } from '../../lib/ai';
 import { saveCourse } from '../../lib/courses';
 import { deleteCurriculum, getCurricula, saveCurriculum } from '../../lib/curriculum';
+import { bewaarLeerplan, bewaarLeerplanEnCursus, overdrachtNaarAI, type BewaarProbleem, type Opslag } from '../../lib/cursusMaken';
 import { MAX_DOELGROEP_VAK, graadTekst, jaarTekst, type Doelgroep } from '../../lib/doelgroep';
 import { setHandoff } from '../../lib/handoff';
 import {
@@ -212,6 +213,16 @@ function useBkBestanden(versies: readonly string[]): {
   );
 
   return { stand, bestanden, opnieuw: () => setPoging((p) => p + 1) };
+}
+
+/** De opslag van de app, voor de bewaarkern (`cursusMaken.ts`). */
+const OPSLAG: Opslag = { saveCurriculum, deleteCurriculum, saveCourse };
+
+/** De melding bij een probleem van de bewaarkern: dezelfde zinnen als toen dit venster zelf bewaarde. */
+function probleemTekst(p: BewaarProbleem): string {
+  if (p === 'leerplan') return 'Het leerplan kon niet bewaard worden: de opslag van dit toestel is vol.';
+  if (p === 'cursus') return 'De cursus kon niet gemaakt worden: de opslag van dit toestel is vol.';
+  return 'De cursus kon niet gemaakt worden. Probeer het opnieuw.';
 }
 
 /** Het aantal verschillende doelcodes dat op de secties van de cursus staat. */
@@ -453,9 +464,10 @@ export function NieuweRichtingCursus({ info, kader, keuze, onClose, bk, startBk 
   const vorm: Startvorm = begin === 'ai' ? 'leeg' : begin;
 
   /**
-   * Na het leerplan: met AI de overdracht naar de cursusbouwer, anders de cursus zelf bewaren en openen. Lukt dat niet, dan
-   * wordt een leerplan dat dit venster net nieuw bewaarde weer gewist. `waarschuwing` is iets dat de leerkracht eerst leest
-   * (bv. doelen die niet meer in de set staan): dan gaat het scherm pas verder als ze zelf doorklikt.
+   * Na het leerplan: met AI de overdracht naar de cursusbouwer, anders de cursus zelf bewaren en openen. Het bewaren gaat via
+   * de bewaarkern (`cursusMaken.ts`): eerst een nieuw leerplan (`nieuw`: nog niet bewaard), dan de cursus; lukt de cursus
+   * niet, dan wordt dat nieuwe leerplan weer gewist. `waarschuwing` is iets dat de leerkracht eerst leest (bv. doelen die niet
+   * meer in de set staan): dan gaat het scherm pas verder als ze zelf doorklikt.
    */
   const rondAf = (a: {
     leerplan: Curriculum;
@@ -471,14 +483,14 @@ export function NieuweRichtingCursus({ info, kader, keuze, onClose, bk, startBk 
     // Met AI: de cursusbouwer krijgt het leerplan, de doelcodes en de doelgroep mee. De overdracht gebeurt pas als het
     // scherm echt verdergaat, zodat er geen overdracht blijft liggen als de leerkracht eerst de melding leest en sluit.
     if (begin === 'ai') {
+      // Lukt het bewaren niet (opslag vol), dan meldt de opslaglaag dat zelf en blijft dit venster open.
+      const bewaard = bewaarLeerplan({ leerplan, leerplanNieuw: nieuw }, OPSLAG);
+      if ('probleem' in bewaard) {
+        setProbleem({ tekst: probleemTekst(bewaard.probleem) });
+        return;
+      }
       const naarDeAI = () => {
-        const overgedragen = setHandoff({
-          source: '',
-          title: titel.trim(),
-          curriculumId: leerplan.id,
-          goalCodes: leerplan.goals.map((g) => g.code),
-          doelgroep: dg,
-        });
+        const overgedragen = setHandoff(overdrachtNaarAI({ titel, leerplan, doelgroep: dg }));
         if (!overgedragen) {
           draaiTerug();
           gemaakt.current = false;
@@ -504,13 +516,22 @@ export function NieuweRichtingCursus({ info, kader, keuze, onClose, bk, startBk 
       return;
     }
 
-    // Zonder AI: de cursus zelf.
-    const { cursus, tekst: gemaaktTekst } = bouwCursus();
-    if (!saveCourse(cursus)) {
-      draaiTerug();
-      setProbleem({ tekst: 'De cursus kon niet gemaakt worden: de opslag van dit toestel is vol.' });
+    // Zonder AI: het leerplan (als het nieuw is) en de cursus zelf.
+    let gemaaktTekst = '';
+    const uitkomst = bewaarLeerplanEnCursus({
+      leerplan,
+      leerplanNieuw: nieuw,
+      bouwCursus: () => {
+        const gebouwd = bouwCursus();
+        gemaaktTekst = gebouwd.tekst;
+        return gebouwd.cursus;
+      },
+    }, OPSLAG);
+    if ('probleem' in uitkomst) {
+      setProbleem({ tekst: probleemTekst(uitkomst.probleem) });
       return;
     }
+    const { cursus } = uitkomst;
     gemaakt.current = true;
     const openCursus = () => {
       setKlaar(true);
@@ -570,11 +591,7 @@ export function NieuweRichtingCursus({ info, kader, keuze, onClose, bk, startBk 
           return;
         }
         if (uitkomst.soort === 'nieuw') {
-          // Lukt het bewaren niet (opslag vol), dan meldt de opslaglaag dat zelf en blijft dit venster open.
-          if (!saveCurriculum(uitkomst.leerplan)) {
-            setProbleem({ tekst: 'Het leerplan kon niet bewaard worden: de opslag van dit toestel is vol.' });
-            return;
-          }
+          // Nog niet bewaard: dat doet `rondAf` via de bewaarkern, vóór de cursus.
           nieuw = true;
           nieuwId = uitkomst.leerplan.id;
           waarschuwing = uitkomst.waarschuwingen.join(' ');
@@ -673,11 +690,7 @@ export function NieuweRichtingCursus({ info, kader, keuze, onClose, bk, startBk 
           });
           return;
         }
-        // Lukt het bewaren niet (opslag vol), dan meldt de opslaglaag dat zelf en blijft dit venster open.
-        if (!saveCurriculum(r.leerplan)) {
-          setProbleem({ tekst: 'Het leerplan kon niet bewaard worden: de opslag van dit toestel is vol.' });
-          return;
-        }
+        // Nog niet bewaard: dat doet `rondAf` via de bewaarkern, vóór de cursus.
         leerplan = r.leerplan;
         nieuw = true;
         ontbrekendZin = ontbrekendeDoelenZin(aantalOntbrekend(r.ontbrekend));

@@ -4,7 +4,7 @@
 
 import { BK_VENSTER_FOUT, BK_VENSTER_LADEN, bkNogNodig } from './bkWeergave';
 import type { BkBestand } from './beroepskwalificaties';
-import { MAX_DOELGROEP_VAK, type Doelgroep } from './doelgroep';
+import { MAX_DOELGROEP_VAK, sanitizeDoelgroep, type Doelgroep } from './doelgroep';
 import {
   doelgroepVan,
   filterRichtingen,
@@ -333,7 +333,7 @@ export function inlezenLink(groep: string, soort: SoortKeuze, jaar?: number): st
  * De doelgroep die de kiezer teruggeeft. Bevestigt de leerkracht dezelfde richting als `huidig` zonder iets te wijzigen
  * (zelfde jaar, zelfde soort onderwijs), dan is dat `huidig` zelf, onveranderd. Wijzigt ze alleen het jaar of het soort,
  * dan blijven het onderdeel (de variant) en het vak van `huidig` behouden. Het onderdeel valt vanzelf weg als het niet
- * bij de gekozen richting hoort; het vak gaat altijd mee.
+ * bij de gekozen richting hoort; het vak gaat altijd mee. De andere klassen (`ook`) gaan ook altijd mee.
  */
 export function bevestigRichting(info: RichtingInfo, keuze: RichtingKeuze, huidig: Doelgroep | undefined): Doelgroep {
   const zelfdeRichting = huidig !== undefined && huidig.groep === info.groep.nummer;
@@ -343,6 +343,8 @@ export function bevestigRichting(info: RichtingInfo, keuze: RichtingKeuze, huidi
     huidig?.vak ? { vak: huidig.vak } : undefined,
   );
   if (zelfdeRichting && nieuw.jaar === huidig.jaar && nieuw.soort === huidig.soort) return huidig;
+  // De andere klassen van de cursus (`ook`) blijven staan; is de nieuwe eerste klas er één van, dan valt die daar weg.
+  if (huidig?.ook !== undefined && huidig.ook.length > 0) return sanitizeDoelgroep({ ...nieuw, ook: huidig.ook }) ?? nieuw;
   return nieuw;
 }
 

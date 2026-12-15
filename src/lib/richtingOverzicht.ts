@@ -18,7 +18,7 @@ import type { Course } from './courseTypes';
 import type { Curriculum } from './curriculumTypes';
 import { cursussenVoorRichting, type CursusBijdrage, type MdDekking } from './dekkingMinimumdoelen';
 import { enkelOfMeer, richtingLinkNaar, somLijst } from './dekkingWeergave';
-import { doelgroepVoorKlas, graadTekst, jaarTekst, type Doelgroep } from './doelgroep';
+import { doelgroepenVan, doelgroepVoorKlas, graadTekst, jaarTekst, type Doelgroep } from './doelgroep';
 import { doelgroepVanCursus } from './doelgroepGebruik';
 import type { RichtingBk } from './richtingBk';
 import { kaderGroepSleutel, richtingInfo, type RichtingInfo, type SoortKeuze } from './richtingKader';
@@ -117,7 +117,8 @@ function tijdVan(v: unknown): number {
  * De richtingen waarvoor deze gebruiker cursussen of klassen heeft (§ 22.5.1), zonder matrix en zonder netwerk.
  *
  * - Een cursus telt via `doelgroepVanCursus` (haar eigen doelgroep, anders die van haar leerplan); een klas via haar
- *   `doelgroep`. Wat geen geldige doelgroep heeft, telt nergens.
+ *   `doelgroep`. Wat geen geldige doelgroep heeft, telt nergens. Een cursus voor meer klassen (`ook`) telt bij elk van
+ *   haar klassen (`doelgroepenVan`), en in één rij hoogstens één keer.
  * - Eén rij per groepnummer en soort onderwijs: 1A en 2A (G-0307 en G-0311) zijn twee rijen, gewoon en buitengewoon
  *   onderwijs van dezelfde groep ook.
  * - Een richting met alleen een leerplan telt niet (V5).
@@ -135,7 +136,8 @@ export function mijnRichtingen(o: {
   klassen: readonly KlasVoorOverzicht[];
 }): MijnRichting[] {
   const rijen = new Map<string, Rij>();
-  const tel = (d: Doelgroep | undefined, tijd: number, soortTeller: 'cursussen' | 'klassen'): void => {
+  /** `alGeteld`: de rijen waarin dezelfde cursus al meetelde (een cursus voor twee jaren van één richting telt er één keer). */
+  const tel = (d: Doelgroep | undefined, tijd: number, soortTeller: 'cursussen' | 'klassen', alGeteld?: Set<string>): void => {
     if (!d) return;
     const sleutel = `${d.groep}|${d.soort}`;
     let r = rijen.get(sleutel);
@@ -158,11 +160,17 @@ export function mijnRichtingen(o: {
       r.jaren.add(d.jaar);
       if (soortTeller === 'cursussen') r.cursusJaren.add(d.jaar);
     }
+    if (alGeteld?.has(sleutel)) return;
+    alGeteld?.add(sleutel);
     r[soortTeller] += 1;
   };
   for (const course of o.courses) {
     if (!course) continue;
-    tel(doelgroepVanCursus(course, o.curricula), tijdVan(course.updatedAt), 'cursussen');
+    // Een cursus voor meer klassen (`ook`) telt in de rij van elk van haar klassen, en per rij één keer.
+    const geteld = new Set<string>();
+    for (const d of doelgroepenVan(doelgroepVanCursus(course, o.curricula))) {
+      tel(d, tijdVan(course.updatedAt), 'cursussen', geteld);
+    }
   }
   for (const klas of o.klassen) {
     if (!klas) continue;

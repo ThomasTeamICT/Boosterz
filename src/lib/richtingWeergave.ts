@@ -6,7 +6,7 @@
 // - `cursusBijRichting`: hoe een cursus bij een richting hoort, en of "Haal weg uit deze richting" dan echt werkt;
 // - `metExtraLeerplan`: een leerplan aan een lijst toevoegen, zonder dubbels.
 
-import { doelgroepVoorLeerplan, graadTekst, jaarTekst, sanitizeDoelgroep, zelfdeRichting, type Doelgroep } from './doelgroep';
+import { doelgroepenVan, doelgroepVoorLeerplan, graadTekst, jaarTekst, zelfdeRichting, type Doelgroep } from './doelgroep';
 import { FINALITEIT_LABEL, richtingInfo, type RichtingInfo } from './richtingKader';
 import { isAfgebouwd, type MatrixBestand, type StudierichtingGroep, type Structuuronderdeel } from './studierichtingen';
 
@@ -188,7 +188,11 @@ export interface CursusBijRichting {
   eigen: boolean;
   /** Haar leerplan hoort bij dezelfde richting (zelfde groep en soort onderwijs): de cursus hoort er ook via dat leerplan. */
   viaLeerplan: boolean;
-  /** "Haal weg uit deze richting" werkt echt: de cursus heeft een eigen doelgroep en haar leerplan houdt haar niet bij de richting. */
+  /**
+   * "Haal weg uit deze richting" werkt echt: de cursus heeft een eigen doelgroep voor één klas en haar leerplan houdt haar
+   * niet bij de richting. Een cursus voor meer klassen (`Doelgroep.ook`) niet: "Haal weg" wist de hele doelgroep, en dus ook
+   * haar klassen in andere richtingen.
+   */
   kanWeghalen: boolean;
 }
 
@@ -203,9 +207,10 @@ export function cursusBijRichting(
   leerplan: { doelgroep?: unknown } | undefined,
   richting: Doelgroep | undefined,
 ): CursusBijRichting {
-  const eigen = sanitizeDoelgroep(course.doelgroep) !== undefined;
+  const klassen = doelgroepenVan(course.doelgroep as Doelgroep | undefined);
+  const eigen = klassen.length > 0;
   const viaLeerplan = leerplan !== undefined && zelfdeRichting(doelgroepVoorLeerplan(leerplan.doelgroep), richting);
-  return { eigen, viaLeerplan, kanWeghalen: eigen && !viaLeerplan };
+  return { eigen, viaLeerplan, kanWeghalen: eigen && !viaLeerplan && klassen.length === 1 };
 }
 
 // ── Leerplannen in een lijst ────────────────────────────────────────────────

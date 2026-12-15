@@ -12,13 +12,14 @@ import { Link, useNavigate } from 'react-router-dom';
 import { hasAIKey } from '../../../lib/ai';
 import { saveCourse } from '../../../lib/courses';
 import type { Course } from '../../../lib/courseTypes';
+import { deleteCurriculum, saveCurriculum } from '../../../lib/curriculum';
 import type { Curriculum } from '../../../lib/curriculumTypes';
+import { bewaarLeerplanEnCursus, overdrachtNaarAI, type Opslag } from '../../../lib/cursusMaken';
 import {
   BEGIN_AI_GEEN_SLEUTEL, BEGIN_AI_LINK, BEGIN_AI_TITEL, BEGIN_AI_ZIN, BEGIN_GERAAMTE_TITEL, BEGIN_GERAAMTE_ZIN, BEGIN_LEEG_TITEL,
   BEGIN_LEEG_ZIN, FOUT_AI_OVERDRACHT, FOUT_CURSUS_NIET_BEWAARD, FOUT_CURSUS_ONVERWACHT, KNOP_ANNULEREN, KNOP_MAAK_DE_CURSUS,
   NIEUW_HOE, NIEUW_TITEL, NIEUW_VELD_TITEL, NOG_NODIG_TITEL, toastCursusMetGeraamte, toastLegeCursus,
 } from '../../../lib/cursusBrugTeksten';
-import { doelgroepVoorCursus } from '../../../lib/doelgroep';
 import { setHandoff } from '../../../lib/handoff';
 import { cursusVoorRichting, type Startvorm } from '../../../lib/richtingCursus';
 import { getPrefs } from '../../../lib/storage';
@@ -30,6 +31,11 @@ import '../../../styles/cursusbrug.css';
 type Begin = Startvorm | 'ai';
 
 const ID_TITEL = 'cb-nieuw-titel';
+/**
+ * De opslag van de app, voor de bewaarkern (`cursusMaken.ts`). Het leerplan staat er al (`leerplanNieuw` onwaar): de kern
+ * bewaart of wist het dus nooit, alleen de cursus.
+ */
+const OPSLAG: Opslag = { saveCurriculum, deleteCurriculum, saveCourse };
 const NODIG_ID = 'cb-nieuw-nodig';
 
 /** Het aantal verschillende doelcodes dat op de secties van de cursus staat. */
@@ -79,11 +85,8 @@ export function NieuweCursusMetLeerplan({ leerplan, onClose }: {
     try {
       const naam = titel.trim();
       if (begin === 'ai') {
-        // De cursusbouwer krijgt het leerplan en de titel; welke doelen ze gebruikt, kiest de leerkracht daar.
-        const doelgroep = doelgroepVoorCursus(leerplan.doelgroep);
-        const overgedragen = setHandoff({
-          source: '', title: naam, curriculumId: leerplan.id, goalCodes: [], ...(doelgroep ? { doelgroep } : {}),
-        });
+        // De cursusbouwer krijgt het leerplan en de titel; welke doelen ze gebruikt, kiest de leerkracht daar (dus geen codes).
+        const overgedragen = setHandoff(overdrachtNaarAI({ titel: naam, leerplan, doelgroep: leerplan.doelgroep, codes: [] }));
         if (!overgedragen) {
           setProbleem(FOUT_AI_OVERDRACHT);
           return;
@@ -93,12 +96,17 @@ export function NieuweCursusMetLeerplan({ leerplan, onClose }: {
         navigate('/cursussen?ai=nieuw');
         return;
       }
-      const cursus = cursusVoorRichting({ titel: naam, auteur: getPrefs().teacherName, doelgroep: leerplan.doelgroep, leerplan, start: begin });
+      const uitkomst = bewaarLeerplanEnCursus({
+        leerplan,
+        leerplanNieuw: false,
+        bouwCursus: () => cursusVoorRichting({ titel: naam, auteur: getPrefs().teacherName, doelgroep: leerplan.doelgroep, leerplan, start: begin }),
+      }, OPSLAG);
       // De uitkomst wordt gecontroleerd: een volle of geblokkeerde opslag mag nooit "Cursus gemaakt" zeggen.
-      if (!saveCourse(cursus)) {
-        setProbleem(FOUT_CURSUS_NIET_BEWAARD);
+      if ('probleem' in uitkomst) {
+        setProbleem(uitkomst.probleem === 'cursus' ? FOUT_CURSUS_NIET_BEWAARD : FOUT_CURSUS_ONVERWACHT);
         return;
       }
+      const { cursus } = uitkomst;
       const codes = aantalCodes(cursus);
       gedaan.current = true;
       setKlaar(true);
