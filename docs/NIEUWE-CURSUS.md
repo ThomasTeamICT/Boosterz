@@ -18,9 +18,9 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
   overzicht "Klopt dit?"; C (één zin) later als versneller. Het bouwplan staat in § 6 (pakketten NC-1 tot NC-5).
 - **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4), gebouwd, gereviewd en **live sinds 15 december 2026** (pakketten
   CB-1 tot CB-3). Wat de review opleverde en wat bij de eigenaar ligt: § 4.9.
-- **Ingang B:** de kern (NC-1), het scherm (NC-2, `#/cursussen/nieuw`) en het aankomen na de wizard (NC-3) zijn klaar en
-  live; praktijk (NC-4) en later een doel toevoegen (NC-5) zijn in aanbouw, daarna volgt de review. De stand per pakket staat in
-  de tabel "Stand van zaken"; wat afwijkt en nog openstaat in § 6.7 en § 6.8.
+- **Ingang B:** de kern (NC-1), het scherm (NC-2, `#/cursussen/nieuw`), het aankomen na de wizard (NC-3) en praktijk (NC-4)
+  zijn klaar en live; van later een doel toevoegen (NC-5) is de kern klaar en het venster in aanbouw, daarna volgt de review. De
+  stand per pakket staat in de tabel "Stand van zaken"; wat afwijkt en nog openstaat in § 6.7 tot § 6.9.
 
 ### Waar we staan
 
@@ -97,8 +97,8 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Ingang B: NC-1 (kern: klas zoeken, onderwerp naar doelen, de wizardlogica, meer dan één klas, één bewaarkern) | **Klaar** (15 december 2026): `klasZoek.ts`, `onderwerpDoelen.ts`, `nieuweCursus.ts`, `cursusMaken.ts`, `nieuweCursusTeksten.ts`, het veld `ook` op de doelgroep; de twee bestaande vensters bewaren via de kern. Nog door geen scherm gebruikt. Afwijkingen van § 6.3 in § 6.6 | kernbouwer |
 | Ingang B: NC-2 (het scherm: route, de vijf stappen, menu Nieuw, startpagina, `tests/nieuwe-cursus.mjs`) | **Klaar en live** (15 december 2026): `NieuweCursusPage.tsx` (eigen chunk, 40 kB), de stappen in `src/components/nieuwecursus/`, "Nieuwe cursus" bovenaan het menu Nieuw met de groep "Gevorderd", de knop op de startpagina. Afwijkingen en wat nog niet getest is in § 6.7. Nog niet gereviewd (de review komt na NC-3) | bouwer, hoofdsessie |
 | Ingang B: NC-3 (aankomen: Word of pdf met klas en doelen, welkom en "Geef aan je klas" in de editor, Gevorderd op de cursuspagina) | **Klaar en live** (15 december 2026): `ImportPage.tsx` leest de klas, de doelen en de titel van de wizard; de editor heeft altijd de knop "Geef aan je klas" en één keer de welkomstbalk (`nieuwWelkom.ts`, `NieuwWelkom.tsx`); de cursuspagina heeft "Nieuwe cursus" als hoofdknop en een rij "Gevorderd:". Browsertest `tests/nieuwe-cursus-aankomen.mjs`. Afwijkingen in § 6.8. Nog niet gereviewd | bouwer, hoofdsessie |
-| Ingang B: NC-4 (praktijk: de competenties van het beroep) | **In aanbouw** (15 december 2026) | bouwer |
-| Ingang B: NC-5 (later een doel toevoegen) | **In aanbouw** (15 december 2026): eerst de zuivere kern `src/lib/leerplanUitbreiden.ts`, daarna het venster in de editor | kernbouwer, bouwer |
+| Ingang B: NC-4 (praktijk: de competenties van het beroep) | **Klaar en live** (15 december 2026): de vraag "algemeen vak of praktijk?" bij één klas met beroepskwalificaties, de competenties in stap 3 (`BkKeuze`, lui), het overzicht en het maken via het recept van `maakMetBk`; de zuivere logica in `src/lib/nieuweCursusPraktijk.ts` (22 tests), drie blokken erbij in `tests/nieuwe-cursus.mjs`. Afwijkingen in § 6.9. Nog niet gereviewd | bouwer, hoofdsessie |
+| Ingang B: NC-5 (later een doel toevoegen) | **Kern klaar** (15 december 2026): `src/lib/leerplanUitbreiden.ts` (33 tests; bestaande doelcodes verschuiven nooit, een gedeeld leerplan krijgt eerst een kopie). **Het venster in de editor is in aanbouw.** Wat de kern beslist en wat openstaat in § 6.9 | kernbouwer, bouwer |
 | Ingang B: review per invalshoek, rechter, herstel | **Wacht** op NC-4 en NC-5 | reviewers, rechter, hoofdsessie |
 | Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
@@ -793,3 +793,44 @@ draagt de klas en de titel niet mee (`importStartUitState` eist een leerplan).
   was bezig met ...". Voor de review: is dat gewenst, of wissen bij de overdracht?
 - **Niet in een browser getest:** een echt Word- of pdf-bestand na de wizard (wel geplakte tekst), het deelvenster op 390 px
   (alleen: geen zijwaarts scrollen), de terugweg met de browserknop na een mislukte opslag.
+
+### 6.9 Na NC-4 en de kern van NC-5: praktijk, een doel toevoegen en wat openstaat (15 december 2026)
+
+**Praktijk (NC-4).**
+
+- De vraag "Geef je een algemeen vak of praktijk?" staat in stap 1, alleen bij precies één klas waarvoor `kanBkHebben` waar is;
+  standaard "Een algemeen vak". Bij twee of meer klassen vervalt praktijk met "Praktijk kan voor één klas tegelijk." De vraag is
+  een lui chunk (`PraktijkVraag`): laadt het niet, dan ontbreekt de vraag stil en gaat de leerkracht verder met een algemeen vak.
+- Bij praktijk blijft het veld "Vak" (het wordt de titel), maar er worden geen doelen van het vak opgehaald. Stap 3 heet "Welke
+  competenties behandel je?" met het bestaande `BkKeuze`. Niets is vooraf aangevinkt ("Alle N competenties" is één klik); zonder
+  keuze heet de knop "Verder zonder doelen".
+- Heeft de klas geen beroepskwalificaties met gegevens, dan staat er "Voor deze klas hebben we geen beroepskwalificaties. Je kan
+  verder zonder doelen, of teruggaan en een algemeen vak kiezen." (geen automatische terugval op de doelen van het vak).
+- Maken: `laadBkGegevens`, `leerplanVoorKeuze` en `cursusVoorBk` worden pas bij "Maak de cursus" geladen; bewaren via
+  `cursusMaken`. De melding is "Cursus gemaakt. N competenties: ...". De waarschuwingen van `leerplanVoorKeuze` toont de wizard
+  niet apart. `cursusAfwerken` (uit `cursusVoorWizard` getrokken) geeft praktijk dezelfde afwerking als een algemeen vak.
+- `voerUit` in `maken.ts` is nu asynchroon; de pagina heeft een slot tegen dubbel klikken.
+- Dubbele code: `CompetentiesStap` laadt de BK-bestanden met een eigen kleine `useBkBestanden` (die van
+  `NieuweRichtingCursus.tsx` is niet geëxporteerd). Opruimen kan met een gedeelde export.
+- **Niet in een browser getest:** de AI-start bij praktijk, een klas zonder beroepskwalificaties, een lui chunk dat niet laadt
+  (`LuiGrens`), hergebruik van een bestaand BK-leerplan bij dezelfde keuze.
+
+**Later een doel toevoegen, de kern (NC-5).** `src/lib/leerplanUitbreiden.ts`:
+
+- `kanUitbreiden` zegt of een leerplan veilig uit te breiden is: alleen leerplannen die de app uit officiële doelen of uit
+  competenties maakte, nagekeken en niet met de hand aangepast. Een ingelezen of eigen leerplan niet (daar blijft de pagina
+  Leerplannen de weg).
+- `kandidatenVoorUitbreiden` geeft de doelen van **dezelfde sets** (of dezelfde beroepskwalificatie) die er nog niet in staan.
+  Een doel uit een set die nog niet in het leerplan zit (STEM, een ander vak) kan niet: dat hoort bij de uitgestelde link "Doelen
+  van een ander vak erbij".
+- `breidLeerplanUit` bouwt het leerplan opnieuw op met de bestaande bouwers (`leerplanUitSelectie` met `bestaand`; voor
+  competenties `leerplanUitBk`) en kijkt daarna elk oud doel na tegen het origineel: zelfde id van het leerplan, elke bestaande
+  code, tekst en verwijzing ongewijzigd. Bij twijfel een `probleem` en er wordt niets bewaard.
+- **Gedeeld leerplan:** gebruikt een andere cursus hetzelfde leerplan, dan krijgt deze cursus eerst een kopie (zelfde codes, nieuw
+  id), zodat de telling van de andere cursus niet verandert. De kopie krijgt de titel "leerplan · cursus".
+- **Zelf beslist door de hoofdsessie:** na zo'n kopie blijven de oefeningen van de cursus (`Widget.curriculumId`) en een
+  onafgewerkte AI-bouw naar het oude leerplan wijzen. Dat werkt (de codes zijn gelijk en het origineel blijft bestaan); wordt het
+  origineel later gewist, dan verliezen die scores hun label. Omhangen is uitgesteld: het geval is zeldzaam (twee cursussen met
+  exact dezelfde keuze). Samengestelde leerplannen van de pagina Leerplannen mogen ook via de editor uitgebreid worden.
+
+**Bundel na NC-4:** kritieke leerlingpad 337,1 van 337,5 kB; `NieuweCursusPage` 30,8 kB; `BkKeuze` in een eigen chunk.

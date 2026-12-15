@@ -1,18 +1,21 @@
 // Stap 5 van "Nieuwe cursus": klopt dit? (docs/NIEUWE-CURSUS.md § 6.2)
 //
 // Het overzicht met een "Wijzig" per regel (die gaat naar de stap en komt met "Verder" hier terug), de titel meteen
-// aanpasbaar en de knop die de cursus maakt, het bestand laat kiezen of naar de AI-cursusbouwer gaat.
+// aanpasbaar en de knop die de cursus maakt, het bestand laat kiezen of naar de AI-cursusbouwer gaat. Bij praktijk (NC-4) staat
+// er "N competenties gekozen" met een uitklapper; de teksten van de competenties komen pas met het openen (lui geladen).
 
-import { useId, useMemo, useState } from 'react';
+import { lazy, Suspense, useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FoutBericht, LaadBericht } from '../curriculum/LaadStatus';
 import { klasKort } from '../../lib/klasZoek';
 import { cursusTitel, voorstelKeuze, type Stap } from '../../lib/nieuweCursus';
+import { aantalCompetenties, isPraktijk } from '../../lib/nieuweCursusPraktijk';
 import {
-  BEGIN_AI_TITEL, BEGIN_GERAAMTE_TITEL, BEGIN_IMPORT_TITEL, BEGIN_OEFENINGEN_TITEL, DOELEN_LADEN, doelenGekozen, FOUT_DOELEN_LADEN,
-  FOUT_TITEL_LEEG, GEEN_KLAS, KNOP_KIES_BESTAND, KNOP_MAAK_DE_CURSUS, KNOP_NAAR_AI, KNOP_TERUG, KNOP_WIJZIG, NA_HET_MAKEN,
-  REGEL_BEGIN, REGEL_DOELEN, REGEL_KLAS, REGEL_TITEL, REGEL_VAK, TOON_DE_DOELEN, WIJZIG_NAAM, ZONDER_DOELEN_GEEN_TELLING,
+  BEGIN_AI_TITEL, BEGIN_GERAAMTE_TITEL, BEGIN_IMPORT_TITEL, BEGIN_OEFENINGEN_TITEL, competentiesGekozen, COMPETENTIES_LADEN, DOELEN_LADEN,
+  doelenGekozen, FOUT_COMPETENTIES_TONEN, FOUT_DOELEN_LADEN, FOUT_TITEL_LEEG, GEEN_KLAS, KNOP_KIES_BESTAND, KNOP_MAAK_DE_CURSUS, KNOP_NAAR_AI, KNOP_TERUG, KNOP_WIJZIG, NA_HET_MAKEN,
+  REGEL_BEGIN, REGEL_COMPETENTIES, REGEL_DOELEN, REGEL_KLAS, REGEL_TITEL, REGEL_VAK, TOON_DE_COMPETENTIES, TOON_DE_DOELEN, WIJZIG_NAAM, ZONDER_DOELEN_GEEN_TELLING,
 } from '../../lib/nieuweCursusTeksten';
+import { LuiGrens } from './LuiGrens';
 import type { StapProps } from './stapProps';
 
 const BEGIN_TITEL = {
@@ -29,6 +32,9 @@ const KNOP = {
   ai: KNOP_NAAR_AI,
 } as const;
 
+/** De lijst met de gekozen competenties zit in een eigen lui chunk (ze brengt de bestanden van de beroepskwalificaties mee). */
+const CompetentiesLijst = lazy(() => import('./CompetentiesLijst').then((m) => ({ default: m.CompetentiesLijst })));
+
 function Wijzig({ stap, naam }: { stap: Stap; naam: string }) {
   return (
     <Link className="btn btn-ghost btn-sm" to={{ pathname: '/cursussen/nieuw', search: `?stap=${stap}&terug=klopt` }} aria-label={naam}>
@@ -39,10 +45,13 @@ function Wijzig({ stap, naam }: { stap: Stap; naam: string }) {
 
 export function KloptStap({
   stand, zet, gegevens, terug, maak, bezig, probleem,
-}: Omit<StapProps, 'verder'> & { maak: () => void; bezig: boolean; probleem: string }) {
+}: Omit<StapProps, 'verder'> & { maak: () => void | Promise<void>; bezig: boolean; probleem: string }) {
   const id = useId();
   const [draft, setDraft] = useState(() => cursusTitel(stand));
   const [titelFout, setTitelFout] = useState('');
+  const praktijk = isPraktijk(stand);
+  const aantalComp = aantalCompetenties(stand.competenties);
+  const [lijstOpen, setLijstOpen] = useState(false);
 
   const lijst = gegevens.doelen?.doelen;
   const gekozenDoelen = useMemo(() => {
@@ -51,10 +60,12 @@ export function KloptStap({
     return lijst.filter((d) => sleutels.has(d.sleutel));
   }, [stand.zonderKlas, stand.doelen, lijst]);
 
-  const bewustZonderDoelen = stand.zonderKlas || (stand.doelen !== null && stand.doelen.length === 0);
-  const laden = !bewustZonderDoelen && gegevens.status !== 'klaar' && gegevens.status !== 'fout';
-  const mislukt = !bewustZonderDoelen && gegevens.status === 'fout';
-  const klaarOmTeMaken = bewustZonderDoelen || gegevens.status === 'klaar';
+  // Bij praktijk komen de keuzes uit het beroep van de klas: het maken wacht dan alleen op de klas zelf (de bestanden van de
+  // beroepskwalificaties laadt "Maak de cursus" zelf).
+  const bewustZonderDoelen = stand.zonderKlas || (praktijk ? aantalComp === 0 : stand.doelen !== null && stand.doelen.length === 0);
+  const laden = !praktijk && !bewustZonderDoelen && gegevens.status !== 'klaar' && gegevens.status !== 'fout';
+  const mislukt = !praktijk && !bewustZonderDoelen && gegevens.status === 'fout';
+  const klaarOmTeMaken = praktijk ? gegevens.infos !== undefined : bewustZonderDoelen || gegevens.status === 'klaar';
   const klassen = stand.klassen.map((k) => klasKort(k));
 
   const klik = () => {
@@ -63,7 +74,7 @@ export function KloptStap({
       document.getElementById(`${id}-titel`)?.focus();
       return;
     }
-    maak();
+    void maak();
   };
 
   return (
@@ -96,11 +107,31 @@ export function KloptStap({
           </dd>
         </div>
         <div className="nc-regel">
-          <dt>{REGEL_DOELEN}</dt>
+          <dt>{praktijk ? REGEL_COMPETENTIES : REGEL_DOELEN}</dt>
           <dd>
-            {laden && <LaadBericht tekst={DOELEN_LADEN} />}
-            {!laden && !mislukt && gekozenDoelen.length === 0 && ZONDER_DOELEN_GEEN_TELLING}
-            {!laden && !mislukt && gekozenDoelen.length > 0 && (
+            {praktijk && (
+              <>
+                {aantalComp === 0 && ZONDER_DOELEN_GEEN_TELLING}
+                {aantalComp > 0 && (
+                  <>
+                    <span>{competentiesGekozen(aantalComp)}</span>
+                    <details className="nc-meer nc-toon" onToggle={(e) => setLijstOpen(e.currentTarget.open)}>
+                      <summary>{TOON_DE_COMPETENTIES}</summary>
+                      {lijstOpen && (
+                        <LuiGrens fout={<p className="nc-melding">{FOUT_COMPETENTIES_TONEN}</p>}>
+                          <Suspense fallback={<LaadBericht tekst={COMPETENTIES_LADEN} />}>
+                            <CompetentiesLijst competenties={stand.competenties} />
+                          </Suspense>
+                        </LuiGrens>
+                      )}
+                    </details>
+                  </>
+                )}
+              </>
+            )}
+            {!praktijk && laden && <LaadBericht tekst={DOELEN_LADEN} />}
+            {!praktijk && !laden && !mislukt && gekozenDoelen.length === 0 && ZONDER_DOELEN_GEEN_TELLING}
+            {!praktijk && !laden && !mislukt && gekozenDoelen.length > 0 && (
               <>
                 <span>{doelenGekozen(gekozenDoelen.length)}</span>
                 <details className="nc-meer nc-toon">
@@ -112,7 +143,7 @@ export function KloptStap({
               </>
             )}
           </dd>
-          {!stand.zonderKlas && <Wijzig stap="doelen" naam={WIJZIG_NAAM.doelen} />}
+          {!stand.zonderKlas && <Wijzig stap="doelen" naam={praktijk ? WIJZIG_NAAM.competenties : WIJZIG_NAAM.doelen} />}
         </div>
         <div className="nc-regel">
           <dt>{REGEL_BEGIN}</dt>

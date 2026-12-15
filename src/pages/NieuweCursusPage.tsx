@@ -14,17 +14,19 @@ import { DoelenStap } from '../components/nieuwecursus/DoelenStap';
 import { KlasStap } from '../components/nieuwecursus/KlasStap';
 import { KloptStap } from '../components/nieuwecursus/KloptStap';
 import { voerUit } from '../components/nieuwecursus/maken';
+import { PraktijkDoelenStap } from '../components/nieuwecursus/PraktijkDoelenStap';
 import { useVertraagd } from '../components/nieuwecursus/useVertraagd';
 import { useWizardGegevens, vandaagLokaal } from '../components/nieuwecursus/useWizardGegevens';
 import { VakStap } from '../components/nieuwecursus/VakStap';
 import { useToast } from '../components/ui';
 import { hasAIKey } from '../lib/ai';
 import { zetWelkom } from '../lib/nieuwWelkom';
+import { isPraktijk } from '../lib/nieuweCursusPraktijk';
 import {
   bewaarStand, cursusTitel, eersteOpenStap, isBegonnen, laadStand, legeStand, STAPPEN, stapToegelaten, wisStand, type Stap, type WizardStand,
 } from '../lib/nieuweCursus';
 import {
-  BEGIN_KOP, bezigMet, DOELEN_KOP, KLAS_KOP, KLOPT_KOP, KNOP_OPNIEUW_BEGINNEN, KNOP_VERDER_GAAN, LAATSTE_CONTROLE, stapTekst, TITEL, VAK_KOP,
+  BEGIN_KOP, bezigMet, COMPETENTIES_KOP, DOELEN_KOP, KLAS_KOP, KLOPT_KOP, KNOP_OPNIEUW_BEGINNEN, KNOP_VERDER_GAAN, LAATSTE_CONTROLE, stapTekst, TITEL, VAK_KOP,
 } from '../lib/nieuweCursusTeksten';
 import '../styles/nieuwecursus.css';
 
@@ -103,7 +105,8 @@ export function NieuweCursusPage() {
   }, [stap, begin]);
 
   // Wat de klassen en het vak waren toen deze stap openging.
-  const klassenSleutel = stand.klassen.map((k) => `${k.groep}|${k.jaar ?? ''}|${k.onderdeel ?? ''}`).join(';') + (stand.zonderKlas ? '|zonder' : '');
+  const praktijk = isPraktijk(stand);
+  const klassenSleutel = stand.klassen.map((k) => `${k.groep}|${k.jaar ?? ''}|${k.onderdeel ?? ''}`).join(';') + (stand.zonderKlas ? '|zonder' : '') + (praktijk ? '|praktijk' : '');
   useEffect(() => {
     if (instap.current.stap !== stap) instap.current = { stap, klassen: klassenSleutel, vak: stand.vak.trim() };
     // Alleen bij een andere stap vastleggen, niet bij elke toets.
@@ -128,7 +131,8 @@ export function NieuweCursusPage() {
     // De leerkracht onthoudt hoe ver ze kwam: de stappen met een standaardantwoord tellen dan als gezien.
     if (stapIndex(doel) > stapIndex(s.bereikt)) zet({ bereikt: doel });
     if (metTerug) {
-      const veranderd = instap.current.klassen !== klassenSleutel || instap.current.vak !== s.vak.trim();
+      // Bij praktijk komen de competenties uit het beroep van de klas: een ander vak (de titel) verandert ze niet.
+      const veranderd = instap.current.klassen !== klassenSleutel || (!isPraktijk(s) && instap.current.vak !== s.vak.trim());
       // Een andere klas of een ander vak geeft andere doelen: die moet de leerkracht eerst nog eens zien.
       if ((stap === 'klas' || stap === 'vak') && veranderd && !s.zonderKlas) {
         navigate(url('doelen', true));
@@ -151,7 +155,8 @@ export function NieuweCursusPage() {
     onderwerp: stand.onderwerp.trim(),
     extraSets: stand.extraSets,
     vandaag,
-    nodig: !begin && stap !== 'klas' && !stand.zonderKlas && stand.klassen.length > 0 && stand.vak.trim() !== '',
+    // Bij praktijk komen de keuzes uit het beroep van de klas (lui geladen in de stap zelf): kaders en minimumdoelen zijn dan niet nodig.
+    nodig: !begin && stap !== 'klas' && !stand.zonderKlas && !praktijk && stand.klassen.length > 0 && stand.vak.trim() !== '',
   });
 
   // ── Het beginscherm ──
@@ -169,15 +174,27 @@ export function NieuweCursusPage() {
   };
 
   // ── De cursus maken ──
-  const maak = () => {
-    if (bezig) return;
+  // Bij praktijk laadt "Maak de cursus" eerst de bestanden van de beroepskwalificaties: daarom is het maken asynchroon, en
+  // een tweede klik terwijl het loopt doet niets. Is de pagina intussen verlaten, dan blijft de cursus bewaard maar gaat het
+  // scherm niet meer verder.
+  const bezigRef = useRef(false);
+  const weg = useRef(false);
+  useEffect(() => {
+    weg.current = false;
+    return () => { weg.current = true; };
+  }, []);
+  const maak = async () => {
+    if (bezigRef.current) return;
     const s = standRef.current;
+    bezigRef.current = true;
     setProbleem('');
     setBezig(true);
-    const uitkomst = voerUit(s, { infos: gegevens.infos ?? [], kaders: gegevens.kaders ?? [], bestanden: gegevens.bestanden });
+    const uitkomst = await voerUit(s, { infos: gegevens.infos ?? [], kaders: gegevens.kaders ?? [], bestanden: gegevens.bestanden });
+    if (weg.current) return;
     if (uitkomst.soort === 'probleem') {
       setProbleem(uitkomst.tekst);
       setBezig(false);
+      bezigRef.current = false;
       return;
     }
     if (uitkomst.soort === 'klaar') {
@@ -205,7 +222,7 @@ export function NieuweCursusPage() {
         </div>
       </div>
 
-      <h2 className="nc-vraag" ref={kopRef} tabIndex={-1}>{begin ? bezigMet(titelNu) : KOP[stap]}</h2>
+      <h2 className="nc-vraag" ref={kopRef} tabIndex={-1}>{begin ? bezigMet(titelNu) : stap === 'doelen' && praktijk ? COMPETENTIES_KOP : KOP[stap]}</h2>
 
       {begin ? (
         <div className="nc-stap-inhoud">
@@ -218,7 +235,8 @@ export function NieuweCursusPage() {
         <>
           {stap === 'klas' && <KlasStap stand={stand} zet={zet} gegevens={gegevens} terug={terug} verder={verder} />}
           {stap === 'vak' && <VakStap stand={stand} zet={zet} gegevens={gegevens} terug={terug} verder={verder} vakGezocht={vakVertraagd} />}
-          {stap === 'doelen' && <DoelenStap stand={stand} zet={zet} gegevens={gegevens} terug={terug} verder={verder} />}
+          {stap === 'doelen' && !praktijk && <DoelenStap stand={stand} zet={zet} gegevens={gegevens} terug={terug} verder={verder} />}
+          {stap === 'doelen' && praktijk && <PraktijkDoelenStap stand={stand} zet={zet} gegevens={gegevens} terug={terug} verder={verder} />}
           {stap === 'begin' && <BeginStap stand={stand} zet={zet} gegevens={gegevens} terug={terug} verder={verder} />}
           {stap === 'klopt' && <KloptStap stand={stand} zet={zet} gegevens={gegevens} terug={terug} maak={maak} bezig={bezig} probleem={probleem} />}
         </>

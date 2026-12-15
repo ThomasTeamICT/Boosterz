@@ -1,9 +1,11 @@
 // Stap 2 van "Nieuwe cursus": welk vak, en waarover? (docs/NIEUWE-CURSUS.md § 6.2)
 //
-// Onder het vak staat hoeveel officiële doelen we vonden; het onderwerp wordt de titel van de cursus.
+// Onder het vak staat hoeveel officiële doelen we vonden; het onderwerp wordt de titel van de cursus. Bij praktijk (NC-4) komen
+// de doelen uit het beroep van de klas, niet uit het vak: dan staat er geen telling en blijft het vak de titel.
 
 import { useId, useState } from 'react';
 import { FoutBericht } from '../curriculum/LaadStatus';
+import { isPraktijk } from '../../lib/nieuweCursusPraktijk';
 import {
   doelenGevonden, DOELEN_ZOEKEN, FOUT_DOELEN_LADEN, FOUT_VAK_LEEG, geenDoelenVoorVak, GEEN_OFFICIELE_DOELEN, ONDERWERP_VELD,
   ONDERWERP_VOORBEELD, VAK_HULP, VAK_VELD, VAK_VOORBEELD,
@@ -19,7 +21,8 @@ export function VakStap({ stand, zet, gegevens, terug, verder, vakGezocht }: Sta
   const klaarVoorDitVak = vak !== '' && vakGezocht === vak;
 
   let telling: React.ReactNode = null;
-  if (!stand.zonderKlas && vak !== '') {
+  const praktijk = isPraktijk(stand);
+  if (!stand.zonderKlas && !praktijk && vak !== '') {
     if (gegevens.klasOnbekend || (gegevens.status === 'klaar' && gegevens.geenOfficieleDoelen)) {
       telling = <p className="nc-melding">{GEEN_OFFICIELE_DOELEN}</p>;
     } else if (gegevens.matrix.status === 'fout') {
@@ -60,7 +63,7 @@ export function VakStap({ stand, zet, gegevens, terug, verder, vakGezocht }: Sta
           value={stand.vak}
           aria-describedby={`${id}-vak-voorbeeld${fout ? ` ${id}-fout` : ''}`}
           aria-invalid={fout ? true : undefined}
-          onChange={(e) => { setFout(''); zet({ vak: e.target.value, doelen: null, competenties: null }); }}
+          onChange={(e) => { setFout(''); zet({ vak: e.target.value, doelen: null, ...(praktijk ? {} : { competenties: null }) }); }}
         />
         <span className="hint" id={`${id}-vak-voorbeeld`}>{VAK_VOORBEELD}</span>
         {fout && <p className="nc-fout" id={`${id}-fout`} role="alert">{fout}</p>}

@@ -108,6 +108,10 @@
 .nc-keuze-zin { margin: -6px 14px 12px 46px; color: var(--text-soft); font-size: 0.9rem; max-width: 72ch; overflow-wrap: break-word; }
 .nc-oefeningen { margin: 0 14px 14px; }
 
+/* Stap 1: algemeen vak of praktijk (NC-4) */
+.nc-praktijk { margin-top: 16px; }
+.nc-praktijk-een-klas { margin-top: 12px; }
+
 /* Stap 5: klopt dit? */
 .nc-overzicht { margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
 .nc-regel {

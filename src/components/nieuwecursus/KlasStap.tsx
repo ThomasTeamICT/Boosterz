@@ -1,24 +1,29 @@
 // Stap 1 van "Nieuwe cursus": voor welke klas? (docs/NIEUWE-CURSUS.md § 6.2)
 //
 // Een zoekveld met voorstellen als gewone knoppen eronder (toetsenbord: Tab, of Enter voor het eerste voorstel), jaarknoppen
-// als het jaar ontbreekt, een etiket per gekozen klas, "Nog een klas toevoegen" en de uitwegen. De vraag "algemeen vak of
-// praktijk?" hoort bij pakket NC-4 en komt hier nog niet.
+// als het jaar ontbreekt, een etiket per gekozen klas, "Nog een klas toevoegen" en de uitwegen. Bij precies één klas die
+// beroepskwalificaties kan hebben komt de vraag "algemeen vak of praktijk?" (NC-4); bij meer klassen vervalt praktijk.
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FoutBericht, LaadBericht } from '../curriculum/LaadStatus';
 import { AddIcon, CloseIcon } from '../icons';
 import { jaarTekst, MAX_OOK } from '../../lib/doelgroep';
 import { klasKort, zoekKlassen, type KlasVoorstel } from '../../lib/klasZoek';
 import type { KlasKeuze } from '../../lib/nieuweCursus';
+import { naKlasWijziging } from '../../lib/nieuweCursusPraktijk';
 import {
   aantalVoorstellen, FOUT_KIES_KLAS, FOUT_KLASSEN_LADEN, geenKlasGevonden, GEKOZEN_KLASSEN, KLAS_HULP, KLAS_VELD, KLAS_VOORBEELD,
   kiesHetJaar, KLASSEN_LADEN, KNOP_NOG_EEN_KLAS, LINK_ALLE_RICHTINGEN, MEER_KEUZES, VERDER_ZONDER_KLAS, verwijderKlas, VOORSTELLEN,
 } from '../../lib/nieuweCursusTeksten';
 import type { StapProps } from './stapProps';
+import { LuiGrens } from './LuiGrens';
 import { StapKnoppen } from './StapKnoppen';
 import { useVertraagd } from './useVertraagd';
 import { vandaagLokaal } from './useWizardGegevens';
+
+// De vraag over praktijk weet welke richtingen beroepskwalificaties hebben: die code zit in een eigen chunk (NC-4).
+const PraktijkVraag = lazy(() => import('./PraktijkVraag').then((m) => ({ default: m.PraktijkVraag })));
 
 const MAX_KLASSEN = MAX_OOK + 1;
 
@@ -95,12 +100,12 @@ export function KlasStap({ stand, zet, gegevens, terug, verder }: StapProps) {
     setToevoegen(false);
     setFocusNaKiezen(true);
     if (stand.klassen.some((k) => klasSleutel(k) === klasSleutel(klas)) || stand.klassen.length >= MAX_KLASSEN) return;
-    zet({ klassen: [...stand.klassen, klas], zonderKlas: false, doelen: null, competenties: null });
+    zet({ ...naKlasWijziging([...stand.klassen, klas]), zonderKlas: false });
   };
 
   const verwijder = (i: number) => {
     const klassen = stand.klassen.filter((_, j) => j !== i);
-    zet({ klassen, doelen: null, competenties: null });
+    zet(naKlasWijziging(klassen));
     if (klassen.length === 0) setTimeout(() => veldRef.current?.focus(), 0);
   };
 
@@ -194,6 +199,14 @@ export function KlasStap({ stand, zet, gegevens, terug, verder }: StapProps) {
           <p><Link to="/cursussen/richtingen">{LINK_ALLE_RICHTINGEN}</Link></p>
         </div>
       </details>
+
+      {gegevens.infos && stand.klassen.length > 0 && (
+        <LuiGrens fout={null}>
+          <Suspense fallback={null}>
+            <PraktijkVraag stand={stand} zet={zet} infos={gegevens.infos} />
+          </Suspense>
+        </LuiGrens>
+      )}
 
       {stand.klassen.length === 0 && (
         <p>

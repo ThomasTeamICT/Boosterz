@@ -569,12 +569,22 @@ export function cursusVoorWizard(o: {
       cursus.doelgroep = dg;
     }
   }
+  return cursusAfwerken(cursus, stand, o.oefeningen);
+}
+
+/**
+ * Wat elke nieuwe cursus van de wizard na het geraamte krijgt, voor een algemeen vak en voor praktijk (NC-4): is er maar één
+ * hoofdstuk en een onderwerp, dan heet het hoofdstuk zoals het onderwerp; bij de start "oefeningen" komt vooraan het hoofdstuk
+ * "Oefeningen om mee te starten" met de gekozen oefeningen die in `oefeningen` (de eigen oefeningen op dit toestel) staan, in
+ * de volgorde van de keuze en zonder doelcodes. Past de cursus aan en geeft ze terug.
+ */
+export function cursusAfwerken(cursus: Course, stand: WizardStand, oefeningen?: readonly Pick<Widget, 'id'>[]): Course {
   const onderwerp = stand.onderwerp.trim();
   if (cursus.chapters.length === 1 && onderwerp !== '') {
     cursus.chapters[0] = { ...cursus.chapters[0], title: samenTitel([eersteHoofdletter(onderwerp)], MAX_TITEL) };
   }
   if (stand.begin === 'oefeningen') {
-    const bestaand = new Set((o.oefeningen ?? []).map((w) => w?.id).filter((id): id is string => typeof id === 'string'));
+    const bestaand = new Set((oefeningen ?? []).map((w) => w?.id).filter((id): id is string => typeof id === 'string'));
     const hoofdstuk = oefeningenHoofdstuk(stand.oefeningen.filter((id) => bestaand.has(id)));
     if (hoofdstuk) cursus.chapters = [hoofdstuk, ...cursus.chapters];
   }

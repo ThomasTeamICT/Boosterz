@@ -14,6 +14,7 @@ function alleTeksten(): string[] {
     T.doelenPassenBijOnderwerp(3, 'breuken'), T.geenDoelBijOnderwerp('x'), T.doelenTeller(12, 47), T.groepAndereDoelen('wiskunde'),
     T.alleenVoor(['5de jaar · Onthaal']), T.doelenGekozen(12), T.aantalVoorstellen(3), T.geenDoelenBijZoek('x'), T.geenDoelenVoorVakHier('x'), T.cursusGemaakt({ doelen: 12, uitgewerkt: 0, gepland: 12, nogNiet: 0 }),
     T.importMelding(12), T.importMelding(1), T.importMelding(0),
+    T.competentiesInleiding('5de jaar · Onthaal'), T.competentiesGekozen(12), T.cursusGemaaktPraktijk({ competenties: 12, uitgewerkt: 0, gepland: 12, nogNiet: 0 }),
   );
   return uit;
 }
@@ -59,6 +60,19 @@ describe('de teksten van "Nieuwe cursus"', () => {
     expect(T.FOUT_KIES_OEFENING).toBe('Kies minstens één oefening.');
     expect(T.GEEN_KLAS).toBe('Geen klas');
     expect(T.geenDoelenBijZoek('x')).toBe("Geen doel noemt 'x'.");
+  });
+
+  it('praktijk (NC-4)', () => {
+    expect(T.PRAKTIJK_VRAAG).toBe('Geef je een algemeen vak of praktijk?');
+    expect(T.PRAKTIJK_EEN_KLAS).toBe('Praktijk kan voor één klas tegelijk.');
+    expect(T.COMPETENTIES_KOP).toBe('Welke competenties behandel je?');
+    expect(T.competentiesGekozen(1)).toBe('1 competentie gekozen');
+    expect(T.competentiesGekozen(12)).toBe('12 competenties gekozen');
+    expect(T.competentiesInleiding('5de jaar · Onthaal')).toBe('Dit zijn de competenties van het beroep voor 5de jaar · Onthaal. Vink aan wat je in deze cursus behandelt.');
+    expect(T.cursusGemaaktPraktijk({ competenties: 12, uitgewerkt: 0, gepland: 12, nogNiet: 0 })).toBe('Cursus gemaakt. 12 competenties: 0 uitgewerkt, 12 gepland, 0 nog niet.');
+    expect(T.cursusGemaaktPraktijk({ competenties: 1, uitgewerkt: 0, gepland: 1, nogNiet: 0 })).toBe('Cursus gemaakt. 1 competentie: 0 uitgewerkt, 1 gepland, 0 nog niet.');
+    expect(T.cursusGemaaktPraktijk({ competenties: 0, uitgewerkt: 0, gepland: 0, nogNiet: 0 })).toBe('Cursus gemaakt.');
+    expect(T.WIJZIG_NAAM.competenties).toBe('Wijzig de competenties');
   });
 
   it('geen gedachtestreepjes, geen "widget", geen set-id, groepnummer of dubbele spatie', () => {

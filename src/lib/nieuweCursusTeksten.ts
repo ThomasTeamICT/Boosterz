@@ -158,6 +158,7 @@ export const WIJZIG_NAAM = {
   vak: 'Wijzig het vak',
   titel: 'Wijzig de titel',
   doelen: 'Wijzig de doelen',
+  competenties: 'Wijzig de competenties',
   begin: 'Wijzig hoe je begint',
 } as const;
 /** "12 doelen gekozen". */
@@ -259,3 +260,27 @@ export const UITBREIDEN_GEEN_DOELEN = 'Deze cursus heeft nog geen officiële doe
 export const UITBREIDEN_NIET_OFFICIEEL = 'De doelen van deze cursus komen niet rechtstreeks uit de officiële doelen. Pas ze aan op de pagina Leerplannen.';
 export const UITBREIDEN_AANGEPAST = 'De doelen van deze cursus zijn met de hand aangepast. Pas ze aan op de pagina Leerplannen.';
 export const UITBREIDEN_ONLEESBAAR = 'De doelen van deze cursus konden niet veilig gelezen worden. Er is niets veranderd.';
+
+// ── Praktijk (NC-4): de competenties van het beroep ─────────────────────────
+
+/** "Dit zijn de competenties van het beroep voor 5de jaar · Onthaal. Vink aan wat je in deze cursus behandelt." */
+export function competentiesInleiding(klas: string): string {
+  return `Dit zijn de competenties van het beroep voor ${klas}. Vink aan wat je in deze cursus behandelt.`;
+}
+export const COMPETENTIES_LADEN = 'De competenties worden geladen …';
+export const FOUT_COMPETENTIES_LADEN = 'De competenties konden niet geladen worden. Controleer je verbinding.';
+export const FOUT_COMPETENTIES_DEEL = 'Het deel met de competenties kon niet geladen worden. Controleer je verbinding en herlaad de pagina. Je keuzes blijven bewaard.';
+export const KNOP_HERLAAD = 'Herlaad de pagina';
+export const GEEN_BEROEPSKWALIFICATIES = 'Voor deze klas hebben we geen beroepskwalificaties. Je kan verder zonder doelen, of teruggaan en een algemeen vak kiezen.';
+/** De teller, voorgelezen: "12 competenties gekozen". */
+export function competentiesGekozen(n: number): string {
+  return `${aantal(n, 'competentie', 'competenties')} gekozen`;
+}
+export const REGEL_COMPETENTIES = 'Competenties';
+export const TOON_DE_COMPETENTIES = 'Toon de competenties';
+export const FOUT_COMPETENTIES_TONEN = 'De competenties konden niet getoond worden.';
+/** "Cursus gemaakt. 12 competenties: 0 uitgewerkt, 12 gepland, 0 nog niet." Zonder competenties: "Cursus gemaakt." */
+export function cursusGemaaktPraktijk(t: { competenties: number; uitgewerkt: number; gepland: number; nogNiet: number }): string {
+  if (t.competenties <= 0) return 'Cursus gemaakt.';
+  return `Cursus gemaakt. ${aantal(t.competenties, 'competentie', 'competenties')}: ${t.uitgewerkt} uitgewerkt, ${t.gepland} gepland, ${t.nogNiet} nog niet.`;
+}
