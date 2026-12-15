@@ -14,9 +14,8 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
 
 **Waar het werk nu staat (15 december 2026):**
 
-- **Stap 1, de ingang:** drie klikbare voorstellen liggen bij de eigenaar (§ 5; A één blad, B stap voor stap, C één zin; advies van
-  de hoofdsessie: B, afgesloten met het overzicht van A, en C later als versneller). **Wacht op de keuze van de eigenaar.** Bouwen
-  begint pas daarna.
+- **Stap 1, de ingang:** de eigenaar koos op 15 december 2026 voor **voorstel B, stap voor stap** (§ 5), afgesloten met het
+  overzicht "Klopt dit?"; C (één zin) later als versneller. Het bouwplan komt in § 6.
 - **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4) en in aanbouw in drie pakketten (CB-1 logica, CB-2 venster, CB-3
   review en uitrol). De stand per pakket staat in de tabel "Stand van zaken".
 
@@ -90,8 +89,9 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Proefleerkrachten (vier personas, zonder AI-sleutel) en synthese | **Klaar** (15 oktober 2026): § 2 | agents |
 | Verkenning AI-cursusbouwer (waarom hij vastloopt) | **Klaar** (15 oktober 2026): § 3 | agents |
 | Snelle verbeteringen uit § 2.5 | **Klaar en live** (15 oktober 2026): vier pakketten, review en rechter per pakket, daarna de bevestigde punten hersteld (o.a. "gepland" als eigen status in de dekkingstabel, de namen van het geraamte bepaald over het hele leerplan zodat gaten dichten nooit in het verkeerde hoofdstuk schrijft, één naam per link bij delen, "LO" en "lichamelijke opvoeding" overal vindbaar). De telling van code 0000 bewust apart (zie Hervatten) | bouwers, reviewers, rechter, hoofdsessie |
-| Voorstellen voor de ingang "Nieuwe cursus" (met schetsen) | **Klaar, wacht op de keuze** (15 december 2026): drie klikbare schetsen, § 5 | eigenaar |
-| De gekozen ingang bouwen | **Wacht** op de keuze van de eigenaar | eigenaar, daarna bouwers |
+| Voorstellen voor de ingang "Nieuwe cursus" (met schetsen) | **Klaar** (15 december 2026): drie klikbare schetsen, § 5. **De eigenaar koos B** (stap voor stap) | eigenaar |
+| Ingang B: bouwplan (§ 6) | **In de maak** (15 december 2026) | hoofdsessie |
+| Ingang B: bouwen | **Wacht** op het bouwplan; na CB-2 waar de bestanden botsen | bouwers |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **In aanbouw** (15 december 2026) | kernbouwer |
 | AI-cursusbouwer in etappes: CB-2 (venster, aansluiting, nagebootste AI) | **Wacht** op CB-1 | bouwer |
@@ -484,7 +484,7 @@ als volledige zinnen met een vinkje, één telling, en "Geef aan je klas" als ei
 | Bouwwerk | Klein tot middelgroot | Middelgroot | Het grootst, vraagt een proef met echte zinnen |
 
 **Advies van de hoofdsessie:** B bouwen, afsluiten met het overzicht van A ("Klopt dit?", elke regel te wijzigen), en C later als
-versneller bovenaan stap 1.
+versneller bovenaan stap 1. **Beslissing van de eigenaar (15 december 2026): B.**
 
 **In alle drie gelijk, en dus al vast voor het bouwen:**
 - Klas kiezen in gewone woorden. "1B" en "2B" moeten gevonden worden (vandaag vindt het zoeken alleen "Eerste leerjaar B":
