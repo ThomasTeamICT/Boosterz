@@ -30,7 +30,7 @@ header p{margin:6px 0 0;color:#bcd6c4;max-width:60ch}
 </style>
 <header><div class="in">
   <div><h1>Feedbackhulp</h1><p>Van punten naar feedback, feed-up en feed-forward per leerling, klaar om te plakken in Smartschool.</p></div>
-  <span class="pill" id="privacy">🔒 Namen blijven op deze computer</span>
+  <span class="pill" id="privacy">🔒 Namen blijven op deze computer, ook bij de AI-knop</span>
 </div></header>
 
 <style>
@@ -176,6 +176,7 @@ textarea{resize:vertical;line-height:1.5}
         <button id="aiPrompt">AI-opdracht kopiëren (zonder naam)</button>
         <button id="reset">Opnieuw opstellen</button>
       </div>
+      <p class="muted" id="aiNote" hidden style="margin:10px 0 0">🔒 Jij ziet de namen. De AI krijgt alleen de tekst en de punten, zonder naam: die wordt eruit gehaald voor de tekst vertrekt.</p>
       <div id="msg" role="status" aria-live="polite"></div>
     </div>
 
@@ -573,7 +574,7 @@ function aiReady() { return !!(provider(ai.key) || sample) }
 function aiUi() {
   const p = provider(ai.key);
   $('aiState').textContent = p ? (p === 'anthropic' ? 'Claude' : 'Gemini') + ' ingesteld' : (sample ? 'AI van Claude actief' : 'niet ingesteld');
-  $('ai').hidden = !aiReady(); $('aiAll').hidden = !aiReady() || !D;
+  $('ai').hidden = !aiReady(); $('aiAll').hidden = !aiReady() || !D; $('aiNote').hidden = !aiReady();
   $('aiModel').value = ai.model || ''; $('aiModel').placeholder = 'Model (leeg = ' + (DEF[p] || 'standaard') + ')';
 }
 $('aiSave').onclick = () => {
