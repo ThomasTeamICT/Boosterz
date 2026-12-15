@@ -4,7 +4,7 @@
    (Feedback = resultaat/taak, Feed-up = doelen, Feed-forward = strategieën). */
 var FB = (function () {
   // Een vak = een leerplan met zijn doelen. Elk doel heeft de officiële tekst (voor de leerkracht),
-  // een omschrijving in leerlingtaal ("Het doel is dat je …") en eventueel een eigen strategie (feed-forward).
+  // een omschrijving in leerlingentaal ("Het doel is dat je …") en eventueel een eigen strategie (feed-forward).
   // Engels 3de graad D (III-Eng-d, KOV, jan. 2024) zit ingebouwd, met eigen regels voor de onderdelen.
   var ENGELS = {
     soort: 'feedbackhulp-vak', versie: 1, id: 'engels-iii-eng-d', ingebouwd: true, regels: 'engels',
@@ -25,7 +25,7 @@ var FB = (function () {
     delen: { COMM: 'communicatie (lezen en schrijven)', BOUW: 'woordenschat en grammatica' }
   };
   // De huidige stand: welk vak, en de doelen daarvan als opzoektabellen
-  var VAK = ENGELS, LPD = {}, LPD_OFF = {}, DSTRAT = {}, PART = {}, EXAM = {};
+  var VAK = ENGELS, LPD = Object.create(null), LPD_OFF = Object.create(null), DSTRAT = Object.create(null), PART = {}, EXAM = {};
   function clear(o) { Object.keys(o).forEach(function (k) { delete o[k]; }); }
   function useVak(v) {
     VAK = v && v.doelen ? v : ENGELS;
@@ -56,7 +56,9 @@ var FB = (function () {
     [/./, /voc.*toep/i, "de woorden van '{o}' gebruiken", 'LPD 8', 'voctoe'],
     [/./, /gram/i, '{o}', 'LPD 9', 'gram'],
     [/./, /writing/i, 'schrijven: {o}', 'LPD 3', 'schrijf'],
-    [/./, /reading/i, 'lezen: {o}', 'LPD 2', 'lees']
+    [/./, /reading/i, 'lezen: {o}', 'LPD 2', 'lees'],
+    [/./, /listening|luister/i, 'luisteren: {o}', 'LPD 2', 'luister'],
+    [/./, /speaking|spreken|spreekvaardigheid/i, 'spreken: {o}', 'LPD 3', 'spreek']
   ];
 
   // Feed-forward: één concrete strategie per soort (uit het schrijfkader + vakdidactiek)
@@ -68,13 +70,15 @@ var FB = (function () {
     schrijf: 'Gebruik de checklist van de opdracht als plan voor je begint, en vink na het schrijven zelf af wat erin staat.',
     leeswoord: 'Leid de betekenis van een onbekend woord af uit de zin errond, en kijk na of je woord daar past.',
     lees: 'Lees elke vraag grondig en onderstreep de kernwoorden. Vraag je bij elk antwoord af: kan ik de plek in de tekst aanwijzen?',
+    luister: 'Lees de vragen voor je luistert en noteer tijdens het luisteren kernwoorden. Kijk na of je antwoord past bij wat je hoorde.',
+    spreek: 'Bereid je voor met kernwoorden in plaats van volzinnen en oefen hardop. Neem jezelf op en kijk na of je alles zei wat de opdracht vraagt.',
     vocrep: 'Leer de woorden van {o} met flashcards en toets jezelf schriftelijk, ook op spelling. Wat fout is, oefen je de dag erna opnieuw.',
     voctoe: 'Schrijf met de woorden van {o} zelf zinnen en kijk ze na met je cursus: herkennen is niet genoeg.',
     gram: 'Herhaal de regel van {o} en maak de oefeningen uit de les opnieuw. Verbeter jezelf met de sleutel en noteer welke fout je het vaakst maakt.',
     andere: 'Herhaal {o} en maak de oefeningen uit de les opnieuw. Kijk jezelf na zonder hulp.'
   };
 
-  // Wat het doel concreet betekent voor deze opdracht, in leerlingtaal (feed-up). Schrijftaken volgen de checklists van het examen.
+  // Wat het doel concreet betekent voor deze opdracht, in leerlingentaal (feed-up). Schrijftaken volgen de checklists van het examen.
   var UITLEG = {
     rapport: 'Bij het politierapport betekent dat: de dader beschrijven en alle feiten uit de notities in de juiste volgorde zetten, zakelijk en met past simple en past continuous.',
     mening: 'Bij de e-mail betekent dat: je mening geven met twee redenen en een voorbeeld, met een duidelijke onderwerpregel en een gepaste toon.',
@@ -217,9 +221,16 @@ var FB = (function () {
   function analyse(data) {
     var Q = data.questions, S = data.students, units = {}, parts = {};
     Q.forEach(function (q, i) {
-      var u = units[q.unit] || (units[q.unit] = { name: q.unit, lpd: q.lpd, kind: q.kind, topic: q.unitTopic, max: 0, qs: [] });
+      var u = units[q.unit] || (units[q.unit] = { name: q.unit, lpd: q.lpd, kind: q.kind, topic: q.unitTopic, max: 0, qs: [], lp: {} });
       u.max += q.max; u.qs.push(i);
+      if (q.lpd) u.lp[q.lpd] = (u.lp[q.lpd] || 0) + q.max;
       if (q.part) parts[q.part] = (parts[q.part] || 0) + q.max;
+    });
+    // een onderdeel hoort bij het leerplandoel waarop het de meeste punten telt
+    Object.keys(units).forEach(function (k) {
+      var u = units[k], best = '';
+      Object.keys(u.lp).forEach(function (c) { if (!best || u.lp[c] > u.lp[best]) best = c; });
+      u.lpd = best; delete u.lp;
     });
     var total = Q.reduce(function (a, q) { return a + q.max; }, 0);
     var levels = {};
@@ -245,14 +256,22 @@ var FB = (function () {
       var out = (data.baseChecks || data.checks.filter(function (x) { return !/^Geen leerplandoel/.test(x); })).slice();
       var los = Q.filter(function (q) { return !q.lpd; }).map(function (q) { return q.nr; });
       if (los.length) out.push('Geen leerplandoel bij vraag ' + los.join(', ') + '. Kies het onder "Koppeling met het leerplan".');
-      var vreemd = {}, leeg = {};
+      var vreemd = {}, leeg = {}, metDoel = 0, nVreemd = 0;
       Q.forEach(function (q) {
         if (!q.lpd) return;
-        if (!(q.lpd in LPD)) (vreemd[q.lpd] = vreemd[q.lpd] || []).push(q.nr);
+        metDoel++;
+        if (!(q.lpd in LPD)) { (vreemd[q.lpd] = vreemd[q.lpd] || []).push(q.nr); nVreemd++; }
         else if (!LPD[q.lpd]) leeg[q.lpd] = 1;
       });
-      Object.keys(vreemd).forEach(function (k) { out.push('Leerplandoel ' + k + ' (vraag ' + vreemd[k].join(', ') + ') staat niet bij de doelen van ' + VAK.naam + '. Kijk de code na of voeg het doel toe bij het vak.'); });
-      Object.keys(leeg).forEach(function (k) { out.push(k + ' heeft nog geen omschrijving in leerlingtaal. Vul ze aan bij het vak, dan komt ze in de feed-up.'); });
+      // past de matrijs wel bij dit vak? Eén duidelijke melding in plaats van een rij losse
+      var onbekend = VAK.regels === 'engels' ? Q.filter(function (q) { return q.kind === 'andere'; }).length : 0;
+      if (metDoel >= 3 && nVreemd > metDoel / 2) {
+        out.unshift('Past deze matrijs bij het vak ' + VAK.naam + '? De meeste leerplandoelen uit je matrijs (' + Object.keys(vreemd).slice(0, 4).join(', ') + (Object.keys(vreemd).length > 4 ? ', …' : '') + ') staan niet bij de doelen van dit vak. Kies het juiste vak.');
+      } else {
+        if (Q.length >= 4 && onbekend > Q.length / 2 && metDoel < Q.length / 2) out.unshift('Past deze matrijs bij het vak ' + VAK.naam + '? De tool herkent ' + (Q.length - onbekend) + ' van de ' + Q.length + ' vragen als onderdeel van dit vak. Kies het juiste vak, of koppel de onderdelen zelf aan een leerplandoel.');
+        Object.keys(vreemd).forEach(function (k) { out.push('Leerplandoel ' + k + ' (vraag ' + vreemd[k].join(', ') + ') staat niet bij de doelen van ' + VAK.naam + '. Kijk de code na of voeg het doel toe bij het vak.'); });
+      }
+      Object.keys(leeg).forEach(function (k) { out.push(k + ' heeft nog geen omschrijving in leerlingentaal. Vul ze aan bij het vak, dan komt ze in de feed-up.'); });
       out = out.concat(examChecks(Q));
       data.checks = out;
     }
@@ -279,7 +298,8 @@ var FB = (function () {
     rows.forEach(function (x) { if (x.r.got === 0 && x.u.max >= 10) warn.push(x.u.name + ': 0 op ' + fmt(x.u.max) + '. Niet gemaakt of fout? Kijk dit na.'); });
 
     var tp = pct(s.total, A.total);
-    var partTxt = Object.keys(A.parts).map(function (p) { return pct(s.part[p], A.parts[p]) + '% voor ' + (PART[p] || p.toLowerCase()); });
+    var partKeys = Object.keys(A.parts);
+    var partTxt = partKeys.length > 3 ? [] : partKeys.map(function (p) { return pct(s.part[p], A.parts[p]) + '% voor ' + partName(p); });
     var lab = function (x) { return x.u.name + ' (' + x.r.pct + '%)'; };
 
     // FEEDBACK – resultaat, taakniveau
@@ -289,37 +309,45 @@ var FB = (function () {
 
     // FEED-UP – doelen (leerplan): welk doel, en waar zit de kloof
     var up;
-    var goals = []; weak.forEach(function (x) { if (x.u.lpd && LPD[x.u.lpd] && goals.indexOf(x.u.lpd) < 0) goals.push(x.u.lpd); });
+    var metDoel = weak.filter(function (x) { return x.u.lpd && LPD[x.u.lpd]; }), goals = [];
+    metDoel.forEach(function (x) { if (goals.indexOf(x.u.lpd) < 0) goals.push(x.u.lpd); });
+    var namen = function (a) { return list(a.map(function (x) { return x.u.name; })); };
     // wat het doel concreet betekende op dit examen: uit het examen zelf, anders (Engels) de vaste uitleg
-    var ex = weak.length ? examFor(weak[0].u, s, A) : null;
-    var ux = ex ? 'Bij vraag ' + ex.q.nr + ' moest je ' + String(ex.e.wat).trim().replace(/^(je|jij)\s+/i, '').replace(/[.\s]+$/, '') + '.' : weak.length && VAK.regels === 'engels' ? uitleg(weak[0].u) : '';
-    if (weak.length && goals.length) {
-      up = 'Het doel is dat je ' + list(goals.map(function (g) { return LPD[g]; })) + '. ' +
-        'Bij ' + list(weak.map(function (x) { return x.u.name; })) + (soft ? ' zit je daar dicht bij, maar nog niet helemaal.' : ' lukt dat nog niet.');
+    var eerste = (metDoel.length ? metDoel : weak)[0]; // het zwakste onderdeel dat de zin hieronder noemt
+    var ex = eerste ? examFor(eerste.u, s, A) : null;
+    var ux = ex ? 'Bij vraag ' + ex.q.nr + ' moest je ' + String(ex.e.wat).trim().replace(/^(je|jij)\s+/i, '').replace(/[.\s]+$/, '') + '.' : eerste && VAK.regels === 'engels' ? uitleg(eerste.u) : '';
+    if (metDoel.length) {
+      var gt = goals.map(function (g) { return LPD[g]; });
+      up = (gt.length > 1 && gt.join('').length > 130 ? 'Het doel is dat je ' + gt[0] + '. Een tweede doel is dat je ' + gt[1] + '.' : 'Het doel is dat je ' + list(gt) + '.') +
+        ' Bij ' + namen(metDoel) + (soft ? ' zit je daar dicht bij, maar nog niet helemaal.' : ' lukt dat nog niet.');
       if (ux) up += ' ' + ux;
     } else if (weak.length) {
-      up = 'Op dat onderdeel bereik je het doel nog niet volledig.';
+      up = 'Bij ' + namen(weak) + (soft ? ' zit je dicht bij het doel, maar nog niet helemaal.' : ' bereik je het doel nog niet.');
       if (ux) up += ' ' + ux;
     } else {
       up = 'Je bereikt de doelen van dit examen op alle onderdelen.';
     }
 
     // FEED-FORWARD – één strategie per soort fout (gelijke soorten samengevoegd)
-    var ff = [], byS = {}, order = [];
-    weak.forEach(function (x) { var t = stratFor(x.u); if (!byS[t]) { byS[t] = []; order.push(t); } byS[t].push(x.u.topic); });
+    var ff = [], byS = {}, order = [], eng = VAK.regels === 'engels', perNiveau = {};
+    weak.forEach(function (x) {
+      var t = stratFor(x.u); if (!byS[t]) { byS[t] = []; order.push(t); } byS[t].push(x.u.topic);
+      var m = /^lv(.+)$/.exec(x.u.kind || ''); if (m && t === LVSTRAT[m[1]]) perNiveau[m[1]] = 1; // algemeen vak: dit denkniveau kreeg zijn raad al bij het onderdeel
+    });
     order.forEach(function (t) { ff.push(t.replace('{o}', list(byS[t]))); });
-    if (!weak.length) ff.push('Houd je aanpak vast en daag jezelf uit met moeilijkere teksten en schrijfopdrachten.');
+    if (!weak.length) ff.push(eng ? 'Houd je aanpak vast en daag jezelf uit met moeilijkere teksten en schrijfopdrachten.' : 'Houd je aanpak vast en daag jezelf uit met moeilijkere opdrachten.');
     // patroon per denkniveau: een niveau dat duidelijk achterblijft op je beste niveau
     var LV = A.levels || {}, lv = Object.keys(LV).filter(function (k) { return LV[k] >= 5; }).map(function (k) { return { k: k, p: pct(s.level[k] || 0, LV[k]) }; });
     // alleen als de denkniveaus (bijna) het hele examen dekken; anders is het patroon misleidend
     var cover = Object.keys(LV).reduce(function (a, k) { return a + LV[k]; }, 0) / (A.total || 1);
     if (lv.length >= 2 && cover >= 0.8) {
       var best = lv.reduce(function (a, b) { return b.p > a.p ? b : a; }), low = lv.reduce(function (a, b) { return b.p < a.p ? b : a; });
-      if (low.p < 55 && best.p - low.p >= 15) {
+      if (low.p < 55 && best.p - low.p >= 15 && !perNiveau[low.k]) {
         // "je kent de leerstof" alleen zeggen als de reproductievragen dat ook tonen
-        var rp = LV.R >= 5 ? pct(s.level.R || 0, LV.R) : -1, zin = LEVEL_FF[low.k];
+        var rp = LV.R >= 5 ? pct(s.level.R || 0, LV.R) : -1, zin = (eng ? LEVEL_FF : LEVEL_FF_ALG)[low.k];
         if (low.k !== 'R' && rp >= 65) zin = 'Je kent de leerstof, maar ' + zin.charAt(0).toLowerCase() + zin.slice(1);
-        ff.splice(1, 0, zin);
+        // Engels: het patroon komt op de tweede plaats; algemeen vak: de raad per onderdeel gaat voor
+        if (eng) ff.splice(1, 0, zin); else if (ff.length < 2) ff.push(zin);
       }
     }
     // zelfevaluatie (optioneel, van het examenblad)
@@ -350,20 +378,37 @@ var FB = (function () {
     I: 'Vraag je bij elke opdracht af waarom: leg in eigen woorden uit wat een tekst of regel betekent.'
   };
 
-  // Feed-forward voor een algemeen vak: eerst de strategie van het doel zelf, anders per denkniveau (schrijfkader)
+  // Dezelfde patronen voor een algemeen vak, zonder woorden die alleen bij een taalvak passen
+  var LEVEL_FF_ALG = {
+    R: 'De basiskennis zit nog niet vast: leer de leerstof eerst grondig in en toets jezelf zonder je cursus.',
+    T1: LEVEL_FF.T1,
+    T2: LEVEL_FF.T2,
+    I: 'Vraag je bij elke opdracht af waarom: leg in je eigen woorden uit hoe iets werkt of samenhangt.'
+  };
+
+  // Feed-forward voor een algemeen vak: eerst de aanpak van het doel zelf, anders per denkniveau (schrijfkader).
+  // Het onderwerp staat vooraan als etiket ("Voor Klimaten: …"): zo klopt de zin, hoe de leerkracht het ook typte.
   var LVSTRAT = {
-    R: 'Verwerk {o} actief met flashcards, een mindmap of Cornell-notities, en toets jezelf zonder je cursus.',
-    T1: 'Maak de oefeningen over {o} opnieuw en verbeter jezelf met de sleutel. Noteer welke fout je het vaakst maakt.',
-    T2: 'Oefen {o} met opdrachten die je nog niet zag, en zeg bij elke stap waarom je hem zet.',
-    I: 'Leg {o} in je eigen woorden uit, op papier of aan iemand anders, en kijk na of je ook het waarom kan geven.'
+    R: 'Voor {o}: verwerk de leerstof actief met flashcards, een mindmap of Cornell-notities, en toets jezelf zonder je cursus.',
+    T1: 'Voor {o}: maak de oefeningen uit de les opnieuw en verbeter jezelf met de sleutel. Noteer welke fout je het vaakst maakt.',
+    T2: 'Voor {o}: oefen met opdrachten die je nog niet zag, en zeg bij elke stap waarom je hem zet.',
+    I: 'Voor {o}: leg de leerstof in je eigen woorden uit, op papier of aan iemand anders, en kijk na of je ook het waarom kan geven.',
+    andere: 'Voor {o}: herhaal de leerstof en maak de oefeningen uit de les opnieuw. Kijk jezelf na zonder hulp.'
   };
   function stratFor(u) {
     // een aanpak die de leerkracht zelf bij het doel schreef, gaat altijd voor
-    if (u.lpd && DSTRAT[u.lpd]) return DSTRAT[u.lpd];
+    var d = u.lpd && DSTRAT[u.lpd];
+    if (d) {
+      if (VAK.regels === 'engels' || d.indexOf('{o}') >= 0) return d;
+      // algemeen vak: zeg erbij voor welk onderdeel de raad geldt
+      return 'Voor {o}: ' + (/^[A-ZÀ-Ý][a-zà-ÿ]/.test(d) ? d.charAt(0).toLowerCase() + d.slice(1) : d);
+    }
     if (VAK.regels === 'engels') return STRAT[u.kind] || STRAT.andere;
     var lv = /^lv(.+)$/.exec(u.kind || '');
-    return (lv && LVSTRAT[lv[1]]) || STRAT.andere;
+    return (lv && LVSTRAT[lv[1]]) || LVSTRAT.andere;
   }
+  // Naam van een deel van het examen (kolom Deel) in een zin
+  function partName(p) { return PART[p] || String(p).toLowerCase(); }
   // De examenvraag van dit onderdeel waarop de leerling de meeste punten liet liggen
   function examFor(u, s, A) {
     var Q = A.questions || [], best = null;
@@ -396,29 +441,34 @@ var FB = (function () {
     var q = squash(quote); if (q.length < 8) return false;
     return srcSquashed.indexOf(q.slice(0, 160)) >= 0;
   }
-  // Zonder AI: doelen met een code als "LPD 3" uit de tekst halen (eerste zin na de code)
+  // Zonder AI: doelen met een code als "LPD 3", "LPD 3.1" of "LPD 4 +" uit de tekst halen (eerste zin na de code)
+  function tidy(t) { return t.replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').replace(/\s+([,.;:])/g, '$1').replace(/\s{2,}/g, ' ').trim(); }
   function doelenUitTekst(txt) {
-    var re = /(^|\n)[ \t]*(LPD[ \t]*\d+(?:[ \t]*\+)?)[ \t]+([^\n]+(?:\n(?![ \t]*LPD[ \t]*\d)[ \t]*[^\n]+){0,3})/g, m, seen = {}, out = [];
+    var re = /(^|\n)[ \t]*(LPD[ \t]*\d+(?:\.\d+)*(?:[ \t]*[+*])?)[ \t]+([^\n]+(?:\n(?![ \t]*LPD[ \t]*\d)[ \t]*[^\n]+){0,3})/g, m, by = {}, order = [];
     while ((m = re.exec(txt))) {
-      var code = m[2].replace(/\s+/g, ' ').replace(/ \+$/, ' +'), body = m[3].replace(/\s*\n\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+      var code = m[2].replace(/\s+/g, ' ').replace(/ ?([+*])$/, ' $1'), body = tidy(m[3].replace(/\s*\n\s*/g, ' '));
       var zin = (body.match(/^[\s\S]*?[.!?](?=\s|$)/) || [body])[0].trim();
-      if (!/^De leerling|^Leerlingen|^De lerende|[a-z]/.test(zin) || zin.length < 15) continue;
-      var k = codeKey(code); if (seen[k]) continue; seen[k] = 1;
-      out.push({ code: code, officieel: zin, leerling: '', strategie: '' });
+      if (zin.length < 15 || !/[a-zà-ÿ]{3}/.test(zin) || /\.{4,}|…{2,}/.test(zin)) continue; // te kort, of een regel uit de inhoudstafel
+      var k = codeKey(code); if (!by[k]) { by[k] = []; order.push(k); }
+      by[k].push({ code: code, officieel: zin, leerling: '', strategie: '' });
     }
-    return out;
+    // staat een code er meer dan eens, neem dan de zin die als een doel begint
+    return order.map(function (k) { return by[k].filter(function (d) { return /^(de leerling|de lerende|leerlingen |je )/i.test(d.officieel); })[0] || by[k][0]; });
   }
   // Een vak (ook uit een bestand van een collega) nakijken en opschonen
   function cleanVak(v) {
     if (!v || typeof v !== 'object' || !Array.isArray(v.doelen)) throw new Error('Dit is geen vak van de Feedbackhulp.');
     var seen = {}, doelen = [];
+    var een = function (x) { return norm(x).replace(/\s+/g, ' '); }; // één regel: een Enter in een invulvak hoort niet in een zin
     v.doelen.forEach(function (d) {
-      var c = norm(d && d.code).slice(0, 40); if (!c || seen[codeKey(c)]) return; seen[codeKey(c)] = 1;
-      doelen.push({ code: c, officieel: norm(d.officieel).slice(0, 600), leerling: norm(d.leerling).replace(/^het doel is dat je\s+/i, '').replace(/[.\s]+$/, '').slice(0, 200), strategie: norm(d.strategie).slice(0, 400), ok: d.ok === false ? false : d.ok === true ? true : undefined });
+      var c = een(d && d.code).slice(0, 40); if (!c || seen[codeKey(c)]) return; seen[codeKey(c)] = 1;
+      doelen.push({ code: c, officieel: een(d.officieel).slice(0, 600), leerling: een(d.leerling).replace(/^het doel is dat je\s+/i, '').replace(/[.\s]+$/, '').slice(0, 200), strategie: een(d.strategie).slice(0, 400), ok: d.ok === false ? false : d.ok === true ? true : undefined });
     });
     var delen = {};
     if (v.delen && typeof v.delen === 'object') Object.keys(v.delen).slice(0, 12).forEach(function (k) { var x = norm(v.delen[k]); if (x) delen[norm(k).toUpperCase().slice(0, 20)] = x.slice(0, 80); });
-    return { soort: 'feedbackhulp-vak', versie: 1, id: norm(v.id).slice(0, 80) || 'vak-' + Date.now().toString(36), naam: norm(v.naam).slice(0, 80) || 'Vak zonder naam', leerplan: norm(v.leerplan).slice(0, 200), regels: v.regels === 'engels' ? 'engels' : undefined, doelen: doelen, delen: delen };
+    var id = norm(v.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+    if (/^(__proto__|constructor|prototype|toString|valueOf|hasOwnProperty)$/.test(id)) id = '';
+    return { soort: 'feedbackhulp-vak', versie: 1, id: id || 'vak-' + Date.now().toString(36), naam: norm(v.naam).slice(0, 80) || 'Vak zonder naam', leerplan: norm(v.leerplan).slice(0, 200), regels: v.regels === 'engels' ? 'engels' : undefined, doelen: doelen, delen: delen };
   }
 
   function classSummary(A) {
@@ -430,7 +480,7 @@ var FB = (function () {
     parse: parse, analyse: analyse, feedbackFor: feedbackFor, classSummary: classSummary, stratFor: stratFor,
     useVak: useVak, useExam: useExam, vak: function () { return VAK; }, ENGELS: ENGELS, cleanVak: cleanVak,
     squash: squash, inSource: inSource, doelenUitTekst: doelenUitTekst, codeKey: codeKey, lpdCode: lpdCode,
-    LPD: LPD, LPD_OFF: LPD_OFF, LEVELS: LEVELS, pct: pct, fmt: fmt, list: list
+    partName: partName, tidy: tidy, LPD: LPD, LPD_OFF: LPD_OFF, LEVELS: LEVELS, pct: pct, fmt: fmt, list: list
   };
 })();
 if (typeof module !== 'undefined') module.exports = FB;

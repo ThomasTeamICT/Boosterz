@@ -4,6 +4,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&a
 const L = ['feedback', 'feedup', 'feedforward'];
 const LABEL = { feedback: 'Feedback', feedup: 'Feed-up', feedforward: 'Feed-forward' };
 let D = null, A = null, cur = 0, key = '', st = null, sample = null, downloads = null, lastRows = null, lastName = '';
+let ronde = 0; // telt elke keer dat een matrijs (opnieuw) gelezen wordt: een AI-antwoord van een vorige ronde telt niet meer
 
 // --- lokaal bewaren (alleen in deze browser) ---
 function load(k) { try { return JSON.parse(localStorage.getItem(k)) } catch (e) { return null } }
@@ -29,10 +30,10 @@ function setVak(id) {
 }
 function vakInfoTxt(v) {
   const n = (v.doelen || []).length, leeg = (v.doelen || []).filter(d => !d.leerling).length;
-  return (v.leerplan ? 'Leerplan: ' + v.leerplan + ' · ' : '') + n + (n === 1 ? ' doel' : ' doelen') + (leeg ? ' · ' + leeg + ' zonder leerlingtaal' : '');
+  return (v.leerplan ? 'Leerplan: ' + v.leerplan + ' · ' : '') + n + (n === 1 ? ' doel' : ' doelen') + (leeg ? ' · ' + leeg + ' zonder leerlingentaal' : '');
 }
 function renderVakBar() {
-  const l = vakken(), opts = l.map(v => `<option value="${esc(v.id)}"${v.id === vakId ? ' selected' : ''}>${esc(v.naam)}${v.ingebouwd ? '' : ''}</option>`).join('');
+  const l = vakken(), opts = l.map(v => `<option value="${esc(v.id)}"${v.id === vakId ? ' selected' : ''}>${esc(v.naam)}</option>`).join('');
   $('vakSel').innerHTML = opts; $('vakSel2').innerHTML = opts;
   $('vakInfo').textContent = vakInfoTxt(getVak(vakId));
 }
@@ -84,15 +85,15 @@ drop.addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer.file
 file.addEventListener('change', () => { if (file.files[0]) read(file.files[0]); file.value = '' });
 $('newFile').onclick = () => {
   $('work').classList.remove('on'); document.body.classList.remove('working');
-  $('start').hidden = false; $('loadErr').hidden = true; D = null; lastRows = null; FB.useExam({}); placeAi('start'); steps(); window.scrollTo(0, 0); $('pick').focus();
+  $('start').hidden = false; $('loadErr').hidden = true; D = null; lastRows = null; ronde++; FB.useExam({}); placeAi('start'); steps(); window.scrollTo(0, 0); $('pick').focus();
 };
 
 // foutmeldingen in gewone taal; de technische melding staat er klein onder
 function loadError(e, pasted) {
   const m = String(e && e.message || e), err = $('loadErr');
   let head, tip;
-  if (/kopregel/i.test(m)) { head = 'De tool vindt de rij met kolomtitels niet.'; tip = 'Zet bovenaan je tabel een rij met minstens de kolommen "Vraag" en "Max punt", en daarna één kolom per leerling.' + (pasted ? ' Heb je de hele tabel geselecteerd, met de titels erbij?' : '') }
-  else if (/Geen vragen/i.test(m)) { head = 'De tool vindt geen vragen met punten.'; tip = 'Onder de kolomtitels hoort één rij per vraag, met een getal in de kolom "Max punt".' }
+  if (/Geen vragen/i.test(m)) { head = 'De tool vindt geen vragen met punten.'; tip = 'Onder de kolomtitels hoort één rij per vraag, met een getal in de kolom "Max punt". Is dit het lege sjabloon? Vul het dan eerst in.' }
+  else if (/kopregel/i.test(m)) { head = 'De tool vindt de rij met kolomtitels niet.'; tip = 'Zet bovenaan je tabel een rij met minstens de kolommen "Vraag" en "Max punt", en daarna één kolom per leerling.' + (pasted ? ' Heb je de hele tabel geselecteerd, met de titels erbij?' : '') }
   else if (/leerlingen/i.test(m)) { head = 'De tool vindt geen leerlingen met punten.'; tip = 'Na de kolom "Max punt" hoort één kolom per leerling, met de naam bovenaan en de punten eronder.' }
   else if (pasted) { head = 'Deze tabel kan de tool niet lezen.'; tip = 'Kopieer de hele tabel opnieuw uit Sheets (Ctrl+A, dan Ctrl+C) en plak ze nog eens.' }
   else { head = 'Dit bestand kan de tool niet lezen.'; tip = 'Is het een Excel-bestand (.xlsx)? Werk je in Google Sheets, kies dan Bestand > Downloaden > Microsoft Excel, of plak de tabel in het vak hiernaast.' }
@@ -135,14 +136,26 @@ $('pasteBox').addEventListener('input', () => fromPaste($('pasteBox').value));
 
 function start(data, name) {
   if (!data || !data.students || !data.students.length) throw new Error('Geen leerlingen gevonden');
-  D = data; lastName = name;
-  key = 'fbh:' + name + ':' + D.students.map(s => s.name).join('|');
-  st = load(key) || {};
-  ['texts', 'self', 'done', 'unitLpd'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {} });
+  const k = 'fbh:' + name + ':' + data.students.map(s => s.name).join('|'), bewaard = load(k), s0 = bewaard || {};
+  if (bewaard && !s0.vak) s0.vak = FB.ENGELS.id; // bewaard voor er vakken waren: dat was Engels
+  // deze matrijs gebruikte je eerder met een ander vak: dat vak komt terug (de punten worden opnieuw gelezen)
+  let terug = '';
+  if (s0.vak && s0.vak !== vakId && lastRows && vakken().some(v => v.id === s0.vak)) {
+    const v = setVak(s0.vak);
+    try { data = FB.parse(lastRows); terug = v.naam } catch (e) { }
+  }
+  D = data; lastName = name; key = k; st = s0; ronde++;
+  ['texts', 'self', 'done', 'koppel'].forEach(x => { if (!st[x] || typeof st[x] !== 'object') st[x] = {} });
+  // oudere bewaarde koppeling (van voor de vakken): die hoorde bij Engels
+  if (st.unitLpd) { const v0 = st.vak || FB.ENGELS.id; if (!st.koppel[v0]) st.koppel[v0] = st.unitLpd; delete st.unitLpd }
+  // een klastekst uit een oudere versie kan door de leerkracht aangepast zijn: die blijft zoals hij is
+  if (st.klas && st.klasEdited == null) st.klasEdited = true;
+  st.vak = vakId;
+  if (bewaard) save();
   FB.useExam(st.exam && st.exam.map); examMsg('');
   recompute();
   $('fileName').textContent = name.replace(/\.(xlsx|xls|csv)$/i, '');
-  $('start').hidden = true; $('work').classList.add('on'); document.body.classList.add('working');
+  $('start').hidden = true; $('vakScreen').hidden = true; $('work').classList.add('on'); document.body.classList.add('working');
   say('');
   // verder waar je gebleven was: de eerste leerling die nog niet klaar is
   const first = D.students.findIndex(s => !st.done[s.name]);
@@ -150,13 +163,17 @@ function start(data, name) {
   placeAi('work'); renderVakBar(); wide(); renderChecks(); renderExam(); renderKlas(); renderSettings(); show(cur); aiUi();
   window.scrollTo(0, 0);
   const n = doneCount();
-  if (n) say(n === D.students.length ? 'Welkom terug. Alle leerlingen van deze matrijs zijn al klaar.' : 'Welkom terug. Je was al ' + n + ' van ' + D.students.length + ' ver; je gaat verder bij ' + D.students[cur].name + '.', 'ok');
+  const welkom = !n ? '' : n === D.students.length ? 'Welkom terug. Alle leerlingen van deze matrijs zijn al klaar.' : 'Welkom terug. Je was al ' + n + ' van ' + D.students.length + ' ver; je gaat verder bij ' + D.students[cur].name + '.';
+  if (terug || welkom) say((terug ? 'Deze matrijs gebruikte je eerder met het vak ' + terug + ': dat vak is opnieuw gekozen. ' : '') + welkom, 'ok');
 }
+// de punten opnieuw lezen met het vak dat nu gekozen is (na een ander vak of een aangepast vak)
+function herlees() { if (st) { st.vak = vakId; save() } start(FB.parse(lastRows), lastName) }
 
 function recompute() {
-  D.questions.forEach(q => { if (st.unitLpd[q.unit] != null) q.lpd = st.unitLpd[q.unit] });
+  const kop = st.koppel[vakId] || {};
+  D.questions.forEach(q => { if (kop[q.unit] != null) q.lpd = kop[q.unit] });
   A = FB.analyse(D);
-  const parts = Object.keys(A.parts).map(p => p + ' /' + FB.fmt(A.parts[p])).join(' · ');
+  const parts = Object.keys(A.parts).map(p => partLabel(p) + ' /' + FB.fmt(A.parts[p])).join(' · ');
   $('klasInfo').textContent = D.students.length + ' leerlingen · ' + D.questions.length + ' vragen · totaal /' + FB.fmt(A.total) + (parts ? ' · ' + parts : '');
   if (document.getElementById('checks')) renderChecks(); // de controle kan veranderen na een nieuwe koppeling
 }
@@ -173,9 +190,28 @@ function renderChecks() {
   $('checks').hidden = !items.length;
   if (!items.length) return;
   $('checksN').textContent = items.length === 1 ? '1 opmerking' : items.length + ' opmerkingen';
-  $('checksList').innerHTML = items.map(x => '<li>' + esc(x) + '</li>').join('');
+  $('checksList').innerHTML = items.map(x => {
+    const a = CHECK_ACT.find(a => a[0].test(x));
+    return '<li>' + esc(x) + (a ? ' <button type="button" class="link" data-act="' + a[1] + '">' + a[2] + '</button>' : '') + '</li>';
+  }).join('');
   $('checks').open = true;
 }
+// bij sommige opmerkingen hoort een plek in de tool: de knop brengt je erheen
+const CHECK_ACT = [
+  [/^Past deze matrijs bij het vak/, 'vak', 'Vak kiezen'],
+  [/Koppeling met het leerplan/, 'koppel', 'Koppeling openen'],
+  [/staat niet bij de doelen van|omschrijving in leerlingentaal/, 'doelen', 'Doelen van het vak openen']
+];
+$('checksList').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'vak') { $('vakSel2').scrollIntoView({ block: 'center' }); $('vakSel2').focus({ preventScroll: true }) }
+  else if (a === 'koppel') {
+    const box = $('settings'); box.open = true; box.scrollIntoView({ block: 'start' });
+    const leeg = Array.prototype.find.call(box.querySelectorAll('select'), x => !x.value) || box.querySelector('select');
+    if (leeg) leeg.focus({ preventScroll: true });
+  } else openVak(vakId, 'work');
+});
 
 // teksten: eigen aanpassingen blijven, de rest wordt opnieuw opgesteld
 function gen(s) { return FB.feedbackFor(s, A, st.self[s.name] || {}) }
@@ -216,14 +252,16 @@ function renderKlas() {
   if (!w.length) return;
   $('klasN').textContent = (w.length === 1 ? '1 onderdeel om samen te bespreken' : w.length + ' onderdelen om samen te bespreken') + (st.klasDone ? ' · ✓ gekopieerd' : '');
   $('klasList').innerHTML = w.map(u => `<li>${esc(u.name)}: klasgemiddelde ${u.avg}%${u.lpd ? ' (' + esc(u.lpd) + ')' : ''}</li>`).join('');
-  if (!st.klas) st.klas = 'Bijna niemand haalde punten op ' + w.map(u => u.name).join(' en ') + '. Dat bekijken we samen in de klas: ' + w.map(u => FB.stratFor(u).replace('{o}', u.topic).replace(/^./, c => c.toLowerCase())).join(' ');
+  // de klastekst volgt het vak en de koppeling, tot je hem zelf aanpast
+  if (st.klas == null) st.klasEdited = false;
+  if (st.klasEdited === false) st.klas = 'Bijna niemand haalde punten op ' + w.map(u => u.name).join(' en ') + '. Dat bekijken we samen in de klas: ' + w.map(u => FB.stratFor(u).replace('{o}', u.topic).replace(/^./, c => c.toLowerCase())).join(' ');
   $('klasTxt').value = st.klas;
   $('klasDone').hidden = !st.klasDone;
   $('klas').open = !st.klasDone && !st.klasSeen; // al bekeken: dichtgeklapt, zodat de leerling bovenaan staat
   requestAnimationFrame(() => fit($('klasTxt')));
 }
 $('klas').addEventListener('toggle', () => { if ($('klas').open) fit($('klasTxt')) });
-$('klasTxt').addEventListener('input', () => { st.klas = $('klasTxt').value; save(); fit($('klasTxt')) });
+$('klasTxt').addEventListener('input', () => { st.klas = $('klasTxt').value; st.klasEdited = true; save(); fit($('klasTxt')) });
 $('klasCopy').onclick = async () => {
   if (await copy($('klasTxt').value, 'Klastekst gekopieerd. Hieronder staat de eerste leerling klaar.')) { st.klasDone = true; save(); renderKlas(); steps() }
 };
@@ -246,8 +284,8 @@ function renderBasis(basis) {
 // --- leerling tonen ---
 function partLabel(p) {
   if (FB.vak().regels === 'engels' && (p === 'COMM' || p === 'BOUW')) return p === 'COMM' ? 'Communicatie' : 'Bouwstenen';
-  const l = (FB.vak().delen || {})[p];
-  return l ? l.charAt(0).toUpperCase() + l.slice(1) : p;
+  const l = FB.partName(p);
+  return l.charAt(0).toUpperCase() + l.slice(1);
 }
 function status(s) {
   const d = !!st.done[s.name], b = $('doneBtn');
@@ -293,7 +331,7 @@ $('doneBtn').onclick = () => {
 };
 
 function fit(el) { if (!el.offsetParent) return; el.style.height = 'auto'; el.style.height = (el.scrollHeight + 4) + 'px' }
-function fitAll() { if (!D) return; L.forEach(l => fit($('t_' + l))); fit($('klasTxt')) }
+function fitAll() { if (edit) fitDoelen(); if (!D) return; L.forEach(l => fit($('t_' + l))); fit($('klasTxt')) }
 let fitTimer = 0;
 window.addEventListener('resize', () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitAll, 150) });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll).catch(() => { });
@@ -400,17 +438,39 @@ $('dlCsv').onclick = async () => {
 };
 
 // --- AI: alleen de tekst en de punten, nooit de naam ---
+// Namen van leerlingen uit een tekst halen voor hij naar de AI gaat. Hele woorden, zoals getypt in de matrijs,
+// met beginhoofdletter of in hoofdletters ("Fie" raakt "geografie" niet, en "An" niet het Engelse woord "an").
+function reEsc(x) { return String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }
+const TUSSEN = /^(de|den|der|van|vande|vanden|vander|ver|ter|te|ten|op|in|het|'t|la|le|el|du|des|di|da|d'|en|of)$/i;
+function zonderNamen(txt, door) {
+  const set = {};
+  (D ? D.students : []).forEach(s => {
+    const n = String(s.name).normalize('NFC').trim(); if (n.length < 2) return;
+    // de naam zoals getypt, en elk deel apart ("Peeters, Jan", "Marie-Anne De Smet"), behalve tussenvoegsels:
+    // "De" en "Van" staan ook in gewone zinnen
+    const delen = n.split(/[^\p{L}\p{N}'’]+/u).filter(x => x.length >= 2 && !TUSSEN.test(x));
+    [n].concat(delen).forEach(x => {
+      set[x] = 1; set[x.toUpperCase()] = 1; set[x.charAt(0).toUpperCase() + x.slice(1).toLowerCase()] = 1;
+    });
+  });
+  const alle = Object.keys(set).sort((a, b) => b.length - a.length), tekst = String(txt).normalize('NFC');
+  if (!alle.length) return { txt: tekst, hits: 0 };
+  let hits = 0;
+  const re = new RegExp('(^|[^\\p{L}\\p{N}])(?:' + alle.map(reEsc).join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
+  return { txt: tekst.replace(re, (m, voor) => { hits++; return voor + door }), hits: hits };
+}
 function anon(s) {
-  const t = texts(s), re = new RegExp(s.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+  const t = texts(s);
   const rows = Object.keys(A.units).map(k => `- ${A.units[k].name}: ${FB.fmt(s.unit[k].got)}/${FB.fmt(s.unit[k].max)} (${s.unit[k].pct}%, klas ${A.units[k].avg}%)`).join('\n');
-  const draft = {}; L.forEach(l => draft[l] = String(t[l]).replace(re, 'de leerling'));
-  return 'Herschrijf deze examenfeedback voor één leerling tot vlot, natuurlijk Nederlands. De lezer is de leerling zelf, in het secundair onderwijs. Regels:\n' +
+  const draft = {}; L.forEach(l => draft[l] = String(t[l]));
+  const opdracht = 'Herschrijf deze examenfeedback voor één leerling tot vlot, natuurlijk Nederlands. De lezer is de leerling zelf, in het secundair onderwijs. Regels:\n' +
     '- Eenvoudige, concrete woorden die een leerling meteen snapt. Geen leerplancodes (zoals LPD 3) en geen vakjargon.\n' +
     '- Vlaams-Nederlands ("kan", niet "kunt"). Spreek de leerling aan met "je". Gebruik geen naam.\n- Drie luiken: feedback (resultaat), feed-up (leerplandoel), feed-forward (concrete strategie).\n' +
     '- Elk luik maximaal twee korte zinnen. Liever korter dan het concept.\n- Behoud elk getal, percentage en elke code (bv. LPD 8) exact.\n' +
     '- Voeg geen feiten, oorzaken of lof toe die niet in de gegevens staan. Geen "Goed gedaan!" of "Super".\n' +
-    '- Behoud de inhoud van de feed-forward; maak hem alleen duidelijker.\n\n' +
-    'Punten per onderdeel:\n' + rows + '\n\nConcept:\n' + JSON.stringify(draft, null, 1) +
+    '- Behoud de inhoud van de feed-forward; maak hem alleen duidelijker.\n\n';
+  // alleen de gegevens gaan door de namenfilter: de opdracht zelf bevat geen namen
+  return opdracht + zonderNamen('Vak: ' + FB.vak().naam + '\n\nPunten per onderdeel:\n' + rows + '\n\nConcept:\n' + JSON.stringify(draft, null, 1), 'de leerling').txt +
     '\n\nAntwoord met alleen JSON: {"feedback":"…","feedup":"…","feedforward":"…"}';
 }
 function nums(x) { return (x.match(/\d+(?:[.,]\d+)?/g) || []).map(n => n.replace('.', ',')) }
@@ -430,7 +490,7 @@ function aiUi() {
   $('aiKey').placeholder = p ? 'Er is een sleutel bewaard. Plak een nieuwe om te vervangen.' : 'Plak hier je sleutel';
   $('aiModel').value = ai.model || ''; $('aiModel').placeholder = 'Leeg = ' + (DEF[p] || 'standaard');
   $('examNoAi').hidden = aiReady(); $('examPick').disabled = !aiReady();
-  if (edit) $('lpSuggest').hidden = !aiReady() || !edit.doelen.some(d => d.officieel && (!d.leerling || !d.strategie));
+  if (edit) { doelSummary(); lpNote() }
 }
 $('aiSave').onclick = () => {
   const k = $('aiKey').value.trim(), e = $('aiErr');
@@ -460,7 +520,7 @@ async function ask(prompt, max) {
   if (p === 'gemini') {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(ai.model || DEF.gemini) + ':generateContent', {
       method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': ai.key },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: Object.assign({ responseMimeType: 'application/json' }, max ? { maxOutputTokens: max } : {}) })
     });
     const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || r.status);
     return parseJson(j.candidates[0].content.parts.map(x => x.text || '').join(''));
@@ -471,10 +531,11 @@ async function ask(prompt, max) {
 
 // Eén leerling vlotter maken; cijfers worden gecontroleerd (niets mag verloren gaan)
 async function polish(s) {
-  const t = texts(s), before = nums(L.map(l => t[l]).join(' '));
+  const t = texts(s), before = nums(L.map(l => t[l]).join(' ')), mijn = ronde;
   let r;
   // één nieuwe poging bij een onvolledig antwoord (niet bij een limiet)
   try { r = await ask(anon(s)) } catch (e) { if (/rate|429|quota|limit/i.test(String(e && e.message))) throw e; r = await ask(anon(s)) }
+  if (ronde !== mijn) return null; // intussen is een andere matrijs of een ander vak gekozen
   if (!r || !L.every(l => typeof r[l] === 'string' && r[l].trim())) throw new Error('onverwacht antwoord');
   const lost = before.filter(n => nums(L.map(l => r[l]).join(' ')).indexOf(n) < 0);
   st.texts[s.name] = { edited: true, ai: true, lost: lost }; L.forEach(l => st.texts[s.name][l] = r[l].trim()); changed(s); save();
@@ -492,7 +553,7 @@ function aiErr(e) {
 $('ai').onclick = async () => {
   const s = D.students[cur], b = $('ai');
   b.disabled = true; b.textContent = 'Bezig…'; say('AI maakt de tekst vlotter…');
-  try { const lost = await polish(s); if (D.students[cur] === s) { show(cur); say(aiMsg(lost), lost.length ? 'w' : 'ok') } }
+  try { const lost = await polish(s); if (lost && D.students[cur] === s) { show(cur); say(aiMsg(lost), lost.length ? 'w' : 'ok') } }
   catch (e) { say(aiErr(e), 'w') }
   finally { b.disabled = false; b.textContent = 'Maak vlotter met AI' }
 };
@@ -505,25 +566,36 @@ $('aiAll').onclick = async () => {
   if (!todo.length) { out.hidden = false; out.textContent = 'Alle teksten zijn al aangepast, vlotter gemaakt of gekopieerd.'; return }
   b.dataset.run = 1; b.textContent = 'Stoppen'; stopAll = false; out.hidden = false;
   let n = 0, warn = 0, fail = 0;
+  const mijn = ronde;
   for (const s of todo) {
-    if (stopAll) break;
+    if (stopAll || ronde !== mijn) break;
     out.textContent = 'Bezig: ' + (n + fail + 1) + ' van ' + todo.length + '…';
-    try { const lost = await polish(s); n++; if (lost.length) warn++ } catch (e) { fail++; out.textContent = aiErr(e); if (fail >= 2) break }
+    try { const lost = await polish(s); if (!lost) break; n++; if (lost.length) warn++ } catch (e) { fail++; out.textContent = aiErr(e); if (fail >= 2) break }
   }
   delete b.dataset.run; b.textContent = 'Alle leerlingen vlotter maken';
+  if (ronde !== mijn) { out.hidden = true; return }
   out.textContent = n + ' leerlingen vlotter gemaakt' + (warn ? ', ' + warn + ' om na te kijken (cijfer weggevallen)' : '') + (fail ? ', ' + fail + ' mislukt' : '') + '. Lees ze na voor je kopieert.';
   show(cur);
 };
 
 // --- leerplan-koppeling ---
 function renderSettings() {
-  const codes = Object.keys(FB.LPD), v = FB.vak();
-  $('setInfo').textContent = 'Vak: ' + v.naam + (v.leerplan ? ' (leerplan ' + v.leerplan + ')' : '') + '. Hier kies je per onderdeel het leerplandoel. De doelen zelf pas je aan bij het vak. Teksten die je nog niet zelf wijzigde, worden opnieuw opgesteld.';
-  $('mapBody').innerHTML = Object.keys(A.units).map((k, i) => { const u = A.units[k], extra = u.lpd && codes.indexOf(u.lpd) < 0 ? `<option selected>${esc(u.lpd)}</option>` : ''; return `<tr><td>${esc(u.name)}</td><td><select data-u="${i}" aria-label="Leerplandoel voor ${esc(u.name)}"><option value="">geen</option>${extra}${codes.map(c => `<option ${c === u.lpd ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></td><td>${u.avg}%</td></tr>` }).join('');
+  const codes = Object.keys(FB.LPD), v = FB.vak(), keys = Object.keys(A.units);
+  // in de keuzelijst staat bij elke code waar het doel over gaat
+  const kort = c => { const t = FB.LPD[c] || FB.LPD_OFF[c] || ''; return c + (t ? ' · ' + (t.length > 60 ? t.slice(0, 58) + '…' : t) : '') };
+  const los = keys.filter(k => !A.units[k].lpd).length, state = $('setState');
+  state.textContent = los ? los + (los === 1 ? ' onderdeel' : ' onderdelen') + ' zonder leerplandoel' : 'zelden nodig';
+  state.className = 'muted' + (los ? ' todo' : '');
+  $('setInfo').textContent = 'Vak: ' + v.naam + (v.leerplan ? ' (leerplan ' + v.leerplan + ')' : '') + '. Kies per onderdeel het leerplandoel dat erbij hoort. Teksten die je nog niet zelf wijzigde, worden opnieuw opgesteld.';
+  $('mapBody').innerHTML = keys.map((k, i) => {
+    const u = A.units[k], extra = u.lpd && codes.indexOf(u.lpd) < 0 ? `<option value="${esc(u.lpd)}" selected>${esc(u.lpd)} · staat niet bij dit vak</option>` : '';
+    return `<tr><td>${esc(u.name)}<small>vraag ${esc(FB.list(u.qs.map(j => D.questions[j].nr)))}</small></td><td><select data-u="${i}" aria-label="Leerplandoel voor ${esc(u.name)}"><option value="">geen</option>${extra}${codes.map(c => `<option value="${esc(c)}"${c === u.lpd ? ' selected' : ''}>${esc(kort(c))}</option>`).join('')}</select></td><td>${u.avg}%</td></tr>`;
+  }).join('');
 }
 $('mapBody').addEventListener('change', e => {
   const k = Object.keys(A.units)[+e.target.dataset.u]; if (k == null) return;
-  st.unitLpd[k] = e.target.value; save(); recompute(); renderSettings(); renderKlas(); show(cur);
+  (st.koppel[vakId] = st.koppel[vakId] || {})[k] = e.target.value; save(); recompute(); renderSettings(); renderKlas(); show(cur);
+  const sel = $('mapBody').querySelector('select[data-u="' + e.target.dataset.u + '"]'); if (sel) sel.focus({ preventScroll: true });
 });
 $('vakEditWork').onclick = () => openVak(vakId, 'work');
 
@@ -543,11 +615,15 @@ function placeAi(where) {
   if (box && to && box.parentNode !== to) to.appendChild(box);
 }
 
-$('vakSel').onchange = () => { setVak($('vakSel').value); steps() };
+$('vakSel').onchange = () => { $('vakOpenErr').hidden = true; setVak($('vakSel').value); steps() };
+// een ander vak voor de geladen matrijs: alle teksten horen bij het oude vak en worden opnieuw opgesteld
 $('vakSel2').onchange = () => {
+  const werk = st && (Object.keys(st.texts).some(n => st.texts[n] && st.texts[n].edited) || Object.keys(st.done).length > 0);
+  if (werk && !confirm('Met een ander vak stelt de tool alle teksten opnieuw op. Je aanpassingen en wat al klaar was voor deze matrijs, vervallen. Doorgaan?')) { $('vakSel2').value = vakId; return }
   const v = setVak($('vakSel2').value);
   if (!lastRows) return;
-  try { start(FB.parse(lastRows), lastName); say('Vak gewijzigd: ' + v.naam + '. Teksten die je nog niet zelf aanpaste, zijn opnieuw opgesteld.', 'ok') }
+  if (st) { st.texts = {}; st.done = {}; st.parts = {}; delete st.klas; delete st.klasEdited; delete st.klasDone }
+  try { herlees(); say('Vak gewijzigd: ' + v.naam + '. De teksten zijn opnieuw opgesteld.', 'ok') }
   catch (e) { say('Met dit vak kan de tool je matrijs niet lezen: ' + (e.message || e), 'w') }
 };
 $('vakEditBtn').onclick = () => openVak(vakId, 'start');
@@ -565,30 +641,60 @@ function openVak(id, from) {
   $('vakReset').hidden = !(v && v.ingebouwd && ownVakken()[v.id]);
   $('vakDel').hidden = !v || !!v.ingebouwd;
   lpMsg(''); $('vakErr').hidden = true;
-  renderDoelen(); screen('vak');
+  renderDoelen(); screen('vak'); lpNote(); fitDoelen();
   (v ? $('vakTitle') : $('vakNaam')).focus();
 }
 function lpMsg(t, kind) { const e = $('lpState'); e.textContent = t; e.className = kind === 'w' ? 'w' : '' }
-function renderDoelen() {
-  const L2 = edit.doelen;
-  $('doelN').textContent = L2.length ? '(' + L2.length + ')' : '';
-  $('doelList').innerHTML = L2.length ? L2.map((d, i) => `<div class="doel" data-i="${i}">
-  <div class="dhead"><input class="dcode" type="text" data-f="code" value="${esc(d.code)}" aria-label="Code van doel ${i + 1}" placeholder="Code, bv. LPD 3">${d.ok === true ? '<span class="chk ok">✓ staat letterlijk in het leerplan</span>' : d.ok === false ? '<span class="chk no">Niet letterlijk teruggevonden in het leerplan: kijk na</span>' : ''}<button type="button" class="link ddel" data-del="${i}" aria-label="Doel ${esc(d.code || i + 1)} verwijderen">Verwijderen</button></div>
-  <label>Officiële tekst <small>voor jou, komt niet in de feedback</small><textarea data-f="officieel" rows="2">${esc(d.officieel)}</textarea></label>
-  <label>Het doel is dat je … <small>komt in de feed-up</small><input type="text" data-f="leerling" value="${esc(d.leerling)}" placeholder="bv. een kaart kan lezen"></label>
-  <label>Aanpak voor de leerling <small>komt in de feed-forward, mag leeg blijven</small><textarea data-f="strategie" rows="2">${esc(d.strategie || '')}</textarea></label>
-</div>`).join('') : '<p class="muted">Nog geen doelen. Kies het leerplan hierboven, of voeg zelf een doel toe.</p>';
+function lpNote() {
+  $('lpAiNote').textContent = aiReady()
+    ? 'Met AI-hulp krijg je bij elk doel ook een voorstel voor "Het doel is dat je …" en een aanpak volgens het schrijfkader. Het leerplan gaat daarvoor naar de AI; er staan geen leerlinggegevens in.'
+    : 'Zonder AI-hulp vindt de tool alleen doelen met een code zoals "LPD 3", en vul je de rest zelf in. Stel hieronder AI-hulp in en je krijgt bij elk doel een voorstel.';
+}
+function doelSummary() {
+  const L2 = edit.doelen, leeg = L2.filter(d => !String(d.leerling || '').trim()).length, nok = L2.filter(d => d.ok === false).length;
+  $('doelN').textContent = !L2.length ? '' : L2.length + (L2.length === 1 ? ' doel' : ' doelen') + (leeg ? ' · ' + leeg + ' nog zonder "Het doel is dat je …"' : '') + (nok ? ' · ' + nok + ' na te kijken' : '');
   $('lpSuggest').hidden = !aiReady() || !L2.some(d => d.officieel && (!d.leerling || !d.strategie));
 }
+// Eén doel: de code en de controle, de officiële tekst als gewone tekst ("aanpassen" maakt er een invulvak van),
+// en de twee velden die in de feedback komen.
+function renderDoelen() {
+  const L2 = edit.doelen;
+  $('doelList').innerHTML = L2.length ? L2.map((d, i) => {
+    const naam = esc(d.code || 'doel ' + (i + 1));
+    const chip = d.ok === true ? '<span class="chk ok">✓ staat letterlijk in het leerplan</span>' : d.ok === false ? '<span class="chk no">Niet letterlijk in het leerplan: kijk na</span>' : '';
+    const off = d.officieel && !d._open
+      ? `<p class="doff">${esc(d.officieel)} <button type="button" class="link" data-open="${i}" aria-label="Officiële tekst van ${naam} aanpassen">aanpassen</button></p>`
+      : `<label>Officiële tekst uit het leerplan <small>voor jou, komt niet in de feedback</small><textarea data-f="officieel" rows="2">${esc(d.officieel)}</textarea></label>`;
+    return `<div class="doel" data-i="${i}">
+  <div class="dhead"><input class="dcode" type="text" data-f="code" value="${esc(d.code)}" aria-label="Code van doel ${i + 1}" placeholder="Code, bv. LPD 3">${chip}<button type="button" class="link ddel" data-del="${i}" aria-label="${naam} verwijderen">Verwijderen</button></div>
+  ${off}
+  <div class="dflds">
+    <label>Het doel is dat je …<textarea data-f="leerling" rows="2" placeholder="bv. een kaart kan lezen">${esc(d.leerling)}</textarea></label>
+    <label>Aanpak voor de leerling<textarea data-f="strategie" rows="2" placeholder="mag leeg blijven">${esc(d.strategie || '')}</textarea></label>
+  </div>
+</div>`;
+  }).join('') : '<p class="muted">Nog geen doelen. Kies het leerplan hierboven, of voeg zelf een doel toe.</p>';
+  doelSummary(); fitDoelen();
+}
+// de invulvakken groeien mee met hun tekst
+function fitDoelen() { Array.prototype.forEach.call($('doelList').querySelectorAll('textarea'), fit) }
 $('doelList').addEventListener('input', e => {
   const f = e.target.dataset.f, card = e.target.closest('.doel'); if (!f || !card) return;
-  edit.doelen[+card.dataset.i][f] = e.target.value;
+  edit.doelen[+card.dataset.i][f] = e.target.value; doelSummary();
+  if (e.target.tagName === 'TEXTAREA') fit(e.target);
 });
 $('doelList').addEventListener('change', e => {
   const card = e.target.closest('.doel'); if (!card || e.target.dataset.f !== 'officieel' || !lpSrc) return;
   const d = edit.doelen[+card.dataset.i]; d.ok = FB.inSource(d.officieel, lpSrc); renderDoelen();
 });
-$('doelList').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; edit.doelen.splice(+b.dataset.del, 1); renderDoelen() });
+$('doelList').addEventListener('click', e => {
+  const del = e.target.closest('[data-del]'), open = e.target.closest('[data-open]');
+  if (del) { edit.doelen.splice(+del.dataset.del, 1); renderDoelen() }
+  else if (open) {
+    edit.doelen[+open.dataset.open]._open = true; renderDoelen();
+    const t = $('doelList').querySelector('.doel[data-i="' + open.dataset.open + '"] [data-f="officieel"]'); if (t) t.focus();
+  }
+});
 $('doelAdd').onclick = () => { edit.doelen.push({ code: '', officieel: '', leerling: '', strategie: '' }); renderDoelen(); const c = $('doelList').querySelectorAll('.dcode'); c[c.length - 1].focus() };
 
 function vakErr(m) { const e = $('vakErr'); e.innerHTML = '<b>' + esc(m) + '</b>'; e.hidden = false; if (e.scrollIntoView) e.scrollIntoView({ block: 'nearest' }) }
@@ -610,7 +716,7 @@ $('vakSave').onclick = () => {
 function closeVak(msg) {
   edit = null;
   if (vakFrom === 'work' && lastRows) {
-    try { start(FB.parse(lastRows), lastName); if (msg) say(msg + ' Teksten die je nog niet zelf aanpaste, zijn opnieuw opgesteld.', 'ok'); return }
+    try { herlees(); if (msg) say(msg + ' Teksten die je nog niet zelf aanpaste, zijn opnieuw opgesteld.', 'ok'); return }
     catch (e) { }
   }
   screen('start'); steps();
@@ -639,7 +745,7 @@ $('vakShare').onclick = async () => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove() }, 1500);
     }
-    lpMsg('Het bestand "' + name + '" staat bij je downloads. Stuur het naar je collega: die kiest bovenaan "Vak van een collega openen".');
+    lpMsg('Het bestand "' + name + '" staat bij je downloads. Stuur het naar je collega: die kiest op het startscherm "open het vak van een collega". Het is ook je reservekopie: vakken staan alleen in deze browser.');
   } catch (e) { vakErr('Downloaden lukte niet.') }
 };
 $('vakOpenBtn').onclick = () => $('vakFile').click();
@@ -649,7 +755,8 @@ $('vakFile').addEventListener('change', async () => {
   try {
     const v = FB.cleanVak(JSON.parse(await f.text()));
     if (v.id === FB.ENGELS.id) v.regels = 'engels';
-    const had = !!ownVakken()[v.id];
+    const own = ownVakken(), had = Object.prototype.hasOwnProperty.call(own, v.id), eigen = had ? own[v.id] : v.id === FB.ENGELS.id ? FB.ENGELS : null;
+    if (eigen && !confirm('Je hebt het vak "' + eigen.naam + '" al. De versie uit het bestand vervangt de jouwe, met je eigen aanpassingen. Doorgaan?')) return;
     if (!storeVak(v)) throw new Error('Bewaren lukte niet: de opslag van je browser is vol of geblokkeerd.');
     setVak(v.id); steps();
     $('vakInfo').textContent = 'Vak "' + v.naam + '" ' + (had ? 'bijgewerkt' : 'toegevoegd') + '. ' + vakInfoTxt(v);
@@ -694,38 +801,44 @@ async function pdfText(u, prog) {
   return out;
 }
 
-// --- leerplan: doelen eruit halen, met AI (voorstel in leerlingtaal) of zonder (alleen codes en tekst) ---
+// --- leerplan: doelen eruit halen, met AI (voorstel in leerlingentaal) of zonder (alleen codes en tekst) ---
 const SCHRIJFKADER = 'de leerstof actief verwerken met flashcards, een mindmap of Cornell-notities; oefeningen opnieuw maken en jezelf verbeteren met de sleutel; elke vraag grondig lezen en de kernwoorden onderstrepen; jezelf toetsen zonder cursus';
+const LP_MAX = 350000; // tekens van het leerplan die naar de AI gaan
+const LEERLING_REGEL = 'de kern van het doel voor een leerling, als stuk zin dat past na "Het doel is dat je …" en eindigt op een werkwoord. Hooguit 12 woorden, eenvoudige woorden, Vlaams-Nederlands, zonder code en zonder opsomming. Voorbeelden: "de hoofdgedachte van een tekst kan vinden", "een grafiek kan aflezen en uitleggen".';
+const STRATEGIE_REGEL = 'één concrete aanpak waarmee een leerling dit doel beter haalt, plus een korte zelfcontrole. Hooguit twee korte zinnen, in de jij-vorm, zonder het vak of de code te noemen. Gebruik waar het past de aanpakken uit het schrijfkader van de school: ' + SCHRIJFKADER + '.';
 function leerplanPrompt(txt) {
-  return 'Hieronder staat de tekst van een leerplan voor het secundair onderwijs in Vlaanderen. Haal er alle leerplandoelen uit.\n' +
+  return 'Hieronder staat de tekst van een leerplan voor het secundair onderwijs in Vlaanderen. Haal er alle leerplandoelen uit, in de volgorde van het leerplan.\n' +
     'Geef per doel:\n' +
-    '- "code": de code zoals in het leerplan, bv. "LPD 3" of "LPD 4 +".\n' +
+    '- "code": de code zoals in het leerplan, bv. "LPD 3" of "LPD 4 +". Heeft het leerplan geen codes, nummer dan zelf: "1", "2", …\n' +
     '- "officieel": de doeltekst letterlijk overgenomen uit het leerplan: alleen de zin van het doel zelf, zonder toelichting, wenken of afbakening. Verander geen woord.\n' +
-    '- "leerling": wat het doel betekent voor een leerling, als stuk zin dat past na "Het doel is dat je …", bv. "de hoofdgedachte van een tekst kan vinden". Eenvoudige woorden, hooguit 15 woorden, Vlaams-Nederlands, zonder code.\n' +
-    '- "strategie": één concrete aanpak waarmee een leerling dit doel beter haalt, plus een korte zelfcontrole. Hooguit twee korte zinnen, in de jij-vorm. Gebruik waar het past de aanpakken uit het schrijfkader van de school: ' + SCHRIJFKADER + '.\n' +
+    '- "leerling": ' + LEERLING_REGEL + '\n' +
+    '- "strategie": ' + STRATEGIE_REGEL + '\n' +
     'Neem alleen doelen op die echt in de tekst staan, elk doel één keer. Verzin niets.\n' +
-    'Antwoord met alleen JSON: {"leerplan":"code en titel van het leerplan","doelen":[{"code":"…","officieel":"…","leerling":"…","strategie":"…"}]}\n\nLeerplan:\n' + txt.slice(0, 350000);
+    'Antwoord met alleen JSON: {"leerplan":"code en titel van het leerplan","doelen":[{"code":"…","officieel":"…","leerling":"…","strategie":"…"}]}\n\nLeerplan:\n' + txt.slice(0, LP_MAX);
 }
 function suggestPrompt(list) {
   return 'Hieronder staan leerplandoelen uit het secundair onderwijs in Vlaanderen. Geef voor elk doel:\n' +
-    '- "leerling": wat het doel betekent voor een leerling, als stuk zin dat past na "Het doel is dat je …". Eenvoudige woorden, hooguit 15 woorden, Vlaams-Nederlands, zonder code.\n' +
-    '- "strategie": één concrete aanpak waarmee een leerling dit doel beter haalt, plus een korte zelfcontrole. Hooguit twee korte zinnen, in de jij-vorm. Gebruik waar het past: ' + SCHRIJFKADER + '.\n' +
+    '- "leerling": ' + LEERLING_REGEL + '\n' +
+    '- "strategie": ' + STRATEGIE_REGEL + '\n' +
     'Antwoord met alleen JSON: {"doelen":[{"code":"…","leerling":"…","strategie":"…"}]}\n\nDoelen:\n' + JSON.stringify(list.map(d => ({ code: d.code, officieel: d.officieel })));
 }
 $('lpPick').onclick = () => $('lpFile').click();
 $('lpFile').addEventListener('change', () => { const f = $('lpFile').files[0]; $('lpFile').value = ''; if (f) readLeerplan(f) });
 async function readLeerplan(f) {
+  const mijn = edit; // wie intussen terugkeert of een ander vak opent, krijgt dit antwoord niet meer
   $('lpPick').disabled = true; $('vakErr').hidden = true;
   try {
     lpMsg('Het leerplan wordt gelezen…');
     const txt = await fileText(f, (p, n) => lpMsg('Het leerplan wordt gelezen: pagina ' + p + ' van ' + n + '…'));
+    if (edit !== mijn) return;
     if (txt.replace(/\s/g, '').length < 200) throw new Error('In dit bestand staat bijna geen tekst. Is het een scan? Kies dan een versie waarin je de tekst kan selecteren.');
     lpSrc = FB.squash(txt);
     let doelen = null, viaAi = false, aiFout = '';
     if (aiReady()) {
-      lpMsg('De AI zoekt de doelen en stelt leerlingtaal en een aanpak voor. Dat kan een minuut of twee duren…');
+      lpMsg('De AI zoekt de doelen en stelt leerlingentaal en een aanpak voor. Dat kan een minuut of twee duren…');
       try {
-        const r = await ask(leerplanPrompt(txt), 16000);
+        const r = await ask(leerplanPrompt(txt), 24000);
+        if (edit !== mijn) return;
         if (!r || !Array.isArray(r.doelen)) throw new Error('onverwacht antwoord');
         doelen = r.doelen.filter(d => d && d.code).map(d => ({ code: String(d.code).trim(), officieel: String(d.officieel || '').trim(), leerling: String(d.leerling || '').trim().replace(/^het doel is dat je\s+/i, '').replace(/[.\s]+$/, ''), strategie: String(d.strategie || '').trim() }));
         if (!doelen.length) doelen = null; else viaAi = true;
@@ -742,32 +855,35 @@ async function readLeerplan(f) {
     edit.doelen = doelen.map(d => { const o = old[FB.codeKey(d.code)] || {}; return { code: d.code, officieel: d.officieel, leerling: d.leerling || o.leerling || '', strategie: d.strategie || o.strategie || '', ok: FB.inSource(d.officieel, lpSrc) } });
     renderDoelen();
     const nok = edit.doelen.filter(d => !d.ok).length, leeg = edit.doelen.filter(d => !d.leerling).length;
-    lpMsg((aiFout ? aiFout + ' Zonder AI: ' : '') + edit.doelen.length + ' doelen gevonden' + (viaAi ? ', met een voorstel in leerlingtaal en een aanpak' : '') + '. ' +
+    lpMsg((aiFout ? aiFout + ' Zonder AI: ' : '') + edit.doelen.length + ' doelen gevonden' + (viaAi ? ', met een voorstel in leerlingentaal en een aanpak' : '') + '. ' +
       (nok ? nok + (nok === 1 ? ' doeltekst staat' : ' doelteksten staan') + ' niet letterlijk in het leerplan: kijk die na. ' : 'Elke doeltekst staat letterlijk in het leerplan. ') +
-      (leeg ? 'Vul bij ' + leeg + (leeg === 1 ? ' doel' : ' doelen') + ' zelf "Het doel is dat je …" in' + (aiReady() ? ', of klik "Lege velden laten voorstellen met AI"' : '') + '. ' : '') + 'Lees alles na voor je bewaart.', nok || aiFout ? 'w' : '');
-  } catch (e) { lpMsg(e.message || String(e), 'w') }
+      (leeg ? 'Vul bij ' + leeg + (leeg === 1 ? ' doel' : ' doelen') + ' zelf "Het doel is dat je …" in' + (aiReady() ? ', of klik "Lege velden laten voorstellen met AI"' : '') + '. ' : '') +
+      (viaAi && txt.length > LP_MAX ? 'Het leerplan is erg lang: alleen het eerste deel ging naar de AI. Kijk na of de laatste doelen er zijn. ' : '') + 'Lees alles na voor je bewaart.', nok || aiFout ? 'w' : '');
+  } catch (e) { if (edit === mijn) lpMsg(e.message || String(e), 'w') }
   finally { $('lpPick').disabled = false }
 }
 $('lpSuggest').onclick = async () => {
   const todo = edit.doelen.filter(d => d.officieel && (!d.leerling || !d.strategie)), b = $('lpSuggest');
   if (!todo.length) return;
-  b.disabled = true; lpMsg('De AI stelt leerlingtaal en een aanpak voor…');
+  const mijn = edit;
+  b.disabled = true; lpMsg('De AI stelt een omschrijving voor de leerling en een aanpak voor…');
   try {
-    const r = await ask(suggestPrompt(todo), 8000);
+    const r = await ask(suggestPrompt(todo), 12000);
+    if (edit !== mijn) return;
     if (!r || !Array.isArray(r.doelen)) throw new Error('onverwacht antwoord');
     const by = {}; r.doelen.forEach(x => { if (x && x.code) by[FB.codeKey(x.code)] = x });
     let n = 0;
     todo.forEach(d => { const x = by[FB.codeKey(d.code)]; if (!x) return; if (!d.leerling && x.leerling) { d.leerling = String(x.leerling).trim().replace(/^het doel is dat je\s+/i, '').replace(/[.\s]+$/, ''); n++ } if (!d.strategie && x.strategie) d.strategie = String(x.strategie).trim() });
     renderDoelen(); lpMsg('Voorstel ingevuld bij ' + n + (n === 1 ? ' doel' : ' doelen') + '. Lees na voor je bewaart.');
-  } catch (e) { lpMsg(aiErr(e), 'w') }
+  } catch (e) { if (edit === mijn) lpMsg(aiErr(e), 'w') }
   finally { b.disabled = false }
 };
 
 // --- examen bij de matrijs: wat elke vraag vroeg, en de punten naast die van de matrijs ---
-function reEsc(x) { return String(x).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }
 function examMsg(t, kind) { const e = $('examMsg'); e.textContent = t; e.className = kind === 'w' ? 'w' : '' }
 function examPrompt(txt) {
-  const rows = D.questions.map(q => '- vraag ' + q.nr + ': ' + [q.type, q.topic].filter(Boolean).join(', ') + (q.level ? ' (' + q.level + ')' : '') + ', /' + FB.fmt(q.max)).join('\n');
+  // ook de kolommen uit de matrijs gaan door de namenfilter (een onderwerp als "groepswerk met Lotte")
+  const rows = zonderNamen(D.questions.map(q => '- vraag ' + q.nr + ': ' + [q.type, q.topic].filter(Boolean).join(', ') + (q.level ? ' (' + q.level + ')' : '') + ', /' + FB.fmt(q.max)).join('\n'), '[leerling]').txt;
   return 'Hieronder staat een examen uit het secundair onderwijs (leeg, of met verbetersleutel) en de lijst van vragen uit de toetsmatrijs van de leerkracht. ' +
     'De matrijs nummert de vragen soms anders dan het examen: koppel ze op inhoud, volgorde en punten.\n' +
     'Geef voor elke vraag uit de matrijs:\n' +
@@ -785,11 +901,11 @@ function renderExam() {
   $('examOff').hidden = !has; $('examPick').textContent = has ? 'Ander examen kiezen' : 'Examen kiezen';
   $('examNoAi').hidden = aiReady(); $('examPick').disabled = !aiReady();
   if (!has) { $('examList').innerHTML = ''; return }
-  $('examList').innerHTML = '<div class="scroll"><table class="stack"><thead><tr><th>Vraag</th><th>Wat moest de leerling doen? <small class="muted">past na "Bij vraag … moest je", aanpasbaar</small></th><th>Punten examen / matrijs</th></tr></thead><tbody>' +
-    D.questions.map(q => {
+  $('examList').innerHTML = '<p class="muted">Wat moest de leerling doen? Elke regel past na "Bij vraag … moest je". Pas aan waar nodig.</p>' +
+    D.questions.map((q, i) => {
       const e = ex.map[q.nr] || {}, p = e.punten, diff = p != null && Math.abs(p - q.max) > 0.01;
-      return `<tr><td>${esc(q.nr)}</td><td><input type="text" data-nr="${esc(q.nr)}" value="${esc(e.wat || '')}" aria-label="Wat vraag ${esc(q.nr)} vroeg" placeholder="${e.gevonden === false || !e.wat ? 'niet gevonden in het examen' : ''}"></td><td class="${diff ? 'diff' : ''}">${p != null ? FB.fmt(p) : '?'} / ${FB.fmt(q.max)}</td></tr>`;
-    }).join('') + '</tbody></table></div>';
+      return `<div class="exq"><label for="exq${i}">Vraag ${esc(q.nr)}<small class="${diff ? 'diff' : ''}">${p != null ? 'examen /' + FB.fmt(p) + ' · ' : ''}matrijs /${FB.fmt(q.max)}</small></label><input type="text" id="exq${i}" data-nr="${esc(q.nr)}" value="${esc(e.wat || '')}" placeholder="${e.gevonden === false || !e.wat ? 'niet gevonden in het examen' : ''}"></div>`;
+    }).join('');
 }
 function examChanged() { FB.useExam(st.exam && st.exam.map); recompute(); renderExam(); renderKlas(); show(cur) }
 $('examList').addEventListener('change', e => {
@@ -803,20 +919,18 @@ $('examOff').onclick = () => { delete st.exam; save(); examChanged(); examMsg('E
 $('examFile').addEventListener('change', () => { const f = $('examFile').files[0]; $('examFile').value = ''; if (f) examLoad(f) });
 async function examLoad(f) {
   if (!aiReady()) { examMsg('Hiervoor is AI-hulp nodig: stel eerst een sleutel in bij "AI-hulp".', 'w'); return }
-  const b = $('examPick'); b.disabled = true;
+  const b = $('examPick'), mijn = ronde; b.disabled = true;
   try {
     examMsg('Het examen wordt gelezen…');
     let txt = await fileText(f, (p, n) => examMsg('Het examen wordt gelezen: pagina ' + p + ' van ' + n + '…'));
     if (txt.replace(/\s/g, '').length < 100) throw new Error('In dit bestand staat bijna geen tekst. Is het een scan? Kies dan een versie waarin je de tekst kan selecteren.');
+    if (ronde !== mijn) return;
     // namen van leerlingen gaan nooit naar de AI, ook niet als ze toch in het examen staan
-    let hits = 0;
-    D.students.forEach(s => {
-      const re = new RegExp('(^|[^\\p{L}])' + reEsc(s.name) + '(?![\\p{L}])', 'giu');
-      txt = txt.replace(re, (m, a) => { hits++; return a + '[leerling]' });
-    });
+    const schoon = zonderNamen(txt, '[leerling]'), hits = schoon.hits; txt = schoon.txt;
     examMsg('De AI koppelt het examen aan je matrijs. Even geduld…');
     let r;
     try { r = await ask(examPrompt(txt), 8000) } catch (e) { if (/rate|429|quota|limit/i.test(String(e && e.message))) throw e; r = await ask(examPrompt(txt), 8000) }
+    if (ronde !== mijn) return; // intussen is een andere matrijs of een ander vak gekozen
     if (!r || !Array.isArray(r.vragen)) throw new Error('onverwacht antwoord');
     const map = {}, nrs = {}; D.questions.forEach(q => nrs[q.nr] = 1);
     r.vragen.forEach(v => {
@@ -831,7 +945,7 @@ async function examLoad(f) {
     examMsg(n + ' van ' + N + ' vragen teruggevonden in het examen' + (diff ? '; bij ' + diff + ' verschillen de punten met je matrijs (zie Controle)' : '') + '. ' +
       (hits ? 'Er stond ' + (hits === 1 ? 'een leerlingnaam' : hits + ' keer een leerlingnaam') + ' in: die is eruit gehaald voor het naar de AI ging. Is dit wel het lege examen? ' : '') +
       'Kijk de omschrijvingen hieronder na: ze komen in de feed-up.', diff || hits || n < N ? 'w' : '');
-  } catch (e) { examMsg(/^(In dit|Dit bestand|Dit Word|De pdf|De lezer)/.test(String(e.message)) ? e.message : aiErr(e), 'w') }
+  } catch (e) { if (ronde === mijn) examMsg(/^(In dit|Dit bestand|Dit Word|De pdf|De lezer)/.test(String(e.message)) ? e.message : aiErr(e), 'w') }
   finally { b.disabled = !aiReady() }
 }
 
