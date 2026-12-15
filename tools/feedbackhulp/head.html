@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedbackhulp</title>
+<meta name="claude:search" content="Een hulpmiddel voor leerkrachten om na een examen per leerling korte feedback, feed-up en feed-forward klaar te zetten op basis van een toetsmatrijs in Excel. De leerkracht laadt de punten, ziet een klasoverzicht, past de teksten aan en kopieert ze naar Smartschool. Rustige groene werkruimte met leerlingenlijst en drie tekstvakken.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Kleuren: gewone variabelen (geen light-dark(), dat kent Safari pas vanaf 17.5) */
+:root{color-scheme:light dark;--bg:#fafbf9;--card:#ffffff;--ink:#1b2a22;--mute:#5a6a60;--line:#e3e9e2;--field:#84958a;--green:#23704c;--green-ink:#1f6444;--tint:#ebf4ee;--deep:#1a5a3c;--acc:#e2672f;--ok:#2a7a4d;--warn:#fff3df;--warn-ink:#6b4200;--warn-line:#e9b45c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a14;--card:#172620;--ink:#e8efe9;--mute:#9db0a3;--line:#2f4439;--field:#6f8578;--green:#2a7a4d;--green-ink:#8fd0a8;--tint:#21382c;--deep:#23663f;--ok:#2a7a4d;--warn:#3a2a12;--warn-ink:#f3d7a0;--warn-line:#8a6420}}
+:root[data-theme=dark]{--bg:#0f1a14;--card:#172620;--ink:#e8efe9;--mute:#9db0a3;--line:#2f4439;--field:#6f8578;--green:#2a7a4d;--green-ink:#8fd0a8;--tint:#21382c;--deep:#23663f;--ok:#2a7a4d;--warn:#3a2a12;--warn-ink:#f3d7a0;--warn-line:#8a6420}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);box-shadow:0 1px 0 var(--line);background:var(--card);padding:9px 14px;min-height:44px;font-weight:600;line-height:1.25}
+button:hover{background:var(--tint)}
+button.pri{background:var(--green);border-color:var(--green);color:#fff}
+button.pri:hover{background:var(--deep)}
+button.link{border-color:transparent;box-shadow:none;font-weight:400;background:transparent;color:var(--green-ink);text-decoration:underline;text-underline-offset:3px;padding-left:6px;padding-right:6px}
+button:disabled{opacity:.55;cursor:default}
+select,textarea,input[type=text],input[type=password]{width:100%;border:1px solid var(--field);border-radius:10px;background:var(--card);padding:10px;font-size:16px}
+select,input[type=text],input[type=password]{min-height:44px}
+textarea{resize:vertical;line-height:1.5;display:block}
+/* focus: de standaardrand van de browser blijft; nieuwere browsers krijgen een duidelijkere */
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+kbd{font:inherit;font-size:.9em;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;background:var(--bg);white-space:nowrap}
+.scroll{overflow-x:auto}
+.muted{color:var(--mute);font-size:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{margin:0 0 8px;font-size:16px}
+details.box{padding-top:6px;padding-bottom:6px}
+details.box[open]{padding-bottom:16px}
+/* rij knoppen zonder flex-gap (ontbreekt in Safari 14.0) */
+.row{display:flex;flex-wrap:wrap;align-items:center;margin:-4px}
+.row>*{margin:4px}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);margin:0 12px 0 4px;transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+details>summary>span.muted{font-weight:400;margin-left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
