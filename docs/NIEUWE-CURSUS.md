@@ -15,7 +15,7 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
 **Waar het werk nu staat (15 december 2026):**
 
 - **Stap 1, de ingang:** de eigenaar koos op 15 december 2026 voor **voorstel B, stap voor stap** (§ 5), afgesloten met het
-  overzicht "Klopt dit?"; C (één zin) later als versneller. Het bouwplan komt in § 6.
+  overzicht "Klopt dit?"; C (één zin) later als versneller. Het bouwplan staat in § 6 (pakketten NC-1 tot NC-5).
 - **Stap 2, de AI-cursusbouwer in etappes:** ontworpen (§ 4) en in aanbouw in drie pakketten (CB-1 logica, CB-2 venster, CB-3
   review en uitrol). De stand per pakket staat in de tabel "Stand van zaken".
 
@@ -90,8 +90,10 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Verkenning AI-cursusbouwer (waarom hij vastloopt) | **Klaar** (15 oktober 2026): § 3 | agents |
 | Snelle verbeteringen uit § 2.5 | **Klaar en live** (15 oktober 2026): vier pakketten, review en rechter per pakket, daarna de bevestigde punten hersteld (o.a. "gepland" als eigen status in de dekkingstabel, de namen van het geraamte bepaald over het hele leerplan zodat gaten dichten nooit in het verkeerde hoofdstuk schrijft, één naam per link bij delen, "LO" en "lichamelijke opvoeding" overal vindbaar). De telling van code 0000 bewust apart (zie Hervatten) | bouwers, reviewers, rechter, hoofdsessie |
 | Voorstellen voor de ingang "Nieuwe cursus" (met schetsen) | **Klaar** (15 december 2026): drie klikbare schetsen, § 5. **De eigenaar koos B** (stap voor stap) | eigenaar |
-| Ingang B: bouwplan (§ 6) | **In de maak** (15 december 2026) | hoofdsessie |
-| Ingang B: bouwen | **Wacht** op het bouwplan; na CB-2 waar de bestanden botsen | bouwers |
+| Ingang B: bouwplan (§ 6) | **Klaar** (15 december 2026): vijf pakketten NC-1 tot NC-5 | hoofdsessie |
+| Ingang B: NC-1 (kern: klas zoeken, onderwerp naar doelen, de wizardlogica, meer dan één klas, één bewaarkern) | **In aanbouw** (15 december 2026) | kernbouwer |
+| Ingang B: NC-2 (het scherm), NC-3 (aankomen), NC-4 (praktijk), NC-5 (later een doel toevoegen) | **Wacht** op NC-1; `CoursesPage.tsx` pas na CB-2 | bouwers |
+| Review van CB-1 | **Klaar** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); herstel samen met de review van CB-2 | reviewers, rechter |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
 | AI-cursusbouwer in etappes: CB-2 (venster, aansluiting, nagebootste AI) | **In aanbouw** (15 december 2026) | bouwer |
@@ -497,3 +499,171 @@ versneller bovenaan stap 1. **Beslissing van de eigenaar (15 december 2026): B.*
 - Kiezen per doel in het venster zelf (vandaag alleen per set, of via de samenstelwizard).
 - Start: lege opbouw met de doelen, uit Word of pdf (de doelen gaan mee; vandaag kan de importpagina alleen een leerplan
   meekrijgen), een kant-en-klare oefening, of de AI-cursusbouwer van § 4 (alleen met sleutel).
+
+
+## 6. Bouwplan voor de ingang "Nieuwe cursus" (voorstel B, stap voor stap; 15 december 2026)
+
+Gemaakt door een planagent die alleen las (niets gedraaid); wat hij niet kon nakijken staat bij de risico's. Dit is de spec voor de
+pakketten NC-1 tot NC-5.
+
+### 6.1 Beslissingen
+
+1. **Klas zoeken: een eigen vertaler vóór `filterRichtingen`** (nieuw `src/lib/klasZoek.ts`). `leesKlas(tekst)` haalt vooraan een
+   jaar (1-7, ook "3de jaar", "5e", "eerste") en, alleen bij jaar 1 of 2, een losse letter A of B eruit; de rest zijn zoekwoorden
+   ("3 Architectuur" is geen stroom A). Jaar + stroom: de groep wordt in de matrix gezocht met `stroomVanEersteGraad` en
+   `info.jaren`, dus geen vaste groepnummers in de code. Anders: jaar naar graad en de woorden door `filterRichtingen`. Zonder jaar
+   toont het voorstel de jaren van de graad als knoppen. Onder "Meer keuzes": basisoptie, duaal, aanloop, 7de jaar. Buitengewoon
+   onderwijs, OV4, afgebouwde richtingen en "voor de hele graad" blijven in Gevorderd.
+2. **Meer dan één klas: één optioneel veld `ook` op de doelgroep van de cursus.** `Doelgroep.groep` blijft de eerste klas;
+   `ook?: KlasVerwijzing[]` (hoogstens 8). `sanitizeDoelgroep` moet `ook` uitdrukkelijk doorlaten; `doelgroepVoorLeerplan` en
+   `doelgroepVoorKlas` halen het weg. Nieuwe helper `doelgroepenVan(d)`, gebruikt in `cursussenVoorRichting`
+   (`dekkingMinimumdoelen.ts`), `mijnRichtingen.tel` (`richtingOverzicht.ts`), `pastBijKlas` (`doelgroepGebruik.ts`) en
+   `cursusBijRichting` (`richtingWeergave.ts`); `bevestigRichting` (`richtingVenster.ts`) laat `ook` staan. Eén cursus draagt de
+   vereniging van de doelen; een doel dat niet voor alle klassen geldt, krijgt een etiket. Bewust niet: een leerplan per klas,
+   secties per klas, gewoon en buitengewoon onderwijs samen, praktijk voor meer dan één klas.
+3. **Kiezen per doel met `leerplanUitSelectie`; het leerplan bevat alleen de gekozen doelen.** `leerplanVoorRichting` rekent per
+   set en kan dit niet; de samenstelwizard doet het al (`SamenstellenPage.tsx`, `doelenSamenstellen.ts`), en `naarSetKeuzes`
+   aanvaardt een lijst nummers per set. Zo klopt de telling tegen wat de leerkracht koos zonder `computeCoverage` aan te raken.
+   Hergebruik via `vindLeerplanMetSelectie` alleen bij exact dezelfde keuze. Later een doel toevoegen (eis 5) is pakket NC-5.
+4. **Onderwerp naar doelen: een rangschikker op woordstam** (nieuw `src/lib/onderwerpDoelen.ts`): stopwoorden en woorden korter
+   dan 4 letters weg, de uitgangen -en, -s, -e eraf, score 2 voor dezelfde stam, 1 voor een stam van minstens 5 letters in een
+   samenstelling, 1 voor een treffer in de rubriek. Score groter dan 0 is aangevinkt.
+5. **Praktijk: het bestaande pad van de beroepskwalificaties, lui geladen.** De vraag "algemeen vak of praktijk?" alleen bij
+   precies één klas met `kanBkHebben`. Dan `useRichtingBk`, het onderdeel `BkKeuze` en het recept van `maakMetBk`
+   (`laadBkGegevens`, `leerplanVoorKeuze`, `cursusVoorBk`); nooit een statische import van `bk/BkKeuze`.
+6. **Word of pdf: via de routerstate, niet via de overdracht** (de AI-studio neemt elke overdracht; de routerstate overleeft een
+   herlading). De wizard bewaart eerst het leerplan en gaat naar `/importeren` met
+   `state: { nieuweCursus: { curriculumId, doelgroep, titel } }`; `ImportPage` zet die op de gemaakte cursus en geeft ze door aan
+   de AI-overdracht.
+7. **"Kant-en-klare oefening" wordt "Met oefeningen die je al hebt"**: een aanvinklijst van de eigen oefeningen; ze komen in een
+   eerste hoofdstuk "Oefeningen om mee te starten" zonder doelcodes (zodat niets onterecht als uitgewerkt telt).
+8. **Einde: een knop "Geef aan je klas" in de editor** (opent `CourseShareModal`, lui geladen) en één keer een welkomstbalk met de
+   telling.
+9. **Nieuwe pagina, gedeelde zuivere functies, één bewaarkern.** `NieuweRichtingCursus.tsx` wordt niet omgebouwd. Nieuw
+   `src/lib/cursusMaken.ts` (leerplan bewaren, cursus bewaren, terugdraaien als de cursus niet bewaard raakt); de twee bestaande
+   vensters stappen erop over met exact hetzelfde gedrag (§ 20d van de rooktest is het vangnet).
+10. **Gevorderd.** Menu Nieuw: bovenaan "Nieuwe cursus" (`/cursussen/nieuw`); dan Oefening, Met AI, Klas, Pdf of Word omzetten;
+    onder de kop "Gevorderd": "Lege cursus zonder doelen" (was "Cursus"), "Cursus voor een studierichting", "Leerplan"
+    (`MenuItem` krijgt `kop?: string`). Cursuspagina: primair "Nieuwe cursus", ernaast "Uit Word of pdf" en "Voorbeeldcursus
+    laden"; een zichtbare rij "Gevorderd:" met "Lege cursus", "Blanco vanuit leerplan", "Voor een studierichting", "JSON openen"
+    (de link "Voor een studierichting" moet zichtbaar en klikbaar blijven voor de rooktest). Startpagina: "Nieuwe cursus" als
+    eerste, primaire knop bij een eerste bezoek, en een grote knop boven "Snel maken" bij terugkeer.
+
+### 6.2 Schermteksten
+
+Eén `h1` "Nieuwe cursus"; de vraag is een `h2`; bovenaan "Stap 1 van 4". Onderaan "Terug" en "Verder".
+
+| Stap | Tekst |
+|---|---|
+| Begin (onafgewerkte keuze) | "Je was bezig met 'Wiskunde · 1ste leerjaar B'." Knoppen: "Verder gaan", "Opnieuw beginnen". |
+| 1 Klas | Kop "Voor welke klas?". Veld "Typ je klas", voorbeeld "bv. 1B, 5 Onthaal, 3 Economische wetenschappen". Hulp: "Het jaar en de richting volstaan. Geef je deze cursus aan meer klassen? Voeg ze een voor een toe." Voorstellen: "1ste leerjaar B", "5de jaar · Onthaal en recreatie", of "Onthaal en recreatie: kies het jaar" met knoppen per jaar. Gekozen: een etiket per klas met "Verwijder 1B". Knop "Nog een klas toevoegen". Uitklapper "Meer keuzes (basisoptie, duaal, 7de jaar)" met de link "Zoek in alle richtingen". |
+| 1 Praktijk | "Geef je een algemeen vak of praktijk?" Keuzes: "Een algemeen vak" (Nederlands, wiskunde, PAV, Frans …), "Praktijk of een beroepsgericht vak" (je kiest zo meteen uit de competenties van het beroep). Bij meer klassen: "Praktijk kan voor één klas tegelijk." |
+| 1 Fouten | "We vonden geen klas bij '…'. Probeer het jaar en een woord van de richting, bv. '5 onthaal'." "De lijst met klassen kon niet geladen worden. Controleer je verbinding." met "Opnieuw proberen". Uitweg: "Verder zonder klas (je cursus krijgt dan geen officiële doelen)". Zonder keuze: "Kies eerst een klas." |
+| 2 Vak | Kop "Welk vak, en waarover?". Veld "Vak", voorbeeld "bv. wiskunde, LO, aardrijkskunde". Veld "Onderwerp (mag leeg blijven)", voorbeeld "bv. breuken, het broeikaseffect". Hulp: "Het onderwerp wordt de titel van je cursus. Doelen die erbij passen zetten we bovenaan." Onder het vak: "We vonden 47 doelen voor wiskunde." of "We vonden geen doelen die 'x' noemen. In de volgende stap kies je zelf, of je gaat verder zonder doelen." Fout: "Vul eerst je vak in." |
+| 3 Doelen | Kop "Welke doelen behandel je?". Inleiding: "Dit zijn de officiële doelen voor wiskunde in 1B. Vink aan wat je in deze cursus behandelt." Met onderwerp: "3 doelen noemen 'breuken': die staan bovenaan en zijn aangevinkt." of "Geen doel noemt 'x'. Vink zelf aan wat past." Knoppen "Alles aanvinken", "Niets aanvinken". Teller (voorgelezen): "12 van 47 doelen gekozen". Zoekveld "Zoek in de doelen". Groepen "Past bij je onderwerp", "Andere doelen van wiskunde", uitklapper "Doelen van wetenschap en techniek samen (STEM)". Etiket "alleen 5de jaar · Onthaal". Link "Doelen van een ander vak erbij". Zonder keuze heet de knop "Verder zonder doelen", met "Zonder doelen is er geen telling." Praktijk: "Welke competenties behandel je?" Fouten: "De doelen konden niet geladen worden. Controleer je verbinding." met "Opnieuw proberen"; "Voor deze klas hebben we geen officiële doelen. Je kan verder zonder doelen." |
+| 4 Begin | Kop "Hoe begin je?". "Met een lege opbouw" (hoofdstukken en secties staan klaar, met je doelen erbij; jij vult ze in). "Vanuit Word of pdf" (je kiest zo meteen je bestand; je klas en je doelen gaan mee). "Met oefeningen die je al hebt" (kies ze hier; ze komen in een eerste hoofdstuk) of uitgeschakeld: "Je hebt nog geen oefeningen. Maak er een via Nieuw, Oefening." "Met de AI-cursusbouwer" (de AI stelt een opbouw voor met jouw doelen; jij keurt ze goed), alleen met een AI-sleutel. |
+| 5 Klopt dit? | Kop "Klopt dit?". Regels met elk "Wijzig" (toegankelijke naam "Wijzig de klas" enzovoort): Klas, Vak, Titel (meteen aanpasbaar), Doelen ("12 doelen gekozen", uitklapper "Toon de doelen"), Begin. Knop "Maak de cursus" / "Kies je bestand" / "Ga naar de AI-cursusbouwer". Eronder: "Daarna kom je in je cursus. Bovenaan staat 'Geef aan je klas'." Fouten: "Niet gemaakt: de opslag van dit toestel is vol. Maak ruimte en probeer opnieuw." "De doelen konden niet veilig overgenomen worden. Er is niets bewaard." "Geef je cursus een titel." |
+| Na het maken | Melding "Cursus gemaakt. 12 doelen: 0 uitgewerkt, 12 gepland, 0 nog niet." Balk in de editor: "Je cursus staat klaar. Vul de secties in; je doelen staan er al bij. Klaar? Klik op 'Geef aan je klas'." met "Sluiten". |
+
+### 6.3 Gegevensmodel en zuivere functies
+
+De stap staat in de url (`#/cursussen/nieuw?stap=klas|vak|doelen|begin|klopt`; "Wijzig" gaat naar `?stap=vak&terug=klopt`). De
+antwoorden staan in sessionStorage onder `wf.nieuwecursus.v1`. Geladen gegevens worden nooit bewaard. Een latere stap in de url
+zonder de vorige antwoorden springt naar de eerste open stap. De stand wordt gewist zodra de cursus gemaakt is; bij Word en AI
+blijft ze staan.
+
+```ts
+// src/lib/nieuweCursus.ts
+export type Stap = 'klas' | 'vak' | 'doelen' | 'begin' | 'klopt';
+export type Begin = 'geraamte' | 'import' | 'oefeningen' | 'ai';
+export interface KlasKeuze { groep: string; titel: string; graad?: 1|2|3; jaar?: number; soort: SoortKeuze; onderdeel?: string }
+export interface WizardStand {
+  v: 1; klassen: KlasKeuze[]; zonderKlas: boolean; praktijk: boolean;
+  vak: string; onderwerp: string; titel: string | null;      // null = het voorstel volgen
+  doelen: string[] | null;                                   // "set|id"; null = het voorstel volgt het onderwerp
+  extraSets: string[]; competenties: Record<string, string[]> | null;
+  begin: Begin; oefeningen: string[];
+}
+export function leesStand(ruw: unknown): WizardStand;        // saneert, gooit nooit
+export function eersteOpenStap(s: WizardStand): Stap;
+export function cursusTitel(s: WizardStand): string;         // het onderwerp, anders "Vak · klas"
+export interface WizardDoel { sleutel: string; set: string; id: string; tekst: string; rubriek?: string; vakNaam: string; klassen: number[]; score: number; stem: boolean }
+export function doelenVoorWizard(o: { kaders: readonly RichtingKader[]; bestanden: ReadonlyMap<string, MinimumdoelenSetBestand>; vak: string; onderwerp: string; extraSets?: readonly string[] }): { doelen: WizardDoel[]; setsNodig: string[]; geenVak: boolean };
+export function voorstelKeuze(doelen: readonly WizardDoel[]): string[];
+export function leerplanVoorWizard(o: { stand: WizardStand; infos: readonly RichtingInfo[]; kaders: readonly RichtingKader[]; bestanden: ReadonlyMap<string, MinimumdoelenSetBestand>; curricula: readonly Curriculum[] }): { leerplan: Curriculum; nieuw: boolean } | { geen: true } | { probleem: string };
+export function cursusVoorWizard(o: { stand: WizardStand; leerplan?: Curriculum; infos: readonly RichtingInfo[]; auteur: string; oefeningen?: readonly Pick<Widget,'id'>[] }): Course;
+export function importStartUitState(state: unknown, curricula: readonly Curriculum[]): { curriculumId: string; doelgroep?: Doelgroep; titel?: string } | undefined;
+
+// src/lib/klasZoek.ts
+export function leesKlas(tekst: string): { jaar?: number; stroom?: 'A' | 'B'; woorden: string };
+export function zoekKlassen(matrix: MatrixBestand, tekst: string, vandaag: string, max?: number): { voorstellen: KlasVoorstel[]; meer: KlasVoorstel[] };
+export function klasLabel(k: Pick<KlasKeuze, 'titel' | 'jaar' | 'graad'>): string;
+
+// src/lib/onderwerpDoelen.ts
+export function stam(woord: string): string;
+export function onderwerpStammen(onderwerp: string): string[];
+export function doelScore(tekst: string, rubriek: string | undefined, stammen: readonly string[]): number;
+
+// src/lib/cursusMaken.ts
+export interface Opslag { saveCurriculum(c: Curriculum): boolean; deleteCurriculum(id: string): void; saveCourse(c: Course): boolean }
+export function bewaarLeerplanEnCursus(o: { leerplan?: Curriculum; leerplanNieuw: boolean; bouwCursus: () => Course }, opslag: Opslag): { cursus: Course } | { probleem: 'leerplan' | 'cursus' | 'onverwacht' };
+export function overdrachtNaarAI(o: { titel: string; leerplan?: Curriculum; doelgroep?: Doelgroep }): Handoff;
+
+// src/lib/doelgroep.ts (gewijzigd)
+export interface KlasVerwijzing { groep: string; titel: string; graad?: 1|2|3; jaar?: number; soort: 'so' | 'buso'; onderdeel?: string }
+// Doelgroep krijgt: ook?: KlasVerwijzing[]
+export function doelgroepenVan(d: Doelgroep | undefined): Doelgroep[];
+```
+
+`leerplanVoorWizard`: de gekozen sleutels naar `Map<set, ids>`, `naarSetKeuzes`, `doelgroepBijRichting(infos[0], kaders[0], …)`,
+`vindLeerplanMetSelectie`, anders `leerplanUitSelectie`; niet `bevestigd` geeft een probleem en bewaart niets. Zonder doelen:
+`{geen: true}` en de cursus komt van `createCourse` met alleen de doelgroep. `cursusVoorWizard` gebruikt `cursusVoorRichting` met
+start `geraamte`; is er maar één hoofdstuk en een onderwerp, dan krijgt het hoofdstuk de naam van het onderwerp.
+
+### 6.4 Bouwplan
+
+Nieuwe schermtekst in `src/lib/nieuweCursusTeksten.ts`, nieuwe css in `src/styles/nieuwecursus.css`. Het testscript
+`tests/nieuwe-cursus.mjs` staat op zichzelf (patroon van `tests/bordles.mjs`), met een eigen kopie van `rtOpen` uit de rooktest
+(`tests/smoke.mjs` r. 2097-2122: een context met `serviceWorkers: 'block'` en een route die `**/leerplannen/structuur/**` uit
+`tests/fixtures/structuur/uit/` serveert; voor praktijk ook `**/leerplannen/kwalificaties/**`). De fixtures hebben 1A (G-0307),
+2A (G-0311), twee richtingen van de 2de graad en één met beroepskwalificaties (G-0008), maar geen 1B of 2B: "1B" wordt getest op
+de echte matrix.
+
+| Pakket | Doel | Bestanden | Wie |
+|---|---|---|---|
+| NC-1 Kern | Alle zuivere logica, het veld `ook`, één bewaarkern | Nieuw: `src/lib/klasZoek.ts`, `onderwerpDoelen.ts`, `nieuweCursus.ts`, `cursusMaken.ts`, `nieuweCursusTeksten.ts`, elk met test. Gewijzigd: `doelgroep.ts`, `doelgroepGebruik.ts`, `dekkingMinimumdoelen.ts`, `richtingOverzicht.ts`, `richtingWeergave.ts`, `richtingVenster.ts` (alleen `bevestigRichting`), `NieuweRichtingCursus.tsx` en `NieuweCursusMetLeerplan.tsx` (alleen overstappen op `cursusMaken`) | kernbouwer |
+| NC-2 Het scherm | Route, de vijf stappen voor een algemeen vak met één of meer klassen, de startvormen, de knop op de startpagina en in menu Nieuw | Nieuw: `src/pages/NieuweCursusPage.tsx`, `src/components/nieuwecursus/`, `src/styles/nieuwecursus.css`, `tests/nieuwe-cursus.mjs`. Gewijzigd: `App.tsx`, `paginaTitel.ts`, `StartPage.tsx` + `start.css`, `Layout.tsx`, `Menu.tsx` | bouwer |
+| NC-3 Aankomen | Word of pdf met klas en doelen, "Geef aan je klas" in de editor, Gevorderd op de cursuspagina | Gewijzigd: `ImportPage.tsx`, `CourseEditorPage.tsx`, `CoursesPage.tsx`. Nieuw: `src/components/course/NieuwWelkom.tsx` | bouwer |
+| NC-4 Praktijk | "Algemeen vak of praktijk?" en de competenties van het beroep | De stappen in `src/components/nieuwecursus/`, zo nodig `nieuweCursus.ts` | bouwer |
+| NC-5 Later een doel toevoegen | Eis 5 in de editor | Nieuw: `src/lib/leerplanUitbreiden.ts` (+ test), `src/components/course/DoelToevoegen.tsx` (lui). Gewijzigd: `CourseEditorPage.tsx` | kernbouwer, bouwer |
+
+Volgorde: NC-1 eerst. NC-2 en NC-3 kunnen naast elkaar, behalve het testscript (NC-2 maakt het, de andere voegen een blok toe) en
+`CoursesPage.tsx` (pas na CB-2). NC-4 na NC-2. NC-5 na NC-3. Daarna de reviewronde (correctheid, toegankelijkheid, taal, opslag),
+de rechter en de poort.
+
+### 6.5 Risico's, uitgesteld en zelf beslist
+
+**Risico's.** Het kritieke leerlingpad staat op 336,3 van 336,8 kB en een route kost ±0,4 kB: de hoofdsessie meet na NC-2 en
+beslist over het budget. Het chunk van de editor staat op 77,3 van 80 kB: knop, balk en "doel toevoegen" lui laden. De overstap
+van de twee bestaande vensters op `cursusMaken` raakt code met veel rooktests. Een leerplan dat voor Word of AI bewaard is waarna
+de leerkracht afhaakt, blijft staan; elke eigen keuze maakt een leerplan (de titel maakt ze herkenbaar). Noemt geen set het vak
+(PAV, godsdienst), dan kiest de leerkracht zelf een vak of gaat verder zonder doelen. Niet nagekeken door de planner: de precieze
+props van `BkKeuze`, of `leerplanUitSelectie` met `bestaand` hetzelfde id teruggeeft, of de doelen van de 1ste graad rubrieken
+hebben.
+
+**Zelf beslist (de eigenaar kan elk punt terugdraaien).**
+1. Zonder onderwerp is geen enkel doel vooraf aangevinkt; "Alles aanvinken" is één klik.
+2. Het leerplan bevat alleen de gekozen doelen; later toevoegen komt als eigen pakket (NC-5).
+3. Meer klassen via één veld `ook`; de eerste klas blijft de hoofdklas. Praktijk voor één klas.
+4. Word of pdf krijgt klas en doelen via de routerstate, niet via de overdracht.
+5. "Kant-en-klare oefening" betekent: oefeningen die de leerkracht al heeft, in een eerste hoofdstuk zonder doelen.
+6. Het jaar is verplicht in de nieuwe ingang; "voor de hele graad", buitengewoon onderwijs en afgebouwde richtingen blijven in
+   Gevorderd.
+7. "Verder zonder klas" en "Verder zonder doelen" bestaan, zodat niemand vastloopt.
+8. Bij praktijk worden de competenties niet gerangschikt op het onderwerp.
+9. "Cursus" in menu Nieuw heet voortaan "Lege cursus zonder doelen" en staat onder "Gevorderd"; "Zelf bouwen" op de
+   cursuspagina wordt "Lege cursus".
+10. De AI-keuze is onzichtbaar zonder sleutel.
+
+**Uitgesteld:** voorstel C (één zin), een woordenlijst per vak, doelen voorstellen per sectie, een galerij met kant-en-klare
+oefeningen, het opruimen van ongebruikte leerplannen.
