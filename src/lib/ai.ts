@@ -302,9 +302,18 @@ export function clearAIUsage() {
 // ── Fouten ──────────────────────────────────────────────────────────────────
 
 export class AIError extends Error {
-  constructor(message: string, public status?: number) {
+  /** true als de aanbieder het antwoord afkapte op de tokenlimiet (`truncatedError`): een kleinere vraag kan wel lukken. */
+  public afgekapt?: boolean;
+  /**
+   * true als de dienst niet bereikbaar was of de verbinding halverwege wegviel: een tijdelijke fout, waar een nieuwe
+   * poging kan lukken. Een vlag, zodat niemand op de tekst van de melding hoeft te kiezen.
+   */
+  public verbinding?: boolean;
+  constructor(message: string, public status?: number, vlaggen?: { afgekapt?: boolean; verbinding?: boolean }) {
     super(message);
     this.name = 'AIError';
+    if (vlaggen?.afgekapt) this.afgekapt = true;
+    if (vlaggen?.verbinding) this.verbinding = true;
   }
 }
 
@@ -407,7 +416,7 @@ async function askAnthropic(s: AISettings, opts: AskAIOptions): Promise<string> 
     });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
-    throw new AIError('Kon de AI-dienst niet bereiken. Controleer de internetverbinding (of een adblocker die api.anthropic.com blokkeert).');
+    throw new AIError('Kon de AI-dienst niet bereiken. Controleer de internetverbinding (of een adblocker die api.anthropic.com blokkeert).', undefined, { verbinding: true });
   }
   if (!res.ok) throw friendlyError(res.status, await res.text().catch(() => ''));
 
@@ -479,7 +488,9 @@ export function effectiveMaxTokens(provider: AIProviderId, requested: number | u
 function truncatedError(): AIError {
   return new AIError(
     'Het antwoord van de AI werd afgekapt omdat het te lang werd. Probeer het opnieuw, vraag minder tegelijk ' +
-    '(bv. minder soorten oefeningen of een kleiner stuk tekst), of kies een ander model bij de AI-instellingen.'
+    '(bv. minder soorten oefeningen of een kleiner stuk tekst), of kies een ander model bij de AI-instellingen.',
+    undefined,
+    { afgekapt: true },
   );
 }
 
@@ -512,7 +523,7 @@ async function askOpenAICompatible(s: AISettings, opts: AskAIOptions): Promise<s
     });
   } catch (e) {
     if ((e as Error).name === 'AbortError') throw e;
-    throw new AIError('Kon de AI-dienst niet bereiken. Controleer de internetverbinding en het basisadres van de aanbieder.');
+    throw new AIError('Kon de AI-dienst niet bereiken. Controleer de internetverbinding en het basisadres van de aanbieder.', undefined, { verbinding: true });
   }
   if (!res.ok) throw friendlyError(res.status, await res.text().catch(() => ''));
 
@@ -562,7 +573,7 @@ async function askOpenAICompatible(s: AISettings, opts: AskAIOptions): Promise<s
         body = await res.text();
       } catch (e) {
         if ((e as Error).name === 'AbortError') throw e;
-        throw new AIError(CONNECTION_LOST);
+        throw new AIError(CONNECTION_LOST, undefined, { verbinding: true });
       }
       let ev: unknown;
       try {
@@ -615,7 +626,7 @@ export async function readSSE(res: Response, onData: (data: string) => void): Pr
     } catch (e) {
       // Netwerk halverwege weg: de browser gooit een TypeError ("network
       // error"). Annuleren (AbortError) en andere fouten gaan ongewijzigd door.
-      if (e instanceof TypeError) throw new AIError(CONNECTION_LOST);
+      if (e instanceof TypeError) throw new AIError(CONNECTION_LOST, undefined, { verbinding: true });
       throw e;
     }
     const { done, value } = chunk;

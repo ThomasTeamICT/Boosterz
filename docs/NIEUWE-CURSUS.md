@@ -93,8 +93,8 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Ingang B: bouwplan (§ 6) | **In de maak** (15 december 2026) | hoofdsessie |
 | Ingang B: bouwen | **Wacht** op het bouwplan; na CB-2 waar de bestanden botsen | bouwers |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
-| AI-cursusbouwer in etappes: CB-1 (logica met tests) | **In aanbouw** (15 december 2026) | kernbouwer |
-| AI-cursusbouwer in etappes: CB-2 (venster, aansluiting, nagebootste AI) | **Wacht** op CB-1 | bouwer |
+| AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
+| AI-cursusbouwer in etappes: CB-2 (venster, aansluiting, nagebootste AI) | **In aanbouw** (15 december 2026) | bouwer |
 | AI-cursusbouwer in etappes: CB-3 (review, rechter, poort, uitrol) | **Wacht** op CB-2 | reviewers, rechter, hoofdsessie |
 | Beslissing: "widget" of "oefening" in de schermen van de leerkracht (§ 2.3) | **Klaar en live** (15 oktober 2026): "oefening" overal op het scherm (214 teksten; Playwright vond in de belangrijkste schermen geen "widget" meer). Bewust gebleven: routes, opslagsleutels, JSON-velden, AI-prompts, en de exportbestandsnamen `.widget.json` en `.widgetpak.json` (zichtbaar op het importscherm; hernoemen kan zonder formaatwijziging, beslissing van de eigenaar) | eigenaar; bouwers |
 | Sturender samenstellen en de brug naar een cursus (LEERPLANNEN.md § 16) | **Klaar en live** (15 oktober 2026) | bouwers, hoofdsessie |

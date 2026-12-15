@@ -17,7 +17,7 @@ import { makeCode, uid } from './utils';
 
 // ── Gedeelde schema-teksten ─────────────────────────────────────────────────
 
-const BLOCK_SCHEMA = `Een "blok" is een JSON-object met "type" en velden. TOEGELATEN types (en géén andere — dus nooit image/video/audio/embed/attachment/widget; media voegt de leerkracht zelf toe):
+export const BLOCK_SCHEMA = `Een "blok" is een JSON-object met "type" en velden. TOEGELATEN types (en géén andere — dus nooit image/video/audio/embed/attachment/widget; media voegt de leerkracht zelf toe):
 - {"type":"heading","text":"…","level":2} (2 = tussenkop, 3 = kleiner)
 - {"type":"text","markdown":"lopende tekst; opmaak: **vet**, *cursief*, - lijstjes, ## kopjes"}
 - {"type":"callout","kind":"info"|"tip"|"warn"|"goal","title":"…","text":"…"}
@@ -598,7 +598,7 @@ function resolveKeepBlocks(
  * afgekeurd, met een cursus zonder één enkele doelcode tot gevolg terwijl de
  * AI ze wel degelijk aanleverde.
  */
-function goalCodeMatchKey(code: string): string {
+export function goalCodeMatchKey(code: string): string {
   return normalizeGoalCode(code).replace(/\s+/g, '');
 }
 
@@ -606,7 +606,7 @@ function goalCodeMatchKey(code: string): string {
  * Een echte doelcode bevat minstens één letter of cijfer. Wat de AI uit het
  * antwoordsjabloon overnam ("…", "-", "?"), is een plaatshouder, geen code.
  */
-function isRealGoalCode(code: string): boolean {
+export function isRealGoalCode(code: string): boolean {
   return /[\p{L}\d]/u.test(code);
 }
 

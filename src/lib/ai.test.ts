@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { afterEach, vi } from 'vitest';
 import {
-  aiEndpoint, aiEndpointHost, aiKeyProblem, AISettings, askAI, decideSetupLink, decodeAISetupLink,
-  effectiveMaxTokens, encodeAISetupLink, getAISettings, isAllowedBaseUrl, maskAIKey, PROVIDER_INFO,
+  aiEndpoint, aiEndpointHost, AIError, aiKeyProblem, AISettings, askAI, decideSetupLink, decodeAISetupLink,
+  effectiveMaxTokens, encodeAISetupLink, extractJson, getAISettings, isAllowedBaseUrl, maskAIKey, PROVIDER_INFO,
   readSSE, saveAISettings,
 } from './ai';
 
@@ -530,5 +530,77 @@ describe('decideSetupLink', () => {
   it('weigert een sleutel met een onzichtbaar teken', () => {
     const d = decideSetupLink(link({ provider: 'anthropic', apiKey: 'sk-ant-123​456', model: 'claude-sonnet-5' }), NONE, true);
     expect(d).toMatchObject({ action: 'reject', message: expect.stringMatching(/onzichtbaar of ongeldig teken/) });
+  });
+});
+
+// ── Vlaggen op AIError (de cursusbouwer in etappes kiest erop, niet op de tekst) ──
+
+describe('AIError: vlaggen afgekapt en verbinding', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  async function fout(run: () => Promise<unknown>): Promise<AIError> {
+    try {
+      await run();
+    } catch (e) {
+      return e as AIError;
+    }
+    throw new Error('geen fout');
+  }
+
+  it('een afgekapt antwoord draagt afgekapt (Gemini en Anthropic), zonder verbindingsvlag', async () => {
+    saveAISettings({ provider: 'gemini', apiKey: 'x', model: 'gemini-3.7-flash' });
+    vi.stubGlobal('fetch', vi.fn(async () => sseResponse([
+      JSON.stringify({ choices: [{ delta: { content: '{"a":' } }] }),
+      JSON.stringify({ choices: [{ delta: {}, finish_reason: 'length' }] }),
+    ])));
+    const e1 = await fout(() => askAI({ prompt: 'p', task: 't' }));
+    expect(e1).toBeInstanceOf(AIError);
+    expect(e1.afgekapt).toBe(true);
+    expect(e1.verbinding).toBeUndefined();
+    expect(e1.message).toMatch(/afgekapt/);
+
+    saveAISettings({ provider: 'anthropic', apiKey: 'x', model: 'claude-sonnet-5' });
+    vi.stubGlobal('fetch', vi.fn(async () => sseResponse([
+      JSON.stringify({ type: 'content_block_delta', delta: { type: 'text_delta', text: 'Half' } }),
+      JSON.stringify({ type: 'message_delta', delta: { stop_reason: 'max_tokens' } }),
+    ])));
+    expect((await fout(() => askAI({ prompt: 'p', task: 't' }))).afgekapt).toBe(true);
+  });
+
+  it('niet bereikbaar of verbinding weg draagt verbinding', async () => {
+    saveAISettings({ provider: 'gemini', apiKey: 'x', model: 'gemini-3.7-flash' });
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('Failed to fetch'); }));
+    const e1 = await fout(() => askAI({ prompt: 'p', task: 't' }));
+    expect(e1.verbinding).toBe(true);
+    expect(e1.afgekapt).toBeUndefined();
+    expect(e1.message).toMatch(/Kon de AI-dienst niet bereiken/);
+
+    saveAISettings({ provider: 'anthropic', apiKey: 'x', model: 'claude-sonnet-5' });
+    expect((await fout(() => askAI({ prompt: 'p', task: 't' }))).verbinding).toBe(true);
+
+    saveAISettings({ provider: 'gemini', apiKey: 'x', model: 'gemini-3.7-flash' });
+    vi.stubGlobal('fetch', vi.fn(async () => brokenStream(new TypeError('network error'))));
+    const e3 = await fout(() => askAI({ prompt: 'p', task: 't' }));
+    expect(e3.verbinding).toBe(true);
+    expect(e3.message).toMatch(/verbinding viel weg/);
+  });
+
+  it('andere fouten dragen geen vlag; de status blijft', async () => {
+    saveAISettings({ provider: 'gemini', apiKey: 'x', model: 'gemini-3.7-flash' });
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<html></html>', { status: 503 })));
+    const e = await fout(() => askAI({ prompt: 'p', task: 't' }));
+    expect(e.status).toBe(503);
+    expect(e.afgekapt).toBeUndefined();
+    expect(e.verbinding).toBeUndefined();
+    const json = await fout(async () => extractJson('{"a": [1, 2'));
+    expect(json).toBeInstanceOf(AIError);
+    expect(json.afgekapt).toBeUndefined();
+  });
+
+  it('annuleren blijft een AbortError zonder vlag', async () => {
+    saveAISettings({ provider: 'gemini', apiKey: 'x', model: 'gemini-3.7-flash' });
+    vi.stubGlobal('fetch', vi.fn(async () => { throw new DOMException('gestopt', 'AbortError'); }));
+    const e = await fout(() => askAI({ prompt: 'p', task: 't' }));
+    expect(e.name).toBe('AbortError');
   });
 });
