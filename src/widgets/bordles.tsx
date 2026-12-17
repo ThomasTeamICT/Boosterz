@@ -9,7 +9,7 @@
 import React, { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { BordElement, BordlesConfig, BordlesFase, BordlesSnelheid, BordlesStap } from '../lib/types';
 import {
-  alleStappen, antwoordGelijk, vervangenDoor, gekendeFout, MAX_POGINGEN, telendeStappen, teltAlsEigenWerk, toetsenbordVoor, uitkomstVan, valideerBordles,
+  alleStappen, antwoordGelijk, vervangenDoor, gekendeFout, MAX_POGINGEN, telendeStappen, teltAlsEigenWerk, toetsenbordVoor, uitkomstVan, valideerBordles, zonderEenheid,
   type StapVoortgang,
 } from '../lib/bordles/formaat';
 import { kaderRegels, krijt, padVoor, SNELHEID_NAMEN, tekstAnker, voorleesTekst, vulPad } from '../lib/bordles/vormen';
@@ -88,7 +88,7 @@ function BordVorm({ el, opgelost, pop, map }: { el: BordElement; opgelost: (id: 
         data-b="lijn" d={padVoor(el)} fill="none" stroke={krijt(el.kleur)} strokeWidth={el.dikte ?? 3}
         strokeLinecap="round" strokeLinejoin="round"
       />
-      {vul && <path data-b="vulling" d={vul} fill={krijt(el.kleur)} fillOpacity={0.12} stroke="none" />}
+      {vul && <path data-b="vulling" d={vul} fill={krijt(el.kleur)} fillOpacity={el.soort === 'veelhoek' && el.vulling === 'sterk' ? 0.34 : 0.12} stroke="none" />}
     </>
   );
 }
@@ -309,7 +309,9 @@ export function BordlesPlayer({ widget, preview, timeUp, onComplete }: PlayerPro
       return;
     }
     const z = v.pogingen === 0 ? zeker : v.zeker;
-    if (antwoordGelijk(antwoord, inv.antwoord)) {
+    // "28 m" bij een vraag naar een getal: de eenheid telt niet mee.
+    const getypt = zonderEenheid(antwoord, inv.antwoord);
+    if (antwoordGelijk(getypt, inv.antwoord)) {
       // Zekerheid: juist maar gegokt is wankele kennis; dat zeggen we eerlijk.
       let extra = inv.naJuist?.trim() ? ` ${inv.naJuist.trim()}` : '';
       if (inv.zekerheid && v.pogingen === 0 && z === 'gok') extra += ' Je gokte, maar het klopt. Overloop de stappen nog eens, dan wordt het zeker.';
@@ -329,7 +331,7 @@ export function BordlesPlayer({ widget, preview, timeUp, onComplete }: PlayerPro
     // Getrapte feedback: gerichte uitleg bij een gekende fout, dan een hint en een nieuwe kans;
     // pas na MAX_POGINGEN de oplossing. Fout én 'zeker' wijst op een misverstand.
     const pogingen = v.pogingen + 1;
-    let tekst = gekendeFout(stap, antwoord) ?? 'Nog niet juist.';
+    let tekst = gekendeFout(stap, antwoord) ?? gekendeFout(stap, getypt) ?? 'Nog niet juist.';
     if (inv.zekerheid && z === 'zeker' && pogingen === 1) tekst = `Let op: je was zeker, maar dit klopt niet. ${tekst}`;
     if (pogingen >= MAX_POGINGEN) {
       wijzig(stap.id, (o) => ({

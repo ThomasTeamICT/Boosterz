@@ -40,6 +40,7 @@ const TITELS: [string, string][] = [
   ['/basis/lesplannen', 'Lesplannen · Basisonderwijs'],
   ['/basis/lesplan', 'Lesplan · Basisonderwijs'],
   ['/basis/aanbod', 'Op het bord · Basisonderwijs'],
+  ['/basis/bordlessen', 'Bordlessen wiskunde · Basisonderwijs'],
   ['/basis/bordles', 'Bordles · Basisonderwijs'],
   ['/basis/rondleiding', 'Rondleiding in vijf minuten · Basisonderwijs'],
   ['/basis/lessenlijn', 'Lessenlijn · Basisonderwijs'],

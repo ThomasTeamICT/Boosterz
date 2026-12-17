@@ -52,6 +52,7 @@ describe('paginaTitel', () => {
       ['/basis/aanbod/xyz', 'Op het bord · Basisonderwijs'],
       ['/basis/bordles/cijferend-optellen', 'Bordles · Basisonderwijs'],
       ['/basis/bordles/xyz', 'Bordles · Basisonderwijs'],
+      ['/basis/bordlessen', 'Bordlessen wiskunde · Basisonderwijs'],
       ['/basis/rondleiding', 'Rondleiding in vijf minuten · Basisonderwijs'],
       ['/basis/lessenlijn/wt/biologie-van-organismen', 'Lessenlijn · Basisonderwijs'],
       ['/basis/leerplandoelen/wt', 'Leerplandoelen WT · Basisonderwijs'],

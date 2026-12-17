@@ -131,6 +131,14 @@ function TerugNaarLeerjaar() {
   );
 }
 
+function AlleBordlessen() {
+  return (
+    <Link to={basisPad({ s: 'bordlessen' })} className="b-aanbod-terug">
+      Alle bordlessen wiskunde
+    </Link>
+  );
+}
+
 export function BordlesScherm({ id }: { id: string }) {
   const bordles = bordlesVan(id);
   if (!bordles) {
@@ -148,6 +156,7 @@ export function BordlesScherm({ id }: { id: string }) {
     <div className="b-aanbod b-bordles">
       <p className="b-aanbod-kop-rij">
         <TerugNaarLeerjaar />
+        <AlleBordlessen />
       </p>
       <h1>{bordles.titel}</h1>
       <p className="b-onderregel">Een bordles bij het minimumdoel: {bordles.ondertitel}.</p>

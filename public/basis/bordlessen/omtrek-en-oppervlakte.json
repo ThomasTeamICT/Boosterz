@@ -1,0 +1,2605 @@
+{
+  "soort": "bordles",
+  "titel": "Omtrek en oppervlakte van een rechthoek",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik bereken de omtrek en de oppervlakte van een rechthoek en een vierkant. Een L-vorm deel ik eerst op in rechthoeken.",
+    "woorden": [
+      {
+        "woord": "omtrek",
+        "uitleg": "De lengte van de weg rond een figuur. Je telt de lengtes van alle zijden op. Je schrijft cm of m."
+      },
+      {
+        "woord": "oppervlakte",
+        "uitleg": "Hoeveel plaats een figuur inneemt. Je telt de hokjes binnenin. Je schrijft cm² of m²."
+      },
+      {
+        "woord": "veelhoek",
+        "uitleg": "Een vlakke figuur met alleen rechte zijden. Een rechthoek, een vierkant en een L-vorm zijn veelhoeken."
+      },
+      {
+        "woord": "zijde",
+        "uitleg": "Een rechte lijn van de rand van een figuur. Een rechthoek heeft 4 zijden."
+      },
+      {
+        "woord": "overstaande zijden",
+        "uitleg": "Zijden die tegenover elkaar liggen. Bij een rechthoek zijn ze even lang."
+      },
+      {
+        "woord": "rechthoek",
+        "uitleg": "Een veelhoek met 4 zijden en 4 rechte hoeken. De overstaande zijden zijn even lang."
+      },
+      {
+        "woord": "vierkant",
+        "uitleg": "Een rechthoek met 4 even lange zijden."
+      },
+      {
+        "woord": "basis",
+        "uitleg": "De zijde onderaan. Ze zegt hoeveel hokjes er in één rij passen."
+      },
+      {
+        "woord": "hoogte",
+        "uitleg": "Hoe hoog de figuur is. Ze zegt hoeveel rijen hokjes er zijn."
+      },
+      {
+        "woord": "vierkante centimeter",
+        "uitleg": "Een hokje van 1 cm lang en 1 cm breed. Je schrijft 1 cm²."
+      },
+      {
+        "woord": "vierkante meter",
+        "uitleg": "Een vierkant van 1 m lang en 1 m breed. Je schrijft 1 m²."
+      },
+      {
+        "woord": "opdelen",
+        "uitleg": "Een figuur met een lijn in stukken verdelen. Een L-vorm deel je op in twee rechthoeken."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Een rechthoek heeft een basis van 8 cm en een hoogte van 3 cm. Wat is de omtrek? Reken op papier. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.3.18"
+      ],
+      "teken": [
+        {
+          "soort": "veelhoek",
+          "punten": [
+            [
+              180,
+              90
+            ],
+            [
+              420,
+              90
+            ],
+            [
+              420,
+              180
+            ],
+            [
+              180,
+              180
+            ]
+          ],
+          "dikte": 3,
+          "id": "i-fig"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            300,
+            212
+          ],
+          "delen": [
+            {
+              "tekst": "8 cm",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 26,
+          "uitlijning": "midden",
+          "id": "i-maat2"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            168,
+            144
+          ],
+          "delen": [
+            {
+              "tekst": "3 cm",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 26,
+          "uitlijning": "rechts",
+          "id": "i-maat3"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            40,
+            300
+          ],
+          "delen": [
+            {
+              "tekst": "Omtrek:"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "links",
+          "id": "i-l"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            150,
+            300
+          ],
+          "delen": [
+            {
+              "tekst": "8 + 3 + 8 + 3 = 22 cm",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "links",
+          "id": "i-r",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        }
+      ],
+      "invul": {
+        "label": "Omtrek (in cm):",
+        "antwoord": "22",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "rooster",
+        "soort": "kijk",
+        "titel": "Kijk mee: op een rooster",
+        "stappen": [
+          {
+            "id": "r1",
+            "deeldoel": "Een rechthoek op een rooster",
+            "uitleg": "Kijk naar deze rechthoek. Hij ligt op een rooster. Elk hokje is 1 cm lang en 1 cm breed. Ik wil twee dingen weten. Hoe lang is de weg rond de rechthoek? En hoeveel plaats neemt hij in?",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  220,
+                  90
+                ],
+                "naar": [
+                  220,
+                  250
+                ],
+                "dikte": 1,
+                "id": "r-rv1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  260,
+                  90
+                ],
+                "naar": [
+                  260,
+                  250
+                ],
+                "dikte": 1,
+                "id": "r-rv2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  90
+                ],
+                "naar": [
+                  300,
+                  250
+                ],
+                "dikte": 1,
+                "id": "r-rv3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  340,
+                  90
+                ],
+                "naar": [
+                  340,
+                  250
+                ],
+                "dikte": 1,
+                "id": "r-rv4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  380,
+                  90
+                ],
+                "naar": [
+                  380,
+                  250
+                ],
+                "dikte": 1,
+                "id": "r-rv5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  130
+                ],
+                "naar": [
+                  420,
+                  130
+                ],
+                "dikte": 1,
+                "id": "r-rh1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  170
+                ],
+                "naar": [
+                  420,
+                  170
+                ],
+                "dikte": 1,
+                "id": "r-rh2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  210
+                ],
+                "naar": [
+                  420,
+                  210
+                ],
+                "dikte": 1,
+                "id": "r-rh3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    180,
+                    90
+                  ],
+                  [
+                    420,
+                    90
+                  ],
+                  [
+                    420,
+                    250
+                  ],
+                  [
+                    180,
+                    250
+                  ]
+                ],
+                "dikte": 3,
+                "id": "r-fig"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "deeldoel": "Volg de rand",
+            "uitleg": "De weg rond een figuur heet de omtrek. Ik volg de rand met mijn vinger. Bovenaan tel ik 6 hokjes: 6 cm. Rechts tel ik 4 hokjes: 4 cm. Onderaan weer 6 cm. Links weer 4 cm.",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    180,
+                    90
+                  ],
+                  [
+                    420,
+                    90
+                  ],
+                  [
+                    420,
+                    250
+                  ],
+                  [
+                    180,
+                    250
+                  ]
+                ],
+                "kleur": "geel",
+                "dikte": 5,
+                "id": "r-rand"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  78
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "r2-maat0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  432,
+                  179
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "r2-maat1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  282
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "r2-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  168,
+                  179
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "r2-maat3"
+              }
+            ],
+            "wijsNaar": [
+              420,
+              90
+            ]
+          },
+          {
+            "id": "r3",
+            "deeldoel": "Tel de zijden op",
+            "uitleg": "Voor de omtrek tel ik de lengtes van alle zijden op: 6 + 4 + 6 + 4 = 20. De omtrek is 20 cm. Een omtrek is een lengte. Daarom schrijf ik cm.",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  345
+                ],
+                "delen": [
+                  {
+                    "tekst": "Omtrek:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "r-om-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  345
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 + 4 + 6 + 4 = 20 cm",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "r-om-r"
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "deeldoel": "Een vierkante centimeter",
+            "uitleg": "Nu de oppervlakte: hoeveel plaats neemt de rechthoek in? Kijk naar het gele hokje. Het is 1 cm lang en 1 cm breed. Zo een hokje heet een vierkante centimeter. Je schrijft 1 cm².",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    180,
+                    90
+                  ],
+                  [
+                    220,
+                    90
+                  ],
+                  [
+                    220,
+                    130
+                  ],
+                  [
+                    180,
+                    130
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "r-hokje",
+                "vervangt": [
+                  "r-rand",
+                  "r2-maat0",
+                  "r2-maat1",
+                  "r2-maat2",
+                  "r2-maat3"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  168,
+                  119
+                ],
+                "delen": [
+                  {
+                    "tekst": "1 cm²",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "r-hokje-naam"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              110
+            ]
+          },
+          {
+            "id": "r5",
+            "deeldoel": "Tel de hokjes",
+            "uitleg": "De oppervlakte is het aantal hokjes binnenin. Ik tel de hokjes van de eerste rij: 1, 2, 3, 4, 5, 6. In één rij liggen 6 hokjes.",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    180,
+                    90
+                  ],
+                  [
+                    420,
+                    90
+                  ],
+                  [
+                    420,
+                    130
+                  ],
+                  [
+                    180,
+                    130
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 2,
+                "id": "r-rij1",
+                "vervangt": [
+                  "r-hokje"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  200,
+                  119
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 22,
+                "uitlijning": "midden",
+                "id": "r-tel0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  240,
+                  119
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 22,
+                "uitlijning": "midden",
+                "id": "r-tel1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  119
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 22,
+                "uitlijning": "midden",
+                "id": "r-tel2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  119
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 22,
+                "uitlijning": "midden",
+                "id": "r-tel3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  360,
+                  119
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 22,
+                "uitlijning": "midden",
+                "id": "r-tel4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  119
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 22,
+                "uitlijning": "midden",
+                "id": "r-tel5"
+              }
+            ],
+            "wijsNaar": [
+              400,
+              110
+            ]
+          },
+          {
+            "id": "r6",
+            "deeldoel": "Tel de rijen",
+            "uitleg": "Hoeveel rijen zijn er? Ik tel ze rechts: 1, 2, 3, 4. Er zijn 4 rijen van 6 hokjes. 4 × 6 = 24. De oppervlakte is 24 cm².",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  442,
+                  119
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "r-rij-nr0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  442,
+                  159
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "r-rij-nr1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  442,
+                  199
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "r-rij-nr2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  442,
+                  239
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "r-rij-nr3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  405
+                ],
+                "delen": [
+                  {
+                    "tekst": "Oppervlakte:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "r-opp-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  200,
+                  405
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 6 = 24 cm²",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "r-opp-r"
+              }
+            ],
+            "wijsNaar": [
+              442,
+              170
+            ]
+          },
+          {
+            "id": "r7",
+            "uitleg": "Even nadenken. De omtrek is 20 cm. De oppervlakte is 24 cm².",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Wat is het verschil tussen de omtrek en de oppervlakte?",
+              "opties": [
+                {
+                  "tekst": "Voor de omtrek tel je de hokjes binnenin. Voor de oppervlakte volg je de rand.",
+                  "uitleg": "Nee, het is omgekeerd. Volg je de rand, dan heb je de omtrek. Tel je de hokjes binnenin, dan heb je de oppervlakte."
+                },
+                {
+                  "tekst": "De omtrek is de weg rond de figuur. De oppervlakte is de plaats binnenin.",
+                  "juist": true,
+                  "uitleg": "Juist. Voor de omtrek volg je de rand: 20 cm. Voor de oppervlakte tel je de hokjes binnenin: 24 cm²."
+                },
+                {
+                  "tekst": "Er is geen verschil: de omtrek en de oppervlakte zijn allebei lengtes in cm.",
+                  "uitleg": "Nee. Alleen de omtrek is een lengte, in cm. De oppervlakte tel je in hokjes: in cm²."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: wat is de omtrek, en wat is de oppervlakte? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk mee: alleen de maten",
+        "stappen": [
+          {
+            "id": "m1",
+            "deeldoel": "Alleen de maten",
+            "uitleg": "Nu zonder rooster. Het is dezelfde rechthoek. Er staan maar twee maten bij. De zijde onderaan is de basis: 6 cm. De zijde links is de hoogte: 4 cm.",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    180,
+                    90
+                  ],
+                  [
+                    420,
+                    90
+                  ],
+                  [
+                    420,
+                    250
+                  ],
+                  [
+                    180,
+                    250
+                  ]
+                ],
+                "dikte": 3,
+                "id": "m-fig"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  282
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "m-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  168,
+                  179
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "m-maat3"
+              }
+            ]
+          },
+          {
+            "id": "m2",
+            "deeldoel": "Overstaande zijden",
+            "uitleg": "Bij een rechthoek zijn de overstaande zijden even lang. De zijde bovenaan ligt tegenover de basis: ook 6 cm. De zijde rechts ligt tegenover de hoogte: ook 4 cm.",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  90
+                ],
+                "naar": [
+                  420,
+                  90
+                ],
+                "kleur": "geel",
+                "dikte": 5,
+                "id": "m-boven"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  420,
+                  90
+                ],
+                "naar": [
+                  420,
+                  250
+                ],
+                "kleur": "geel",
+                "dikte": 5,
+                "id": "m-rechts"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  78
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "m2-maat0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  432,
+                  179
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "m2-maat1"
+              }
+            ],
+            "wijsNaar": [
+              420,
+              110
+            ]
+          },
+          {
+            "id": "m3",
+            "deeldoel": "De omtrek",
+            "uitleg": "De omtrek: ik tel de lengtes van de vier zijden op. 6 + 4 + 6 + 4 = 20. De omtrek is 20 cm, net als op het rooster.",
+            "doelen": [
+              "2.3.12",
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  345
+                ],
+                "delen": [
+                  {
+                    "tekst": "Omtrek:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "m-om-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  345
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 + 4 + 6 + 4 = 20 cm",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "m-om-r"
+              }
+            ]
+          },
+          {
+            "id": "m4",
+            "deeldoel": "De oppervlakte",
+            "uitleg": "De oppervlakte reken ik met basis × hoogte. 6 × 4 = 24. De oppervlakte is 24 cm². Op het rooster telde ik 4 rijen van 6: 4 × 6 = 24. 6 × 4 en 4 × 6 geven allebei 24: de volgorde maakt niet uit.",
+            "doelen": [
+              "2.3.12",
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  405
+                ],
+                "delen": [
+                  {
+                    "tekst": "Oppervlakte: basis × hoogte"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "m-opp-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  172,
+                  450
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 × 4 = 24 cm²",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "m-opp-r"
+              }
+            ]
+          },
+          {
+            "id": "m5",
+            "uitleg": "Kijk nog eens naar de basis en de hoogte.",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [],
+            "waarom": {
+              "vraag": "Waarom mag je basis × hoogte rekenen, zonder de hokjes te tellen?",
+              "modelantwoord": "De basis zegt hoeveel hokjes er in één rij passen: 6. De hoogte zegt hoeveel rijen er zijn: 4. Basis × hoogte is dus 6 × 4 = 24: zo tel je alle hokjes in één keer."
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Een vierkant",
+            "uitleg": "Een nieuwe figuur: een vierkant. Er staat één maat bij: de zijde is 7 cm. Bij een vierkant zijn alle vier de zijden even lang. Ik reken de omtrek: 7 + 7 + 7 + 7 = 28. Korter: 4 × 7 = 28. De omtrek is 28 cm.",
+            "doelen": [
+              "2.3.12",
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    195,
+                    70
+                  ],
+                  [
+                    405,
+                    70
+                  ],
+                  [
+                    405,
+                    280
+                  ],
+                  [
+                    195,
+                    280
+                  ]
+                ],
+                "dikte": 3,
+                "id": "v-fig"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "7 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "v-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  355
+                ],
+                "delen": [
+                  {
+                    "tekst": "Omtrek:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "v-om-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  355
+                ],
+                "delen": [
+                  {
+                    "tekst": "7 + 7 + 7 + 7 = 28 cm",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "v-som-r"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  400
+                ],
+                "delen": [
+                  {
+                    "tekst": "Korter:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "v-kort-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  400
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 7 = 28 cm",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "v-om-r"
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "uitleg": "Nu de oppervlakte van het vierkant. Eerst de eenheid.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "In welke eenheid schrijf je de oppervlakte van dit vierkant?",
+              "opties": [
+                {
+                  "tekst": "cm",
+                  "uitleg": "Nee. In cm schrijf je een lengte, zoals de omtrek. De oppervlakte tel je in hokjes van 1 cm lang en 1 cm breed: in cm²."
+                },
+                {
+                  "tekst": "m²",
+                  "uitleg": "Nee. Het vierkant is gemeten in cm, niet in m. Dan tel je hokjes van 1 cm²: je schrijft cm²."
+                },
+                {
+                  "tekst": "cm²",
+                  "juist": true,
+                  "uitleg": "Juist. De oppervlakte tel je in vierkante centimeters: cm²."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf de eenheid op je wisbordje. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d3",
+            "deeldoel": "De oppervlakte",
+            "uitleg": "Nu jij. Reken de oppervlakte van het vierkant.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  450
+                ],
+                "delen": [
+                  {
+                    "tekst": "Oppervlakte:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "v2-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  200,
+                  450
+                ],
+                "delen": [
+                  {
+                    "tekst": "7 × 7 = 49 cm²",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "v2-r",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Oppervlakte (in cm²):",
+              "antwoord": "49",
+              "hints": [
+                "Hoe reken je de oppervlakte van een rechthoek of een vierkant?",
+                "Basis × hoogte. Bij een vierkant zijn de basis en de hoogte allebei 7 cm.",
+                "7 × 7 = 49. De oppervlakte is 49 cm²."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "28",
+                  "uitleg": "28 cm is de omtrek: de weg rond het vierkant. Voor de oppervlakte reken je basis × hoogte."
+                },
+                {
+                  "antwoord": "14",
+                  "uitleg": "Je telde 7 + 7. Bij de oppervlakte vermenigvuldig je: basis × hoogte."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf de oppervlakte op je wisbordje. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Deel op in rechthoeken",
+            "uitleg": "Een nieuwe opgave: een speelplaats in de vorm van een L. Alle maten staan erbij, in m. De speelplaats is geen rechthoek. Daarom deel ik ze op in twee rechthoeken. Ik trek een gele lijn. Nu heb ik rechthoek A en rechthoek B.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    110,
+                    75
+                  ],
+                  [
+                    230,
+                    75
+                  ],
+                  [
+                    230,
+                    165
+                  ],
+                  [
+                    380,
+                    165
+                  ],
+                  [
+                    380,
+                    255
+                  ],
+                  [
+                    110,
+                    255
+                  ]
+                ],
+                "dikte": 3,
+                "id": "l-fig",
+                "vervangt": [
+                  "v-fig",
+                  "v-maat2",
+                  "v-om-l",
+                  "v-som-r",
+                  "v-kort-l",
+                  "v-om-r",
+                  "v2-l",
+                  "v2-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  170,
+                  63
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "l-maat0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  242,
+                  129
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "l-maat1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  305,
+                  153
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "l-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  392,
+                  219
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "l-maat3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  245,
+                  287
+                ],
+                "delen": [
+                  {
+                    "tekst": "9 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "l-maat4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  98,
+                  174
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "l-maat5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  230,
+                  165
+                ],
+                "naar": [
+                  230,
+                  255
+                ],
+                "kleur": "geel",
+                "dikte": 4,
+                "id": "l-snede"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  170,
+                  177
+                ],
+                "delen": [
+                  {
+                    "tekst": "A",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "l-A"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  305,
+                  222
+                ],
+                "delen": [
+                  {
+                    "tekst": "B",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "l-B"
+              }
+            ],
+            "wijsNaar": [
+              230,
+              210
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Rechthoek A",
+            "uitleg": "Nu jij. Reken de oppervlakte van rechthoek A. Lees de maten af op de figuur.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  340
+                ],
+                "delen": [
+                  {
+                    "tekst": "A:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "la-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  90,
+                  340
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 6 = 24 m²",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "la-r",
+                "verborgenTot": "d5",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Oppervlakte van A (in m²):",
+              "antwoord": "24",
+              "hints": [
+                "Hoe reken je de oppervlakte van een rechthoek?",
+                "Basis × hoogte. De basis van A is 4 m, de hoogte is 6 m.",
+                "4 × 6 = 24. A is 24 m²."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "54",
+                  "uitleg": "Je nam de hele onderkant van 9 m als basis. Maar A is maar 4 m breed: kijk naar de zijde bovenaan A."
+                },
+                {
+                  "antwoord": "10",
+                  "uitleg": "Je telde 4 + 6. Voor de oppervlakte vermenigvuldig je: basis × hoogte."
+                },
+                {
+                  "antwoord": "20",
+                  "uitleg": "Dat is de omtrek van A. Voor de oppervlakte reken je basis × hoogte."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf de oppervlakte van A op je wisbordje."
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Rechthoek B",
+            "uitleg": "Nu rechthoek B, rechts onderaan. Lees zijn maten af op de figuur.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  385
+                ],
+                "delen": [
+                  {
+                    "tekst": "B:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "lb-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  90,
+                  385
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 × 3 = 15 m²",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "lb-r",
+                "verborgenTot": "d6",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Oppervlakte van B (in m²):",
+              "antwoord": "15",
+              "hints": [
+                "Hoe breed is B? Kijk naar de zijde bovenaan B, niet naar de onderkant.",
+                "B is 5 m breed en 3 m hoog. Reken basis × hoogte.",
+                "5 × 3 = 15. B is 15 m²."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "8",
+                  "uitleg": "Je telde 5 + 3. Voor de oppervlakte vermenigvuldig je."
+                },
+                {
+                  "antwoord": "27",
+                  "uitleg": "Je nam de hele onderkant van 9 m. Maar 4 m daarvan hoort bij A. B is maar 9 − 4 = 5 m breed."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Tel de stukken op",
+            "uitleg": "Nu heb je de twee stukken. Samen zijn ze de hele speelplaats.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  430
+                ],
+                "delen": [
+                  {
+                    "tekst": "Samen:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "ls-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  130,
+                  430
+                ],
+                "delen": [
+                  {
+                    "tekst": "24 + 15 = 39 m²",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "ls-r",
+                "verborgenTot": "d7",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Oppervlakte van de L (in m²):",
+              "antwoord": "39",
+              "hints": [
+                "Hoe groot is A? En hoe groot is B?",
+                "A is 24 m² en B is 15 m². Tel ze op.",
+                "24 + 15 = 39. De speelplaats is 39 m²."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "54",
+                  "uitleg": "Je rekende 9 × 6: de hele rechthoek rond de L. Maar het stuk rechtsboven hoort niet bij de speelplaats. Tel A en B op."
+                },
+                {
+                  "antwoord": "9",
+                  "uitleg": "Je trok B af van A. De twee stukken samen zijn de speelplaats: tel ze op."
+                }
+              ],
+              "naJuist": "Je kan de L ook anders opdelen. De oppervlakte blijft 39 m²."
+            }
+          },
+          {
+            "id": "d8",
+            "deeldoel": "De omtrek van de L",
+            "uitleg": "Nu nog de omtrek van de speelplaats: de weg rond de L. Tel de lengtes van alle zijden op.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  475
+                ],
+                "delen": [
+                  {
+                    "tekst": "Omtrek:"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "lo-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  130,
+                  475
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 + 3 + 5 + 3 + 9 + 6 = 30 m",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "lo-r",
+                "verborgenTot": "d8",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Omtrek van de L (in m):",
+              "antwoord": "30",
+              "hints": [
+                "Hoeveel zijden heeft de L? Zoek ze allemaal.",
+                "De L heeft 6 zijden: 4, 3, 5, 3, 9 en 6 m. De gele lijn telt niet mee: die ligt binnenin.",
+                "4 + 3 + 5 + 3 + 9 + 6 = 30. De omtrek is 30 m."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "33",
+                  "uitleg": "Je telde de gele lijn mee. Die lijn is geen rand: ze ligt binnen in de speelplaats. Laat ze weg."
+                },
+                {
+                  "antwoord": "39",
+                  "uitleg": "39 m² is de oppervlakte. De omtrek is de weg rond de L: tel de zijden op."
+                }
+              ],
+              "naJuist": "De gele lijn hoort niet bij de omtrek: ze ligt binnen in de speelplaats."
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf de omtrek op je wisbordje. Steek je wisbordje omhoog."
+            }
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "deeldoel": "Lees het werk van Jonas",
+            "uitleg": "Jonas moest de omtrek van een moestuin berekenen. De moestuin is 9 m lang en 5 m breed. Lees zijn werk op het bord. Hij kwam 14 m uit.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    165,
+                    75
+                  ],
+                  [
+                    435,
+                    75
+                  ],
+                  [
+                    435,
+                    225
+                  ],
+                  [
+                    165,
+                    225
+                  ]
+                ],
+                "dikte": 3,
+                "id": "f-fig"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  257
+                ],
+                "delen": [
+                  {
+                    "tekst": "9 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "f-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  153,
+                  159
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "f-maat3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rekende Jonas:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f-titel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "Omtrek: 9 + 5 = 14 m"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f-jonas"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              360
+            ]
+          },
+          {
+            "id": "f2",
+            "uitleg": "Jonas maakte één fout.",
+            "doelen": [
+              "2.3.12"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Welke fout maakte Jonas?",
+              "opties": [
+                {
+                  "tekst": "Hij maakte een rekenfout bij 9 + 5.",
+                  "uitleg": "Nee. 9 + 5 = 14, dat klopt. De fout zit ergens anders."
+                },
+                {
+                  "tekst": "Hij moest de twee maten vermenigvuldigen: 9 × 5.",
+                  "uitleg": "Nee. 9 × 5 = 45 is de oppervlakte. Voor de omtrek tel je de zijden op."
+                },
+                {
+                  "tekst": "Hij telde maar twee van de vier zijden op.",
+                  "juist": true,
+                  "uitleg": "Juist! Bovenaan is ook 9 m en rechts ook 5 m: de overstaande zijden zijn even lang. Jonas vergat die twee zijden."
+                },
+                {
+                  "tekst": "Hij moest m² schrijven in plaats van m.",
+                  "uitleg": "Nee. De omtrek is een lengte. Daar schrijf je m."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "Verbeter",
+            "uitleg": "Ik streep het werk van Jonas door. Reken nu zelf de omtrek van de moestuin.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  36,
+                  360
+                ],
+                "naar": [
+                  320,
+                  360
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "f-weg"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  430
+                ],
+                "delen": [
+                  {
+                    "tekst": "Omtrek:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f2-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  430
+                ],
+                "delen": [
+                  {
+                    "tekst": "9 + 5 + 9 + 5 = 28 m",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f2-r",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Omtrek van de moestuin (in m):",
+              "antwoord": "28",
+              "hints": [
+                "Hoeveel zijden heeft de moestuin? Hoe lang is elke zijde?",
+                "Bovenaan 9 m, rechts 5 m, onderaan 9 m, links 5 m. Tel ze op.",
+                "9 + 5 + 9 + 5 = 28. De omtrek is 28 m."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "14",
+                  "uitleg": "Dat is de uitkomst van Jonas. Hij telde maar twee zijden op. Tel alle vier de zijden op."
+                },
+                {
+                  "antwoord": "45",
+                  "uitleg": "Je rekende 9 × 5: dat is de oppervlakte. Voor de omtrek tel je de zijden op."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu reken je helemaal alleen. Reken op papier. Een rechthoek heeft een basis van 9 cm en een hoogte van 6 cm. Wat is de oppervlakte? Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    165,
+                    70
+                  ],
+                  [
+                    435,
+                    70
+                  ],
+                  [
+                    435,
+                    250
+                  ],
+                  [
+                    165,
+                    250
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a1-fig"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  282
+                ],
+                "delen": [
+                  {
+                    "tekst": "9 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "a1-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  153,
+                  169
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "a1-maat3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "Oppervlakte:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "a1-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  200,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "9 × 6 = 54 cm²",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "a1-r",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Oppervlakte (in cm²):",
+              "antwoord": "54",
+              "zekerheid": true,
+              "hints": [
+                "Hoe reken je de oppervlakte van een rechthoek?",
+                "Basis × hoogte. De basis is 9 cm, de hoogte is 6 cm.",
+                "9 × 6 = 54. De oppervlakte is 54 cm²."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "15",
+                  "uitleg": "Je telde 9 + 6. Voor de oppervlakte vermenigvuldig je: basis × hoogte."
+                },
+                {
+                  "antwoord": "30",
+                  "uitleg": "Dat is de omtrek: de weg rond de rechthoek. Hier zoek je de oppervlakte: basis × hoogte."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a2",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Een vierkant grasveld heeft een zijde van 6 m. Rond het gras komt een rand van stenen. Hoe lang is die rand? Reken de omtrek.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    210,
+                    70
+                  ],
+                  [
+                    390,
+                    70
+                  ],
+                  [
+                    390,
+                    250
+                  ],
+                  [
+                    210,
+                    250
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a2-fig",
+                "vervangt": [
+                  "a1-fig",
+                  "a1-maat2",
+                  "a1-maat3",
+                  "a1-l",
+                  "a1-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  282
+                ],
+                "delen": [
+                  {
+                    "tekst": "6 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "a2-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "Omtrek:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "a2-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 6 = 24 m",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "a2-r",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Omtrek (in m):",
+              "antwoord": "24",
+              "zekerheid": true,
+              "hints": [
+                "Hoeveel zijden heeft een vierkant? Hoe lang is elke zijde?",
+                "Een vierkant heeft 4 even lange zijden van 6 m. Tel ze op, of reken 4 × 6.",
+                "4 × 6 = 24. De omtrek is 24 m."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "36",
+                  "uitleg": "Je rekende 6 × 6: dat is de oppervlakte. De rand is de omtrek: tel de vier zijden op."
+                },
+                {
+                  "antwoord": "12",
+                  "uitleg": "Je telde maar twee zijden op. Een vierkant heeft vier zijden van 6 m."
+                }
+              ],
+              "naJuist": "Bij een vierkant is de omtrek 4 × de zijde."
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Deze figuur is een L die op haar kop staat. Alle maten staan erbij, in cm. Reken de oppervlakte. Deel de figuur eerst op in rechthoeken.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    160,
+                    75
+                  ],
+                  [
+                    398,
+                    75
+                  ],
+                  [
+                    398,
+                    245
+                  ],
+                  [
+                    296,
+                    245
+                  ],
+                  [
+                    296,
+                    143
+                  ],
+                  [
+                    160,
+                    143
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a3-fig",
+                "vervangt": [
+                  "a2-fig",
+                  "a2-maat2",
+                  "a2-l",
+                  "a2-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  279,
+                  63
+                ],
+                "delen": [
+                  {
+                    "tekst": "7 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "a3-maat0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  410,
+                  169
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "a3-maat1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  347,
+                  277
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "a3-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  284,
+                  215
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "a3-maat3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  228,
+                  175
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "a3-maat4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  148,
+                  118
+                ],
+                "delen": [
+                  {
+                    "tekst": "2 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "a3-maat5"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "Oppervlakte:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "a3-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  200,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "14 + 9 = 23 cm²",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "a3-r",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Oppervlakte (in cm²):",
+              "antwoord": "23",
+              "zekerheid": true,
+              "hints": [
+                "Deel de figuur op in twee rechthoeken. Waar trek je een lijn?",
+                "Bijvoorbeeld: bovenaan een rechthoek van 7 cm bij 2 cm. Eronder een rechthoek van 3 cm bij 3 cm.",
+                "7 × 2 = 14 en 3 × 3 = 9. Samen: 14 + 9 = 23. De oppervlakte is 23 cm²."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "35",
+                  "uitleg": "Je rekende 7 × 5: de hele rechthoek rond de L. Maar het stuk linksonder hoort er niet bij. Deel de L op in twee rechthoeken."
+                },
+                {
+                  "antwoord": "24",
+                  "uitleg": "Dat is de omtrek: de weg rond de L. Hier zoek je de oppervlakte."
+                },
+                {
+                  "antwoord": "29",
+                  "uitleg": "Je telde een stuk twee keer. Rekende je 7 × 2 = 14 en 3 × 5 = 15? Dan telde je het hoekje rechtsboven dubbel. Neem 3 × 3 voor het stuk eronder."
+                }
+              ],
+              "naJuist": "Anders opdelen kan ook: 3 × 5 = 15 en 4 × 2 = 8. Samen ook 23 cm²."
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Een sportveld is 25 m lang en 12 m breed. Rond het veld komt een omheining. Hoeveel meter omheining is dat? Reken de omtrek.",
+            "doelen": [
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    150,
+                    80
+                  ],
+                  [
+                    450,
+                    80
+                  ],
+                  [
+                    450,
+                    224
+                  ],
+                  [
+                    150,
+                    224
+                  ]
+                ],
+                "dikte": 3,
+                "id": "a4-fig",
+                "vervangt": [
+                  "a3-fig",
+                  "a3-maat0",
+                  "a3-maat1",
+                  "a3-maat2",
+                  "a3-maat3",
+                  "a3-maat4",
+                  "a3-maat5",
+                  "a3-l",
+                  "a3-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  256
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "a4-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  138,
+                  161
+                ],
+                "delen": [
+                  {
+                    "tekst": "12 m",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "a4-maat3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "Omtrek:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "a4-l"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 + 12 + 25 + 12 = 74 m",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "a4-r",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Omtrek (in m):",
+              "antwoord": "74",
+              "zekerheid": true,
+              "hints": [
+                "Hoeveel zijden heeft het veld? Welke zijden zijn even lang?",
+                "Bovenaan ook 25 m, rechts ook 12 m. Tel de vier zijden op.",
+                "25 + 12 + 25 + 12 = 74. De omtrek is 74 m."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "37",
+                  "uitleg": "Je telde maar twee zijden op. Een rechthoek heeft vier zijden: bovenaan en rechts zijn er nog twee."
+                },
+                {
+                  "antwoord": "300",
+                  "uitleg": "Je rekende 25 × 12: dat is de oppervlakte. De omheining is de omtrek: tel de zijden op."
+                }
+              ]
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo reken je de omtrek en de oppervlakte. Lees de stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.3.12",
+              "2.3.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Omtrek: de weg rond de figuur."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-fig",
+                  "a4-maat2",
+                  "a4-maat3",
+                  "a4-l",
+                  "a4-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  132
+                ],
+                "delen": [
+                  {
+                    "tekst": "Tel alle zijden op. Schrijf cm of m.",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Oppervlakte: de plaats binnenin."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  256
+                ],
+                "delen": [
+                  {
+                    "tekst": "Reken basis × hoogte: cm² of m².",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  318
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. Een vierkant: omtrek is 4 × de zijde."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "4. Een L-vorm? Deel ze op in rechthoeken."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-5"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  442
+                ],
+                "delen": [
+                  {
+                    "tekst": "Tel de stukken op.",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-6"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

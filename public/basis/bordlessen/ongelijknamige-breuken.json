@@ -1,0 +1,4962 @@
+{
+  "soort": "bordles",
+  "titel": "Ongelijknamige breuken optellen en aftrekken",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik tel breuken op en trek ze af, ook als de noemers verschillen. Eerst maak ik ze gelijknamig. Daarna vereenvoudig ik als het kan.",
+    "woorden": [
+      {
+        "woord": "breuk",
+        "uitleg": "Een deel van een geheel. Bij 3/4 verdeel je het geheel in 4 gelijke delen en neem je er 3."
+      },
+      {
+        "woord": "teller",
+        "uitleg": "Het getal boven de breukstreep. Het zegt hoeveel delen je neemt. Bij 3/4 is 3 de teller."
+      },
+      {
+        "woord": "noemer",
+        "uitleg": "Het getal onder de breukstreep. Het zegt in hoeveel gelijke delen het geheel verdeeld is. Bij 3/4 is 4 de noemer."
+      },
+      {
+        "woord": "breukstreep",
+        "uitleg": "Het streepje tussen de teller en de noemer."
+      },
+      {
+        "woord": "strook",
+        "uitleg": "Een lange rechthoek die je in gelijke delen verdeelt. Zo zie je hoe groot een breuk is."
+      },
+      {
+        "woord": "gelijknamig",
+        "uitleg": "Breuken met dezelfde noemer, zoals 9/12 en 2/12."
+      },
+      {
+        "woord": "ongelijknamig",
+        "uitleg": "Breuken met een verschillende noemer, zoals 3/4 en 1/6."
+      },
+      {
+        "woord": "gelijknamig maken",
+        "uitleg": "Breuken dezelfde noemer geven. Je vermenigvuldigt teller en noemer met hetzelfde getal. De breuk blijft even groot: 3/4 = 9/12."
+      },
+      {
+        "woord": "veelvoud",
+        "uitleg": "Een getal uit de tafel. 12 is een veelvoud van 3 en ook van 4."
+      },
+      {
+        "woord": "gemeenschappelijke noemer",
+        "uitleg": "Een noemer die bij allebei de breuken past: een veelvoud van de twee noemers."
+      },
+      {
+        "woord": "kleinste gemeenschappelijk veelvoud",
+        "uitleg": "Het kleinste getal dat in allebei de tafels staat. Van 4 en 6 is dat 12."
+      },
+      {
+        "woord": "vereenvoudigen",
+        "uitleg": "Teller en noemer delen door hetzelfde getal. De breuk blijft even groot, de getallen worden kleiner: 3/6 = 1/2."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Reken ze op papier. Welke teller hoort bij de uitkomst? Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.2.15"
+      ],
+      "teken": [
+        {
+          "soort": "tekst",
+          "plek": [
+            110,
+            170
+          ],
+          "delen": [
+            {
+              "tekst": "1"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-a-t"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            90,
+            180
+          ],
+          "naar": [
+            130,
+            180
+          ],
+          "dikte": 3,
+          "id": "i-a-s"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            110,
+            218
+          ],
+          "delen": [
+            {
+              "tekst": "2"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-a-n"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            180,
+            194
+          ],
+          "delen": [
+            {
+              "tekst": "+"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-op"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            250,
+            170
+          ],
+          "delen": [
+            {
+              "tekst": "2"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-b-t"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            230,
+            180
+          ],
+          "naar": [
+            270,
+            180
+          ],
+          "dikte": 3,
+          "id": "i-b-s"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            250,
+            218
+          ],
+          "delen": [
+            {
+              "tekst": "5"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-b-n"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            320,
+            194
+          ],
+          "delen": [
+            {
+              "tekst": "="
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-is"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            400,
+            170
+          ],
+          "delen": [
+            {
+              "tekst": "9",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-u-t",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            368,
+            180
+          ],
+          "naar": [
+            432,
+            180
+          ],
+          "kleur": "groen",
+          "dikte": 3,
+          "id": "i-u-s"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            400,
+            218
+          ],
+          "delen": [
+            {
+              "tekst": "10",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-u-n"
+        }
+      ],
+      "invul": {
+        "label": "1/2 + 2/5 = ?/10. Typ alleen de teller:",
+        "antwoord": "9",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "stroken",
+        "soort": "kijk",
+        "titel": "Kijk mee: stroken",
+        "stappen": [
+          {
+            "id": "s1",
+            "deeldoel": "Teken de stroken",
+            "uitleg": "We rekenen 1/2 + 1/4, eerst met stroken. Twee even lange stroken: elke strook is 1 geheel. De bovenste is in 2 gelijke delen verdeeld, 1 deel is gekleurd: 1/2. De onderste is in 4 gelijke delen verdeeld, 1 deel is gekleurd: 1/4.",
+            "doelen": [
+              "2.2.14"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    70
+                  ],
+                  [
+                    305,
+                    70
+                  ],
+                  [
+                    305,
+                    114
+                  ],
+                  [
+                    95,
+                    114
+                  ]
+                ],
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "s-half-kleur"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    70
+                  ],
+                  [
+                    515,
+                    70
+                  ],
+                  [
+                    515,
+                    114
+                  ],
+                  [
+                    95,
+                    114
+                  ]
+                ],
+                "dikte": 3,
+                "id": "s-half-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  305,
+                  70
+                ],
+                "naar": [
+                  305,
+                  114
+                ],
+                "dikte": 3,
+                "id": "s-half-deel1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  82
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-l1-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  35,
+                  92
+                ],
+                "naar": [
+                  69,
+                  92
+                ],
+                "dikte": 3,
+                "id": "s-l1-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  120
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-l1-n"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    180
+                  ],
+                  [
+                    200,
+                    180
+                  ],
+                  [
+                    200,
+                    224
+                  ],
+                  [
+                    95,
+                    224
+                  ]
+                ],
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "s-vier-kleur"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    180
+                  ],
+                  [
+                    515,
+                    180
+                  ],
+                  [
+                    515,
+                    224
+                  ],
+                  [
+                    95,
+                    224
+                  ]
+                ],
+                "dikte": 3,
+                "id": "s-vier-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  180
+                ],
+                "naar": [
+                  200,
+                  224
+                ],
+                "dikte": 3,
+                "id": "s-vier-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  305,
+                  180
+                ],
+                "naar": [
+                  305,
+                  224
+                ],
+                "dikte": 3,
+                "id": "s-vier-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  410,
+                  180
+                ],
+                "naar": [
+                  410,
+                  224
+                ],
+                "dikte": 3,
+                "id": "s-vier-deel3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  192
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-l2-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  35,
+                  202
+                ],
+                "naar": [
+                  69,
+                  202
+                ],
+                "dikte": 3,
+                "id": "s-l2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-l2-n"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              150
+            ]
+          },
+          {
+            "id": "s2",
+            "deeldoel": "Maak dezelfde stukken",
+            "uitleg": "Mag ik 1/2 en 1/4 zomaar samentellen? Nee: een half en een vierde zijn niet even groot. Daarom verdeel ik de bovenste strook ook in vierden: de oranje lijnen. Het gekleurde stuk is nu 2 vierden: 1/2 = 2/4.",
+            "doelen": [
+              "2.2.14"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  73
+                ],
+                "naar": [
+                  200,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "s-half-fijn1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  410,
+                  73
+                ],
+                "naar": [
+                  410,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "s-half-fijn3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  82
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-r1-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  533,
+                  92
+                ],
+                "naar": [
+                  567,
+                  92
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "s-r1-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  120
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-r1-n"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              92
+            ]
+          },
+          {
+            "id": "s3",
+            "deeldoel": "Tel samen",
+            "uitleg": "Nu zijn alle stukken vierden. 2 vierden en 1 vierde samen zijn 3 vierden. Ik kleur ze op een nieuwe strook onderaan, in het groen. 1/2 + 1/4 = 2/4 + 1/4 = 3/4.",
+            "doelen": [
+              "2.2.14"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    320
+                  ],
+                  [
+                    410,
+                    320
+                  ],
+                  [
+                    410,
+                    364
+                  ],
+                  [
+                    95,
+                    364
+                  ]
+                ],
+                "kleur": "groen",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "s-samen-kleur"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    320
+                  ],
+                  [
+                    515,
+                    320
+                  ],
+                  [
+                    515,
+                    364
+                  ],
+                  [
+                    95,
+                    364
+                  ]
+                ],
+                "dikte": 3,
+                "id": "s-samen-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  320
+                ],
+                "naar": [
+                  200,
+                  364
+                ],
+                "dikte": 3,
+                "id": "s-samen-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  305,
+                  320
+                ],
+                "naar": [
+                  305,
+                  364
+                ],
+                "dikte": 3,
+                "id": "s-samen-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  410,
+                  320
+                ],
+                "naar": [
+                  410,
+                  364
+                ],
+                "dikte": 3,
+                "id": "s-samen-deel3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "samen",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "s-samen-woord"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  332
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-r3-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  533,
+                  342
+                ],
+                "naar": [
+                  567,
+                  342
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "s-r3-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-r3-n"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              342
+            ]
+          },
+          {
+            "id": "s4",
+            "deeldoel": "Een nieuwe som",
+            "uitleg": "Nu 2/3 + 1/4. Weer twee even lange stroken. De bovenste in 3 gelijke delen, 2 gekleurd: 2/3. De onderste in 4 gelijke delen, 1 gekleurd: 1/4. Een derde en een vierde zijn niet even groot.",
+            "doelen": [
+              "2.2.14"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    70
+                  ],
+                  [
+                    375,
+                    70
+                  ],
+                  [
+                    375,
+                    114
+                  ],
+                  [
+                    95,
+                    114
+                  ]
+                ],
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "t-drie-kleur",
+                "vervangt": [
+                  "s-half-kleur",
+                  "s-half-rand",
+                  "s-half-deel1",
+                  "s-l1-t",
+                  "s-l1-s",
+                  "s-l1-n",
+                  "s-vier-kleur",
+                  "s-vier-rand",
+                  "s-vier-deel1",
+                  "s-vier-deel2",
+                  "s-vier-deel3",
+                  "s-l2-t",
+                  "s-l2-s",
+                  "s-l2-n",
+                  "s-half-fijn1",
+                  "s-half-fijn3",
+                  "s-r1-t",
+                  "s-r1-s",
+                  "s-r1-n",
+                  "s-samen-kleur",
+                  "s-samen-rand",
+                  "s-samen-deel1",
+                  "s-samen-deel2",
+                  "s-samen-deel3",
+                  "s-samen-woord",
+                  "s-r3-t",
+                  "s-r3-s",
+                  "s-r3-n"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    70
+                  ],
+                  [
+                    515,
+                    70
+                  ],
+                  [
+                    515,
+                    114
+                  ],
+                  [
+                    95,
+                    114
+                  ]
+                ],
+                "dikte": 3,
+                "id": "t-drie-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  235,
+                  70
+                ],
+                "naar": [
+                  235,
+                  114
+                ],
+                "dikte": 3,
+                "id": "t-drie-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  375,
+                  70
+                ],
+                "naar": [
+                  375,
+                  114
+                ],
+                "dikte": 3,
+                "id": "t-drie-deel2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  82
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-l1-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  35,
+                  92
+                ],
+                "naar": [
+                  69,
+                  92
+                ],
+                "dikte": 3,
+                "id": "t-l1-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  120
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-l1-n"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    180
+                  ],
+                  [
+                    200,
+                    180
+                  ],
+                  [
+                    200,
+                    224
+                  ],
+                  [
+                    95,
+                    224
+                  ]
+                ],
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "t-vier-kleur"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    180
+                  ],
+                  [
+                    515,
+                    180
+                  ],
+                  [
+                    515,
+                    224
+                  ],
+                  [
+                    95,
+                    224
+                  ]
+                ],
+                "dikte": 3,
+                "id": "t-vier-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  180
+                ],
+                "naar": [
+                  200,
+                  224
+                ],
+                "dikte": 3,
+                "id": "t-vier-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  305,
+                  180
+                ],
+                "naar": [
+                  305,
+                  224
+                ],
+                "dikte": 3,
+                "id": "t-vier-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  410,
+                  180
+                ],
+                "naar": [
+                  410,
+                  224
+                ],
+                "dikte": 3,
+                "id": "t-vier-deel3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  192
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-l2-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  35,
+                  202
+                ],
+                "naar": [
+                  69,
+                  202
+                ],
+                "dikte": 3,
+                "id": "t-l2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-l2-n"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              150
+            ]
+          },
+          {
+            "id": "s5",
+            "deeldoel": "Zoek twaalfden",
+            "uitleg": "Ik zoek kleinere stukjes die in allebei passen: twaalfden. Elk derde verdeel ik in 4, elk vierde in 3: de oranje lijnen. Nu heeft elke strook 12 gelijke stukjes. Ik tel de gekleurde: 2/3 = 8/12 en 1/4 = 3/12.",
+            "doelen": [
+              "2.2.14"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  73
+                ],
+                "naar": [
+                  130,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  165,
+                  73
+                ],
+                "naar": [
+                  165,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  73
+                ],
+                "naar": [
+                  200,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  270,
+                  73
+                ],
+                "naar": [
+                  270,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  305,
+                  73
+                ],
+                "naar": [
+                  305,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  340,
+                  73
+                ],
+                "naar": [
+                  340,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn7"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  410,
+                  73
+                ],
+                "naar": [
+                  410,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn9"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  445,
+                  73
+                ],
+                "naar": [
+                  445,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn10"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  480,
+                  73
+                ],
+                "naar": [
+                  480,
+                  111
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-drie-fijn11"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  82
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-r1-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  524,
+                  92
+                ],
+                "naar": [
+                  576,
+                  92
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "t-r1-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  120
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-r1-n"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  183
+                ],
+                "naar": [
+                  130,
+                  221
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-vier-fijn1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  165,
+                  183
+                ],
+                "naar": [
+                  165,
+                  221
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-vier-fijn2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  235,
+                  183
+                ],
+                "naar": [
+                  235,
+                  221
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-vier-fijn4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  270,
+                  183
+                ],
+                "naar": [
+                  270,
+                  221
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-vier-fijn5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  340,
+                  183
+                ],
+                "naar": [
+                  340,
+                  221
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-vier-fijn7"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  375,
+                  183
+                ],
+                "naar": [
+                  375,
+                  221
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-vier-fijn8"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  445,
+                  183
+                ],
+                "naar": [
+                  445,
+                  221
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-vier-fijn10"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  480,
+                  183
+                ],
+                "naar": [
+                  480,
+                  221
+                ],
+                "kleur": "oranje",
+                "dikte": 2,
+                "id": "t-vier-fijn11"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  192
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-r2-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  524,
+                  202
+                ],
+                "naar": [
+                  576,
+                  202
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "t-r2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-r2-n"
+              }
+            ],
+            "wijsNaar": [
+              250,
+              150
+            ]
+          },
+          {
+            "id": "s6",
+            "deeldoel": "Tel samen",
+            "uitleg": "8 twaalfden en 3 twaalfden samen zijn 11 twaalfden. Ik kleur ze op de onderste strook. 2/3 + 1/4 = 8/12 + 3/12 = 11/12.",
+            "doelen": [
+              "2.2.14"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    320
+                  ],
+                  [
+                    480,
+                    320
+                  ],
+                  [
+                    480,
+                    364
+                  ],
+                  [
+                    95,
+                    364
+                  ]
+                ],
+                "kleur": "groen",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "t-samen-kleur"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    95,
+                    320
+                  ],
+                  [
+                    515,
+                    320
+                  ],
+                  [
+                    515,
+                    364
+                  ],
+                  [
+                    95,
+                    364
+                  ]
+                ],
+                "dikte": 3,
+                "id": "t-samen-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  320
+                ],
+                "naar": [
+                  130,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  165,
+                  320
+                ],
+                "naar": [
+                  165,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  320
+                ],
+                "naar": [
+                  200,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  235,
+                  320
+                ],
+                "naar": [
+                  235,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  270,
+                  320
+                ],
+                "naar": [
+                  270,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  305,
+                  320
+                ],
+                "naar": [
+                  305,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  340,
+                  320
+                ],
+                "naar": [
+                  340,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel7"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  375,
+                  320
+                ],
+                "naar": [
+                  375,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel8"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  410,
+                  320
+                ],
+                "naar": [
+                  410,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel9"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  445,
+                  320
+                ],
+                "naar": [
+                  445,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel10"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  480,
+                  320
+                ],
+                "naar": [
+                  480,
+                  364
+                ],
+                "dikte": 3,
+                "id": "t-samen-deel11"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  52,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "samen",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-samen-woord"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  332
+                ],
+                "delen": [
+                  {
+                    "tekst": "11",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-r3-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  524,
+                  342
+                ],
+                "naar": [
+                  576,
+                  342
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "t-r3-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  550,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-r3-n"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              342
+            ]
+          },
+          {
+            "id": "s7",
+            "uitleg": "Even nadenken voor we verder gaan.",
+            "doelen": [
+              "2.2.14"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Waarom verdeelde ik de stroken daarna in twaalfden?",
+              "opties": [
+                {
+                  "tekst": "Omdat 12 altijd de noemer van de uitkomst is.",
+                  "uitleg": "Nee. Bij 1/2 + 1/4 waren het vierden. Je zoekt stukjes die bij allebei de breuken passen."
+                },
+                {
+                  "tekst": "Omdat je de noemers 3 en 4 altijd moet optellen.",
+                  "uitleg": "Nee. 3 + 4 = 7, en dat zijn geen twaalfden. Noemers tel je nooit op."
+                },
+                {
+                  "tekst": "Omdat derden en vierden in twaalfden passen.",
+                  "juist": true,
+                  "uitleg": "Juist! Je kan alleen stukjes van dezelfde grootte samentellen. Een derde is 4 twaalfden, een vierde is 3 twaalfden."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: waarom twaalfden? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "notatie",
+        "soort": "kijk",
+        "titel": "Kijk mee: met breuken",
+        "stappen": [
+          {
+            "id": "n1",
+            "deeldoel": "Schrijf de som",
+            "uitleg": "Nu schrijven we 2/3 + 1/4 met breuken, zonder strook. De noemers zijn 3 en 4: de breuken zijn ongelijknamig. Dan mag je de tellers nog niet optellen. Eerst maak ik de breuken gelijknamig.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  100
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-a-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  110
+                ],
+                "naar": [
+                  170,
+                  110
+                ],
+                "dikte": 3,
+                "id": "n-a-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  148
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-a-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  215,
+                  124
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  100
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-b-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  260,
+                  110
+                ],
+                "naar": [
+                  300,
+                  110
+                ],
+                "dikte": 3,
+                "id": "n-b-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  148
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-b-n"
+              }
+            ],
+            "wijsNaar": [
+              215,
+              150
+            ]
+          },
+          {
+            "id": "n2",
+            "deeldoel": "Zoek de noemer",
+            "uitleg": "Ik zoek een gemeenschappelijke noemer: een getal in de tafel van 3 en in de tafel van 4. Ik schrijf de veelvouden op. 12 staat in allebei, en een kleiner getal niet. 12 is het kleinste gemeenschappelijk veelvoud van 3 en 4.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  50
+                ],
+                "delen": [
+                  {
+                    "tekst": "veelvouden",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links",
+                "id": "n-kop"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 3:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "n-v3-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  440,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-v3-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  478,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-v3-6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  516,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-v3-9"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  554,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-v3-12"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 4:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "n-v4-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  478,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-v4-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  516,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-v4-8"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  554,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-v4-12"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    532,
+                    64
+                  ],
+                  [
+                    576,
+                    64
+                  ],
+                  [
+                    576,
+                    138
+                  ],
+                  [
+                    532,
+                    138
+                  ]
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "n-kader"
+              }
+            ],
+            "wijsNaar": [
+              554,
+              110
+            ]
+          },
+          {
+            "id": "n3",
+            "deeldoel": "Maak gelijknamig",
+            "uitleg": "Nu 2/3 in twaalfden. 3 × 4 = 12: ik vermenigvuldig de noemer met 4. De teller vermenigvuldig ik ook met 4: 2 × 4 = 8. Dus 2/3 = 8/12. Dat zag je ook op de strook.",
+            "doelen": [
+              "2.2.14",
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  188
+                ],
+                "delen": [
+                  {
+                    "tekst": "× 4",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-maal-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  85,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-is2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-a2-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  118,
+                  250
+                ],
+                "naar": [
+                  182,
+                  250
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "n-a2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-a2-n"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              230
+            ]
+          },
+          {
+            "id": "n4",
+            "deeldoel": "Maak gelijknamig",
+            "uitleg": "Nu 1/4. 4 × 3 = 12: ik vermenigvuldig de noemer met 3. De teller ook: 1 × 3 = 3. Dus 1/4 = 3/12. Nu hebben de twee breuken dezelfde noemer: ze zijn gelijknamig.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  188
+                ],
+                "delen": [
+                  {
+                    "tekst": "× 3",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "n-maal-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  215,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-op2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-b2-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  248,
+                  250
+                ],
+                "naar": [
+                  312,
+                  250
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "n-b2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-b2-n"
+              }
+            ],
+            "wijsNaar": [
+              280,
+              230
+            ]
+          },
+          {
+            "id": "n5",
+            "deeldoel": "Tel de tellers op",
+            "uitleg": "Nu tel ik de tellers op: 8 + 3 = 11. De noemer blijft 12: het blijven twaalfden. 2/3 + 1/4 = 8/12 + 3/12 = 11/12.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  85,
+                  404
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-is3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "11",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-u-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  118,
+                  390
+                ],
+                "naar": [
+                  182,
+                  390
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "n-u-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  428
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "n-u-n"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              370
+            ]
+          },
+          {
+            "id": "n5b",
+            "deeldoel": "Vereenvoudigen?",
+            "uitleg": "Kan ik 11/12 nog vereenvoudigen? Dan moet ik 11 en 12 door hetzelfde getal groter dan 1 kunnen delen. Dat lukt niet. 11/12 is de uitkomst.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              150,
+              400
+            ]
+          },
+          {
+            "id": "n6",
+            "uitleg": "Kijk nog eens naar 2/3 en 8/12 op het bord.",
+            "doelen": [
+              "2.2.14",
+              "2.2.15"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              150,
+              180
+            ],
+            "waarom": {
+              "vraag": "Waarom vermenigvuldig je de teller ook met 4, en niet alleen de noemer?",
+              "modelantwoord": "Als je alleen de noemer maal 4 doet, krijg je 2/12: kleinere stukjes, maar niet meer stukjes. Dat is veel minder dan 2/3. Doe je teller en noemer maal 4, dan worden de stukjes 4 keer kleiner en neem je er 4 keer meer. De breuk blijft even groot, ze krijgt alleen een andere naam. Op de strook zag je het: 2/3 is even groot als 8/12."
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Zoek de noemer",
+            "uitleg": "Een nieuwe som: 3/4 − 1/6. De noemers zijn 4 en 6: ongelijknamig. Ik zoek de gemeenschappelijke noemer. Tafel van 4: 4, 8, 12. Tafel van 6: 6, 12. 12 staat in allebei. Onder elke breuk schrijf ik de noemer 12.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  100
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-a-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  110
+                ],
+                "naar": [
+                  170,
+                  110
+                ],
+                "dikte": 3,
+                "id": "d-a-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  148
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-a-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  215,
+                  124
+                ],
+                "delen": [
+                  {
+                    "tekst": "−"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  100
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-b-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  260,
+                  110
+                ],
+                "naar": [
+                  300,
+                  110
+                ],
+                "dikte": 3,
+                "id": "d-b-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  148
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-b-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  50
+                ],
+                "delen": [
+                  {
+                    "tekst": "veelvouden",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links",
+                "id": "d-kop"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 4:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "d-v4-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  478,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "d-v4-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  516,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "d-v4-8"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  554,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "d-v4-12"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 6:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "d-v6-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  516,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "d-v6-6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  554,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "d-v6-12"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    532,
+                    64
+                  ],
+                  [
+                    576,
+                    64
+                  ],
+                  [
+                    576,
+                    138
+                  ],
+                  [
+                    532,
+                    138
+                  ]
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "d-kader"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  85,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-is2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-a2-t",
+                "verborgenTot": "d2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  118,
+                  250
+                ],
+                "naar": [
+                  182,
+                  250
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "d-a2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-a2-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  215,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "−"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-op2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-b2-t",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  248,
+                  250
+                ],
+                "naar": [
+                  312,
+                  250
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "d-b2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-b2-n"
+              }
+            ],
+            "wijsNaar": [
+              554,
+              110
+            ]
+          },
+          {
+            "id": "d2",
+            "uitleg": "Nu jij. Hoeveel twaalfden is 3/4?",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              150,
+              230
+            ],
+            "invul": {
+              "label": "3/4 = ?/12",
+              "antwoord": "9",
+              "hints": [
+                "Met welk getal vermenigvuldig je 4 om 12 te krijgen?",
+                "4 × 3 = 12. Vermenigvuldig de teller ook met 3.",
+                "3 × 3 = 9. Dus 3/4 = 9/12."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3",
+                  "uitleg": "Je veranderde de noemer, maar de teller niet. 3/12 is veel kleiner dan 3/4. Vermenigvuldig de teller ook met 3."
+                },
+                {
+                  "antwoord": "11",
+                  "uitleg": "Je telde 8 op bij de noemer en bij de teller. Bij gelijknamig maken vermenigvuldig je: 4 × 3 = 12, dus ook 3 × 3."
+                },
+                {
+                  "antwoord": "9/12",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje hoeveel twaalfden 3/4 is. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Maak gelijknamig",
+            "uitleg": "Ja: 4 × 3 = 12, dus ook 3 × 3 = 9. Ik schrijf × 3 erbij. Nu 1/6.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  188
+                ],
+                "delen": [
+                  {
+                    "tekst": "× 3",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "d-maal-a"
+              }
+            ],
+            "wijsNaar": [
+              280,
+              230
+            ],
+            "invul": {
+              "label": "1/6 = ?/12",
+              "antwoord": "2",
+              "hints": [
+                "Met welk getal vermenigvuldig je 6 om 12 te krijgen?",
+                "6 × 2 = 12. Vermenigvuldig de teller ook met 2.",
+                "1 × 2 = 2. Dus 1/6 = 2/12."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "1",
+                  "uitleg": "Je veranderde de noemer, maar de teller niet. Vermenigvuldig de teller ook met 2."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "Je telde 6 op bij de noemer en bij de teller. Vermenigvuldig: 6 × 2 = 12, dus ook 1 × 2."
+                },
+                {
+                  "antwoord": "2/12",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Trek de tellers af",
+            "uitleg": "Ja: 6 × 2 = 12, dus ook 1 × 2 = 2. Ik schrijf × 2 erbij. Nu zijn de breuken gelijknamig. Trek de tellers af.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  188
+                ],
+                "delen": [
+                  {
+                    "tekst": "× 2",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "d-maal-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  85,
+                  404
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-is3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-u-t",
+                "verborgenTot": "d4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  118,
+                  390
+                ],
+                "naar": [
+                  182,
+                  390
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "d-u-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  428
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-u-n"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              370
+            ],
+            "invul": {
+              "label": "9/12 − 2/12 = ?/12",
+              "antwoord": "7",
+              "hints": [
+                "De breuken zijn gelijknamig. Wat doe je met de tellers? En met de noemer?",
+                "Trek de tellers af: 9 − 2. De noemer blijft 12.",
+                "9 − 2 = 7. Dus 3/4 − 1/6 = 7/12."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "2",
+                  "uitleg": "Je trok de tellers van het begin af: 3 − 1 = 2. Gebruik de nieuwe tellers: 9 − 2."
+                },
+                {
+                  "antwoord": "11",
+                  "uitleg": "Je telde op: 9 + 2 = 11. Hier moet je aftrekken."
+                },
+                {
+                  "antwoord": "7/12",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ],
+              "naJuist": "3/4 − 1/6 = 9/12 − 2/12 = 7/12. 7/12 kan je niet vereenvoudigen."
+            }
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Zoek de noemer",
+            "uitleg": "Een nieuwe som: 1/6 + 1/3. De noemers zijn 6 en 3. Welke noemer kies je?",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  100
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-a-t",
+                "vervangt": [
+                  "d-a-t",
+                  "d-a-s",
+                  "d-a-n",
+                  "d-op",
+                  "d-b-t",
+                  "d-b-s",
+                  "d-b-n",
+                  "d-kop",
+                  "d-v4-van",
+                  "d-v4-4",
+                  "d-v4-8",
+                  "d-v4-12",
+                  "d-v6-van",
+                  "d-v6-6",
+                  "d-v6-12",
+                  "d-kader",
+                  "d-is2",
+                  "d-a2-t",
+                  "d-a2-s",
+                  "d-a2-n",
+                  "d-op2",
+                  "d-b2-t",
+                  "d-b2-s",
+                  "d-b2-n",
+                  "d-maal-a",
+                  "d-maal-b",
+                  "d-is3",
+                  "d-u-t",
+                  "d-u-s",
+                  "d-u-n"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  110
+                ],
+                "naar": [
+                  170,
+                  110
+                ],
+                "dikte": 3,
+                "id": "v-a-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  148
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-a-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  215,
+                  124
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  100
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-b-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  260,
+                  110
+                ],
+                "naar": [
+                  300,
+                  110
+                ],
+                "dikte": 3,
+                "id": "v-b-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  148
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-b-n"
+              }
+            ],
+            "wijsNaar": [
+              215,
+              150
+            ],
+            "invul": {
+              "label": "De kleinste gemeenschappelijke noemer van 1/6 en 1/3 is",
+              "antwoord": "6",
+              "hints": [
+                "Zoek een getal dat in de tafel van 6 en in de tafel van 3 staat. Begin bij de kleinste veelvouden.",
+                "Kijk naar de grootste noemer. Staat die zelf al in de tafel van 3?",
+                "2 × 3 = 6. Dus 6 staat in de tafel van 6 en in de tafel van 3. 1/6 heeft al die noemer."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "18",
+                  "uitleg": "18 staat in allebei de tafels, maar het is niet de kleinste. Zoek een kleiner getal."
+                },
+                {
+                  "antwoord": "9",
+                  "uitleg": "Je telde de noemers op: 6 + 3 = 9. Zoek een getal dat in de tafel van 6 en in de tafel van 3 staat."
+                },
+                {
+                  "antwoord": "3",
+                  "uitleg": "3 staat niet in de tafel van 6. 1/6 kan je niet in derden schrijven."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: welke noemer kies je? Steek daarna je vinger op."
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Maak gelijknamig",
+            "uitleg": "Ja, 6. 1/6 heeft die noemer al: die breuk blijft zoals ze is. Nu 1/3.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  50
+                ],
+                "delen": [
+                  {
+                    "tekst": "veelvouden",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links",
+                "id": "v-kop"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 6:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "v-v6-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  554,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "v-v6-6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  356,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 3:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "v-v3-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  516,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "v-v3-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  554,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "v-v3-6"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    532,
+                    64
+                  ],
+                  [
+                    576,
+                    64
+                  ],
+                  [
+                    576,
+                    138
+                  ],
+                  [
+                    532,
+                    138
+                  ]
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "v-kader"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  85,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-is2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-a2-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  250
+                ],
+                "naar": [
+                  170,
+                  250
+                ],
+                "dikte": 3,
+                "id": "v-a2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-a2-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  215,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-op2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-b2-t",
+                "verborgenTot": "d6",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  260,
+                  250
+                ],
+                "naar": [
+                  300,
+                  250
+                ],
+                "kleur": "oranje",
+                "dikte": 3,
+                "id": "v-b2-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-b2-n"
+              }
+            ],
+            "wijsNaar": [
+              280,
+              230
+            ],
+            "invul": {
+              "label": "1/3 = ?/6",
+              "antwoord": "2",
+              "hints": [
+                "Met welk getal vermenigvuldig je 3 om 6 te krijgen?",
+                "3 × 2 = 6. Vermenigvuldig de teller ook met 2.",
+                "1 × 2 = 2. Dus 1/3 = 2/6."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "1",
+                  "uitleg": "Je veranderde de noemer, maar de teller niet. Vermenigvuldig de teller ook met 2."
+                },
+                {
+                  "antwoord": "4",
+                  "uitleg": "Je telde 3 op bij de noemer en bij de teller. Vermenigvuldig: 3 × 2 = 6, dus ook 1 × 2."
+                },
+                {
+                  "antwoord": "2/6",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Tel de tellers op",
+            "uitleg": "Ja: 3 × 2 = 6, dus ook 1 × 2 = 2. Ik schrijf × 2 erbij. Nu zijn de breuken gelijknamig. Tel de tellers op.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  188
+                ],
+                "delen": [
+                  {
+                    "tekst": "× 2",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "v-maal-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  85,
+                  404
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-is3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-u-t",
+                "verborgenTot": "d7",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  390
+                ],
+                "naar": [
+                  170,
+                  390
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "v-u-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  428
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-u-n"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              370
+            ],
+            "invul": {
+              "label": "1/6 + 2/6 = ?/6",
+              "antwoord": "3",
+              "hints": [
+                "Tel de tellers op. Wat gebeurt er met de noemer?",
+                "Reken 1 + 2. De noemer blijft 6.",
+                "1 + 2 = 3. Dus 1/6 + 2/6 = 3/6."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "2",
+                  "uitleg": "Je telde de tellers van het begin op: 1 + 1. Gebruik de nieuwe teller van 2/6: 1 + 2."
+                },
+                {
+                  "antwoord": "3/6",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf de teller op je wisbordje. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d8",
+            "deeldoel": "Vereenvoudig",
+            "uitleg": "Is 3/6 af? Kijk of je de teller en de noemer door hetzelfde getal groter dan 1 kan delen. Dat heet vereenvoudigen. De breuk blijft even groot, de getallen worden kleiner.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  215,
+                  404
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-is4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-v-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  260,
+                  390
+                ],
+                "naar": [
+                  300,
+                  390
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "v-v-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  428
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "v-v-n",
+                "verborgenTot": "d8",
+                "plaatshouder": "?"
+              }
+            ],
+            "wijsNaar": [
+              280,
+              410
+            ],
+            "invul": {
+              "label": "3/6 = 1/?",
+              "antwoord": "2",
+              "hints": [
+                "Door welk getal kan je de teller 3 delen zodat je 1 krijgt? Deel de noemer door hetzelfde getal.",
+                "Je deelt de teller door 3. Deel de noemer 6 ook door 3.",
+                "6 : 3 = 2. Dus 3/6 = 1/2. Op een strook is 3 zesden even groot als een half."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "6",
+                  "uitleg": "Je deelde alleen de teller. Deel de noemer door hetzelfde getal als de teller."
+                },
+                {
+                  "antwoord": "3",
+                  "uitleg": "Je deelde de noemer door 2, maar de teller door 3. Deel teller en noemer door hetzelfde getal."
+                },
+                {
+                  "antwoord": "18",
+                  "uitleg": "Je vermenigvuldigde de noemer. Bij vereenvoudigen deel je teller en noemer door hetzelfde getal."
+                },
+                {
+                  "antwoord": "1/2",
+                  "uitleg": "Goed gerekend! Typ alleen de noemer."
+                }
+              ],
+              "naJuist": "Je deelde teller en noemer door 3. 1/6 + 1/3 = 1/6 + 2/6 = 3/6 = 1/2."
+            }
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "uitleg": "Jonas rekende 1/3 + 1/2. Lees zijn som op het bord. Hij kwam 2/5 uit.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rekende Jonas:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f-titel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-a-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  90,
+                  180
+                ],
+                "naar": [
+                  130,
+                  180
+                ],
+                "dikte": 3,
+                "id": "f-a-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-a-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-b-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  230,
+                  180
+                ],
+                "naar": [
+                  270,
+                  180
+                ],
+                "dikte": 3,
+                "id": "f-b-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-b-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-jonas-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  380,
+                  180
+                ],
+                "naar": [
+                  420,
+                  180
+                ],
+                "dikte": 3,
+                "id": "f-jonas-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-jonas-n"
+              }
+            ],
+            "wijsNaar": [
+              400,
+              200
+            ]
+          },
+          {
+            "id": "f2",
+            "uitleg": "Jonas maakte één soort fout.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Welke fout maakte Jonas?",
+              "opties": [
+                {
+                  "tekst": "Hij vergat de uitkomst te vereenvoudigen.",
+                  "uitleg": "Nee. 2 en 5 kan je niet door hetzelfde getal delen. De fout zit vroeger in de som."
+                },
+                {
+                  "tekst": "Hij telde de tellers op en de noemers ook.",
+                  "juist": true,
+                  "uitleg": "Juist! Hij deed 1 + 1 en 3 + 2. Maar derden en halven zijn niet even groot: eerst maak je ze gelijknamig. Je kan het ook zien: 1/3 + 1/2 is meer dan een half, en 2/5 is minder dan een half."
+                },
+                {
+                  "tekst": "Hij koos 12 als gemeenschappelijke noemer.",
+                  "uitleg": "Nee. Er staat nergens 12 in de som van Jonas. Hij zocht geen gemeenschappelijke noemer."
+                },
+                {
+                  "tekst": "Hij maakte een rekenfout bij 1 + 1.",
+                  "uitleg": "Nee. 1 + 1 = 2 klopt. Maar je mag de tellers pas optellen als de breuken gelijknamig zijn."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "Verbeter de som",
+            "uitleg": "Ik streep de uitkomst van Jonas door. Reken nu zelf: maak eerst gelijknamig. De gemeenschappelijke noemer is 6.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  370,
+                  220
+                ],
+                "naar": [
+                  430,
+                  136
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "f-weg"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  344
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-is2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-u-t",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  380,
+                  330
+                ],
+                "naar": [
+                  420,
+                  330
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "f-u-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  368
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-u-n"
+              }
+            ],
+            "wijsNaar": [
+              400,
+              310
+            ],
+            "invul": {
+              "label": "1/3 + 1/2 = ?/6",
+              "antwoord": "5",
+              "hints": [
+                "Hoeveel zesden is 1/3? En hoeveel zesden is 1/2?",
+                "1/3 = 2/6 en 1/2 = 3/6.",
+                "2 + 3 = 5. Dus 1/3 + 1/2 = 5/6."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "2",
+                  "uitleg": "Dat deed Jonas: 1 + 1. Maak eerst gelijknamig: 1/3 = 2/6 en 1/2 = 3/6."
+                },
+                {
+                  "antwoord": "3",
+                  "uitleg": "Je maakte alleen 1/3 gelijknamig. 1/2 moet ook: 1/2 = 3/6."
+                },
+                {
+                  "antwoord": "4",
+                  "uitleg": "Je maakte alleen 1/2 gelijknamig. 1/3 moet ook: 1/3 = 2/6."
+                },
+                {
+                  "antwoord": "5/6",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ],
+              "naJuist": "5/6 is meer dan een half. Dat klopt: je telde iets bij 1/2."
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu reken je helemaal alleen. Schrijf de som op papier: eerst gelijknamig, dan de tellers. Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-a-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  90,
+                  180
+                ],
+                "naar": [
+                  130,
+                  180
+                ],
+                "dikte": 3,
+                "id": "a1-a-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-a-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-b-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  230,
+                  180
+                ],
+                "naar": [
+                  270,
+                  180
+                ],
+                "dikte": 3,
+                "id": "a1-b-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-b-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "17",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-u-t",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  368,
+                  180
+                ],
+                "naar": [
+                  432,
+                  180
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "a1-u-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "20",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-u-n"
+              }
+            ],
+            "invul": {
+              "label": "3/5 + 1/4 = ?/20",
+              "antwoord": "17",
+              "zekerheid": true,
+              "hints": [
+                "Met welk getal vermenigvuldig je 5 om 20 te krijgen? En 4?",
+                "5 × 4 = 20 en 4 × 5 = 20. Dus 3/5 = 12/20 en 1/4 = 5/20.",
+                "12 + 5 = 17. Dus 3/5 + 1/4 = 17/20."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "4",
+                  "uitleg": "Je telde de tellers 3 en 1 op. Maak eerst gelijknamig: 3/5 = 12/20 en 1/4 = 5/20."
+                },
+                {
+                  "antwoord": "13",
+                  "uitleg": "Je maakte alleen 3/5 gelijknamig. 1/4 moet ook: 1/4 = 5/20."
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "Je maakte alleen 1/4 gelijknamig. 3/5 moet ook: 3/5 = 12/20."
+                },
+                {
+                  "antwoord": "17/20",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ],
+              "naJuist": "De noemers 5 en 4 hebben geen kleiner gemeenschappelijk veelvoud dan 20."
+            }
+          },
+          {
+            "id": "a2a",
+            "deeldoel": "Zoek de noemer",
+            "uitleg": "Nog een. Let op: hier trek je af. Zoek eerst zelf de kleinste gemeenschappelijke noemer.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-a-t",
+                "vervangt": [
+                  "a1-a-t",
+                  "a1-a-s",
+                  "a1-a-n",
+                  "a1-op",
+                  "a1-b-t",
+                  "a1-b-s",
+                  "a1-b-n",
+                  "a1-is",
+                  "a1-u-t",
+                  "a1-u-s",
+                  "a1-u-n"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  90,
+                  180
+                ],
+                "naar": [
+                  130,
+                  180
+                ],
+                "dikte": 3,
+                "id": "a2-a-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-a-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "−"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-b-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  230,
+                  180
+                ],
+                "naar": [
+                  270,
+                  180
+                ],
+                "dikte": 3,
+                "id": "a2-b-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "9"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-b-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "11",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-u-t",
+                "verborgenTot": "a2b",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  368,
+                  180
+                ],
+                "naar": [
+                  432,
+                  180
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "a2-u-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "18",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-u-n",
+                "verborgenTot": "a2a",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "De kleinste gemeenschappelijke noemer van 5/6 en 2/9 is",
+              "antwoord": "18",
+              "zekerheid": true,
+              "hints": [
+                "Schrijf de veelvouden van 9 op. Welk van die getallen staat ook in de tafel van 6?",
+                "Veelvouden van 9: 9, 18, 27, 36. Begin vooraan: staat 9 in de tafel van 6? En het volgende?",
+                "18 staat in de tafel van 6 (6 × 3 = 18) en in de tafel van 9 (9 × 2 = 18). De kleinste gemeenschappelijke noemer is 18."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "54",
+                  "uitleg": "54 staat in allebei de tafels, maar het is niet de kleinste. Zoek een kleiner getal."
+                },
+                {
+                  "antwoord": "36",
+                  "uitleg": "36 staat in allebei de tafels, maar het is niet de kleinste. Zoek een kleiner getal."
+                },
+                {
+                  "antwoord": "15",
+                  "uitleg": "Je telde de noemers op. Zoek een getal dat in de tafel van 6 en in de tafel van 9 staat."
+                },
+                {
+                  "antwoord": "9",
+                  "uitleg": "9 staat niet in de tafel van 6. Zoek verder in de tafel van 9."
+                }
+              ],
+              "naJuist": "18 is kleiner dan 6 × 9 = 54. Met de kleinste noemer blijven de getallen klein."
+            }
+          },
+          {
+            "id": "a2b",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu de teller. Maak de breuken gelijknamig en trek de tellers af.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              400,
+              160
+            ],
+            "invul": {
+              "label": "5/6 − 2/9 = ?/18",
+              "antwoord": "11",
+              "zekerheid": true,
+              "hints": [
+                "Met welk getal vermenigvuldig je 6 om 18 te krijgen? En 9?",
+                "6 × 3 = 18 en 9 × 2 = 18. Dus 5/6 = 15/18 en 2/9 = 4/18.",
+                "15 − 4 = 11. Dus 5/6 − 2/9 = 11/18."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3",
+                  "uitleg": "Je trok de tellers 5 en 2 af. Maak eerst gelijknamig: 5/6 = 15/18 en 2/9 = 4/18."
+                },
+                {
+                  "antwoord": "13",
+                  "uitleg": "Je maakte alleen 5/6 gelijknamig. 2/9 moet ook: 2/9 = 4/18."
+                },
+                {
+                  "antwoord": "1",
+                  "uitleg": "Je maakte alleen 2/9 gelijknamig. 5/6 moet ook: 5/6 = 15/18."
+                },
+                {
+                  "antwoord": "19",
+                  "uitleg": "Je telde op: 15 + 4 = 19. Hier moet je aftrekken."
+                },
+                {
+                  "antwoord": "11/18",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu 3/4 + 1/12. Reken de uitkomst uit en vereenvoudig zo ver als het kan. Typ dan alleen de noemer.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-a-t",
+                "vervangt": [
+                  "a2-a-t",
+                  "a2-a-s",
+                  "a2-a-n",
+                  "a2-op",
+                  "a2-b-t",
+                  "a2-b-s",
+                  "a2-b-n",
+                  "a2-is",
+                  "a2-u-t",
+                  "a2-u-s",
+                  "a2-u-n"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  90,
+                  180
+                ],
+                "naar": [
+                  130,
+                  180
+                ],
+                "dikte": 3,
+                "id": "a3-a-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-a-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-b-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  218,
+                  180
+                ],
+                "naar": [
+                  282,
+                  180
+                ],
+                "dikte": 3,
+                "id": "a3-b-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "12"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-b-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-u-t",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  368,
+                  180
+                ],
+                "naar": [
+                  432,
+                  180
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "a3-u-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-u-n",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "De noemer van de vereenvoudigde uitkomst is",
+              "antwoord": "6",
+              "zekerheid": true,
+              "hints": [
+                "Is 12 een veelvoud van 4? Hoeveel twaalfden is 3/4?",
+                "3/4 = 9/12. Dan is 9/12 + 1/12 = 10/12.",
+                "10 en 12 kan je allebei delen door 2: 10/12 = 5/6. De noemer is 6."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "12",
+                  "uitleg": "Je vereenvoudigde niet. Zoek een getal groter dan 1 waardoor je de teller en de noemer allebei kan delen."
+                },
+                {
+                  "antwoord": "16",
+                  "uitleg": "Je telde de noemers op: 4 + 12 = 16. Maak eerst gelijknamig: 3/4 = 9/12."
+                },
+                {
+                  "antwoord": "5/6",
+                  "uitleg": "Goed gerekend! Typ alleen de noemer."
+                }
+              ],
+              "naJuist": "3/4 + 1/12 = 9/12 + 1/12 = 10/12 = 5/6."
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "Reken alleen",
+            "uitleg": "De laatste. Reken rustig: eerst gelijknamig, dan de tellers.",
+            "doelen": [
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-a-t",
+                "vervangt": [
+                  "a3-a-t",
+                  "a3-a-s",
+                  "a3-a-n",
+                  "a3-op",
+                  "a3-b-t",
+                  "a3-b-s",
+                  "a3-b-n",
+                  "a3-is",
+                  "a3-u-t",
+                  "a3-u-s",
+                  "a3-u-n"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  90,
+                  180
+                ],
+                "naar": [
+                  130,
+                  180
+                ],
+                "dikte": 3,
+                "id": "a4-a-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  110,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-a-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-b-t"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  230,
+                  180
+                ],
+                "naar": [
+                  270,
+                  180
+                ],
+                "dikte": 3,
+                "id": "a4-b-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-b-n"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  194
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "22",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-u-t",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  368,
+                  180
+                ],
+                "naar": [
+                  432,
+                  180
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "a4-u-s"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  218
+                ],
+                "delen": [
+                  {
+                    "tekst": "15",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-u-n"
+              }
+            ],
+            "invul": {
+              "label": "2/3 + 4/5 = ?/15",
+              "antwoord": "22",
+              "zekerheid": true,
+              "hints": [
+                "Met welk getal vermenigvuldig je 3 om 15 te krijgen? En 5?",
+                "3 × 5 = 15 en 5 × 3 = 15. Dus 2/3 = 10/15 en 4/5 = 12/15.",
+                "10 + 12 = 22. Dus 2/3 + 4/5 = 22/15."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "6",
+                  "uitleg": "Je telde de tellers 2 en 4 op. Maak eerst gelijknamig: 2/3 = 10/15 en 4/5 = 12/15."
+                },
+                {
+                  "antwoord": "14",
+                  "uitleg": "Je maakte maar één breuk gelijknamig. Allebei moeten ze: 2/3 = 10/15 en 4/5 = 12/15."
+                },
+                {
+                  "antwoord": "22/15",
+                  "uitleg": "Goed gerekend! Typ alleen de teller."
+                }
+              ],
+              "naJuist": "22/15 is meer dan 1 geheel. 15/15 is 1 geheel, en dan heb je nog 7/15."
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo tel je ongelijknamige breuken op en trek je ze af. Lees de stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.2.14",
+              "2.2.15"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Verschillende noemers?"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-a-t",
+                  "a4-a-s",
+                  "a4-a-n",
+                  "a4-op",
+                  "a4-b-t",
+                  "a4-b-s",
+                  "a4-b-n",
+                  "a4-is",
+                  "a4-u-t",
+                  "a4-u-s",
+                  "a4-u-n"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "Maak de breuken eerst gelijknamig."
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  158
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Zoek een gemeenschappelijke noemer:"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  206
+                ],
+                "delen": [
+                  {
+                    "tekst": "een getal in beide tafels, liefst het kleinste."
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  254
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. Teller en noemer maal hetzelfde getal:"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  302
+                ],
+                "delen": [
+                  {
+                    "tekst": "de breuk blijft even groot."
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-5"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "4. Tel de tellers op of trek ze af."
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  398
+                ],
+                "delen": [
+                  {
+                    "tekst": "De noemer blijft."
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-7"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  446
+                ],
+                "delen": [
+                  {
+                    "tekst": "5. Vereenvoudig als het kan."
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "t-8"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

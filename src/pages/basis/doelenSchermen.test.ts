@@ -426,7 +426,7 @@ describe('DoelInhoud', () => {
   });
 
   it('DOEL_DELEN heeft een vaste volgorde met unieke id\'s', () => {
-    expect(DOEL_DELEN.map((d) => d.id)).toEqual(['wanneer', 'go', 'leerlijn']);
+    expect(DOEL_DELEN.map((d) => d.id)).toEqual(['wanneer', 'go', 'bordles', 'leerlijn']);
   });
 
   it('het deel van het GO! komt na "wanneer" en rendert zonder gegevens niets (het laadt lui)', () => {

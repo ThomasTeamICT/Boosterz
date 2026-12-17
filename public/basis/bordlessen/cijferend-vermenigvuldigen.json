@@ -1,0 +1,5236 @@
+{
+  "soort": "bordles",
+  "titel": "Cijferend vermenigvuldigen",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik vermenigvuldig onder elkaar met een getal van één of twee cijfers, tot 10 000. Ik weet waarom ik onthoud, en waarom ik op de tweede rij eerst een 0 schrijf.",
+    "woorden": [
+      {
+        "woord": "vermenigvuldigtal",
+        "uitleg": "Het getal dat je een aantal keer neemt. In 4 × 236 is 236 het vermenigvuldigtal. Onder elkaar staat het bovenaan."
+      },
+      {
+        "woord": "vermenigvuldiger",
+        "uitleg": "Hoeveel keer je het neemt. In 4 × 236 is 4 de vermenigvuldiger. Onder elkaar staat hij eronder."
+      },
+      {
+        "woord": "product",
+        "uitleg": "De uitkomst van een vermenigvuldiging. 4 × 236 = 944: het product is 944."
+      },
+      {
+        "woord": "deelproduct",
+        "uitleg": "Een stuk van het product. Bij 23 × 146 zijn 3 × 146 en 20 × 146 de deelproducten. Samen zijn ze het product."
+      },
+      {
+        "woord": "splitsen",
+        "uitleg": "Een getal in stukken verdelen. 236 = 200 + 30 + 6."
+      },
+      {
+        "woord": "eenheden",
+        "uitleg": "Het cijfer helemaal rechts. In 236 zijn er 6 eenheden."
+      },
+      {
+        "woord": "tientallen",
+        "uitleg": "Groepjes van 10. In 236 zijn er 3 tientallen: dat is 30."
+      },
+      {
+        "woord": "honderdtallen",
+        "uitleg": "Groepjes van 100. In 236 zijn er 2 honderdtallen: dat is 200."
+      },
+      {
+        "woord": "duizendtallen",
+        "uitleg": "Groepjes van 1 000. In 1 608 is er 1 duizendtal: dat is 1 000."
+      },
+      {
+        "woord": "kolom",
+        "uitleg": "De cijfers die onder elkaar staan. Elke kolom is één plaats: E, T, H of D."
+      },
+      {
+        "woord": "onthouden",
+        "uitleg": "Is het 10 of meer, dan schrijf je het laatste cijfer. Het andere cijfer schrijf je klein boven de volgende kolom. Daar tel je het erbij."
+      },
+      {
+        "woord": "cijferen",
+        "uitleg": "Rekenen met de getallen onder elkaar, kolom per kolom, van rechts naar links."
+      },
+      {
+        "woord": "schatten",
+        "uitleg": "Snel rekenen met ronde getallen. Zo weet je ongeveer hoeveel het wordt. Het teken ≈ betekent \"is ongeveer\"."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Reken ze op papier, onder elkaar. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.2.20"
+      ],
+      "teken": [
+        {
+          "soort": "tekst",
+          "plek": [
+            250,
+            52
+          ],
+          "delen": [
+            {
+              "tekst": "D",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "midden",
+          "id": "i-kop-D"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            52
+          ],
+          "delen": [
+            {
+              "tekst": "H",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "midden",
+          "id": "i-kop-H"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            52
+          ],
+          "delen": [
+            {
+              "tekst": "T",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "midden",
+          "id": "i-kop-T"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            52
+          ],
+          "delen": [
+            {
+              "tekst": "E",
+              "kleur": "blauw"
+            }
+          ],
+          "grootte": 28,
+          "uitlijning": "midden",
+          "id": "i-kop-E"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            146
+          ],
+          "delen": [
+            {
+              "tekst": "1"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-a-H"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            146
+          ],
+          "delen": [
+            {
+              "tekst": "5"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-a-T"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            146
+          ],
+          "delen": [
+            {
+              "tekst": "2"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-a-E"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            202
+          ],
+          "delen": [
+            {
+              "tekst": "1"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-b-T"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            202
+          ],
+          "delen": [
+            {
+              "tekst": "3"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-b-E"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            178,
+            202
+          ],
+          "delen": [
+            {
+              "tekst": "×"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "links",
+          "id": "i-teken"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            170,
+            218
+          ],
+          "naar": [
+            462,
+            218
+          ],
+          "dikte": 3,
+          "id": "i-streep"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            250,
+            266
+          ],
+          "delen": [
+            {
+              "tekst": " "
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r3-D",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            266
+          ],
+          "delen": [
+            {
+              "tekst": "4"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r3-H",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            266
+          ],
+          "delen": [
+            {
+              "tekst": "5"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r3-T",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            266
+          ],
+          "delen": [
+            {
+              "tekst": "6"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r3-E",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            250,
+            350
+          ],
+          "delen": [
+            {
+              "tekst": "1"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r4-D",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            350
+          ],
+          "delen": [
+            {
+              "tekst": "5"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r4-H",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            350
+          ],
+          "delen": [
+            {
+              "tekst": "2"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r4-T",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            350
+          ],
+          "delen": [
+            {
+              "tekst": "0"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r4-E",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            178,
+            350
+          ],
+          "delen": [
+            {
+              "tekst": "+"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "links",
+          "id": "i-plus"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            170,
+            366
+          ],
+          "naar": [
+            462,
+            366
+          ],
+          "dikte": 3,
+          "id": "i-streep2"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            250,
+            420
+          ],
+          "delen": [
+            {
+              "tekst": "1",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-uit-D",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            310,
+            420
+          ],
+          "delen": [
+            {
+              "tekst": "9",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-uit-H",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            370,
+            420
+          ],
+          "delen": [
+            {
+              "tekst": "7",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-uit-T",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            430,
+            420
+          ],
+          "delen": [
+            {
+              "tekst": "6",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-uit-E",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        }
+      ],
+      "invul": {
+        "label": "13 × 152 =",
+        "antwoord": "1976",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk mee: splitsen en onder elkaar",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Schat eerst",
+            "uitleg": "In één doos zitten 236 knikkers. Er zijn 4 dozen. Hoeveel knikkers zijn dat samen? Dat is 4 × 236: 4 keer 236. Eerst schat ik. 236 ligt dicht bij 250. 4 × 250 is makkelijk: 4 × 250 = 1 000. Het worden er dus ongeveer 1 000.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    24,
+                    38
+                  ],
+                  [
+                    84,
+                    38
+                  ],
+                  [
+                    84,
+                    86
+                  ],
+                  [
+                    24,
+                    86
+                  ]
+                ],
+                "dikte": 3,
+                "id": "k-doos0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  54,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "236"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "k-doosgetal0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    94,
+                    38
+                  ],
+                  [
+                    154,
+                    38
+                  ],
+                  [
+                    154,
+                    86
+                  ],
+                  [
+                    94,
+                    86
+                  ]
+                ],
+                "dikte": 3,
+                "id": "k-doos1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  124,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "236"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "k-doosgetal1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    164,
+                    38
+                  ],
+                  [
+                    224,
+                    38
+                  ],
+                  [
+                    224,
+                    86
+                  ],
+                  [
+                    164,
+                    86
+                  ]
+                ],
+                "dikte": 3,
+                "id": "k-doos2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  194,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "236"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "k-doosgetal2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    234,
+                    38
+                  ],
+                  [
+                    294,
+                    38
+                  ],
+                  [
+                    294,
+                    86
+                  ],
+                  [
+                    234,
+                    86
+                  ]
+                ],
+                "dikte": 3,
+                "id": "k-doos3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  264,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "236"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "k-doosgetal3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  128
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 236"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-opdr"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schatting: 4 × 236 ≈ 4 × 250 = 1 000",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-schat"
+              }
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Splits en vermenigvuldig",
+            "uitleg": "Ik splits 236 in honderdtallen, tientallen en eenheden: 236 = 200 + 30 + 6. Elk stuk neem ik 4 keer. Ik begin bij de eenheden. 4 × 6 = 24. 4 × 30 = 120. 4 × 200 = 800.",
+            "doelen": [
+              "2.2.19"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  172
+                ],
+                "delen": [
+                  {
+                    "tekst": "236 = 200 + 30 + 6"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-splits"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  216
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 6 = 24"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-pE"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 30 = 120"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-pT"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 200 = 800"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-pH"
+              }
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Tel de stukken op",
+            "uitleg": "Nu tel ik de stukken op: 24 + 120 + 800 = 944. In 4 dozen zitten 944 knikkers.",
+            "doelen": [
+              "2.2.19"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  352
+                ],
+                "delen": [
+                  {
+                    "tekst": "24 + 120 + 800 = "
+                  },
+                  {
+                    "tekst": "944",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-som"
+              }
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Schrijf onder elkaar",
+            "uitleg": "Dat kan korter, onder elkaar. Rechts schrijf ik 236 bovenaan. Dat is het vermenigvuldigtal. De 4 komt eronder, bij de eenheden. Dat is de vermenigvuldiger. Het maalteken staat links. Eronder trek ik een streep.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  420,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  480,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  420,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  480,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  348,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "k-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  340,
+                  252
+                ],
+                "naar": [
+                  570,
+                  252
+                ],
+                "dikte": 3,
+                "id": "k-streep"
+              }
+            ],
+            "wijsNaar": [
+              540,
+              214
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "De eenheden",
+            "uitleg": "Ik begin rechts, bij de eenheden. 4 × 6 = 24. Ik schrijf 4 onder de eenheden. De 2 tientallen onthoud ik: ik schrijf een kleine 2 boven de tientallen. Kijk links: 4 × 6 = 24. Dat is hetzelfde.",
+            "doelen": [
+              "2.2.19",
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  480,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "k-onth-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-uit-E"
+              }
+            ],
+            "wijsNaar": [
+              70,
+              206
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "De tientallen",
+            "uitleg": "Nu de tientallen. 4 × 3 = 12. Dat zijn 12 tientallen. De 2 die ik onthield, tel ik erbij: 12 + 2 = 14. Ik schrijf 4 en onthoud 1 honderdtal: een kleine 1 boven de honderdtallen. Kijk links: 4 × 30 = 120, en 120 + 24 = 144. Ook dat zijn 14 tientallen en 4 eenheden.",
+            "doelen": [
+              "2.2.19",
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  420,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "k-onth-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  480,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-uit-T"
+              }
+            ],
+            "wijsNaar": [
+              80,
+              248
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "De honderdtallen",
+            "uitleg": "Nu de honderdtallen. 4 × 2 = 8. Plus de 1 die ik onthield: 8 + 1 = 9. Ik schrijf 9. Het product is 944, net als links. En het ligt dicht bij mijn schatting 1 000.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  420,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-uit-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  462
+                ],
+                "delen": [
+                  {
+                    "tekst": "944 ligt dicht bij 1 000.",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-dicht"
+              }
+            ]
+          },
+          {
+            "id": "k8",
+            "uitleg": "Kijk naar de kleine 2 boven de tientallen. Even nadenken voor we verder gaan.",
+            "doelen": [
+              "2.2.19"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              480,
+              100
+            ],
+            "keuze": {
+              "vraag": "Waarom tel je de kleine 2 erbij, en vermenigvuldig je ze niet met 4?",
+              "opties": [
+                {
+                  "tekst": "Omdat de 2 een klein getal is, kleiner dan 10.",
+                  "uitleg": "Nee. Ook een groot onthouden cijfer tel je erbij. Het gaat niet om hoe groot het is."
+                },
+                {
+                  "tekst": "Omdat de 2 bij de 3 hoort: je rekent 4 × 5.",
+                  "uitleg": "Nee. Dan reken je 4 × 5 = 20 tientallen. Dat is te veel: de 2 tientallen zijn al vermenigvuldigd."
+                },
+                {
+                  "tekst": "Omdat de 2 tientallen al uit 4 × 6 = 24 komen.",
+                  "juist": true,
+                  "uitleg": "Juist. 4 × 6 = 24: dat zijn 2 tientallen en 4 eenheden. Die 2 tientallen moeten er alleen nog bij. Links zie je het ook: 24 + 120 = 144."
+                },
+                {
+                  "tekst": "Omdat je bij maal altijd ook iets optelt.",
+                  "uitleg": "Nee. Je telt alleen op wat je onthield. Is er niets onthouden, dan tel je niets op."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: waarom tel je de 2 erbij? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "twee",
+        "soort": "kijk",
+        "titel": "Kijk mee: twee cijfers",
+        "stappen": [
+          {
+            "id": "m1",
+            "deeldoel": "Twee cijfers",
+            "uitleg": "Nu een vermenigvuldiger van twee cijfers: 23 × 146. Eerst schat ik: 23 ligt dicht bij 20, 146 dicht bij 150. 20 × 150 = 3 000. Dan splits ik 23 = 20 + 3. Ik reken eerst 3 × 146, dan 20 × 146, en tel die twee op. Ik schrijf 146 bovenaan en 23 eronder.",
+            "doelen": [
+              "2.2.19",
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "23 × 146"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "m-opdr"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "23 = 20 + 3",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "m-splits"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "m-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "m-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "m-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "m-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "m-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  218
+                ],
+                "naar": [
+                  462,
+                  218
+                ],
+                "dikte": 3,
+                "id": "m-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  464
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schatting: 23 × 146 ≈ 20 × 150 = 3 000",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "m-schat"
+              }
+            ]
+          },
+          {
+            "id": "m2",
+            "deeldoel": "Maal 3",
+            "uitleg": "Eerst maal ik met de 3 van 23: 3 × 146. 3 × 6 = 18: ik schrijf 8 en onthoud 1. 3 × 4 = 12, en 12 + 1 = 13: ik schrijf 3 en onthoud 1. 3 × 1 = 3, en 3 + 1 = 4. Dat is het eerste deelproduct: 438.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  94
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "m-h1-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  94
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "m-h1-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-r3-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-r3-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-r3-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 × 146",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "m-label3"
+              }
+            ]
+          },
+          {
+            "id": "m3",
+            "deeldoel": "Eerst een 0",
+            "uitleg": "Nu maal ik met de 2 van 23. De kleine cijfers van daarnet veeg ik uit. Op papier streep je ze door. Kijk naar de 2 van 23: ze staat bij de tientallen. Ze is dus 20. Ik reken 20 × 146. Dat is 10 keer zoveel als 2 × 146. Daarom schrijf ik eerst een 0 bij de eenheden. Zo schuift alles een plaats naar links.",
+            "doelen": [
+              "2.2.19"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 × 146",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "m-label4",
+                "vervangt": [
+                  "m-h1-T",
+                  "m-h1-H"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-r4-E"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  430,
+                  334
+                ],
+                "straal": 26,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "m-nul"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              190
+            ]
+          },
+          {
+            "id": "m4",
+            "deeldoel": "Maal 20",
+            "uitleg": "Nu 2 × 146, voor de 0. 2 × 6 = 12: ik schrijf 2 naast de 0 en onthoud 1. 2 × 4 = 8, en 8 + 1 = 9. 2 × 1 = 2. Het tweede deelproduct is 2 920.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  94
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "m-h2-T",
+                "vervangt": [
+                  "m-nul"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-r4-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "9"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-r4-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-r4-T"
+              }
+            ]
+          },
+          {
+            "id": "m5",
+            "deeldoel": "Tel op",
+            "uitleg": "Nu tel ik de twee deelproducten op. De kleine 1 boven 146 veeg ik eerst uit. 8 + 0 = 8. 3 + 2 = 5. 4 + 9 = 13: ik schrijf 3 en onthoud 1, klein boven de 2 van 2 920. 2 + 1 = 3. Dus 23 × 146 = 3 358. Dat ligt in de buurt van mijn schatting 3 000.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "m-plus",
+                "vervangt": [
+                  "m-h2-T"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  366
+                ],
+                "naar": [
+                  462,
+                  366
+                ],
+                "dikte": 3,
+                "id": "m-streep2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "m-hp-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-uit-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-uit-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-uit-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "m-uit-E"
+              }
+            ]
+          },
+          {
+            "id": "m6",
+            "uitleg": "Kijk nog eens naar de 0 op de tweede rij.",
+            "doelen": [
+              "2.2.19"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              430,
+              330
+            ],
+            "waarom": {
+              "vraag": "Waarom schrijf je een 0 voor je met de 2 vermenigvuldigt?",
+              "modelantwoord": "De 2 van 23 staat bij de tientallen: ze is 20. 20 × 146 = 2 920, niet 292. Door de 0 schuiven de cijfers een plaats naar links, naar de kolom waar ze horen. Zonder 0 is het tweede deelproduct 10 keer te klein."
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Schat eerst",
+            "uitleg": "Een nieuwe som: 4 × 306. Schat eerst zelf. 306 ligt dicht bij 300.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 306"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-opdr"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schatting: 4 × 300 = 1 200",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-schat",
+                "verborgenTot": "d1",
+                "plaatshouder": "Schatting: 4 × 300 = ?"
+              }
+            ],
+            "invul": {
+              "label": "4 × 300 =",
+              "antwoord": "1200",
+              "hints": [
+                "Hoeveel is 4 × 3?",
+                "300 is 3 honderdtallen. Hoeveel honderdtallen is 4 keer 3 honderdtallen?",
+                "4 × 300 = 1 200."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "120",
+                  "uitleg": "Dat is 4 × 30. Maar je rekent met 300: dat zijn honderdtallen, geen tientallen."
+                },
+                {
+                  "antwoord": "1224",
+                  "uitleg": "Dat is het precieze product. Bij een schatting reken je met het ronde getal 300."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d2",
+            "deeldoel": "De eenheden",
+            "uitleg": "Ik schrijf de som onder elkaar. De eenheden doe ik nog voor. 4 × 6 = 24. Ik schrijf 4 en onthoud 2: een kleine 2 boven de tientallen.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "d-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "d-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "d-onth-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-uit-E"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              100
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "De tientallen",
+            "uitleg": "Nu jij. De tientallen. Kijk goed naar het cijfer bovenaan en naar de kleine 2.",
+            "doelen": [
+              "2.2.19",
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-uit-T",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Welk cijfer schrijf je onder de tientallen?",
+              "antwoord": "2",
+              "hints": [
+                "Hoeveel is 4 × 0? Kijk ook naar de kleine 2.",
+                "4 × 0 = 0. Wat staat er klein boven de 0? Tel dat erbij.",
+                "0 + 2 = 2. Schrijf 2 onder de tientallen."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "0",
+                  "uitleg": "Je rekende 4 × 0 = 0, maar je vergat de kleine 2. Ook bij een 0 tel je erbij wat je onthield."
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "Je vermenigvuldigde de kleine 2 mee: 4 × 2 = 8. Maar de 2 tientallen komen uit 4 × 6 = 24. Ze zijn al vermenigvuldigd. Tel ze alleen erbij."
+                }
+              ],
+              "naJuist": "Er is niets te onthouden: 2 is minder dan 10."
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje welk cijfer onder de tientallen komt. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "De honderdtallen",
+            "uitleg": "Bij de tientallen was er niets te onthouden. Nu de honderdtallen. Links van de 3 staat geen cijfer meer.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-uit-D",
+                "verborgenTot": "d4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-uit-H",
+                "verborgenTot": "d4",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Welk getal schrijf je onder de H en de D? Typ het hele getal.",
+              "antwoord": "12",
+              "hints": [
+                "Hoeveel is 4 × 3? Staat er een klein cijfer boven de 3?",
+                "Er staat niets boven de 3: je telt niets op. Links van de 3 staat geen cijfer meer: je onthoudt niets.",
+                "4 × 3 = 12. Links van de 3 staat geen cijfer meer. Schrijf het hele getal 12: de 2 onder de H, de 1 onder de D."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "2",
+                  "uitleg": "Je schreef alleen het laatste cijfer. Links van de 3 staat geen cijfer meer: er is niets om het andere cijfer bij te onthouden. Schrijf het hele getal."
+                },
+                {
+                  "antwoord": "14",
+                  "uitleg": "Je telde de kleine 2 nog eens. Die heb je al gebruikt bij de tientallen. Hier is het gewoon 4 × 3."
+                },
+                {
+                  "antwoord": "1224",
+                  "uitleg": "Je typte het hele product. Typ hier alleen wat onder de H en de D komt."
+                }
+              ],
+              "naJuist": "12 honderdtallen is 1 duizendtal en 2 honderdtallen. Het product 1 224 ligt dicht bij je schatting."
+            }
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Maal 4",
+            "uitleg": "Een nieuwe som: 34 × 152. Ik schrijf ze onder elkaar. Nu jij: eerst maal je met de 4 van 34, 4 × 152. Reken op papier.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "34 × 152"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-opdr",
+                "vervangt": [
+                  "d-opdr",
+                  "d-schat",
+                  "d-kop-D",
+                  "d-kop-H",
+                  "d-kop-T",
+                  "d-kop-E",
+                  "d-a-H",
+                  "d-a-T",
+                  "d-a-E",
+                  "d-b-E",
+                  "d-teken",
+                  "d-streep",
+                  "d-onth-T",
+                  "d-uit-E",
+                  "d-uit-T",
+                  "d-uit-D",
+                  "d-uit-H"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "e-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "e-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "e-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "e-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "e-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  218
+                ],
+                "naar": [
+                  462,
+                  218
+                ],
+                "dikte": 3,
+                "id": "e-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 × 152",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "e-label3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": " "
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r3-D",
+                "verborgenTot": "d5",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r3-H",
+                "verborgenTot": "d5",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r3-T",
+                "verborgenTot": "d5",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r3-E",
+                "verborgenTot": "d5",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Wat is 4 × 152? Dat is het eerste deelproduct.",
+              "antwoord": "608",
+              "hints": [
+                "Begin bij de eenheden: hoeveel is 4 × 2?",
+                "4 × 2 = 8. Dan 4 × 5 = 20: schrijf 0 en onthoud 2.",
+                "4 × 1 = 4, en 4 + 2 = 6. Het eerste deelproduct is 608."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "408",
+                  "uitleg": "Je vergat te onthouden. 4 × 5 = 20: schrijf 0 en onthoud 2. Tel die 2 erbij bij de honderdtallen."
+                },
+                {
+                  "antwoord": "1208",
+                  "uitleg": "Je vermenigvuldigde het onthouden cijfer mee. Reken eerst 4 × 1, en tel daarna de 2 erbij."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Eerst een 0",
+            "uitleg": "Nu de 3 van 34. Wat is die 3 waard? Wat schrijf je dan eerst op de tweede rij?",
+            "doelen": [
+              "2.2.19"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "30 × 152",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "e-label4",
+                "verborgenTot": "d6",
+                "plaatshouder": "? × 152"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r4-E",
+                "verborgenTot": "d6",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Welk cijfer schrijf je eerst onder de eenheden, op de tweede rij?",
+              "antwoord": "0",
+              "hints": [
+                "Bij welke kolom staat de 3 van 34? Wat is ze dus waard?",
+                "De 3 staat bij de tientallen van 34: ze is 30. Je rekent 30 × 152.",
+                "30 × 152 is 10 keer zoveel als 3 × 152. Daarom schrijf je eerst een 0."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "6",
+                  "uitleg": "Je rekende meteen 3 × 2. Maar de 3 van 34 is 30. Wat schrijf je daarom eerst?"
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Steek je duim op als je weet welk cijfer er eerst komt. Zeg het samen."
+            }
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Maal 30",
+            "uitleg": "Ja, eerst een 0. Reken nu 3 × 152 en schrijf het voor de 0.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r4-D",
+                "verborgenTot": "d7",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r4-H",
+                "verborgenTot": "d7",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r4-T",
+                "verborgenTot": "d7",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Wat is 30 × 152? Typ het hele getal, met de 0.",
+              "antwoord": "4560",
+              "hints": [
+                "Reken eerst 3 × 152. Begin met 3 × 2.",
+                "Reken kolom per kolom: 3 × 2, dan 3 × 5 met onthouden, dan 3 × 1. Zet het voor de 0.",
+                "3 × 152 = 456. Met de 0 erachter: 4 560."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "456",
+                  "uitleg": "Dat is 3 × 152. Maar je rekent 30 × 152. Vergeet de 0 niet."
+                },
+                {
+                  "antwoord": "3560",
+                  "uitleg": "Je vergat te onthouden. 3 × 5 = 15: schrijf 5 en onthoud 1. Tel die 1 erbij bij de honderdtallen."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d8",
+            "deeldoel": "Tel op",
+            "uitleg": "Tel nu de twee deelproducten op.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "e-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  366
+                ],
+                "naar": [
+                  462,
+                  366
+                ],
+                "dikte": 3,
+                "id": "e-streep2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-uit-D",
+                "verborgenTot": "d8",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-uit-H",
+                "verborgenTot": "d8",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-uit-T",
+                "verborgenTot": "d8",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-uit-E",
+                "verborgenTot": "d8",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "608 + 4 560 =",
+              "antwoord": "5168",
+              "hints": [
+                "Begin bij de eenheden: 8 + 0. Dan de tientallen: 0 + 6.",
+                "8 + 0 = 8. 0 + 6 = 6. 6 + 5 = 11: schrijf 1 en onthoud 1.",
+                "4 + 1 = 5. Dus 34 × 152 = 5 168."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "4168",
+                  "uitleg": "Je vergat te onthouden. Bij de honderdtallen is 6 + 5 = 11: schrijf 1 en tel de 1 mee bij de duizendtallen."
+                },
+                {
+                  "antwoord": "1064",
+                  "uitleg": "Je telde 608 + 456 op. Het tweede deelproduct is 4 560, met de 0."
+                }
+              ],
+              "naJuist": "34 × 152 = 5 168."
+            }
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "uitleg": "Lien rekende 31 × 246. Lees haar werk op het bord. Zij kwam 984 uit.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rekende Lien:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f-titel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "f-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "f-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "f-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "f-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "f-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  218
+                ],
+                "naar": [
+                  462,
+                  218
+                ],
+                "dikte": 3,
+                "id": "f-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-r3-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-r3-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-r3-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-r4-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-r4-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-r4-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "f-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  366
+                ],
+                "naar": [
+                  462,
+                  366
+                ],
+                "dikte": 3,
+                "id": "f-streep2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "9"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-lien-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-lien-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-lien-E"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              330
+            ]
+          },
+          {
+            "id": "f2",
+            "uitleg": "Lien maakte één fout.",
+            "doelen": [
+              "2.2.19",
+              "2.2.20"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Welke fout maakte Lien?",
+              "opties": [
+                {
+                  "tekst": "Ze vergat te onthouden bij 3 × 246.",
+                  "uitleg": "Nee. Bij 3 × 246 onthield ze goed: 3 × 6 = 18, ze schreef 8 en onthield 1. Daarna 3 × 4 = 12, en 12 + 1 = 13."
+                },
+                {
+                  "tekst": "Ze vergat de 0 op de tweede rij.",
+                  "juist": true,
+                  "uitleg": "Juist! De 3 van 31 staat bij de tientallen: ze is 30. 30 × 246 = 7 380. Lien schreef 738, een plaats te ver naar rechts. Met een schatting had ze het gezien: 30 × 250 = 7 500, en 984 is veel kleiner."
+                },
+                {
+                  "tekst": "Ze telde de twee rijen fout op.",
+                  "uitleg": "Nee. 246 + 738 = 984, dat klopt. De fout zit in de tweede rij."
+                },
+                {
+                  "tekst": "Ze begon met de 3 in plaats van met de 1.",
+                  "uitleg": "Nee. Ze begon goed: eerst maal 1, de eenheden van 31. 1 × 246 = 246."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "Verbeter de som",
+            "uitleg": "Reken nu zelf de juiste uitkomst. Denk aan de 0.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo is het juist:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "g-titel",
+                "vervangt": [
+                  "f-titel",
+                  "f-kop-D",
+                  "f-kop-H",
+                  "f-kop-T",
+                  "f-kop-E",
+                  "f-a-H",
+                  "f-a-T",
+                  "f-a-E",
+                  "f-b-T",
+                  "f-b-E",
+                  "f-teken",
+                  "f-streep",
+                  "f-r3-H",
+                  "f-r3-T",
+                  "f-r3-E",
+                  "f-r4-H",
+                  "f-r4-T",
+                  "f-r4-E",
+                  "f-plus",
+                  "f-streep2",
+                  "f-lien-H",
+                  "f-lien-T",
+                  "f-lien-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "g-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "g-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "g-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "g-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "g-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  218
+                ],
+                "naar": [
+                  462,
+                  218
+                ],
+                "dikte": 3,
+                "id": "g-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "1 × 246",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "g-label3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "30 × 246",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "g-label4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": " "
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r3-D",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r3-H",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r3-T",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r3-E",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r4-D",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r4-H",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r4-T",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r4-E",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "g-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  366
+                ],
+                "naar": [
+                  462,
+                  366
+                ],
+                "dikte": 3,
+                "id": "g-streep2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-uit-D",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-uit-H",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-uit-T",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-uit-E",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "31 × 246 =",
+              "antwoord": "7626",
+              "hints": [
+                "Eerst maal 1, de eenheden van 31: 1 × 246 = 246. Wat is dan 30 × 246?",
+                "Schrijf eerst een 0. 3 × 246 = 738, dus 30 × 246 = 7 380.",
+                "Tel op: 246 + 7 380 = 7 626."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "984",
+                  "uitleg": "Dat is de uitkomst van Lien. Je vergat de 0 op de tweede rij."
+                },
+                {
+                  "antwoord": "6526",
+                  "uitleg": "Je vergat te onthouden bij 3 × 246. 3 × 6 = 18: schrijf 8 en onthoud 1."
+                },
+                {
+                  "antwoord": "7526",
+                  "uitleg": "Je vergat te onthouden bij het optellen. 4 + 8 = 12: schrijf 2 en tel de 1 mee bij de honderdtallen."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu reken je helemaal alleen. Schrijf de som op papier, onder elkaar. Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a1-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a1-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a1-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a1-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a1-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "a1-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-uit-D",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-uit-H",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-uit-T",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-uit-E",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "6 × 487 =",
+              "antwoord": "2922",
+              "zekerheid": true,
+              "hints": [
+                "Begin bij de eenheden: hoeveel is 6 × 7?",
+                "6 × 7 = 42: schrijf 2 en onthoud 4. Dan 6 × 8 = 48, en 48 + 4 = 52.",
+                "Schrijf 2 en onthoud 5. Dan 6 × 4 = 24, en 24 + 5 = 29. Het product is 2 922."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "2482",
+                  "uitleg": "Je vergat te onthouden. 6 × 7 = 42: schrijf 2 en onthoud 4. Tel die 4 erbij bij de tientallen."
+                },
+                {
+                  "antwoord": "6622",
+                  "uitleg": "Je vermenigvuldigde het onthouden cijfer mee. Tel het alleen erbij: 6 × 8 = 48, en 48 + 4 = 52."
+                }
+              ],
+              "naJuist": "Je onthield twee keer: eerst 4, daarna 5."
+            }
+          },
+          {
+            "id": "a2",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nog een opgave. Let op de 0 in 1 608.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a2-kop-D",
+                "vervangt": [
+                  "a1-kop-D",
+                  "a1-kop-H",
+                  "a1-kop-T",
+                  "a1-kop-E",
+                  "a1-a-H",
+                  "a1-a-T",
+                  "a1-a-E",
+                  "a1-b-E",
+                  "a1-teken",
+                  "a1-streep",
+                  "a1-uit-D",
+                  "a1-uit-H",
+                  "a1-uit-T",
+                  "a1-uit-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a2-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a2-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a2-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-a-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  168
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a2-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  252
+                ],
+                "naar": [
+                  462,
+                  252
+                ],
+                "dikte": 3,
+                "id": "a2-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-uit-D",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-uit-H",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-uit-T",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-uit-E",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "5 × 1 608 =",
+              "antwoord": "8040",
+              "zekerheid": true,
+              "hints": [
+                "Begin bij de eenheden: hoeveel is 5 × 8?",
+                "5 × 8 = 40: schrijf 0 en onthoud 4. Bij de 0: 5 × 0 = 0, en 0 + 4 = 4.",
+                "Honderdtallen: 5 × 6 = 30, schrijf 0 en onthoud 3. Duizendtallen: 5 × 1 = 5, en 5 + 3 = 8."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "840",
+                  "uitleg": "Je sloeg de kolom met de 0 over. Ook daar schrijf je iets: 5 × 0 = 0, en de 4 die je onthield komt erbij."
+                },
+                {
+                  "antwoord": "8000",
+                  "uitleg": "Bij de 0 vergat je het onthouden cijfer. 5 × 0 = 0, maar de 4 komt erbij: 0 + 4 = 4."
+                }
+              ],
+              "naJuist": "Bij de 0 schreef je het onthouden cijfer: 5 × 0 + 4 = 4."
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu een vermenigvuldiger van twee cijfers. Denk aan de 0.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a3-kop-D",
+                "vervangt": [
+                  "a2-kop-D",
+                  "a2-kop-H",
+                  "a2-kop-T",
+                  "a2-kop-E",
+                  "a2-a-D",
+                  "a2-a-H",
+                  "a2-a-T",
+                  "a2-a-E",
+                  "a2-b-E",
+                  "a2-teken",
+                  "a2-streep",
+                  "a2-uit-D",
+                  "a2-uit-H",
+                  "a2-uit-T",
+                  "a2-uit-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a3-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a3-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a3-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a3-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  218
+                ],
+                "naar": [
+                  462,
+                  218
+                ],
+                "dikte": 3,
+                "id": "a3-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": " "
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r3-D",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r3-H",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r3-T",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r3-E",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r4-D",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r4-H",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r4-T",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r4-E",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a3-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  366
+                ],
+                "naar": [
+                  462,
+                  366
+                ],
+                "dikte": 3,
+                "id": "a3-streep2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-uit-D",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-uit-H",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-uit-T",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-uit-E",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "21 × 312 =",
+              "antwoord": "6552",
+              "zekerheid": true,
+              "hints": [
+                "Eerst maal 1, de eenheden van 21: hoeveel is 1 × 312?",
+                "Dan maal 20: schrijf eerst een 0, en reken dan 2 × 312 = 624.",
+                "Tel de deelproducten op: 312 + 6 240 = 6 552."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "936",
+                  "uitleg": "Je vergat de 0 op de tweede rij. De 2 van 21 is 20: 20 × 312 = 6 240, niet 624."
+                }
+              ],
+              "naJuist": "Hier moest je nergens onthouden."
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "Reken alleen",
+            "uitleg": "De laatste opgave. Reken rustig, rij per rij.",
+            "doelen": [
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a4-kop-D",
+                "vervangt": [
+                  "a3-kop-D",
+                  "a3-kop-H",
+                  "a3-kop-T",
+                  "a3-kop-E",
+                  "a3-a-H",
+                  "a3-a-T",
+                  "a3-a-E",
+                  "a3-b-T",
+                  "a3-b-E",
+                  "a3-teken",
+                  "a3-streep",
+                  "a3-r3-D",
+                  "a3-r3-H",
+                  "a3-r3-T",
+                  "a3-r3-E",
+                  "a3-r4-D",
+                  "a3-r4-H",
+                  "a3-r4-T",
+                  "a3-r4-E",
+                  "a3-plus",
+                  "a3-streep2",
+                  "a3-uit-D",
+                  "a3-uit-H",
+                  "a3-uit-T",
+                  "a3-uit-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a4-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a4-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  52
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "a4-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-a-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-a-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-a-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-b-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-b-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  202
+                ],
+                "delen": [
+                  {
+                    "tekst": "×"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a4-teken"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  218
+                ],
+                "naar": [
+                  462,
+                  218
+                ],
+                "dikte": 3,
+                "id": "a4-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r3-D",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r3-H",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r3-T",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  266
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r3-E",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r4-D",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r4-H",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r4-T",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r4-E",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a4-plus"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  366
+                ],
+                "naar": [
+                  462,
+                  366
+                ],
+                "dikte": 3,
+                "id": "a4-streep2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-uit-D",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-uit-H",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-uit-T",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-uit-E",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "27 × 358 =",
+              "antwoord": "9666",
+              "zekerheid": true,
+              "hints": [
+                "Eerst maal 7, de eenheden van 27: hoeveel is 7 × 358? Begin met 7 × 8.",
+                "7 × 358 = 2 506. Dan maal 20: schrijf een 0, en reken 2 × 358.",
+                "20 × 358 = 7 160. Tel op: 2 506 + 7 160 = 9 666."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3222",
+                  "uitleg": "Je vergat de 0 op de tweede rij. De 2 van 27 is 20: 20 × 358 = 7 160, niet 716."
+                },
+                {
+                  "antwoord": "8116",
+                  "uitleg": "Je vergat te onthouden. 7 × 8 = 56: schrijf 6 en onthoud 5. Ook bij 2 × 358 en bij het optellen moet je onthouden."
+                }
+              ],
+              "naJuist": "Je product ligt net onder 10 000."
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo vermenigvuldig je onder elkaar. Lees de stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.2.19",
+              "2.2.20"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Schat eerst."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-kop-D",
+                  "a4-kop-H",
+                  "a4-kop-T",
+                  "a4-kop-E",
+                  "a4-a-H",
+                  "a4-a-T",
+                  "a4-a-E",
+                  "a4-b-T",
+                  "a4-b-E",
+                  "a4-teken",
+                  "a4-streep",
+                  "a4-r3-D",
+                  "a4-r3-H",
+                  "a4-r3-T",
+                  "a4-r3-E",
+                  "a4-r4-D",
+                  "a4-r4-H",
+                  "a4-r4-T",
+                  "a4-r4-E",
+                  "a4-plus",
+                  "a4-streep2",
+                  "a4-uit-D",
+                  "a4-uit-H",
+                  "a4-uit-T",
+                  "a4-uit-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  107
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Begin rechts, bij de eenheden."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  152
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. 10 of meer? Schrijf het laatste cijfer."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  197
+                ],
+                "delen": [
+                  {
+                    "tekst": "Onthoud het andere cijfer boven de kolom links."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  242
+                ],
+                "delen": [
+                  {
+                    "tekst": "4. Tel het onthouden cijfer erbij."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  287
+                ],
+                "delen": [
+                  {
+                    "tekst": "Vermenigvuldig het niet mee."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-5"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  332
+                ],
+                "delen": [
+                  {
+                    "tekst": "5. Helemaal links schrijf je het hele getal."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  377
+                ],
+                "delen": [
+                  {
+                    "tekst": "6. Twee cijfers, zoals 23? Eerst maal de 3."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-7"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  422
+                ],
+                "delen": [
+                  {
+                    "tekst": "Dan maal de 2, dat is 20: eerst een 0."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-8"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  467
+                ],
+                "delen": [
+                  {
+                    "tekst": "7. Tel de deelproducten op."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-9"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4432 @@
+{
+  "soort": "bordles",
+  "titel": "Een breuk van een getal nemen",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik neem een breuk van een getal, zoals 3/4 van 20. Eerst deel ik door de noemer. Dan doe ik maal de teller.",
+    "woorden": [
+      {
+        "woord": "breuk",
+        "uitleg": "Een deel van een geheel, zoals 3/4. Je schrijft een getal boven en een getal onder een streep."
+      },
+      {
+        "woord": "teller",
+        "uitleg": "Het getal boven de breukstreep. Het zegt hoeveel delen je neemt. In 3/4 is 3 de teller."
+      },
+      {
+        "woord": "noemer",
+        "uitleg": "Het getal onder de breukstreep. Het zegt in hoeveel gelijke delen je het geheel verdeelt. In 3/4 is 4 de noemer."
+      },
+      {
+        "woord": "breukstreep",
+        "uitleg": "De streep tussen de teller en de noemer."
+      },
+      {
+        "woord": "stambreuk",
+        "uitleg": "Een breuk met 1 als teller, zoals 1/4 of 1/5. Je neemt maar 1 deel."
+      },
+      {
+        "woord": "geheel",
+        "uitleg": "Alles samen waar je een breuk van neemt: 20 knikkers, een strook van 20 cm of het getal 20."
+      },
+      {
+        "woord": "gelijke delen",
+        "uitleg": "Delen die allemaal even groot zijn. Bij een breuk zijn de delen altijd even groot."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Reken ze op papier. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.2.24"
+      ],
+      "teken": [
+        {
+          "soort": "tekst",
+          "plek": [
+            60,
+            74
+          ],
+          "delen": [
+            {
+              "tekst": "2"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-teller"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            40,
+            84
+          ],
+          "naar": [
+            80,
+            84
+          ],
+          "dikte": 3,
+          "id": "i-streep"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            60,
+            122
+          ],
+          "delen": [
+            {
+              "tekst": "3"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-noemer"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            94,
+            98
+          ],
+          "delen": [
+            {
+              "tekst": "van 18"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "links",
+          "id": "i-van"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            210.8,
+            98
+          ],
+          "delen": [
+            {
+              "tekst": "= 12",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "links",
+          "id": "i-uit",
+          "verborgenTot": "instap",
+          "plaatshouder": "= ?"
+        }
+      ],
+      "invul": {
+        "label": "2/3 van 18 =",
+        "antwoord": "12",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "knikkers",
+        "soort": "kijk",
+        "titel": "Kijk mee: knikkers",
+        "stappen": [
+          {
+            "id": "c1",
+            "deeldoel": "Het geheel",
+            "uitleg": "We nemen een breuk van een getal. We zoeken 1/5 van 30. Hier liggen 30 knikkers. Die 30 knikkers zijn het geheel.",
+            "doelen": [
+              "2.1.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  74
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "c-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  84
+                ],
+                "naar": [
+                  80,
+                  84
+                ],
+                "dikte": 3,
+                "id": "c-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  122
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "c-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 30"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "c-van"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  84,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  132,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  180,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  228,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  276,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  324,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k5"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  372,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k6"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  420,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k7"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  468,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k8"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  516,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k9"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  84,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k10"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  132,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k11"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  180,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k12"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  228,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k13"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  276,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k14"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  324,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k15"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  372,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k16"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  420,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k17"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  468,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k18"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  516,
+                  250
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k19"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  84,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k20"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  132,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k21"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  180,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k22"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  228,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k23"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  276,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k24"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  324,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k25"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  372,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k26"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  420,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k27"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  468,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k28"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  516,
+                  300
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "c-k29"
+              }
+            ]
+          },
+          {
+            "id": "c2",
+            "deeldoel": "Verdeel in gelijke delen",
+            "uitleg": "Kijk naar de noemer: dat is het getal onder de breukstreep. Hier is dat 5. De noemer zegt in hoeveel gelijke delen ik het geheel verdeel. Ik verdeel de 30 knikkers in 5 gelijke delen.",
+            "doelen": [
+              "2.1.12"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  108
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "c-kijk-noemer"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    66,
+                    182
+                  ],
+                  [
+                    150,
+                    182
+                  ],
+                  [
+                    150,
+                    318
+                  ],
+                  [
+                    66,
+                    318
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "c-kader0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    162,
+                    182
+                  ],
+                  [
+                    246,
+                    182
+                  ],
+                  [
+                    246,
+                    318
+                  ],
+                  [
+                    162,
+                    318
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "c-kader1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    258,
+                    182
+                  ],
+                  [
+                    342,
+                    182
+                  ],
+                  [
+                    342,
+                    318
+                  ],
+                  [
+                    258,
+                    318
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "c-kader2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    354,
+                    182
+                  ],
+                  [
+                    438,
+                    182
+                  ],
+                  [
+                    438,
+                    318
+                  ],
+                  [
+                    354,
+                    318
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "c-kader3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    450,
+                    182
+                  ],
+                  [
+                    534,
+                    182
+                  ],
+                  [
+                    534,
+                    318
+                  ],
+                  [
+                    450,
+                    318
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "c-kader4"
+              }
+            ],
+            "wijsNaar": [
+              60,
+              108
+            ]
+          },
+          {
+            "id": "c3",
+            "deeldoel": "Neem delen",
+            "uitleg": "Kijk nu naar de teller: 1. De teller zegt hoeveel delen ik neem. Ik neem 1 deel. In dat deel tel ik 6 knikkers.",
+            "doelen": [
+              "2.1.12"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  60
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "c-kijk-teller",
+                "vervangt": [
+                  "c-kijk-noemer"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    66,
+                    182
+                  ],
+                  [
+                    150,
+                    182
+                  ],
+                  [
+                    150,
+                    318
+                  ],
+                  [
+                    66,
+                    318
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "c-neem0",
+                "vervangt": [
+                  "c-kader0"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  108,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "c-tel"
+              }
+            ],
+            "wijsNaar": [
+              108,
+              250
+            ]
+          },
+          {
+            "id": "c4",
+            "deeldoel": "Reken het uit",
+            "uitleg": "Tellen hoeft niet. Ik verdeel 30 in 5 gelijke delen: dat is delen door 5. 30 : 5 = 6. Dus 1/5 van 30 = 6. Een breuk met 1 als teller, zoals 1/5, heet een stambreuk.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "30 : 5 = 6"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "c-zin1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210.8,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "c-uit"
+              }
+            ]
+          },
+          {
+            "id": "c5",
+            "deeldoel": "Een nieuw geheel",
+            "uitleg": "Nu een breuk met een teller groter dan 1. We zoeken 3/4 van 20. Hier liggen 20 knikkers: dat is het geheel.",
+            "doelen": [
+              "2.1.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  74
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-teller",
+                "vervangt": [
+                  "c-teller",
+                  "c-streep",
+                  "c-noemer",
+                  "c-van",
+                  "c-k0",
+                  "c-k1",
+                  "c-k2",
+                  "c-k3",
+                  "c-k4",
+                  "c-k5",
+                  "c-k6",
+                  "c-k7",
+                  "c-k8",
+                  "c-k9",
+                  "c-k10",
+                  "c-k11",
+                  "c-k12",
+                  "c-k13",
+                  "c-k14",
+                  "c-k15",
+                  "c-k16",
+                  "c-k17",
+                  "c-k18",
+                  "c-k19",
+                  "c-k20",
+                  "c-k21",
+                  "c-k22",
+                  "c-k23",
+                  "c-k24",
+                  "c-k25",
+                  "c-k26",
+                  "c-k27",
+                  "c-k28",
+                  "c-k29",
+                  "c-kader1",
+                  "c-kader2",
+                  "c-kader3",
+                  "c-kader4",
+                  "c-kijk-teller",
+                  "c-neem0",
+                  "c-tel",
+                  "c-zin1",
+                  "c-uit"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  84
+                ],
+                "naar": [
+                  80,
+                  84
+                ],
+                "dikte": 3,
+                "id": "t-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  122
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 20"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "t-van"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  84,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  132,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  180,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  228,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  276,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  324,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k5"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  372,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k6"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  420,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k7"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  468,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k8"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  516,
+                  200
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k9"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  84,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k10"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  132,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k11"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  180,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k12"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  228,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k13"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  276,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k14"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  324,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k15"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  372,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k16"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  420,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k17"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  468,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k18"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  516,
+                  256
+                ],
+                "straal": 12,
+                "dikte": 3,
+                "id": "t-k19"
+              }
+            ]
+          },
+          {
+            "id": "c6",
+            "deeldoel": "Verdeel in gelijke delen",
+            "uitleg": "De noemer is 4. Ik verdeel de 20 knikkers in 4 gelijke delen. In elk deel zitten 5 knikkers: 20 : 4 = 5. Eén deel is 1/4 van 20.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  108
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "t-kijk-noemer"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    66,
+                    182
+                  ],
+                  [
+                    294,
+                    182
+                  ],
+                  [
+                    294,
+                    218
+                  ],
+                  [
+                    66,
+                    218
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "t-kader0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    306,
+                    182
+                  ],
+                  [
+                    534,
+                    182
+                  ],
+                  [
+                    534,
+                    218
+                  ],
+                  [
+                    306,
+                    218
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "t-kader1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    66,
+                    238
+                  ],
+                  [
+                    294,
+                    238
+                  ],
+                  [
+                    294,
+                    274
+                  ],
+                  [
+                    66,
+                    274
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "t-kader2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    306,
+                    238
+                  ],
+                  [
+                    534,
+                    238
+                  ],
+                  [
+                    534,
+                    274
+                  ],
+                  [
+                    306,
+                    274
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "t-kader3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 : 4 = 5"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "t-zin1"
+              }
+            ],
+            "wijsNaar": [
+              60,
+              108
+            ]
+          },
+          {
+            "id": "c7",
+            "deeldoel": "Neem delen",
+            "uitleg": "De teller is 3. Ik neem 3 delen. Elk deel heeft 5 knikkers: 3 × 5 = 15. Dus 3/4 van 20 = 15.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  60
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "t-kijk-teller",
+                "vervangt": [
+                  "t-kijk-noemer"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    66,
+                    182
+                  ],
+                  [
+                    294,
+                    182
+                  ],
+                  [
+                    294,
+                    218
+                  ],
+                  [
+                    66,
+                    218
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "t-neem0",
+                "vervangt": [
+                  "t-kader0"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    306,
+                    182
+                  ],
+                  [
+                    534,
+                    182
+                  ],
+                  [
+                    534,
+                    218
+                  ],
+                  [
+                    306,
+                    218
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "t-neem1",
+                "vervangt": [
+                  "t-kader1"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    66,
+                    238
+                  ],
+                  [
+                    294,
+                    238
+                  ],
+                  [
+                    294,
+                    274
+                  ],
+                  [
+                    66,
+                    274
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "t-neem2",
+                "vervangt": [
+                  "t-kader2"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 × 5 = 15"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "t-zin2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210.8,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 15",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "t-uit"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              230
+            ]
+          }
+        ]
+      },
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk mee: strook en getal",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Het geheel is een strook",
+            "uitleg": "Het geheel kan ook een strook zijn. Deze strook is 20 cm lang. We zoeken 3/4 van de strook.",
+            "doelen": [
+              "2.1.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  74
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "s-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  84
+                ],
+                "naar": [
+                  80,
+                  84
+                ],
+                "dikte": 3,
+                "id": "s-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  122
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "s-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 20 cm"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "s-van"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    100,
+                    200
+                  ],
+                  [
+                    500,
+                    200
+                  ],
+                  [
+                    500,
+                    260
+                  ],
+                  [
+                    100,
+                    260
+                  ]
+                ],
+                "dikte": 3,
+                "id": "s-strook"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  100,
+                  290
+                ],
+                "naar": [
+                  500,
+                  290
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "s-maat"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  100,
+                  280
+                ],
+                "naar": [
+                  100,
+                  300
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "s-maat1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  500,
+                  280
+                ],
+                "naar": [
+                  500,
+                  300
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "s-maat2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  332
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "s-lengte"
+              }
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Verdeel in gelijke delen",
+            "uitleg": "De noemer is 4. Ik verdeel de strook in 4 gelijke delen. Elk deel is 20 cm : 4 = 5 cm lang.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  108
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "s-kijk-noemer"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  200,
+                  200
+                ],
+                "naar": [
+                  200,
+                  260
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "s-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  200
+                ],
+                "naar": [
+                  300,
+                  260
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "s-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  400,
+                  200
+                ],
+                "naar": [
+                  400,
+                  260
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "s-deel3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  186
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "s-stuk0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  186
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "s-stuk1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  350,
+                  186
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "s-stuk2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  186
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "s-stuk3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  400
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 cm : 4 = 5 cm"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "s-zin1"
+              }
+            ],
+            "wijsNaar": [
+              250,
+              230
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Neem delen",
+            "uitleg": "De teller is 3. Ik kleur 3 delen. 3 × 5 cm = 15 cm. Dus 3/4 van 20 cm = 15 cm.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  60
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "s-kijk-teller",
+                "vervangt": [
+                  "s-kijk-noemer"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    100,
+                    200
+                  ],
+                  [
+                    200,
+                    200
+                  ],
+                  [
+                    200,
+                    260
+                  ],
+                  [
+                    100,
+                    260
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 3,
+                "id": "s-kleur0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    200,
+                    200
+                  ],
+                  [
+                    300,
+                    200
+                  ],
+                  [
+                    300,
+                    260
+                  ],
+                  [
+                    200,
+                    260
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 3,
+                "id": "s-kleur1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    300,
+                    200
+                  ],
+                  [
+                    400,
+                    200
+                  ],
+                  [
+                    400,
+                    260
+                  ],
+                  [
+                    300,
+                    260
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 3,
+                "id": "s-kleur2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  455
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 × 5 cm = 15 cm"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "s-zin2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  261.2,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 15 cm",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "s-uit"
+              }
+            ],
+            "wijsNaar": [
+              250,
+              230
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Stap 1: deel door de noemer",
+            "uitleg": "Nu zonder tekening. Het geheel is gewoon het getal 20. Ik reken 3/4 van 20 in twee stappen. Stap 1: ik deel door de noemer. 20 : 4 = 5. Dat is 1/4 van 20.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  74
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "g-teller",
+                "vervangt": [
+                  "s-teller",
+                  "s-streep",
+                  "s-noemer",
+                  "s-van",
+                  "s-strook",
+                  "s-maat",
+                  "s-maat1",
+                  "s-maat2",
+                  "s-lengte",
+                  "s-deel1",
+                  "s-deel2",
+                  "s-deel3",
+                  "s-stuk0",
+                  "s-stuk1",
+                  "s-stuk2",
+                  "s-stuk3",
+                  "s-zin1",
+                  "s-kijk-teller",
+                  "s-kleur0",
+                  "s-kleur1",
+                  "s-kleur2",
+                  "s-zin2",
+                  "s-uit"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  84
+                ],
+                "naar": [
+                  80,
+                  84
+                ],
+                "dikte": 3,
+                "id": "g-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  122
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "g-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 20"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "g-van"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  108
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "g-kijk-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Deel door de noemer:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-stap1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 : 4 = 5"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "g-zin1"
+              }
+            ],
+            "wijsNaar": [
+              420,
+              205
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Stap 2: maal de teller",
+            "uitleg": "Stap 2: ik doe maal de teller. Ik neem 3 delen van 5: 3 × 5 = 15. Dus 3/4 van 20 = 15. Ik kijk nog of het kan: 15 is minder dan 20. Dat klopt, want 3/4 is minder dan het hele geheel.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  60
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "g-kijk-teller",
+                "vervangt": [
+                  "g-kijk-noemer"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Doe maal de teller:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-stap2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 × 5 = 15"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "g-zin2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210.8,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 15",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "g-uit"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  400
+                ],
+                "delen": [
+                  {
+                    "tekst": "15 is minder dan 20.",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-contr"
+              }
+            ],
+            "wijsNaar": [
+              420,
+              285
+            ]
+          },
+          {
+            "id": "k6",
+            "uitleg": "Kijk nog eens naar de twee stappen op het bord.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              200,
+              210
+            ],
+            "waarom": {
+              "vraag": "Waarom deel je door de noemer, en niet door de teller?",
+              "modelantwoord": "De noemer zegt in hoeveel gelijke delen je het geheel verdeelt. Bij 3/4 zijn dat 4 delen: 20 : 4 = 5 in elk deel. De teller zegt hoeveel van die delen je neemt: 3 delen. Dus 3 × 5 = 15."
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: waarom deel je door de noemer? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Hoeveel delen?",
+            "uitleg": "Een nieuwe opgave: 2/5 van 35. Ik teken 35 bolletjes. Dat is het geheel. Nu jij: in hoeveel gelijke delen verdeel ik de bolletjes?",
+            "doelen": [
+              "2.1.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  74
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  84
+                ],
+                "naar": [
+                  80,
+                  84
+                ],
+                "dikte": 3,
+                "id": "a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  122
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 35"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a-van"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  70,
+                  170
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  114,
+                  170
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  158,
+                  170
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  202,
+                  170
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  246,
+                  170
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  290,
+                  170
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k5"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  334,
+                  170
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k6"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  70,
+                  222
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k7"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  114,
+                  222
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k8"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  158,
+                  222
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k9"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  202,
+                  222
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k10"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  246,
+                  222
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k11"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  290,
+                  222
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k12"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  334,
+                  222
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k13"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  70,
+                  274
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k14"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  114,
+                  274
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k15"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  158,
+                  274
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k16"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  202,
+                  274
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k17"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  246,
+                  274
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k18"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  290,
+                  274
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k19"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  334,
+                  274
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k20"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  70,
+                  326
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k21"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  114,
+                  326
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k22"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  158,
+                  326
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k23"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  202,
+                  326
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k24"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  246,
+                  326
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k25"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  290,
+                  326
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k26"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  334,
+                  326
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k27"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  70,
+                  378
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k28"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  114,
+                  378
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k29"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  158,
+                  378
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k30"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  202,
+                  378
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k31"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  246,
+                  378
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k32"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  290,
+                  378
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k33"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  334,
+                  378
+                ],
+                "straal": 13,
+                "dikte": 3,
+                "id": "a-k34"
+              }
+            ],
+            "wijsNaar": [
+              60,
+              108
+            ],
+            "invul": {
+              "label": "In hoeveel gelijke delen verdeel je?",
+              "antwoord": "5",
+              "hints": [
+                "Kijk naar de breuk. Welk getal staat onder de breukstreep?",
+                "Het getal onder de breukstreep is de noemer. De noemer zegt in hoeveel gelijke delen je verdeelt.",
+                "De noemer is 5. Je verdeelt in 5 gelijke delen."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "2",
+                  "uitleg": "2 is de teller. De teller zegt hoeveel delen je neemt. De noemer zegt in hoeveel delen je verdeelt: kijk onder de breukstreep."
+                },
+                {
+                  "antwoord": "35",
+                  "uitleg": "35 is het geheel: alle bolletjes samen. In hoeveel delen verdeel je ze? Kijk naar de noemer."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Deel door de noemer",
+            "uitleg": "De noemer is 5. Ik verdeel de 35 bolletjes in 5 gelijke delen. Nu jij: hoeveel bolletjes zitten er in 1 deel? Deel door de noemer.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  108
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "a-kijk-noemer"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    51,
+                    151
+                  ],
+                  [
+                    353,
+                    151
+                  ],
+                  [
+                    353,
+                    189
+                  ],
+                  [
+                    51,
+                    189
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "a-kader0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    51,
+                    203
+                  ],
+                  [
+                    353,
+                    203
+                  ],
+                  [
+                    353,
+                    241
+                  ],
+                  [
+                    51,
+                    241
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "a-kader1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    51,
+                    255
+                  ],
+                  [
+                    353,
+                    255
+                  ],
+                  [
+                    353,
+                    293
+                  ],
+                  [
+                    51,
+                    293
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "a-kader2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    51,
+                    307
+                  ],
+                  [
+                    353,
+                    307
+                  ],
+                  [
+                    353,
+                    345
+                  ],
+                  [
+                    51,
+                    345
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "a-kader3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    51,
+                    359
+                  ],
+                  [
+                    353,
+                    359
+                  ],
+                  [
+                    353,
+                    397
+                  ],
+                  [
+                    51,
+                    397
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "a-kader4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "35 : 5 = 7"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "a-zin1",
+                "verborgenTot": "d2",
+                "plaatshouder": "35 : 5 = ?"
+              }
+            ],
+            "wijsNaar": [
+              450,
+              220
+            ],
+            "invul": {
+              "label": "35 : 5 =",
+              "antwoord": "7",
+              "hints": [
+                "Tel de bolletjes in één rij. Of denk aan de tafel van 5: hoeveel keer 5 is 35?",
+                "6 × 5 = 30. Dat is nog 5 te weinig.",
+                "7 × 5 = 35. Dus 35 : 5 = 7."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "5",
+                  "uitleg": "5 is het aantal delen. Hoeveel bolletjes zitten er in één deel?"
+                },
+                {
+                  "antwoord": "30",
+                  "uitleg": "Je rekende 35 − 5. Maar je moet delen: 35 : 5."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje hoeveel bolletjes er in 1 deel zitten. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Doe maal de teller",
+            "uitleg": "In elk deel zitten 7 bolletjes. Dat is 1/5 van 35. De teller is 2: ik kleur 2 delen. Hoeveel bolletjes zijn dat samen?",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  60
+                ],
+                "straal": 22,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "a-kijk-teller",
+                "vervangt": [
+                  "a-kijk-noemer"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    51,
+                    151
+                  ],
+                  [
+                    353,
+                    151
+                  ],
+                  [
+                    353,
+                    189
+                  ],
+                  [
+                    51,
+                    189
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "a-neem0",
+                "vervangt": [
+                  "a-kader0"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    51,
+                    203
+                  ],
+                  [
+                    353,
+                    203
+                  ],
+                  [
+                    353,
+                    241
+                  ],
+                  [
+                    51,
+                    241
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "a-neem1",
+                "vervangt": [
+                  "a-kader1"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "2 × 7 = 14"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "a-zin2",
+                "verborgenTot": "d3",
+                "plaatshouder": "2 × 7 = ?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210.8,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 14",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a-uit",
+                "verborgenTot": "d3",
+                "plaatshouder": "= ?"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              195
+            ],
+            "invul": {
+              "label": "2/5 van 35 =",
+              "antwoord": "14",
+              "hints": [
+                "Hoeveel bolletjes zitten er in 1 deel? En hoeveel delen kleurde ik?",
+                "2 delen van 7 bolletjes: reken 2 × 7.",
+                "2 × 7 = 14. Dus 2/5 van 35 = 14."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "7",
+                  "uitleg": "Dat is 1 deel: 1/5 van 35. De teller is 2: neem 2 delen."
+                },
+                {
+                  "antwoord": "33",
+                  "uitleg": "Je rekende 35 − 2. Je trekt niets af. Neem 2 delen van 7 bolletjes."
+                }
+              ],
+              "naJuist": "14 is minder dan 35. Dat klopt: je nam maar 2 van de 5 delen."
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Wat is meer?",
+            "uitleg": "Even nadenken. Hier zijn twee stroken van 20 cm. Ze zijn even lang. De bovenste verdeel ik in 4 gelijke delen, de onderste in 5. Ik kleur telkens 1 deel.",
+            "doelen": [
+              "2.1.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  175
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "va-teller",
+                "vervangt": [
+                  "a-teller",
+                  "a-streep",
+                  "a-noemer",
+                  "a-van",
+                  "a-k0",
+                  "a-k1",
+                  "a-k2",
+                  "a-k3",
+                  "a-k4",
+                  "a-k5",
+                  "a-k6",
+                  "a-k7",
+                  "a-k8",
+                  "a-k9",
+                  "a-k10",
+                  "a-k11",
+                  "a-k12",
+                  "a-k13",
+                  "a-k14",
+                  "a-k15",
+                  "a-k16",
+                  "a-k17",
+                  "a-k18",
+                  "a-k19",
+                  "a-k20",
+                  "a-k21",
+                  "a-k22",
+                  "a-k23",
+                  "a-k24",
+                  "a-k25",
+                  "a-k26",
+                  "a-k27",
+                  "a-k28",
+                  "a-k29",
+                  "a-k30",
+                  "a-k31",
+                  "a-k32",
+                  "a-k33",
+                  "a-k34",
+                  "a-kader2",
+                  "a-kader3",
+                  "a-kader4",
+                  "a-zin1",
+                  "a-kijk-teller",
+                  "a-neem0",
+                  "a-neem1",
+                  "a-zin2",
+                  "a-uit"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  185
+                ],
+                "naar": [
+                  80,
+                  185
+                ],
+                "dikte": 3,
+                "id": "va-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  223
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "va-noemer"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    110,
+                    160
+                  ],
+                  [
+                    510,
+                    160
+                  ],
+                  [
+                    510,
+                    210
+                  ],
+                  [
+                    110,
+                    210
+                  ]
+                ],
+                "dikte": 3,
+                "id": "va-strook"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  210,
+                  160
+                ],
+                "naar": [
+                  210,
+                  210
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "va-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  310,
+                  160
+                ],
+                "naar": [
+                  310,
+                  210
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "va-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  410,
+                  160
+                ],
+                "naar": [
+                  410,
+                  210
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "va-deel3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    110,
+                    160
+                  ],
+                  [
+                    210,
+                    160
+                  ],
+                  [
+                    210,
+                    210
+                  ],
+                  [
+                    110,
+                    210
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 3,
+                "id": "va-kleur0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  146
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "va-lengte"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  335
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "vb-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  345
+                ],
+                "naar": [
+                  80,
+                  345
+                ],
+                "dikte": 3,
+                "id": "vb-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  383
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "vb-noemer"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    110,
+                    320
+                  ],
+                  [
+                    510,
+                    320
+                  ],
+                  [
+                    510,
+                    370
+                  ],
+                  [
+                    110,
+                    370
+                  ]
+                ],
+                "dikte": 3,
+                "id": "vb-strook"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  190,
+                  320
+                ],
+                "naar": [
+                  190,
+                  370
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "vb-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  270,
+                  320
+                ],
+                "naar": [
+                  270,
+                  370
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "vb-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  350,
+                  320
+                ],
+                "naar": [
+                  350,
+                  370
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "vb-deel3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  430,
+                  320
+                ],
+                "naar": [
+                  430,
+                  370
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "vb-deel4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    110,
+                    320
+                  ],
+                  [
+                    190,
+                    320
+                  ],
+                  [
+                    190,
+                    370
+                  ],
+                  [
+                    110,
+                    370
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 3,
+                "id": "vb-kleur0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  306
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 cm",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "vb-lengte"
+              }
+            ],
+            "wijsNaar": [
+              180,
+              260
+            ],
+            "keuze": {
+              "vraag": "Wat is meer: 1/4 van 20 cm of 1/5 van 20 cm?",
+              "opties": [
+                {
+                  "tekst": "1/5 van 20 cm.",
+                  "uitleg": "Nee. 5 is wel meer dan 4, maar bij 1/5 verdeel je in 5 delen. Hoe meer delen, hoe kleiner elk deel. 1/5 van 20 cm = 4 cm en 1/4 van 20 cm = 5 cm."
+                },
+                {
+                  "tekst": "1/4 van 20 cm.",
+                  "juist": true,
+                  "uitleg": "Juist! 1/4 van 20 cm = 5 cm en 1/5 van 20 cm = 4 cm. Kijk naar de stroken: een vierde is een groter deel dan een vijfde. Hoe groter de noemer, hoe kleiner elk deel."
+                },
+                {
+                  "tekst": "Ze zijn even groot.",
+                  "uitleg": "Nee. In allebei is de teller 1: je neemt telkens 1 deel. Maar de delen zijn niet even groot. De bovenste strook is in 4 delen verdeeld, de onderste in 5."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: wat is meer? Steek daarna je vinger op."
+            }
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Door welk getal?",
+            "uitleg": "Een nieuwe opgave, nu zonder tekening. Lien heeft 48 euro gespaard. Ze koopt een boek. Het boek kost 3/8 van haar geld. We rekenen 3/8 van 48 euro. Nu jij: stap 1.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  74
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "b-teller",
+                "vervangt": [
+                  "va-teller",
+                  "va-streep",
+                  "va-noemer",
+                  "va-strook",
+                  "va-deel1",
+                  "va-deel2",
+                  "va-deel3",
+                  "va-kleur0",
+                  "va-lengte",
+                  "vb-teller",
+                  "vb-streep",
+                  "vb-noemer",
+                  "vb-strook",
+                  "vb-deel1",
+                  "vb-deel2",
+                  "vb-deel3",
+                  "vb-deel4",
+                  "vb-kleur0",
+                  "vb-lengte"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  84
+                ],
+                "naar": [
+                  80,
+                  84
+                ],
+                "dikte": 3,
+                "id": "b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  122
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 48 euro"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "b-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "Stap 1:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "b-stap1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  160,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "48 : 8"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "b-zin1a",
+                "verborgenTot": "d5",
+                "plaatshouder": "48 : ?"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              205
+            ],
+            "invul": {
+              "label": "Door welk getal deel je eerst?",
+              "antwoord": "8",
+              "hints": [
+                "Deel je door de teller of door de noemer?",
+                "Je deelt door de noemer: het getal onder de breukstreep.",
+                "De noemer van 3/8 is 8. Je deelt door 8."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3",
+                  "uitleg": "3 is de teller. De teller zegt hoeveel delen je neemt. Je deelt door de noemer: het getal onder de breukstreep."
+                },
+                {
+                  "antwoord": "48",
+                  "uitleg": "48 euro is het geheel. Dat getal deel je. Maar door welk getal? Kijk naar de noemer."
+                },
+                {
+                  "antwoord": "6",
+                  "uitleg": "Je rekende al verder. Hier vraag ik alleen door welk getal je deelt. Kijk onder de breukstreep."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Deel door de noemer",
+            "uitleg": "Je deelt door de noemer: door 8. Reken nu stap 1 uit.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  160,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "48 : 8 = 6"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "b-zin1",
+                "vervangt": [
+                  "b-zin1a"
+                ],
+                "verborgenTot": "d6",
+                "plaatshouder": "48 : 8 = ?"
+              }
+            ],
+            "wijsNaar": [
+              260,
+              205
+            ],
+            "invul": {
+              "label": "48 : 8 =",
+              "antwoord": "6",
+              "hints": [
+                "Hoeveel keer 8 is 48? Denk aan de tafel van 8.",
+                "5 × 8 = 40. Dat is nog 8 te weinig.",
+                "6 × 8 = 48. Dus 48 : 8 = 6."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "40",
+                  "uitleg": "Je rekende 48 − 8. Maar je moet delen: hoeveel keer 8 is 48?"
+                },
+                {
+                  "antwoord": "16",
+                  "uitleg": "Je deelde door de teller: 48 : 3 = 16. Deel door de noemer: 48 : 8."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Doe maal de teller",
+            "uitleg": "1/8 van 48 euro is 6 euro. Nu stap 2: doe maal de teller. Hoeveel euro kost het boek?",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "Stap 2:",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "b-stap2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  160,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 × 6 = 18"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "b-zin2",
+                "verborgenTot": "d7",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  294.8,
+                  98
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 18 euro",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "b-uit",
+                "verborgenTot": "d7",
+                "plaatshouder": "= ?"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              285
+            ],
+            "invul": {
+              "label": "Hoeveel euro is 3/8 van 48 euro?",
+              "antwoord": "18",
+              "hints": [
+                "Eén deel is 6 euro. Hoeveel delen neem je? Kijk naar de teller.",
+                "De teller is 3: je neemt 3 delen van 6 euro. Reken 3 × 6.",
+                "3 × 6 = 18. Het boek kost 18 euro."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "6",
+                  "uitleg": "Dat is 1 deel: 1/8 van 48 euro. De teller is 3: neem 3 delen."
+                },
+                {
+                  "antwoord": "128",
+                  "uitleg": "Je deelde door de teller en deed maal de noemer: 48 : 3 = 16 en 16 × 8 = 128. Dat is meer dan 48 euro! Deel door de noemer en doe maal de teller."
+                },
+                {
+                  "antwoord": "45",
+                  "uitleg": "Je rekende 48 − 3. Je trekt niets af. Neem 3 delen van 6 euro."
+                }
+              ],
+              "naJuist": "Het boek kost 18 euro. Dat is minder dan 48 euro: dat klopt."
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje hoeveel euro het boek kost. Steek je wisbordje omhoog."
+            }
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "deeldoel": "Lees het werk van Jonas",
+            "uitleg": "Jonas rekende 3/4 van 36. Lees zijn werk op het bord. Hij kwam 48 uit.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rekende Jonas:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f-titel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  150
+                ],
+                "naar": [
+                  80,
+                  150
+                ],
+                "dikte": 3,
+                "id": "f-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  188
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  164
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 36"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "f-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210.8,
+                  164
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 48"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "f-jonas"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  260
+                ],
+                "delen": [
+                  {
+                    "tekst": "36 : 3 = 12"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "f-zin1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "12 × 4 = 48"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "f-zin2"
+              }
+            ],
+            "wijsNaar": [
+              120,
+              250
+            ]
+          },
+          {
+            "id": "f2",
+            "uitleg": "Jonas maakte één fout.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              120,
+              250
+            ],
+            "keuze": {
+              "vraag": "Welke fout maakte Jonas?",
+              "opties": [
+                {
+                  "tekst": "Hij rekende 36 : 3 fout.",
+                  "uitleg": "Nee. 36 : 3 = 12, dat klopt. Maar hij moest niet door 3 delen."
+                },
+                {
+                  "tekst": "Hij deelde alleen en vergat de tweede stap.",
+                  "uitleg": "Nee. Jonas deed wel twee stappen: eerst delen, dan maal. Kijk door welk getal hij deelde."
+                },
+                {
+                  "tekst": "Hij deelde door de teller en deed maal de noemer.",
+                  "juist": true,
+                  "uitleg": "Juist! Je deelt door de noemer: 36 : 4. Daarna doe je maal de teller. Jonas had het kunnen zien: 48 is meer dan 36. Maar 3/4 van 36 is minder dan 36."
+                },
+                {
+                  "tekst": "Hij had 36 − 3 moeten rekenen.",
+                  "uitleg": "Nee. Bij een breuk van een getal trek je niets af. Je deelt door de noemer en je doet maal de teller."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "Verbeter",
+            "uitleg": "Ik streep de uitkomst van Jonas door. Reken nu zelf 3/4 van 36.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  204.8,
+                  150
+                ],
+                "naar": [
+                  284,
+                  150
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "f-weg"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  330,
+                  260
+                ],
+                "delen": [
+                  {
+                    "tekst": "36 : 4 = 9",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "f-goed1",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  330,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 × 9 = 27",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "f-goed2",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              }
+            ],
+            "wijsNaar": [
+              400,
+              290
+            ],
+            "invul": {
+              "label": "3/4 van 36 =",
+              "antwoord": "27",
+              "hints": [
+                "Door welk getal deel je eerst: door de teller of door de noemer?",
+                "Deel door de noemer: 36 : 4 = 9. Doe nu maal de teller.",
+                "3 × 9 = 27. Dus 3/4 van 36 = 27."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "48",
+                  "uitleg": "Dat is de uitkomst van Jonas. Hij deelde door de teller. Deel door de noemer: 36 : 4."
+                },
+                {
+                  "antwoord": "9",
+                  "uitleg": "Dat is 1 deel: 1/4 van 36. De teller is 3: neem 3 delen."
+                },
+                {
+                  "antwoord": "33",
+                  "uitleg": "Je rekende 36 − 3. Je trekt niets af. Deel door de noemer en doe maal de teller."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu reken je helemaal alleen. Een doos heeft 42 stiften. 1/6 van de stiften is rood. Hoeveel stiften zijn rood? Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  200
+                ],
+                "naar": [
+                  80,
+                  200
+                ],
+                "dikte": 3,
+                "id": "a1-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  238
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  214
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 42"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a1-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210.8,
+                  214
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a1-uit",
+                "verborgenTot": "a1",
+                "plaatshouder": "= ?"
+              }
+            ],
+            "invul": {
+              "label": "1/6 van 42 =",
+              "antwoord": "7",
+              "zekerheid": true,
+              "hints": [
+                "Door welk getal deel je? Kijk naar de noemer.",
+                "Deel door de noemer: hoeveel keer 6 is 42? Denk aan de tafel van 6.",
+                "42 : 6 = 7. De teller is 1: je neemt 1 deel. Dus 1/6 van 42 = 7."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "252",
+                  "uitleg": "Je rekende 42 × 6. Maar je moet delen door de noemer: 42 : 6."
+                },
+                {
+                  "antwoord": "36",
+                  "uitleg": "Je rekende 42 − 6. Je trekt niets af. Deel door de noemer: 42 : 6."
+                },
+                {
+                  "antwoord": "41",
+                  "uitleg": "Je rekende 42 − 1. Je trekt niets af. Deel door de noemer: 42 : 6."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a2",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Een lint is 100 cm lang. Je knipt 2/5 van het lint af. Hoeveel cm knip je af?",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-teller",
+                "vervangt": [
+                  "a1-teller",
+                  "a1-streep",
+                  "a1-noemer",
+                  "a1-van",
+                  "a1-uit"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  200
+                ],
+                "naar": [
+                  80,
+                  200
+                ],
+                "dikte": 3,
+                "id": "a2-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  238
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  214
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 100 cm"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a2-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  278,
+                  214
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 40 cm",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a2-uit",
+                "verborgenTot": "a2",
+                "plaatshouder": "= ?"
+              }
+            ],
+            "invul": {
+              "label": "Hoeveel cm is 2/5 van 100 cm?",
+              "antwoord": "40",
+              "zekerheid": true,
+              "hints": [
+                "Deel eerst door de noemer: 100 cm : 5.",
+                "100 cm : 5 = 20 cm. Doe nu maal de teller.",
+                "2 × 20 cm = 40 cm. Typ 40."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "20",
+                  "uitleg": "Dat is 1 deel: 1/5 van 100 cm. De teller is 2: neem 2 delen."
+                },
+                {
+                  "antwoord": "250",
+                  "uitleg": "Je deelde door de teller en deed maal de noemer: 100 : 2 = 50 en 50 × 5 = 250. Dat is meer dan het hele lint! Deel door de noemer: 100 : 5."
+                },
+                {
+                  "antwoord": "98",
+                  "uitleg": "Je rekende 100 − 2. Je trekt niets af. Deel door de noemer en doe maal de teller."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Let op: de noemer is 20. Werk met dezelfde twee stappen.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-teller",
+                "vervangt": [
+                  "a2-teller",
+                  "a2-streep",
+                  "a2-noemer",
+                  "a2-van",
+                  "a2-uit"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  28,
+                  200
+                ],
+                "naar": [
+                  92,
+                  200
+                ],
+                "dikte": 3,
+                "id": "a3-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  238
+                ],
+                "delen": [
+                  {
+                    "tekst": "20"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  106,
+                  214
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 80"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a3-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  222.8,
+                  214
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 12",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a3-uit",
+                "verborgenTot": "a3",
+                "plaatshouder": "= ?"
+              }
+            ],
+            "invul": {
+              "label": "3/20 van 80 =",
+              "antwoord": "12",
+              "zekerheid": true,
+              "hints": [
+                "Deel eerst door de noemer. Hoeveel keer 20 is 80? Tel in sprongen van 20: 20, 40, 60, 80.",
+                "80 : 20 = 4. Doe nu maal de teller.",
+                "3 × 4 = 12. Dus 3/20 van 80 = 12."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "4",
+                  "uitleg": "Dat is 1 deel: 1/20 van 80. De teller is 3: neem 3 delen."
+                },
+                {
+                  "antwoord": "77",
+                  "uitleg": "Je rekende 80 − 3. Je trekt niets af. Deel door de noemer en doe maal de teller."
+                },
+                {
+                  "antwoord": "60",
+                  "uitleg": "Je rekende 80 − 20. Je moet delen: 80 : 20."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "Reken alleen",
+            "uitleg": "De laatste opgave. Kijk goed naar de teller en de noemer.",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-teller",
+                "vervangt": [
+                  "a3-teller",
+                  "a3-streep",
+                  "a3-noemer",
+                  "a3-van",
+                  "a3-uit"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  200
+                ],
+                "naar": [
+                  80,
+                  200
+                ],
+                "dikte": 3,
+                "id": "a4-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  238
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  214
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 45"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a4-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210.8,
+                  214
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 45",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "a4-uit",
+                "verborgenTot": "a4",
+                "plaatshouder": "= ?"
+              }
+            ],
+            "invul": {
+              "label": "5/5 van 45 =",
+              "antwoord": "45",
+              "zekerheid": true,
+              "hints": [
+                "Deel eerst door de noemer: 45 : 5.",
+                "45 : 5 = 9. Doe nu maal de teller: 5 × 9.",
+                "5 × 9 = 45. Dus 5/5 van 45 = 45."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "9",
+                  "uitleg": "Dat is 1 deel: 1/5 van 45. De teller is 5: neem 5 delen."
+                },
+                {
+                  "antwoord": "40",
+                  "uitleg": "Je rekende 45 − 5. Je trekt niets af. Deel door de noemer en doe maal de teller."
+                },
+                {
+                  "antwoord": "50",
+                  "uitleg": "Je rekende 45 + 5. Deel door de noemer en doe maal de teller."
+                }
+              ],
+              "naJuist": "Je nam alle 5 delen: 5/5 is het hele geheel. Dus 5/5 van 45 = 45."
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo neem je een breuk van een getal. Lees de stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.1.12",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo neem je een breuk van een getal:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-teller",
+                  "a4-streep",
+                  "a4-noemer",
+                  "a4-van",
+                  "a4-uit"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  120
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Deel door de noemer.",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  178
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Doe maal de teller.",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  236
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. Controle: de uitkomst is",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  62,
+                  294
+                ],
+                "delen": [
+                  {
+                    "tekst": "niet meer dan het geheel.",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "tv-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  390
+                ],
+                "naar": [
+                  80,
+                  390
+                ],
+                "dikte": 3,
+                "id": "tv-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  428
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "tv-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  94,
+                  404
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 20"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "tv-van"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  330,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 : 4 = 5"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "tv-zin1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  330,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 × 5 = 15",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "links",
+                "id": "tv-zin2"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

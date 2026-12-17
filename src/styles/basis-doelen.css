@@ -397,3 +397,17 @@
     font-size: 1.2rem;
   }
 }
+
+/* De bordlessen bij een doel (DoelScherm, deel 'bordles'). */
+.b-bordles-bij {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-bordles-bij .b-lees-meer {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}

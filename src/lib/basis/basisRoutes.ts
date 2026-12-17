@@ -45,6 +45,8 @@ export type BasisScherm =
   | { s: 'oefen'; pakket: PakketNaam; eind: Eindmoment; scherm?: PakketBeginScherm }
   // Een losse bordles bij een minimumdoel (src/lib/basis/bordlessen.ts). De id is een slug; of hij bestaat, zegt het scherm.
   | { s: 'bordles'; id: string }
+  // Het overzicht van alle losse bordlessen wiskunde (src/pages/basis/BordlessenScherm.tsx).
+  | { s: 'bordlessen' }
   // De rondleiding van vijf minuten voor wie het basisdeel aan een collega of een directie toont.
   | { s: 'rondleiding' }
   | { s: 'onbekend' };
@@ -275,6 +277,8 @@ export function basisRoute(splat: string, zoek: string): BasisScherm {
       return id !== undefined && id.length <= MAX_SLUG && AANBOD_ID.test(id) && b === undefined ? { s: 'bordles', id } : ONBEKEND;
     }
 
+    if (wat === 'bordlessen') return a === undefined ? { s: 'bordlessen' } : ONBEKEND;
+
     if (wat === 'rondleiding') return a === undefined ? { s: 'rondleiding' } : ONBEKEND;
 
     if (wat === 'lessenlijn') {
@@ -384,6 +388,8 @@ export function basisPad(s: BasisScherm): string {
       return `/basis/aanbod/${encodeURIComponent(s.code)}/${encodeURIComponent(s.onderdeel)}`;
     case 'bordles':
       return `/basis/bordles/${encodeURIComponent(s.id)}`;
+    case 'bordlessen':
+      return '/basis/bordlessen';
     case 'rondleiding':
       return '/basis/rondleiding';
     case 'lessenlijn':

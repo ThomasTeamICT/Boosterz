@@ -185,6 +185,22 @@ export function antwoordGelijk(gegeven: string, juist: string): boolean {
   return a === b;
 }
 
+/**
+ * Een getal met een eenheid erbij ("28 m", "49 cm²", "49 cm2", "10 euro", "€ 10", "25 %") telt als het
+ * getal zelf wanneer de vraag een getal verwacht: een kind dat juist rekent, verliest daar geen poging mee.
+ * Verwacht de vraag geen getal (een breuk, een woord), dan blijft het antwoord zoals het getypt is.
+ * Verwacht de vraag een geheel getal vanaf 1 000, dan is een punt per drie cijfers de punt van de duizendtallen
+ * ("5.000" is vijfduizend, niet vijf): zo schrijven veel kinderen en ouders een groot getal.
+ */
+export function zonderEenheid(gegeven: string, juist: string): string {
+  const j = String(juist ?? '').trim();
+  if (!/^[-+]?\d[\d\s.,]*$/.test(j)) return gegeven;
+  const m = /^\s*(?:€\s*)?([-+]?\d[\d\s.,]*?)\s*(?:[a-zA-Z€%°]+\.?[23²³]?)?\s*$/.exec(String(gegeven ?? ''));
+  if (!m) return gegeven;
+  const getal = m[1];
+  return /^\d[\d\s]{3,}$/.test(j) && /^\d{1,3}(\.\d{3})+$/.test(getal) ? getal.replace(/\./g, '') : getal;
+}
+
 /** Zoekt bij een fout antwoord de gerichte uitleg, als die er is. */
 export function gekendeFout(stap: BordlesStap, gegeven: string): string | null {
   for (const g of stap.invul?.gekendeFouten ?? []) if (antwoordGelijk(gegeven, g.antwoord)) return g.uitleg;

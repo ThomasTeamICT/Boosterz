@@ -1,0 +1,2945 @@
+{
+  "soort": "bordles",
+  "titel": "Een procent van een getal nemen",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik neem een procent van een getal, zoals 25 % van 80. Ik reken via 1 % of met een kommagetal. En ik ken de handige procenten.",
+    "woorden": [
+      {
+        "woord": "procent",
+        "uitleg": "Per honderd. 25 % betekent 25 van de 100. Het teken is %."
+      },
+      {
+        "woord": "honderdveld",
+        "uitleg": "Een vierkant van 10 rijen met 10 hokjes: 100 hokjes. Het hele veld is 100 %."
+      },
+      {
+        "woord": "honderdste",
+        "uitleg": "1 van de 100 gelijke delen. 1 % is een honderdste: je deelt door 100."
+      },
+      {
+        "woord": "dubbele getallenlijn",
+        "uitleg": "Een getallenlijn met boven de procenten en onder de getallen die erbij horen. 100 % staat boven het hele getal."
+      },
+      {
+        "woord": "kommagetal",
+        "uitleg": "Een getal met een komma, zoals 0,25 of 7,5. 25 % is als kommagetal 0,25."
+      },
+      {
+        "woord": "vermenigvuldigingsfactor",
+        "uitleg": "Het getal waarmee je vermenigvuldigt. Bij 25 % van 80 is dat 0,25: je rekent 0,25 × 80."
+      },
+      {
+        "woord": "korting",
+        "uitleg": "Het bedrag dat er van de prijs afgaat. Een trui van 40 euro met 10 euro korting kost nog 30 euro."
+      },
+      {
+        "woord": "nieuwe prijs",
+        "uitleg": "Wat je betaalt na de korting: de oude prijs min de korting."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Reken ze op papier. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.2.18"
+      ],
+      "teken": [
+        {
+          "soort": "tekst",
+          "plek": [
+            380,
+            250
+          ],
+          "delen": [
+            {
+              "tekst": "30 % van 90 ="
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "rechts",
+          "id": "i-zin"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            400,
+            250
+          ],
+          "delen": [
+            {
+              "tekst": "27",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "links",
+          "id": "i-uit",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        }
+      ],
+      "invul": {
+        "label": "30 % van 90 =",
+        "antwoord": "27",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "veld",
+        "soort": "kijk",
+        "titel": "Kijk mee: honderd hokjes",
+        "stappen": [
+          {
+            "id": "v1",
+            "deeldoel": "Per honderd",
+            "uitleg": "Procent betekent \"per honderd\". Kijk naar het honderdveld: 100 hokjes. Alle hokjes samen zijn het hele veld. Het hele veld is 100 %.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "Een honderdveld: 100 hokjes"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "v-titel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  90
+                ],
+                "naar": [
+                  300,
+                  90
+                ],
+                "dikte": 2,
+                "id": "v-x1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  90
+                ],
+                "naar": [
+                  40,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  116
+                ],
+                "naar": [
+                  300,
+                  116
+                ],
+                "dikte": 2,
+                "id": "v-x3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  66,
+                  90
+                ],
+                "naar": [
+                  66,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  142
+                ],
+                "naar": [
+                  300,
+                  142
+                ],
+                "dikte": 2,
+                "id": "v-x5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  92,
+                  90
+                ],
+                "naar": [
+                  92,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  168
+                ],
+                "naar": [
+                  300,
+                  168
+                ],
+                "dikte": 2,
+                "id": "v-x7"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  118,
+                  90
+                ],
+                "naar": [
+                  118,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x8"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  194
+                ],
+                "naar": [
+                  300,
+                  194
+                ],
+                "dikte": 2,
+                "id": "v-x9"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  144,
+                  90
+                ],
+                "naar": [
+                  144,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x10"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  220
+                ],
+                "naar": [
+                  300,
+                  220
+                ],
+                "dikte": 2,
+                "id": "v-x11"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  170,
+                  90
+                ],
+                "naar": [
+                  170,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x12"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  246
+                ],
+                "naar": [
+                  300,
+                  246
+                ],
+                "dikte": 2,
+                "id": "v-x13"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  196,
+                  90
+                ],
+                "naar": [
+                  196,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x14"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  272
+                ],
+                "naar": [
+                  300,
+                  272
+                ],
+                "dikte": 2,
+                "id": "v-x15"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  222,
+                  90
+                ],
+                "naar": [
+                  222,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x16"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  298
+                ],
+                "naar": [
+                  300,
+                  298
+                ],
+                "dikte": 2,
+                "id": "v-x17"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  248,
+                  90
+                ],
+                "naar": [
+                  248,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x18"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  324
+                ],
+                "naar": [
+                  300,
+                  324
+                ],
+                "dikte": 2,
+                "id": "v-x19"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  274,
+                  90
+                ],
+                "naar": [
+                  274,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x20"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  350
+                ],
+                "naar": [
+                  300,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x21"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  90
+                ],
+                "naar": [
+                  300,
+                  350
+                ],
+                "dikte": 2,
+                "id": "v-x22"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  120
+                ],
+                "delen": [
+                  {
+                    "tekst": "alles: 100 %"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "v-alles"
+              }
+            ],
+            "wijsNaar": [
+              170,
+              220
+            ]
+          },
+          {
+            "id": "v2",
+            "deeldoel": "25 % kleuren",
+            "uitleg": "25 % betekent 25 van de 100 hokjes. Ik kleur 25 hokjes: twee rijen van 10 en nog 5. 25 % is dus 25 honderdsten. Als breuk schrijf je 25/100.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    40,
+                    90
+                  ],
+                  [
+                    300,
+                    90
+                  ],
+                  [
+                    300,
+                    142
+                  ],
+                  [
+                    170,
+                    142
+                  ],
+                  [
+                    170,
+                    168
+                  ],
+                  [
+                    40,
+                    168
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": true,
+                "dikte": 3,
+                "id": "v-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 hokjes: 25 %",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "v-25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % ="
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "v-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "25"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "v-br-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  409.6,
+                  230
+                ],
+                "naar": [
+                  490.4,
+                  230
+                ],
+                "dikte": 3,
+                "id": "v-br-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  264.2
+                ],
+                "delen": [
+                  {
+                    "tekst": "100"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "v-br-noemer"
+              }
+            ],
+            "wijsNaar": [
+              170,
+              130
+            ]
+          },
+          {
+            "id": "v3",
+            "deeldoel": "1 % zoeken",
+            "uitleg": "De klas heeft 80 euro in de klaskas. Ze geeft 25 % aan een goed doel. Het hele veld is nu 80 euro. Ik verdeel 80 euro eerlijk over de 100 hokjes. 1 hokje is 1 %. 80 : 100 = 0,8. Elk hokje is dus 0,8 euro: dat is 80 cent. Eén hokje staat in een geel kader.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  320,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "alles: 80 euro"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "v-80"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    274,
+                    324
+                  ],
+                  [
+                    300,
+                    324
+                  ],
+                  [
+                    300,
+                    350
+                  ],
+                  [
+                    274,
+                    350
+                  ]
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "v-hokje"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  400
+                ],
+                "delen": [
+                  {
+                    "tekst": "1 hokje is 1 %: 80 : 100 = 0,8"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "v-een"
+              }
+            ],
+            "wijsNaar": [
+              287,
+              337
+            ]
+          },
+          {
+            "id": "v4",
+            "deeldoel": "25 hokjes",
+            "uitleg": "Nu 25 % van 80. Dat zijn 25 hokjes van elk 0,8 euro. 25 × 0,8 = 20. Dus 25 % van 80 = 20. De klas geeft 20 euro aan het goede doel.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  455
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % van 80 = 25 × 0,8 = "
+                  },
+                  {
+                    "tekst": "20",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "v-zin"
+              }
+            ],
+            "wijsNaar": [
+              170,
+              130
+            ]
+          },
+          {
+            "id": "v5",
+            "uitleg": "Even nadenken voor we verder gaan.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Waarom deel je 80 door 100, en niet door 25?",
+              "opties": [
+                {
+                  "tekst": "Omdat je bij een deling altijd door 100 deelt, welk getal er ook staat.",
+                  "uitleg": "Nee. Bij een gewone deling kan je door elk getal delen. Hier deel je door 100 omdat het veld 100 hokjes heeft."
+                },
+                {
+                  "tekst": "Omdat procent \"per honderd\" betekent: het hele veld heeft 100 hokjes.",
+                  "juist": true,
+                  "uitleg": "Juist. Zo vind je hoeveel 1 hokje is: 1 %. Daarna neem je er 25 van."
+                },
+                {
+                  "tekst": "Omdat 25 % kleiner is dan 100 %: je deelt door het grootste getal.",
+                  "uitleg": "Nee. Je deelt niet door het grootste getal. Deel je 80 door 25, dan verdeel je 80 in 25 stukken. Je zoekt 25 hokjes van de 100."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: waarom door 100? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "lijn",
+        "soort": "kijk",
+        "titel": "Kijk mee: getallenlijn en rekenzin",
+        "stappen": [
+          {
+            "id": "g1",
+            "deeldoel": "Dubbele getallenlijn",
+            "uitleg": "Nu tekenen we hetzelfde op een dubbele getallenlijn. Boven staan de procenten, onder de euro's. 0 % is niets: 0. 100 % is alles: 80.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % van 80"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "links",
+                "id": "g-titel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  60,
+                  200
+                ],
+                "naar": [
+                  540,
+                  200
+                ],
+                "dikte": 3,
+                "id": "g-lijn"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  60,
+                  188
+                ],
+                "naar": [
+                  60,
+                  212
+                ],
+                "dikte": 3,
+                "id": "g-streep-0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  176
+                ],
+                "delen": [
+                  {
+                    "tekst": "0 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "g-p-0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "g-g-0"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  540,
+                  188
+                ],
+                "naar": [
+                  540,
+                  212
+                ],
+                "dikte": 3,
+                "id": "g-streep-100"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  176
+                ],
+                "delen": [
+                  {
+                    "tekst": "100 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "g-p-100"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "80"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "g-g-100"
+              }
+            ],
+            "wijsNaar": [
+              540,
+              230
+            ]
+          },
+          {
+            "id": "g2",
+            "deeldoel": "50 % is de helft",
+            "uitleg": "50 % is de helft van 100 %. De helft van 80 is 40. 80 : 2 = 40. Ik schrijf 40 onder 50 %.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  188
+                ],
+                "naar": [
+                  300,
+                  212
+                ],
+                "dikte": 3,
+                "id": "g-streep-50"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  176
+                ],
+                "delen": [
+                  {
+                    "tekst": "50 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "g-p-50"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "40",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "g-g-50"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "50 % is de helft: 80 : 2 = 40"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-helft"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              230
+            ]
+          },
+          {
+            "id": "g3",
+            "deeldoel": "25 % is een vierde",
+            "uitleg": "25 % is de helft van 50 %. Dat is een vierde van het geheel. 80 : 4 = 20. Of: de helft van 40 is 20. Ik schrijf 20 onder 25 %. Net als in het honderdveld: 25 % van 80 = 20.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  188
+                ],
+                "naar": [
+                  180,
+                  212
+                ],
+                "dikte": 3,
+                "id": "g-streep-25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  176
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "g-p-25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "20",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "g-g-25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % is een vierde: 80 : 4 = 20"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-vierde"
+              }
+            ],
+            "wijsNaar": [
+              180,
+              230
+            ]
+          },
+          {
+            "id": "g4",
+            "deeldoel": "Weg 1: via 1 %",
+            "uitleg": "Nu schrijven we het als rekenzin. Er zijn twee wegen. Weg 1 gaat via 1 %. 1 % is een honderdste: 80 : 100 = 0,8. 25 % is 25 keer zoveel: 25 × 0,8 = 20.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "Weg 1: via 1 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "g-weg1",
+                "vervangt": [
+                  "g-titel",
+                  "g-lijn",
+                  "g-streep-0",
+                  "g-p-0",
+                  "g-g-0",
+                  "g-streep-100",
+                  "g-p-100",
+                  "g-g-100",
+                  "g-streep-50",
+                  "g-p-50",
+                  "g-g-50",
+                  "g-helft",
+                  "g-streep-25",
+                  "g-p-25",
+                  "g-g-25",
+                  "g-vierde"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  110
+                ],
+                "delen": [
+                  {
+                    "tekst": "1 % van 80 = 80 : 100 = 0,8"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-een"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  158
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % van 80 = 25 × 0,8 = "
+                  },
+                  {
+                    "tekst": "20",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-via1"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              150
+            ]
+          },
+          {
+            "id": "g5",
+            "deeldoel": "Weg 2: het kommagetal",
+            "uitleg": "Nu weg 2. Eerst schrijf ik 25 % anders. 25 % is 25/100: 25 honderdsten. Als kommagetal is dat 0,25. Op het bord staat: 25 % is 25/100 is 0,25.",
+            "doelen": [
+              "2.2.13"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  215
+                ],
+                "delen": [
+                  {
+                    "tekst": "Weg 2: \"van\" wordt \"maal\"",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "g-weg2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  285
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % ="
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "25"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "g-br-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  109.6,
+                  275
+                ],
+                "naar": [
+                  190.4,
+                  275
+                ],
+                "dikte": 3,
+                "id": "g-br-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  309.2
+                ],
+                "delen": [
+                  {
+                    "tekst": "100"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "g-br-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210,
+                  285
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 0,25"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-komma"
+              }
+            ],
+            "wijsNaar": [
+              240,
+              275
+            ]
+          },
+          {
+            "id": "g6",
+            "deeldoel": "Weg 2: maal",
+            "uitleg": "Nu wordt het woordje \"van\" \"maal\". Ik schrijf eronder: 25 % van 80 = 0,25 × 80 = 20. 25 % is hier de vermenigvuldigingsfactor 0,25: je vermenigvuldigt 80 met 0,25. Dat staat in het geel op het bord.",
+            "doelen": [
+              "2.2.13",
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  375
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % van 80 = 0,25 × 80 = "
+                  },
+                  {
+                    "tekst": "20",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-factor"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "De vermenigvuldigingsfactor is 0,25.",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "g-uitleg"
+              }
+            ],
+            "wijsNaar": [
+              250,
+              365
+            ]
+          },
+          {
+            "id": "g7",
+            "deeldoel": "Handige procenten",
+            "uitleg": "Sommige procenten zijn handig. Die ken je best uit je hoofd. 50 % is de helft: deel door 2. 25 % is een vierde: deel door 4. 10 % is een tiende: deel door 10. 10 hokjes van de 100 is een tiende; 10 keer 10 % is 100 %. 1 % is een honderdste: deel door 100. En 75 % is 3 keer 25 %.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "procent",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "h-kop1",
+                "vervangt": [
+                  "g-weg1",
+                  "g-een",
+                  "g-via1",
+                  "g-weg2",
+                  "g-is",
+                  "g-br-teller",
+                  "g-br-streep",
+                  "g-br-noemer",
+                  "g-komma",
+                  "g-factor",
+                  "g-uitleg"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  130,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "deel",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "h-kop2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  350,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "van 80",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "h-kop3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "50 %"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-p50"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  130,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "de helft"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "h-d50"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  350,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "80 : 2 = "
+                  },
+                  {
+                    "tekst": "40",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-r50"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 %"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-p25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  130,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "een vierde"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "h-d25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  350,
+                  190
+                ],
+                "delen": [
+                  {
+                    "tekst": "80 : 4 = "
+                  },
+                  {
+                    "tekst": "20",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-r25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "10 %"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-p10"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  130,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "een tiende"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "h-d10"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  350,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "80 : 10 = "
+                  },
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-r10"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  310
+                ],
+                "delen": [
+                  {
+                    "tekst": "1 %"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-p1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  130,
+                  310
+                ],
+                "delen": [
+                  {
+                    "tekst": "een honderdste"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "h-d1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  350,
+                  310
+                ],
+                "delen": [
+                  {
+                    "tekst": "80 : 100 = "
+                  },
+                  {
+                    "tekst": "0,8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-r1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  30,
+                  400
+                ],
+                "delen": [
+                  {
+                    "tekst": "75 % is 3 keer 25 %: 3 × 20 = "
+                  },
+                  {
+                    "tekst": "60",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "h-75"
+              }
+            ]
+          },
+          {
+            "id": "g8",
+            "uitleg": "Denk terug aan weg 2: \"van\" wordt \"maal\".",
+            "doelen": [
+              "2.2.13"
+            ],
+            "teken": [],
+            "waarom": {
+              "vraag": "Waarom is 25 % van 80 hetzelfde als 0,25 × 80?",
+              "modelantwoord": "25 % betekent 25 per honderd: 25/100, of 0,25. Een deel van een getal nemen is vermenigvuldigen met dat deel. Zo is de helft van 80 ook 0,5 × 80 = 40. En 25 % van 80 = 0,25 × 80 = 20."
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Alles is 100 %",
+            "uitleg": "Een nieuwe opgave: 75 % van 40. Ik teken een dubbele getallenlijn. Boven staan de procenten, onder de getallen. Nu jij: welk getal hoort bij 100 %?",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "75 % van 40"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "links",
+                "id": "d-titel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  60,
+                  200
+                ],
+                "naar": [
+                  540,
+                  200
+                ],
+                "dikte": 3,
+                "id": "d-lijn"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  60,
+                  188
+                ],
+                "naar": [
+                  60,
+                  212
+                ],
+                "dikte": 3,
+                "id": "d-streep-0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  176
+                ],
+                "delen": [
+                  {
+                    "tekst": "0 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-p-0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "d-g-0"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  540,
+                  188
+                ],
+                "naar": [
+                  540,
+                  212
+                ],
+                "dikte": 3,
+                "id": "d-streep-100"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  176
+                ],
+                "delen": [
+                  {
+                    "tekst": "100 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-p-100"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "40"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "d-g-100",
+                "verborgenTot": "d1",
+                "plaatshouder": "?"
+              }
+            ],
+            "wijsNaar": [
+              540,
+              236
+            ],
+            "invul": {
+              "label": "100 % van 40 =",
+              "antwoord": "40",
+              "hints": [
+                "Wat betekent 100 %? Hoeveel is dat hier?",
+                "100 % is alles. Kijk naar de titel van het bord.",
+                "100 % van 40 = 40."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "100",
+                  "uitleg": "Dat is het procent. Onder de lijn komt het getal. 100 % is alles: het hele getal uit de opgave."
+                },
+                {
+                  "antwoord": "0,4",
+                  "uitleg": "Je deelde 40 door 100. Dat is 1 %. Maar 100 % is alles: het hele getal."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d2",
+            "deeldoel": "25 % is een vierde",
+            "uitleg": "100 % is alles: 40. Nu zoek ik 25 %. 25 % is een vierde. 40 : 4 = 10. Ik schrijf 10 onder 25 %.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  188
+                ],
+                "naar": [
+                  180,
+                  212
+                ],
+                "dikte": 3,
+                "id": "d-streep-25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  176
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-p-25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "10",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "d-g-25"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % is een vierde: 40 : 4 = 10"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-vierde"
+              }
+            ],
+            "wijsNaar": [
+              180,
+              236
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "75 % zoeken",
+            "uitleg": "Nu jij: 75 %. 75 % is 3 keer 25 %.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  420,
+                  188
+                ],
+                "naar": [
+                  420,
+                  212
+                ],
+                "dikte": 3,
+                "id": "d-streep-75"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  420,
+                  176
+                ],
+                "delen": [
+                  {
+                    "tekst": "75 %",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-p-75"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  420,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "30",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "d-g-75",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              }
+            ],
+            "wijsNaar": [
+              420,
+              236
+            ],
+            "invul": {
+              "label": "75 % van 40 =",
+              "antwoord": "30",
+              "hints": [
+                "Hoeveel is 25 % van 40? Kijk op de getallenlijn.",
+                "25 % van 40 is 10. 75 % is 3 keer 25 %.",
+                "3 × 10 = 30. Of: 100 % min 25 %, dus 40 − 10 = 30."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "10",
+                  "uitleg": "Dat is 25 % van 40. 75 % is 3 keer zoveel."
+                },
+                {
+                  "antwoord": "120",
+                  "uitleg": "Je rekende 3 × 40. Neem eerst 25 % van 40. Reken dan 3 keer dat getal."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf je antwoord op je wisbordje. Steek het omhoog."
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Weg 2: het kommagetal",
+            "uitleg": "75 % van 40 is 30. Nu weg 2. Schrijf 75 % als kommagetal. Dat is de vermenigvuldigingsfactor.",
+            "doelen": [
+              "2.2.13"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "75 % ="
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  155,
+                  400
+                ],
+                "delen": [
+                  {
+                    "tekst": "75"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "d-br-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  114.6,
+                  410
+                ],
+                "naar": [
+                  195.4,
+                  410
+                ],
+                "dikte": 3,
+                "id": "d-br-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  155,
+                  444.2
+                ],
+                "delen": [
+                  {
+                    "tekst": "100"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "d-br-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-gelijk"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  236,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "0,75",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-komma",
+                "verborgenTot": "d4",
+                "plaatshouder": "?"
+              }
+            ],
+            "wijsNaar": [
+              250,
+              410
+            ],
+            "invul": {
+              "label": "75 % als kommagetal:",
+              "antwoord": "0,75",
+              "hints": [
+                "75 % is 75/100. Hoe schrijf je 75 honderdsten als kommagetal?",
+                "Deel 75 door 100.",
+                "75 : 100 = 0,75."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "75",
+                  "uitleg": "75 is het procent. Deel nog door 100."
+                },
+                {
+                  "antwoord": "7,5",
+                  "uitleg": "Je deelde door 10. Procent is per honderd: deel door 100."
+                }
+              ],
+              "naJuist": "75 % van 40 = 0,75 × 40 = 30. Dezelfde uitkomst."
+            }
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Eerst 1 %",
+            "uitleg": "Een nieuwe opgave: 12 % van 300. 12 % is geen handig procent. Daarom zoek ik eerst 1 %. Nu jij.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "12 % van 300"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "links",
+                "id": "e-titel",
+                "vervangt": [
+                  "d-titel",
+                  "d-lijn",
+                  "d-streep-0",
+                  "d-p-0",
+                  "d-g-0",
+                  "d-streep-100",
+                  "d-p-100",
+                  "d-g-100",
+                  "d-streep-25",
+                  "d-p-25",
+                  "d-g-25",
+                  "d-vierde",
+                  "d-streep-75",
+                  "d-p-75",
+                  "d-g-75",
+                  "d-is",
+                  "d-br-teller",
+                  "d-br-streep",
+                  "d-br-noemer",
+                  "d-gelijk",
+                  "d-komma"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "1 % van 300 = 300 : 100 = 3"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-een",
+                "verborgenTot": "d5",
+                "plaatshouder": "1 % van 300 = ?"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              130
+            ],
+            "invul": {
+              "label": "1 % van 300 =",
+              "antwoord": "3",
+              "hints": [
+                "1 % is een honderdste. Door welk getal deel je?",
+                "Deel 300 door 100.",
+                "300 : 100 = 3."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "30",
+                  "uitleg": "Je deelde door 10. Dat is 10 %. Voor 1 % deel je door 100."
+                },
+                {
+                  "antwoord": "25",
+                  "uitleg": "Je rekende 300 : 12. Deel niet door het procent. Voor 1 % deel je door 100."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf 1 % van 300 op je wisbordje."
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "12 keer 1 %",
+            "uitleg": "1 % van 300 is 3. 12 % is 12 keer zoveel.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "12 % van 300 = 12 × 3 = 36"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-twaalf",
+                "verborgenTot": "d6",
+                "plaatshouder": "12 % van 300 = 12 × 3 = ?"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              200
+            ],
+            "invul": {
+              "label": "12 % van 300 =",
+              "antwoord": "36",
+              "hints": [
+                "Hoeveel is 1 % van 300?",
+                "1 % is 3. Reken 12 × 3.",
+                "12 × 3 = 36."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "15",
+                  "uitleg": "Je rekende 12 + 3. 12 % is 12 keer 1 %: reken 12 × 3."
+                },
+                {
+                  "antwoord": "25",
+                  "uitleg": "Je rekende 300 : 12. Deel niet door het procent. Reken 12 × 3."
+                },
+                {
+                  "antwoord": "360",
+                  "uitleg": "Je rekende 12 × 30. Maar 1 % van 300 is 3, niet 30."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Controleer met weg 2",
+            "uitleg": "Controleer nu met weg 2. 12 % is 12/100. Als kommagetal is dat 0,12. Reken 0,12 × 300.",
+            "doelen": [
+              "2.2.13",
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "12 % ="
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  155,
+                  280
+                ],
+                "delen": [
+                  {
+                    "tekst": "12"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "e-br-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  114.6,
+                  290
+                ],
+                "naar": [
+                  195.4,
+                  290
+                ],
+                "dikte": 3,
+                "id": "e-br-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  155,
+                  324.2
+                ],
+                "delen": [
+                  {
+                    "tekst": "100"
+                  }
+                ],
+                "grootte": 36,
+                "uitlijning": "midden",
+                "id": "e-br-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "= 0,12"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-komma"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  390
+                ],
+                "delen": [
+                  {
+                    "tekst": "Controle: 0,12 × 300 = 36",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-contr",
+                "verborgenTot": "d7",
+                "plaatshouder": "Controle: 0,12 × 300 = ?"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              380
+            ],
+            "invul": {
+              "label": "0,12 × 300 =",
+              "antwoord": "36",
+              "hints": [
+                "Hoeveel is 12 × 300?",
+                "12 × 300 = 3 600. Deel nog door 100, want 0,12 is 12 honderdsten.",
+                "3 600 : 100 = 36."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "360",
+                  "uitleg": "Je rekende 1,2 × 300. Maar 12 % is 0,12, niet 1,2."
+                },
+                {
+                  "antwoord": "3600",
+                  "uitleg": "Je rekende 12 × 300. Deel nog door 100: 0,12 is 12 honderdsten."
+                }
+              ],
+              "naJuist": "Twee wegen, dezelfde uitkomst: 36."
+            }
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "deeldoel": "Het werk van Sem",
+            "uitleg": "Sem rekende 20 % van 60. Lees zijn werk op het bord. Hij kwam 3 uit. Klopt zijn som? Of is het de verkeerde som?",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rekende Sem:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f-titel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 % van 60"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "f-opgave"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "60 : 20 = 3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "f-deling"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  280
+                ],
+                "delen": [
+                  {
+                    "tekst": "Antwoord: 3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "f-antw"
+              }
+            ],
+            "wijsNaar": [
+              120,
+              200
+            ]
+          },
+          {
+            "id": "f2",
+            "uitleg": "Sem maakte één fout.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Welke fout maakte Sem?",
+              "opties": [
+                {
+                  "tekst": "Hij rekende 60 : 20 fout: dat is niet 3.",
+                  "uitleg": "Nee. 60 : 20 = 3 klopt. Maar dat is niet de deling die je nodig hebt."
+                },
+                {
+                  "tekst": "Hij moest 60 − 20 doen: je neemt 20 weg.",
+                  "uitleg": "Nee. 60 − 20 = 40. Een procent nemen is geen aftrekking."
+                },
+                {
+                  "tekst": "Hij deelde door het procent, maar procent is per honderd.",
+                  "juist": true,
+                  "uitleg": "Juist! 20 % is 20 van de 100. Het betekent niet \"deel door 20\". Kijk of het kan: 10 % van 60 is al 6. Dan kan 20 % geen 3 zijn."
+                },
+                {
+                  "tekst": "Hij vergat een komma: het moest 0,3 zijn.",
+                  "uitleg": "Nee. Er hoort geen komma in deze uitkomst. Sem deelde door het procent: door 20."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "Verbeter",
+            "uitleg": "Ik streep het werk van Sem door. Reken nu zelf 20 % van 60.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  20,
+                  198
+                ],
+                "naar": [
+                  230,
+                  198
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "f-weg1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  20,
+                  268
+                ],
+                "naar": [
+                  250,
+                  268
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "f-weg2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "20 % van 60 = 12",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "f-juist",
+                "verborgenTot": "f3",
+                "plaatshouder": "20 % van 60 = ?"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              370
+            ],
+            "invul": {
+              "label": "20 % van 60 =",
+              "antwoord": "12",
+              "hints": [
+                "Hoeveel is 10 % van 60?",
+                "10 % van 60 is 6. 20 % is 2 keer zoveel.",
+                "2 × 6 = 12. Of: 0,2 × 60 = 12."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3",
+                  "uitleg": "Dat is de uitkomst van Sem: 60 : 20. Deel niet door het procent."
+                },
+                {
+                  "antwoord": "1200",
+                  "uitleg": "Je rekende 20 × 60. Deel nog door 100."
+                },
+                {
+                  "antwoord": "40",
+                  "uitleg": "Je rekende 60 − 20. Een procent nemen is geen aftrekking."
+                },
+                {
+                  "antwoord": "6",
+                  "uitleg": "Dat is 10 % van 60. 20 % is 2 keer zoveel."
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu reken je helemaal alleen. Je mag op papier rekenen. Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  260
+                ],
+                "delen": [
+                  {
+                    "tekst": "10 % van 450 ="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "rechts",
+                "id": "a1-zin"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  260
+                ],
+                "delen": [
+                  {
+                    "tekst": "45",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a1-uit",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "10 % van 450 =",
+              "antwoord": "45",
+              "zekerheid": true,
+              "hints": [
+                "10 % is een handig procent. Welk deel is het?",
+                "10 % is een tiende. Deel door 10.",
+                "450 : 10 = 45."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "10",
+                  "uitleg": "10 % is niet 10. 10 % is een tiende van het getal: deel 450 door 10."
+                },
+                {
+                  "antwoord": "4,5",
+                  "uitleg": "Je deelde door 100. Dat is 1 %. Voor 10 % deel je door 10."
+                },
+                {
+                  "antwoord": "440",
+                  "uitleg": "Je rekende 450 − 10. Een procent nemen is geen aftrekking. 10 % is een tiende."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a2",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nog een opgave. Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  260
+                ],
+                "delen": [
+                  {
+                    "tekst": "15 % van 50 ="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "rechts",
+                "id": "a2-zin",
+                "vervangt": [
+                  "a1-zin",
+                  "a1-uit"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  260
+                ],
+                "delen": [
+                  {
+                    "tekst": "7,5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a2-uit",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "15 % van 50 =",
+              "antwoord": "7,5",
+              "zekerheid": true,
+              "hints": [
+                "15 % is geen handig procent. Zoek eerst 1 %.",
+                "1 % van 50 = 50 : 100 = 0,5. Reken nu 15 × 0,5.",
+                "15 × 0,5 = 7,5. Of: 10 % is 5 en 5 % is 2,5. 5 + 2,5 = 7,5."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "75",
+                  "uitleg": "Je nam 1 % gelijk aan 5. Maar 50 : 100 = 0,5. Reken 15 × 0,5."
+                },
+                {
+                  "antwoord": "35",
+                  "uitleg": "Je rekende 50 − 15. Een procent nemen is geen aftrekking."
+                }
+              ],
+              "naJuist": "15 % van 50 = 0,15 × 50 = 7,5."
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Een opgave uit de winkel. Lees goed: je zoekt de korting, niet de nieuwe prijs.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  80
+                ],
+                "delen": [
+                  {
+                    "tekst": "Een trui kost 40 euro."
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "links",
+                "id": "a3-prijs",
+                "vervangt": [
+                  "a2-zin",
+                  "a2-uit"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "Je krijgt 25 % korting.",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "links",
+                "id": "a3-korting"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "Hoeveel euro korting krijg je?"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "a3-vraag"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % van 40 ="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "rechts",
+                "id": "a3-zin"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "10",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a3-uit",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "De korting in €:",
+              "antwoord": "10",
+              "zekerheid": true,
+              "hints": [
+                "25 % is een handig procent. Welk deel is het?",
+                "25 % is een vierde. Reken 40 : 4.",
+                "40 : 4 = 10. De korting is 10 euro."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "30",
+                  "uitleg": "30 euro is de nieuwe prijs: wat je nog betaalt. Je zoekt de korting zelf."
+                },
+                {
+                  "antwoord": "1,6",
+                  "uitleg": "Je rekende 40 : 25. Deel niet door het procent. 25 % is een vierde: reken 40 : 4."
+                },
+                {
+                  "antwoord": "15",
+                  "uitleg": "Je rekende 40 − 25. Een procent nemen is geen aftrekking."
+                }
+              ],
+              "naJuist": "De trui kost nu 40 − 10 = 30 euro. Dat is de nieuwe prijs."
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "Reken alleen",
+            "uitleg": "De laatste opgave. Reken rustig.",
+            "doelen": [
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  80
+                ],
+                "delen": [
+                  {
+                    "tekst": "In de klas zitten 20 kinderen."
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "links",
+                "id": "a4-klas",
+                "vervangt": [
+                  "a3-prijs",
+                  "a3-korting",
+                  "a3-vraag",
+                  "a3-zin",
+                  "a3-uit"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "35 % komt met de fiets.",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "links",
+                "id": "a4-fiets"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "Hoeveel kinderen zijn dat?"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "a4-vraag"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "35 % van 20 ="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "rechts",
+                "id": "a4-zin"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "a4-uit",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Kinderen met de fiets:",
+              "antwoord": "7",
+              "zekerheid": true,
+              "hints": [
+                "35 % is geen handig procent. Zoek eerst 10 %.",
+                "10 % van 20 is 2. 5 % is de helft daarvan: 1.",
+                "30 % is 3 × 2 = 6. 35 % is 6 + 1 = 7."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "13",
+                  "uitleg": "Zoveel kinderen komen niet met de fiets. Je zoekt de kinderen die wel met de fiets komen."
+                },
+                {
+                  "antwoord": "700",
+                  "uitleg": "Je rekende 35 × 20. Deel nog door 100."
+                },
+                {
+                  "antwoord": "15",
+                  "uitleg": "Je rekende 35 − 20. Een procent nemen is geen aftrekking."
+                }
+              ],
+              "naJuist": "35 % van 20 = 0,35 × 20 = 7."
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo neem je een procent van een getal. Lees de regels nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.2.13",
+              "2.2.18"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Procent betekent per honderd."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-klas",
+                  "a4-fiets",
+                  "a4-vraag",
+                  "a4-zin",
+                  "a4-uit"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  112
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. 50 % is de helft, 25 % een vierde,"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  162
+                ],
+                "delen": [
+                  {
+                    "tekst": "10 % een tiende, 1 % een honderdste."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  212
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. Anders: zoek eerst 1 % (deel door 100)."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  262
+                ],
+                "delen": [
+                  {
+                    "tekst": "Neem dan het procent keer 1 %."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "4. Of: zet het procent om in een kommagetal"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-5"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  362
+                ],
+                "delen": [
+                  {
+                    "tekst": "en vermenigvuldig:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  412
+                ],
+                "delen": [
+                  {
+                    "tekst": "25 % van 80 = 0,25 × 80 = 20",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-7"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  462
+                ],
+                "delen": [
+                  {
+                    "tekst": "5. De korting is niet de nieuwe prijs.",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-8"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

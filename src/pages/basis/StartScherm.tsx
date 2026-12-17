@@ -10,9 +10,9 @@ import { useBasisKeuze } from '../../components/basis/useBasisKeuze';
 import { useBasisSets } from '../../components/basis/useBasisSets';
 import { EINDMOMENTEN, vakkenOpMoment } from '../../lib/basis/doelBasis';
 import { basisPad } from '../../lib/basis/basisRoutes';
-import { BORDLESSEN } from '../../lib/basis/bordlessen';
+import { BORDLESSEN, bordlessenTegelSub } from '../../lib/basis/bordlessen';
 import { PAKKET_LIJST } from '../../lib/basis/pakketten';
-import { BordlesTegel, PakketTegel } from '../../components/basis/PakketTegel';
+import { PakketTegel } from '../../components/basis/PakketTegel';
 import type { Eindmoment, SoortBasis } from '../../lib/basis/kalender';
 import type { MinimumdoelenIndexSet } from '../../lib/minimumdoelen';
 import '../../styles/basis-leerjaar.css';
@@ -52,11 +52,14 @@ function Tegels({ soort, alle }: { soort: SoortBasis; alle?: readonly Minimumdoe
             <PakketTegel pakket={p} />
           </li>
         ))}
-        {BORDLESSEN.map((b) => (
-          <li key={b.id}>
-            <BordlesTegel bordles={b} />
+        {BORDLESSEN.length > 0 && (
+          <li>
+            <Link to={basisPad({ s: 'bordlessen' })} className="b-tegel">
+              <span className="b-tegel-naam">Bordlessen wiskunde</span>
+              <span className="b-tegel-sub">{bordlessenTegelSub()}</span>
+            </Link>
           </li>
-        ))}
+        )}
         <li>
           <Link to={basisPad({ s: 'go' })} className="b-tegel">
             <span className="b-tegel-naam">Leerplan en lesplannen van het GO!</span>

@@ -28,6 +28,7 @@ const LesplanScherm = lazy(() => import('./LesplanScherm').then((m) => ({ defaul
 const AanbodScherm = lazy(() => import('./AanbodScherm').then((m) => ({ default: m.AanbodScherm })));
 // Een losse bordles bij een minimumdoel en de rondleiding: elk een eigen chunk. De bordles-speler laadt daarin nog eens apart.
 const BordlesScherm = lazy(() => import('./BordlesScherm').then((m) => ({ default: m.BordlesScherm })));
+const BordlessenScherm = lazy(() => import('./BordlessenScherm').then((m) => ({ default: m.BordlessenScherm })));
 const RondleidingScherm = lazy(() => import('./RondleidingScherm').then((m) => ({ default: m.RondleidingScherm })));
 const LesplannenScherm = lazy(() => import('./LesplannenScherm').then((m) => ({ default: m.LesplannenScherm })));
 const LessenlijnScherm = lazy(() => import('./LessenlijnScherm').then((m) => ({ default: m.LessenlijnScherm })));
@@ -136,6 +137,12 @@ function kies(s: BasisScherm): ReactNode {
       return (
         <Wacht titel="Bordles">
           <BordlesScherm id={s.id} />
+        </Wacht>
+      );
+    case 'bordlessen':
+      return (
+        <Wacht titel="Bordlessen wiskunde">
+          <BordlessenScherm />
         </Wacht>
       );
     case 'rondleiding':

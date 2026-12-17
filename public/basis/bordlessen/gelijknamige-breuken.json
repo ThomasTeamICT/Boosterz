@@ -1,0 +1,5482 @@
+{
+  "soort": "bordles",
+  "titel": "Gelijknamige breuken optellen en aftrekken",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik tel breuken met dezelfde noemer op en ik trek ze af. Ik weet waarom de noemer hetzelfde blijft. Ik kan het tonen met een strook.",
+    "woorden": [
+      {
+        "woord": "breuk",
+        "uitleg": "Een getal voor een deel van een geheel, zoals 3/8. Je schrijft het met een teller, een breukstreep en een noemer."
+      },
+      {
+        "woord": "teller",
+        "uitleg": "Het getal boven de breukstreep. Het telt de stukken. In 3/8 is de teller 3."
+      },
+      {
+        "woord": "noemer",
+        "uitleg": "Het getal onder de breukstreep. Het zegt in hoeveel gelijke stukken het geheel verdeeld is. In 3/8 is de noemer 8."
+      },
+      {
+        "woord": "breukstreep",
+        "uitleg": "Het streepje tussen de teller en de noemer."
+      },
+      {
+        "woord": "gelijknamige breuken",
+        "uitleg": "Breuken met dezelfde noemer, zoals 2/8 en 3/8. Hun stukken zijn even groot."
+      },
+      {
+        "woord": "achtste",
+        "uitleg": "Eén stuk van een geheel dat in 8 gelijke stukken verdeeld is. 3 van die stukken is 3 achtste: 3/8."
+      },
+      {
+        "woord": "geheel",
+        "uitleg": "Het hele ding: de hele reep, de hele strook of de hele taart. 8/8 is 1 geheel."
+      },
+      {
+        "woord": "strook",
+        "uitleg": "Een lange rechthoek die je in gelijke stukken verdeelt. Zo zie je een breuk."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Reken ze op papier. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.2.24"
+      ],
+      "teken": [
+        {
+          "soort": "tekst",
+          "plek": [
+            140,
+            210
+          ],
+          "delen": [
+            {
+              "tekst": "4"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-a-teller"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            108,
+            220
+          ],
+          "naar": [
+            172,
+            220
+          ],
+          "dikte": 3,
+          "id": "i-a-streep"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            140,
+            258
+          ],
+          "delen": [
+            {
+              "tekst": "11"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-a-noemer"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            220,
+            234
+          ],
+          "delen": [
+            {
+              "tekst": "+"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-op"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            300,
+            210
+          ],
+          "delen": [
+            {
+              "tekst": "5"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-b-teller"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            268,
+            220
+          ],
+          "naar": [
+            332,
+            220
+          ],
+          "dikte": 3,
+          "id": "i-b-streep"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            300,
+            258
+          ],
+          "delen": [
+            {
+              "tekst": "11"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-b-noemer"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            380,
+            234
+          ],
+          "delen": [
+            {
+              "tekst": "="
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-is"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            460,
+            210
+          ],
+          "delen": [
+            {
+              "tekst": "9",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-u-teller",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "lijn",
+          "van": [
+            428,
+            220
+          ],
+          "naar": [
+            492,
+            220
+          ],
+          "kleur": "groen",
+          "dikte": 3,
+          "id": "i-u-streep"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            460,
+            258
+          ],
+          "delen": [
+            {
+              "tekst": "11",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 40,
+          "uitlijning": "midden",
+          "id": "i-u-noemer"
+        }
+      ],
+      "invul": {
+        "label": "4/11 + 5/11 = ?/11",
+        "antwoord": "9",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "reep",
+        "soort": "kijk",
+        "titel": "Kijk mee: de reep",
+        "stappen": [
+          {
+            "id": "r1",
+            "deeldoel": "Een reep in 8 stukken",
+            "uitleg": "Dit is een reep chocolade. Hij is verdeeld in 8 gelijke stukken. Alle stukken zijn even groot. Eén stuk is één achtste van de reep.",
+            "doelen": [
+              "2.2.23"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    60,
+                    190
+                  ],
+                  [
+                    540,
+                    190
+                  ],
+                  [
+                    540,
+                    260
+                  ],
+                  [
+                    60,
+                    260
+                  ]
+                ],
+                "dikte": 3,
+                "id": "r-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  190
+                ],
+                "naar": [
+                  120,
+                  260
+                ],
+                "dikte": 2,
+                "id": "r-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  190
+                ],
+                "naar": [
+                  180,
+                  260
+                ],
+                "dikte": 2,
+                "id": "r-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  240,
+                  190
+                ],
+                "naar": [
+                  240,
+                  260
+                ],
+                "dikte": 2,
+                "id": "r-deel3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  190
+                ],
+                "naar": [
+                  300,
+                  260
+                ],
+                "dikte": 2,
+                "id": "r-deel4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  360,
+                  190
+                ],
+                "naar": [
+                  360,
+                  260
+                ],
+                "dikte": 2,
+                "id": "r-deel5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  420,
+                  190
+                ],
+                "naar": [
+                  420,
+                  260
+                ],
+                "dikte": 2,
+                "id": "r-deel6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  480,
+                  190
+                ],
+                "naar": [
+                  480,
+                  260
+                ],
+                "dikte": 2,
+                "id": "r-deel7"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "1 reep",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "r-kop"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "deeldoel": "Ik eet 2 stukken",
+            "uitleg": "Ik eet 2 stukken. Ik kleur ze geel.",
+            "doelen": [
+              "2.2.23"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    64,
+                    194
+                  ],
+                  [
+                    116,
+                    194
+                  ],
+                  [
+                    116,
+                    256
+                  ],
+                  [
+                    64,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "r-geel0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    124,
+                    194
+                  ],
+                  [
+                    176,
+                    194
+                  ],
+                  [
+                    176,
+                    256
+                  ],
+                  [
+                    124,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "r-geel1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    64,
+                    185
+                  ],
+                  [
+                    64,
+                    176
+                  ],
+                  [
+                    176,
+                    176
+                  ],
+                  [
+                    176,
+                    185
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "r-haak1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  166
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "r-haak1-getal"
+              }
+            ],
+            "wijsNaar": [
+              120,
+              225
+            ]
+          },
+          {
+            "id": "r3",
+            "deeldoel": "Nog 3 stukken",
+            "uitleg": "Daarna eet ik nog 3 stukken. Ik kleur ze ook geel.",
+            "doelen": [
+              "2.2.23"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    184,
+                    194
+                  ],
+                  [
+                    236,
+                    194
+                  ],
+                  [
+                    236,
+                    256
+                  ],
+                  [
+                    184,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "r-geel2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    244,
+                    194
+                  ],
+                  [
+                    296,
+                    194
+                  ],
+                  [
+                    296,
+                    256
+                  ],
+                  [
+                    244,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "r-geel3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    304,
+                    194
+                  ],
+                  [
+                    356,
+                    194
+                  ],
+                  [
+                    356,
+                    256
+                  ],
+                  [
+                    304,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "r-geel4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    184,
+                    185
+                  ],
+                  [
+                    184,
+                    176
+                  ],
+                  [
+                    356,
+                    176
+                  ],
+                  [
+                    356,
+                    185
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "r-haak2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  166
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "r-haak2-getal"
+              }
+            ],
+            "wijsNaar": [
+              270,
+              225
+            ]
+          },
+          {
+            "id": "r4",
+            "deeldoel": "Samen",
+            "uitleg": "Hoeveel stukken at ik samen? Tel de gele stukken.",
+            "doelen": [
+              "2.2.23"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    64,
+                    265
+                  ],
+                  [
+                    64,
+                    274
+                  ],
+                  [
+                    356,
+                    274
+                  ],
+                  [
+                    356,
+                    265
+                  ]
+                ],
+                "kleur": "groen",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "r-haak3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210,
+                  314
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "r-haak3-getal",
+                "verborgenTot": "r4",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Hoeveel stukken zijn geel?",
+              "antwoord": "5",
+              "hints": [
+                "Tel de gele stukken.",
+                "Ik at eerst 2 stukken en daarna nog 3. Reken 2 + 3.",
+                "2 + 3 = 5. Ik at 5 stukken."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3",
+                  "uitleg": "Je telde de stukken die niet geel zijn. Tel de gele stukken."
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "Je telde ook de witte stukken. Tel alleen de gele stukken."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje hoeveel stukken geel zijn. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "r5",
+            "deeldoel": "De hele reep",
+            "uitleg": "Ik at 5 stukken. Nu een belangrijke vraag over de hele reep.",
+            "doelen": [
+              "2.2.23"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  400
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 van de 8 stukken",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "r-deel",
+                "verborgenTot": "r5",
+                "plaatshouder": "5 van de ? stukken"
+              }
+            ],
+            "invul": {
+              "label": "In hoeveel gelijke stukken is de reep verdeeld?",
+              "antwoord": "8",
+              "hints": [
+                "Tel alle stukken van de reep: de gele en de witte.",
+                "Werd de reep in andere stukken gesneden toen ik at? Nee.",
+                "De reep heeft nog altijd 8 gelijke stukken."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "16",
+                  "uitleg": "Je telde de stukken twee keer. Maar er is maar één reep. Tel elk stuk één keer."
+                },
+                {
+                  "antwoord": "5",
+                  "uitleg": "5 is het aantal stukken dat ik at. De reep heeft meer stukken. Tel ze allemaal."
+                }
+              ],
+              "naJuist": "De reep blijft in 8 stukken verdeeld. Ik at 5 van de 8 stukken: dat is 5 achtste."
+            }
+          }
+        ]
+      },
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk mee: met breuken",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "2 achtste",
+            "uitleg": "Nu schrijf ik het met breuken. Bovenaan teken ik de reep als een strook: een lange rechthoek in 8 gelijke stukken. Ik at eerst 2 stukken van de 8. Dat is 2 achtste. Zo schrijf ik dat als breuk.",
+            "doelen": [
+              "2.2.23",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    120,
+                    50
+                  ],
+                  [
+                    480,
+                    50
+                  ],
+                  [
+                    480,
+                    90
+                  ],
+                  [
+                    120,
+                    90
+                  ]
+                ],
+                "dikte": 3,
+                "id": "k-s-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  165,
+                  50
+                ],
+                "naar": [
+                  165,
+                  90
+                ],
+                "dikte": 2,
+                "id": "k-s-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  210,
+                  50
+                ],
+                "naar": [
+                  210,
+                  90
+                ],
+                "dikte": 2,
+                "id": "k-s-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  255,
+                  50
+                ],
+                "naar": [
+                  255,
+                  90
+                ],
+                "dikte": 2,
+                "id": "k-s-deel3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  50
+                ],
+                "naar": [
+                  300,
+                  90
+                ],
+                "dikte": 2,
+                "id": "k-s-deel4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  345,
+                  50
+                ],
+                "naar": [
+                  345,
+                  90
+                ],
+                "dikte": 2,
+                "id": "k-s-deel5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  390,
+                  50
+                ],
+                "naar": [
+                  390,
+                  90
+                ],
+                "dikte": 2,
+                "id": "k-s-deel6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  435,
+                  50
+                ],
+                "naar": [
+                  435,
+                  90
+                ],
+                "dikte": 2,
+                "id": "k-s-deel7"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    124,
+                    54
+                  ],
+                  [
+                    161,
+                    54
+                  ],
+                  [
+                    161,
+                    86
+                  ],
+                  [
+                    124,
+                    86
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "k-s-geel0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    169,
+                    54
+                  ],
+                  [
+                    206,
+                    54
+                  ],
+                  [
+                    206,
+                    86
+                  ],
+                  [
+                    169,
+                    86
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "k-s-geel1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  200,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "k-a-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  250
+                ],
+                "naar": [
+                  220,
+                  250
+                ],
+                "dikte": 3,
+                "id": "k-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  200,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "k-a-noemer"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              250
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Teller en noemer",
+            "uitleg": "Onder de breukstreep staat de noemer: 8. De noemer zegt in hoeveel gelijke stukken de reep verdeeld is. Boven de streep staat de teller: 2. De teller telt de stukken.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  238
+                ],
+                "delen": [
+                  {
+                    "tekst": "teller",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "k-l-teller"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  104,
+                  230
+                ],
+                "naar": [
+                  178,
+                  226
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "k-p-teller"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  290
+                ],
+                "delen": [
+                  {
+                    "tekst": "noemer",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links",
+                "id": "k-l-noemer"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  114,
+                  280
+                ],
+                "naar": [
+                  178,
+                  276
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "k-p-noemer"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              280
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Plus 3 achtste",
+            "uitleg": "Daarna at ik nog 3 stukken: dat is 3 achtste. Ik schrijf plus 3 achtste. Ik wil weten hoeveel dat samen is.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    214,
+                    54
+                  ],
+                  [
+                    251,
+                    54
+                  ],
+                  [
+                    251,
+                    86
+                  ],
+                  [
+                    214,
+                    86
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "k-s-geel2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    259,
+                    54
+                  ],
+                  [
+                    296,
+                    54
+                  ],
+                  [
+                    296,
+                    86
+                  ],
+                  [
+                    259,
+                    86
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "k-s-geel3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    304,
+                    54
+                  ],
+                  [
+                    341,
+                    54
+                  ],
+                  [
+                    341,
+                    86
+                  ],
+                  [
+                    304,
+                    86
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "k-s-geel4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  280,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "k-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  360,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "k-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  340,
+                  250
+                ],
+                "naar": [
+                  380,
+                  250
+                ],
+                "dikte": 3,
+                "id": "k-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  360,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "k-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  440,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "k-is"
+              }
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "De noemer blijft",
+            "uitleg": "Eerst kijk ik naar de noemers. Ze zijn allebei 8: het zijn allebei achtsten, even grote stukken. De reep blijft in 8 stukken verdeeld. Dus de uitkomst heeft ook noemer 8.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  200,
+                  274
+                ],
+                "straal": 26,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "k-c1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  360,
+                  274
+                ],
+                "straal": 26,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "k-c2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  488,
+                  250
+                ],
+                "naar": [
+                  552,
+                  250
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "k-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  520,
+                  288
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "k-u-noemer"
+              }
+            ],
+            "wijsNaar": [
+              520,
+              280
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Tel de tellers op",
+            "uitleg": "Dan tel ik de tellers op: 2 + 3 = 5. Ik schrijf 5 boven de breukstreep. Dus 2/8 + 3/8 = 5/8.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  520,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "k-u-teller"
+              }
+            ],
+            "wijsNaar": [
+              520,
+              220
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Lees de som",
+            "uitleg": "Je leest het zo: 2 achtste plus 3 achtste is 5 achtste. Net zoals 2 appels en 3 appels samen 5 appels zijn. De noemer is de naam van de stukken. Die naam verandert niet.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "2 achtste + 3 achtste = 5 achtste"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden",
+                "id": "k-lees"
+              }
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "Een aftrekking",
+            "uitleg": "Nu een aftrekking: 7/10 − 3/10. Deze strook is verdeeld in 10 gelijke stukken. 7 stukken zijn geel: dat is 7 tiende.",
+            "doelen": [
+              "2.2.23",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    60,
+                    80
+                  ],
+                  [
+                    540,
+                    80
+                  ],
+                  [
+                    540,
+                    140
+                  ],
+                  [
+                    60,
+                    140
+                  ]
+                ],
+                "dikte": 3,
+                "id": "m-s-rand",
+                "vervangt": [
+                  "k-s-rand",
+                  "k-s-deel1",
+                  "k-s-deel2",
+                  "k-s-deel3",
+                  "k-s-deel4",
+                  "k-s-deel5",
+                  "k-s-deel6",
+                  "k-s-deel7",
+                  "k-s-geel0",
+                  "k-s-geel1",
+                  "k-a-teller",
+                  "k-a-streep",
+                  "k-a-noemer",
+                  "k-l-teller",
+                  "k-p-teller",
+                  "k-l-noemer",
+                  "k-p-noemer",
+                  "k-s-geel2",
+                  "k-s-geel3",
+                  "k-s-geel4",
+                  "k-op",
+                  "k-b-teller",
+                  "k-b-streep",
+                  "k-b-noemer",
+                  "k-is",
+                  "k-c1",
+                  "k-c2",
+                  "k-u-streep",
+                  "k-u-noemer",
+                  "k-u-teller",
+                  "k-lees"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  108,
+                  80
+                ],
+                "naar": [
+                  108,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  156,
+                  80
+                ],
+                "naar": [
+                  156,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  204,
+                  80
+                ],
+                "naar": [
+                  204,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  252,
+                  80
+                ],
+                "naar": [
+                  252,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  80
+                ],
+                "naar": [
+                  300,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  348,
+                  80
+                ],
+                "naar": [
+                  348,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  396,
+                  80
+                ],
+                "naar": [
+                  396,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel7"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  444,
+                  80
+                ],
+                "naar": [
+                  444,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel8"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  492,
+                  80
+                ],
+                "naar": [
+                  492,
+                  140
+                ],
+                "dikte": 2,
+                "id": "m-s-deel9"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    64,
+                    84
+                  ],
+                  [
+                    104,
+                    84
+                  ],
+                  [
+                    104,
+                    136
+                  ],
+                  [
+                    64,
+                    136
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "m-s-geel0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    112,
+                    84
+                  ],
+                  [
+                    152,
+                    84
+                  ],
+                  [
+                    152,
+                    136
+                  ],
+                  [
+                    112,
+                    136
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "m-s-geel1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    160,
+                    84
+                  ],
+                  [
+                    200,
+                    84
+                  ],
+                  [
+                    200,
+                    136
+                  ],
+                  [
+                    160,
+                    136
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "m-s-geel2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    208,
+                    84
+                  ],
+                  [
+                    248,
+                    84
+                  ],
+                  [
+                    248,
+                    136
+                  ],
+                  [
+                    208,
+                    136
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "m-s-geel3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    256,
+                    84
+                  ],
+                  [
+                    296,
+                    84
+                  ],
+                  [
+                    296,
+                    136
+                  ],
+                  [
+                    256,
+                    136
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "m-s-geel4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    304,
+                    84
+                  ],
+                  [
+                    344,
+                    84
+                  ],
+                  [
+                    344,
+                    136
+                  ],
+                  [
+                    304,
+                    136
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "m-s-geel5"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    352,
+                    84
+                  ],
+                  [
+                    392,
+                    84
+                  ],
+                  [
+                    392,
+                    136
+                  ],
+                  [
+                    352,
+                    136
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "m-s-geel6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  280
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "m-a-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  108,
+                  290
+                ],
+                "naar": [
+                  172,
+                  290
+                ],
+                "dikte": 3,
+                "id": "m-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  328
+                ],
+                "delen": [
+                  {
+                    "tekst": "10"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "m-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "−"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "m-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  280
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "m-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  268,
+                  290
+                ],
+                "naar": [
+                  332,
+                  290
+                ],
+                "dikte": 3,
+                "id": "m-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  328
+                ],
+                "delen": [
+                  {
+                    "tekst": "10"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "m-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "m-is"
+              }
+            ],
+            "wijsNaar": [
+              230,
+              110
+            ]
+          },
+          {
+            "id": "k8",
+            "deeldoel": "Neem weg",
+            "uitleg": "Ik neem er 3 weg: ik streep 3 gele stukken door. Er blijven 4 gele stukken over. De noemer blijft 10: de stukken blijven even groot. Ik trek de tellers af: 7 − 3 = 4. Dus 7/10 − 3/10 = 4/10.",
+            "doelen": [
+              "2.2.23",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  254,
+                  74
+                ],
+                "naar": [
+                  298,
+                  146
+                ],
+                "dikte": 4,
+                "id": "m-s-weg4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  302,
+                  74
+                ],
+                "naar": [
+                  346,
+                  146
+                ],
+                "dikte": 4,
+                "id": "m-s-weg5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  350,
+                  74
+                ],
+                "naar": [
+                  394,
+                  146
+                ],
+                "dikte": 4,
+                "id": "m-s-weg6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  280
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "m-u-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  428,
+                  290
+                ],
+                "naar": [
+                  492,
+                  290
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "m-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  328
+                ],
+                "delen": [
+                  {
+                    "tekst": "10",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "m-u-noemer"
+              }
+            ],
+            "wijsNaar": [
+              460,
+              290
+            ]
+          },
+          {
+            "id": "k9",
+            "uitleg": "Kijk naar de noemers op het bord. Ook bij de uitkomst staat 10.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              460,
+              320
+            ],
+            "waarom": {
+              "vraag": "Waarom trek je de noemers niet af?",
+              "modelantwoord": "De noemer zegt in hoeveel gelijke stukken de strook verdeeld is. Als ik 3 stukken wegneem, blijft de strook in 10 stukken verdeeld. Ik heb nog 4 van die stukken: 4 tiende. Trek je de noemers af, dan krijg je 0. Een strook in 0 stukken bestaat niet."
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Teken een strook",
+            "uitleg": "Een nieuwe opgave: 13/15 − 5/15. Ik teken een strook in 15 gelijke stukken. Ik kleur 13 stukken geel. Ik neem er 5 weg: ik streep ze door.",
+            "doelen": [
+              "2.2.23",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "13"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-a-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  108,
+                  100
+                ],
+                "naar": [
+                  172,
+                  100
+                ],
+                "dikte": 3,
+                "id": "d-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  138
+                ],
+                "delen": [
+                  {
+                    "tekst": "15"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  114
+                ],
+                "delen": [
+                  {
+                    "tekst": "−"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  268,
+                  100
+                ],
+                "naar": [
+                  332,
+                  100
+                ],
+                "dikte": 3,
+                "id": "d-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  138
+                ],
+                "delen": [
+                  {
+                    "tekst": "15"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  114
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-u-teller",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  428,
+                  100
+                ],
+                "naar": [
+                  492,
+                  100
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "d-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  138
+                ],
+                "delen": [
+                  {
+                    "tekst": "15",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "d-u-noemer",
+                "verborgenTot": "d2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    75,
+                    210
+                  ],
+                  [
+                    525,
+                    210
+                  ],
+                  [
+                    525,
+                    270
+                  ],
+                  [
+                    75,
+                    270
+                  ]
+                ],
+                "dikte": 3,
+                "id": "d-s-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  105,
+                  210
+                ],
+                "naar": [
+                  105,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  135,
+                  210
+                ],
+                "naar": [
+                  135,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  165,
+                  210
+                ],
+                "naar": [
+                  165,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  195,
+                  210
+                ],
+                "naar": [
+                  195,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  225,
+                  210
+                ],
+                "naar": [
+                  225,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  255,
+                  210
+                ],
+                "naar": [
+                  255,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  285,
+                  210
+                ],
+                "naar": [
+                  285,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel7"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  315,
+                  210
+                ],
+                "naar": [
+                  315,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel8"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  345,
+                  210
+                ],
+                "naar": [
+                  345,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel9"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  375,
+                  210
+                ],
+                "naar": [
+                  375,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel10"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  405,
+                  210
+                ],
+                "naar": [
+                  405,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel11"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  435,
+                  210
+                ],
+                "naar": [
+                  435,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel12"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  465,
+                  210
+                ],
+                "naar": [
+                  465,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel13"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  495,
+                  210
+                ],
+                "naar": [
+                  495,
+                  270
+                ],
+                "dikte": 2,
+                "id": "d-s-deel14"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    79,
+                    214
+                  ],
+                  [
+                    101,
+                    214
+                  ],
+                  [
+                    101,
+                    266
+                  ],
+                  [
+                    79,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    109,
+                    214
+                  ],
+                  [
+                    131,
+                    214
+                  ],
+                  [
+                    131,
+                    266
+                  ],
+                  [
+                    109,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    139,
+                    214
+                  ],
+                  [
+                    161,
+                    214
+                  ],
+                  [
+                    161,
+                    266
+                  ],
+                  [
+                    139,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    169,
+                    214
+                  ],
+                  [
+                    191,
+                    214
+                  ],
+                  [
+                    191,
+                    266
+                  ],
+                  [
+                    169,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    199,
+                    214
+                  ],
+                  [
+                    221,
+                    214
+                  ],
+                  [
+                    221,
+                    266
+                  ],
+                  [
+                    199,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    229,
+                    214
+                  ],
+                  [
+                    251,
+                    214
+                  ],
+                  [
+                    251,
+                    266
+                  ],
+                  [
+                    229,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel5"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    259,
+                    214
+                  ],
+                  [
+                    281,
+                    214
+                  ],
+                  [
+                    281,
+                    266
+                  ],
+                  [
+                    259,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel6"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    289,
+                    214
+                  ],
+                  [
+                    311,
+                    214
+                  ],
+                  [
+                    311,
+                    266
+                  ],
+                  [
+                    289,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel7"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    319,
+                    214
+                  ],
+                  [
+                    341,
+                    214
+                  ],
+                  [
+                    341,
+                    266
+                  ],
+                  [
+                    319,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel8"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    349,
+                    214
+                  ],
+                  [
+                    371,
+                    214
+                  ],
+                  [
+                    371,
+                    266
+                  ],
+                  [
+                    349,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel9"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    379,
+                    214
+                  ],
+                  [
+                    401,
+                    214
+                  ],
+                  [
+                    401,
+                    266
+                  ],
+                  [
+                    379,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel10"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    409,
+                    214
+                  ],
+                  [
+                    431,
+                    214
+                  ],
+                  [
+                    431,
+                    266
+                  ],
+                  [
+                    409,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel11"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    439,
+                    214
+                  ],
+                  [
+                    461,
+                    214
+                  ],
+                  [
+                    461,
+                    266
+                  ],
+                  [
+                    439,
+                    266
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "d-s-geel12"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  317,
+                  204
+                ],
+                "naar": [
+                  343,
+                  276
+                ],
+                "dikte": 4,
+                "id": "d-s-weg8"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  347,
+                  204
+                ],
+                "naar": [
+                  373,
+                  276
+                ],
+                "dikte": 4,
+                "id": "d-s-weg9"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  377,
+                  204
+                ],
+                "naar": [
+                  403,
+                  276
+                ],
+                "dikte": 4,
+                "id": "d-s-weg10"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  407,
+                  204
+                ],
+                "naar": [
+                  433,
+                  276
+                ],
+                "dikte": 4,
+                "id": "d-s-weg11"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  437,
+                  204
+                ],
+                "naar": [
+                  463,
+                  276
+                ],
+                "dikte": 4,
+                "id": "d-s-weg12"
+              }
+            ],
+            "wijsNaar": [
+              420,
+              240
+            ]
+          },
+          {
+            "id": "d2",
+            "uitleg": "Nu jij. Eerst de noemer van de uitkomst.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              460,
+              130
+            ],
+            "invul": {
+              "label": "Welke noemer heeft de uitkomst?",
+              "antwoord": "15",
+              "hints": [
+                "In hoeveel gelijke stukken is de strook verdeeld?",
+                "De stukken blijven even groot. De noemer verandert niet.",
+                "De noemer blijft 15."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "0",
+                  "uitleg": "Je trok de noemers af. Maar de strook blijft in evenveel stukken verdeeld. Kijk naar de noemers van de opgave."
+                },
+                {
+                  "antwoord": "30",
+                  "uitleg": "Je telde de noemers op. Maar het is één strook: de stukken blijven even groot. Kijk naar de noemers van de opgave."
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "Dat is een aantal gele stukken: dat hoort boven de breukstreep. Hier vraag ik de noemer, onder de streep."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf de noemer op je wisbordje. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d3",
+            "uitleg": "Nu de teller van de uitkomst.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              460,
+              70
+            ],
+            "invul": {
+              "label": "Welke teller heeft de uitkomst?",
+              "antwoord": "8",
+              "hints": [
+                "Tel de gele stukken die niet doorgestreept zijn.",
+                "Trek de tellers af: 13 − 5.",
+                "13 − 5 = 8. Dus 13/15 − 5/15 = 8/15."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "18",
+                  "uitleg": "Je telde de tellers op: 13 + 5 = 18. Maar het is een min: je neemt 5 stukken weg. Reken 13 − 5."
+                },
+                {
+                  "antwoord": "5",
+                  "uitleg": "5 is het aantal stukken dat je wegneemt. Tel de gele stukken die overblijven."
+                }
+              ],
+              "naJuist": "13/15 − 5/15 = 8/15. Er blijven 8 gele stukken over."
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Optellen",
+            "uitleg": "Een nieuwe opgave: 5/8 + 6/8. Nu zonder strook. Eerst de noemer van de uitkomst.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "e-a-teller",
+                "vervangt": [
+                  "d-a-teller",
+                  "d-a-streep",
+                  "d-a-noemer",
+                  "d-op",
+                  "d-b-teller",
+                  "d-b-streep",
+                  "d-b-noemer",
+                  "d-is",
+                  "d-u-teller",
+                  "d-u-streep",
+                  "d-u-noemer",
+                  "d-s-rand",
+                  "d-s-deel1",
+                  "d-s-deel2",
+                  "d-s-deel3",
+                  "d-s-deel4",
+                  "d-s-deel5",
+                  "d-s-deel6",
+                  "d-s-deel7",
+                  "d-s-deel8",
+                  "d-s-deel9",
+                  "d-s-deel10",
+                  "d-s-deel11",
+                  "d-s-deel12",
+                  "d-s-deel13",
+                  "d-s-deel14",
+                  "d-s-geel0",
+                  "d-s-geel1",
+                  "d-s-geel2",
+                  "d-s-geel3",
+                  "d-s-geel4",
+                  "d-s-geel5",
+                  "d-s-geel6",
+                  "d-s-geel7",
+                  "d-s-geel8",
+                  "d-s-geel9",
+                  "d-s-geel10",
+                  "d-s-geel11",
+                  "d-s-geel12",
+                  "d-s-weg8",
+                  "d-s-weg9",
+                  "d-s-weg10",
+                  "d-s-weg11",
+                  "d-s-weg12"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  100
+                ],
+                "naar": [
+                  160,
+                  100
+                ],
+                "dikte": 3,
+                "id": "e-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  138
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "e-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  114
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "e-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "e-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  280,
+                  100
+                ],
+                "naar": [
+                  320,
+                  100
+                ],
+                "dikte": 3,
+                "id": "e-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  138
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "e-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  114
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "e-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "11",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "e-u-teller",
+                "verborgenTot": "d5",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  428,
+                  100
+                ],
+                "naar": [
+                  492,
+                  100
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "e-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  138
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "e-u-noemer",
+                "verborgenTot": "d4",
+                "plaatshouder": "?"
+              }
+            ],
+            "wijsNaar": [
+              460,
+              130
+            ],
+            "invul": {
+              "label": "Welke noemer heeft de uitkomst?",
+              "antwoord": "8",
+              "hints": [
+                "Kijk naar de noemers van de opgave. Zijn ze gelijk?",
+                "Zijn de noemers gelijk, dan verandert de noemer niet.",
+                "De noemer blijft 8."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "16",
+                  "uitleg": "Je telde de noemers op. Maar de stukken blijven even groot. Kijk naar de noemers van de opgave."
+                },
+                {
+                  "antwoord": "11",
+                  "uitleg": "Dat is de teller: dat getal hoort boven de breukstreep. Hier vraag ik de noemer, onder de streep: de naam van de stukken."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d5",
+            "uitleg": "Nu de teller.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [],
+            "wijsNaar": [
+              460,
+              70
+            ],
+            "invul": {
+              "label": "Welke teller heeft de uitkomst?",
+              "antwoord": "11",
+              "hints": [
+                "Tel de tellers op.",
+                "Reken 5 + 6.",
+                "5 + 6 = 11. Dus 5/8 + 6/8 = 11/8."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "1",
+                  "uitleg": "Je trok af: 6 − 5 = 1. Maar het is een plus. Reken 5 + 6."
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "8 is de noemer. De teller telt de stukken: reken 5 + 6."
+                }
+              ],
+              "naJuist": "5/8 + 6/8 = 11/8. Elk stuk is één achtste."
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Meer dan 1 geheel",
+            "uitleg": "11 achtste: dat zijn 11 gele stukken. Maar een strook heeft maar 8 stukken. Ik kleur een hele strook geel: 8 stukken. Ik teken een tweede strook.",
+            "doelen": [
+              "2.2.23",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    60,
+                    210
+                  ],
+                  [
+                    540,
+                    210
+                  ],
+                  [
+                    540,
+                    260
+                  ],
+                  [
+                    60,
+                    260
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e-s1-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  210
+                ],
+                "naar": [
+                  120,
+                  260
+                ],
+                "dikte": 2,
+                "id": "e-s1-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  210
+                ],
+                "naar": [
+                  180,
+                  260
+                ],
+                "dikte": 2,
+                "id": "e-s1-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  240,
+                  210
+                ],
+                "naar": [
+                  240,
+                  260
+                ],
+                "dikte": 2,
+                "id": "e-s1-deel3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  210
+                ],
+                "naar": [
+                  300,
+                  260
+                ],
+                "dikte": 2,
+                "id": "e-s1-deel4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  360,
+                  210
+                ],
+                "naar": [
+                  360,
+                  260
+                ],
+                "dikte": 2,
+                "id": "e-s1-deel5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  420,
+                  210
+                ],
+                "naar": [
+                  420,
+                  260
+                ],
+                "dikte": 2,
+                "id": "e-s1-deel6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  480,
+                  210
+                ],
+                "naar": [
+                  480,
+                  260
+                ],
+                "dikte": 2,
+                "id": "e-s1-deel7"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    64,
+                    214
+                  ],
+                  [
+                    116,
+                    214
+                  ],
+                  [
+                    116,
+                    256
+                  ],
+                  [
+                    64,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s1-geel0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    124,
+                    214
+                  ],
+                  [
+                    176,
+                    214
+                  ],
+                  [
+                    176,
+                    256
+                  ],
+                  [
+                    124,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s1-geel1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    184,
+                    214
+                  ],
+                  [
+                    236,
+                    214
+                  ],
+                  [
+                    236,
+                    256
+                  ],
+                  [
+                    184,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s1-geel2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    244,
+                    214
+                  ],
+                  [
+                    296,
+                    214
+                  ],
+                  [
+                    296,
+                    256
+                  ],
+                  [
+                    244,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s1-geel3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    304,
+                    214
+                  ],
+                  [
+                    356,
+                    214
+                  ],
+                  [
+                    356,
+                    256
+                  ],
+                  [
+                    304,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s1-geel4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    364,
+                    214
+                  ],
+                  [
+                    416,
+                    214
+                  ],
+                  [
+                    416,
+                    256
+                  ],
+                  [
+                    364,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s1-geel5"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    424,
+                    214
+                  ],
+                  [
+                    476,
+                    214
+                  ],
+                  [
+                    476,
+                    256
+                  ],
+                  [
+                    424,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s1-geel6"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    484,
+                    214
+                  ],
+                  [
+                    536,
+                    214
+                  ],
+                  [
+                    536,
+                    256
+                  ],
+                  [
+                    484,
+                    256
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s1-geel7"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    60,
+                    330
+                  ],
+                  [
+                    540,
+                    330
+                  ],
+                  [
+                    540,
+                    380
+                  ],
+                  [
+                    60,
+                    380
+                  ]
+                ],
+                "dikte": 3,
+                "id": "e-s2-rand"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  330
+                ],
+                "naar": [
+                  120,
+                  380
+                ],
+                "dikte": 2,
+                "id": "e-s2-deel1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  180,
+                  330
+                ],
+                "naar": [
+                  180,
+                  380
+                ],
+                "dikte": 2,
+                "id": "e-s2-deel2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  240,
+                  330
+                ],
+                "naar": [
+                  240,
+                  380
+                ],
+                "dikte": 2,
+                "id": "e-s2-deel3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  330
+                ],
+                "naar": [
+                  300,
+                  380
+                ],
+                "dikte": 2,
+                "id": "e-s2-deel4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  360,
+                  330
+                ],
+                "naar": [
+                  360,
+                  380
+                ],
+                "dikte": 2,
+                "id": "e-s2-deel5"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  420,
+                  330
+                ],
+                "naar": [
+                  420,
+                  380
+                ],
+                "dikte": 2,
+                "id": "e-s2-deel6"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  480,
+                  330
+                ],
+                "naar": [
+                  480,
+                  380
+                ],
+                "dikte": 2,
+                "id": "e-s2-deel7"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              355
+            ],
+            "invul": {
+              "label": "Hoeveel gele stukken komen er in de tweede strook?",
+              "antwoord": "3",
+              "hints": [
+                "Hoeveel stukken zijn al geel in de eerste strook?",
+                "Er moeten 11 stukken geel zijn. 8 zijn al geel. Reken 11 − 8.",
+                "11 − 8 = 3."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "19",
+                  "uitleg": "Je telde 11 + 8. Maar 8 stukken zijn al geel. Hoeveel moeten er nog bij? Reken 11 − 8."
+                },
+                {
+                  "antwoord": "11",
+                  "uitleg": "Er moeten samen 11 stukken geel zijn, maar 8 zijn al geel in de eerste strook. Reken 11 − 8."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: hoeveel stukken komen er in de tweede strook? Steek daarna je vinger op."
+            }
+          },
+          {
+            "id": "d7",
+            "deeldoel": "1 geheel en 3 achtste",
+            "uitleg": "Ik kleur 3 stukken in de tweede strook. De eerste strook is helemaal geel: 8 achtste. Dat is 1 geheel. Dus 11 achtste is 1 geheel en nog 3 achtste.",
+            "doelen": [
+              "2.2.23",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    64,
+                    334
+                  ],
+                  [
+                    116,
+                    334
+                  ],
+                  [
+                    116,
+                    376
+                  ],
+                  [
+                    64,
+                    376
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s2-geel0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    124,
+                    334
+                  ],
+                  [
+                    176,
+                    334
+                  ],
+                  [
+                    176,
+                    376
+                  ],
+                  [
+                    124,
+                    376
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s2-geel1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    184,
+                    334
+                  ],
+                  [
+                    236,
+                    334
+                  ],
+                  [
+                    236,
+                    376
+                  ],
+                  [
+                    184,
+                    376
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "e-s2-geel2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  302
+                ],
+                "delen": [
+                  {
+                    "tekst": "1 geheel",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden",
+                "id": "e-geheel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  422
+                ],
+                "delen": [
+                  {
+                    "tekst": "nog 3 stukken",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden",
+                "id": "e-nog"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              235
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "deeldoel": "Lees de som van Jonas",
+            "uitleg": "Jonas rekende 2/9 + 5/9. Lees zijn som op het bord. Hij kwam 7/18 uit.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rekende Jonas:"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "f-titel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-a-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  220
+                ],
+                "naar": [
+                  160,
+                  220
+                ],
+                "dikte": 3,
+                "id": "f-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "9"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  234
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  280,
+                  220
+                ],
+                "naar": [
+                  320,
+                  220
+                ],
+                "dikte": 3,
+                "id": "f-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "9"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  234
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-j-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  428,
+                  220
+                ],
+                "naar": [
+                  492,
+                  220
+                ],
+                "dikte": 3,
+                "id": "f-j-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "18"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-j-noemer"
+              }
+            ],
+            "wijsNaar": [
+              460,
+              220
+            ]
+          },
+          {
+            "id": "f2",
+            "uitleg": "Jonas maakte één fout.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Welke fout maakte Jonas?",
+              "opties": [
+                {
+                  "tekst": "Hij telde de tellers fout op.",
+                  "uitleg": "Nee. 2 + 5 = 7: de teller klopt. Kijk naar de noemer."
+                },
+                {
+                  "tekst": "Hij telde ook de noemers op.",
+                  "juist": true,
+                  "uitleg": "Juist! Jonas rekende 9 + 9 = 18. Maar de stukken blijven even groot: de noemer blijft 9. Teken een strook in 9 stukken. 2 stukken en nog 5 stukken zijn 7 van die 9 stukken."
+                },
+                {
+                  "tekst": "Hij verwisselde de teller en de noemer.",
+                  "uitleg": "Nee. De teller 7 staat boven de streep, op de juiste plaats. De fout zit onder de streep."
+                },
+                {
+                  "tekst": "Hij moest de tellers aftrekken.",
+                  "uitleg": "Nee. Er staat een plus: je telt op. De fout zit bij de noemer."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "Verbeter de som",
+            "uitleg": "Ik streep de noemer van Jonas door. Welke noemer moet hij schrijven?",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  434,
+                  266
+                ],
+                "naar": [
+                  486,
+                  228
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "f-weg"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  526,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "f-juist",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              }
+            ],
+            "wijsNaar": [
+              460,
+              250
+            ],
+            "invul": {
+              "label": "2/9 + 5/9 = 7/?",
+              "antwoord": "9",
+              "hints": [
+                "Kijk naar de noemers van de opgave. Zijn ze gelijk?",
+                "Zijn de noemers gelijk, dan verandert de noemer niet.",
+                "De noemer blijft 9."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "18",
+                  "uitleg": "Dat is de noemer van Jonas: 9 + 9 = 18. De noemers tel je niet op."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "7 is de teller. Onder de streep komt de noemer."
+                }
+              ],
+              "naJuist": "2/9 + 5/9 = 7/9. De stukken blijven even groot."
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu reken je helemaal alleen. Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-a-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  220
+                ],
+                "naar": [
+                  160,
+                  220
+                ],
+                "dikte": 3,
+                "id": "a1-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  234
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "1"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  280,
+                  220
+                ],
+                "naar": [
+                  320,
+                  220
+                ],
+                "dikte": 3,
+                "id": "a1-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  234
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-u-teller",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  428,
+                  220
+                ],
+                "naar": [
+                  492,
+                  220
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "a1-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a1-u-noemer"
+              }
+            ],
+            "invul": {
+              "label": "3/5 + 1/5 = ?/5",
+              "antwoord": "4",
+              "zekerheid": true,
+              "hints": [
+                "De noemers zijn gelijk. Wat doe je met de tellers?",
+                "Tel de tellers op: 3 + 1.",
+                "3 + 1 = 4. Dus 3/5 + 1/5 = 4/5."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "2",
+                  "uitleg": "Je trok af. Maar het is een plus. Tel de tellers op."
+                },
+                {
+                  "antwoord": "10",
+                  "uitleg": "Je telde de noemers op. Maar hier zoek je de teller. Tel de tellers op."
+                },
+                {
+                  "antwoord": "5",
+                  "uitleg": "5 is de noemer. Hier zoek je de teller: tel de tellers op."
+                }
+              ],
+              "naJuist": "3/5 + 1/5 = 4/5."
+            }
+          },
+          {
+            "id": "a2",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu zoek je de noemer van de uitkomst. Daarna zie je de hele uitkomst.",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "13"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-a-teller",
+                "vervangt": [
+                  "a1-a-teller",
+                  "a1-a-streep",
+                  "a1-a-noemer",
+                  "a1-op",
+                  "a1-b-teller",
+                  "a1-b-streep",
+                  "a1-b-noemer",
+                  "a1-is",
+                  "a1-u-teller",
+                  "a1-u-streep",
+                  "a1-u-noemer"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  108,
+                  220
+                ],
+                "naar": [
+                  172,
+                  220
+                ],
+                "dikte": 3,
+                "id": "a2-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "20"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  234
+                ],
+                "delen": [
+                  {
+                    "tekst": "−"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  268,
+                  220
+                ],
+                "naar": [
+                  332,
+                  220
+                ],
+                "dikte": 3,
+                "id": "a2-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "20"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  234
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-u-teller",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  428,
+                  220
+                ],
+                "naar": [
+                  492,
+                  220
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "a2-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "20",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a2-u-noemer",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Welke noemer heeft de uitkomst van 13/20 − 6/20?",
+              "antwoord": "20",
+              "zekerheid": true,
+              "hints": [
+                "Zijn de noemers gelijk? Wat gebeurt er dan met de noemer?",
+                "De stukken blijven even groot. De noemer verandert niet.",
+                "De noemer blijft 20. De teller is 13 − 6 = 7."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "0",
+                  "uitleg": "Je trok de noemers af. Maar de stukken blijven even groot. Kijk naar de noemers van de opgave."
+                },
+                {
+                  "antwoord": "40",
+                  "uitleg": "Je telde de noemers op. Maar de stukken blijven even groot. Kijk naar de noemers van de opgave."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "Dat is de teller, boven de streep. Hier zoek je de noemer, onder de streep."
+                }
+              ],
+              "naJuist": "13/20 − 6/20 = 7/20. De noemer blijft 20."
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Reken alleen",
+            "uitleg": "Nu ontbreekt er een teller in de som. Welke teller moet er staan?",
+            "doelen": [
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-a-teller",
+                "vervangt": [
+                  "a2-a-teller",
+                  "a2-a-streep",
+                  "a2-a-noemer",
+                  "a2-op",
+                  "a2-b-teller",
+                  "a2-b-streep",
+                  "a2-b-noemer",
+                  "a2-is",
+                  "a2-u-teller",
+                  "a2-u-streep",
+                  "a2-u-noemer"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  220
+                ],
+                "naar": [
+                  160,
+                  220
+                ],
+                "dikte": 3,
+                "id": "a3-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  234
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-b-teller",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  280,
+                  220
+                ],
+                "naar": [
+                  320,
+                  220
+                ],
+                "dikte": 3,
+                "id": "a3-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  234
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-u-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  440,
+                  220
+                ],
+                "naar": [
+                  480,
+                  220
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "a3-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a3-u-noemer"
+              }
+            ],
+            "invul": {
+              "label": "4/7 + ?/7 = 7/7",
+              "antwoord": "3",
+              "zekerheid": true,
+              "hints": [
+                "Hoeveel zevenden moet je bij 4 zevende doen om 7 zevende te krijgen?",
+                "Reken 7 − 4.",
+                "7 − 4 = 3. Dus 4/7 + 3/7 = 7/7."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "11",
+                  "uitleg": "Je telde 4 + 7. Maar 7 is de uitkomst. Zoek wat je bij 4 moet doen om 7 te krijgen."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "7 is de teller van de uitkomst. Welke teller moet je bij 4 optellen om 7 te krijgen?"
+                }
+              ],
+              "naJuist": "7/7 is 1 geheel. Er ontbraken nog 3 stukken."
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "Reken alleen",
+            "uitleg": "De taart was in 12 gelijke stukken gesneden. Er ligt nog 11/12 van de taart: de gele stukken. Sam eet 5/12 van de hele taart op. Welk deel van de taart blijft er over?",
+            "doelen": [
+              "2.2.23",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  300,
+                  145
+                ],
+                "straal": 95,
+                "dikte": 3,
+                "id": "a4-t-rand",
+                "vervangt": [
+                  "a3-a-teller",
+                  "a3-a-streep",
+                  "a3-a-noemer",
+                  "a3-op",
+                  "a3-b-teller",
+                  "a3-b-streep",
+                  "a3-b-noemer",
+                  "a3-is",
+                  "a3-u-teller",
+                  "a3-u-streep",
+                  "a3-u-noemer"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  205,
+                  145
+                ],
+                "naar": [
+                  395,
+                  145
+                ],
+                "dikte": 2,
+                "id": "a4-t-snede0"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  217.7,
+                  97.5
+                ],
+                "naar": [
+                  382.3,
+                  192.5
+                ],
+                "dikte": 2,
+                "id": "a4-t-snede1"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  252.5,
+                  62.7
+                ],
+                "naar": [
+                  347.5,
+                  227.3
+                ],
+                "dikte": 2,
+                "id": "a4-t-snede2"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  50
+                ],
+                "naar": [
+                  300,
+                  240
+                ],
+                "dikte": 2,
+                "id": "a4-t-snede3"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  347.5,
+                  62.7
+                ],
+                "naar": [
+                  252.5,
+                  227.3
+                ],
+                "dikte": 2,
+                "id": "a4-t-snede4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  382.3,
+                  97.5
+                ],
+                "naar": [
+                  217.7,
+                  192.5
+                ],
+                "dikte": 2,
+                "id": "a4-t-snede5"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    303.4,
+                    132.5
+                  ],
+                  [
+                    303.4,
+                    58.4
+                  ],
+                  [
+                    313,
+                    59
+                  ],
+                  [
+                    322.5,
+                    60.9
+                  ],
+                  [
+                    331.7,
+                    64
+                  ],
+                  [
+                    340.4,
+                    68.3
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    309.2,
+                    135.8
+                  ],
+                  [
+                    346.2,
+                    71.7
+                  ],
+                  [
+                    354.3,
+                    77
+                  ],
+                  [
+                    361.6,
+                    83.4
+                  ],
+                  [
+                    368,
+                    90.7
+                  ],
+                  [
+                    373.3,
+                    98.8
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    312.5,
+                    141.6
+                  ],
+                  [
+                    376.7,
+                    104.6
+                  ],
+                  [
+                    381,
+                    113.3
+                  ],
+                  [
+                    384.1,
+                    122.5
+                  ],
+                  [
+                    386,
+                    132
+                  ],
+                  [
+                    386.6,
+                    141.6
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    312.5,
+                    148.4
+                  ],
+                  [
+                    386.6,
+                    148.4
+                  ],
+                  [
+                    386,
+                    158
+                  ],
+                  [
+                    384.1,
+                    167.5
+                  ],
+                  [
+                    381,
+                    176.7
+                  ],
+                  [
+                    376.7,
+                    185.4
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    309.2,
+                    154.2
+                  ],
+                  [
+                    373.3,
+                    191.2
+                  ],
+                  [
+                    368,
+                    199.3
+                  ],
+                  [
+                    361.6,
+                    206.6
+                  ],
+                  [
+                    354.3,
+                    213
+                  ],
+                  [
+                    346.2,
+                    218.3
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    303.4,
+                    157.5
+                  ],
+                  [
+                    340.4,
+                    221.7
+                  ],
+                  [
+                    331.7,
+                    226
+                  ],
+                  [
+                    322.5,
+                    229.1
+                  ],
+                  [
+                    313,
+                    231
+                  ],
+                  [
+                    303.4,
+                    231.6
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel5"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    296.6,
+                    157.5
+                  ],
+                  [
+                    296.6,
+                    231.6
+                  ],
+                  [
+                    287,
+                    231
+                  ],
+                  [
+                    277.5,
+                    229.1
+                  ],
+                  [
+                    268.3,
+                    226
+                  ],
+                  [
+                    259.6,
+                    221.7
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel6"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    290.8,
+                    154.2
+                  ],
+                  [
+                    253.8,
+                    218.3
+                  ],
+                  [
+                    245.7,
+                    213
+                  ],
+                  [
+                    238.4,
+                    206.6
+                  ],
+                  [
+                    232,
+                    199.3
+                  ],
+                  [
+                    226.7,
+                    191.2
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel7"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    287.5,
+                    148.4
+                  ],
+                  [
+                    223.3,
+                    185.4
+                  ],
+                  [
+                    219,
+                    176.7
+                  ],
+                  [
+                    215.9,
+                    167.5
+                  ],
+                  [
+                    214,
+                    158
+                  ],
+                  [
+                    213.4,
+                    148.4
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel8"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    287.5,
+                    141.6
+                  ],
+                  [
+                    213.4,
+                    141.6
+                  ],
+                  [
+                    214,
+                    132
+                  ],
+                  [
+                    215.9,
+                    122.5
+                  ],
+                  [
+                    219,
+                    113.3
+                  ],
+                  [
+                    223.3,
+                    104.6
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel9"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    290.8,
+                    135.8
+                  ],
+                  [
+                    226.7,
+                    98.8
+                  ],
+                  [
+                    232,
+                    90.7
+                  ],
+                  [
+                    238.4,
+                    83.4
+                  ],
+                  [
+                    245.7,
+                    77
+                  ],
+                  [
+                    253.8,
+                    71.7
+                  ]
+                ],
+                "kleur": "geel",
+                "vulling": "sterk",
+                "dikte": 2,
+                "id": "a4-t-geel10"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  340
+                ],
+                "delen": [
+                  {
+                    "tekst": "11"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-a-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  108,
+                  350
+                ],
+                "naar": [
+                  172,
+                  350
+                ],
+                "dikte": 3,
+                "id": "a4-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  388
+                ],
+                "delen": [
+                  {
+                    "tekst": "12"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  364
+                ],
+                "delen": [
+                  {
+                    "tekst": "−"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  340
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  268,
+                  350
+                ],
+                "naar": [
+                  332,
+                  350
+                ],
+                "dikte": 3,
+                "id": "a4-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  388
+                ],
+                "delen": [
+                  {
+                    "tekst": "12"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  364
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  340
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-u-teller",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  428,
+                  350
+                ],
+                "naar": [
+                  492,
+                  350
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "a4-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  388
+                ],
+                "delen": [
+                  {
+                    "tekst": "12",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "a4-u-noemer"
+              }
+            ],
+            "invul": {
+              "label": "11/12 − 5/12 = ?/12",
+              "antwoord": "6",
+              "zekerheid": true,
+              "hints": [
+                "De noemer blijft 12. Wat doe je met de tellers?",
+                "Sam eet stukken op. Reken 11 − 5.",
+                "11 − 5 = 6. Er blijft 6/12 van de taart over."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "16",
+                  "uitleg": "Je telde op. Sam eet stukken op: er gaan stukken weg. Trek de tellers af."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "Je begon bij de hele taart. Maar er lag nog maar 11/12. Begin bij 11."
+                }
+              ],
+              "naJuist": "11/12 − 5/12 = 6/12. Er blijft 6/12 van de taart over."
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo tel je breuken met dezelfde noemer op, en zo trek je ze af. Lees de stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.2.23",
+              "2.2.24"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Kijk naar de noemers."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-t-rand",
+                  "a4-t-snede0",
+                  "a4-t-snede1",
+                  "a4-t-snede2",
+                  "a4-t-snede3",
+                  "a4-t-snede4",
+                  "a4-t-snede5",
+                  "a4-t-geel0",
+                  "a4-t-geel1",
+                  "a4-t-geel2",
+                  "a4-t-geel3",
+                  "a4-t-geel4",
+                  "a4-t-geel5",
+                  "a4-t-geel6",
+                  "a4-t-geel7",
+                  "a4-t-geel8",
+                  "a4-t-geel9",
+                  "a4-t-geel10",
+                  "a4-a-teller",
+                  "a4-a-streep",
+                  "a4-a-noemer",
+                  "a4-op",
+                  "a4-b-teller",
+                  "a4-b-streep",
+                  "a4-b-noemer",
+                  "a4-is",
+                  "a4-u-teller",
+                  "a4-u-streep",
+                  "a4-u-noemer"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  128
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zijn ze gelijk? Dan blijft de noemer."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  186
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Tel de tellers op of trek ze af."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  244
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. Twijfel je? Teken een strook."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  302
+                ],
+                "delen": [
+                  {
+                    "tekst": "4. Alle stukken samen zijn 1 geheel."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  390
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-a-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  400
+                ],
+                "naar": [
+                  160,
+                  400
+                ],
+                "dikte": 3,
+                "id": "t-a-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  140,
+                  438
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-a-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  414
+                ],
+                "delen": [
+                  {
+                    "tekst": "+"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-op"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  390
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-b-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  280,
+                  400
+                ],
+                "naar": [
+                  320,
+                  400
+                ],
+                "dikte": 3,
+                "id": "t-b-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  438
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-b-noemer"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  380,
+                  414
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  390
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-u-teller"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  428,
+                  400
+                ],
+                "naar": [
+                  492,
+                  400
+                ],
+                "kleur": "groen",
+                "dikte": 3,
+                "id": "t-u-streep"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  460,
+                  438
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "midden",
+                "id": "t-u-noemer"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -204,7 +204,7 @@ function elementSvg(item) {
   }
   const d = padVoor(el);
   const vul = el.soort === 'veelhoek' && el.vulling && el.gesloten !== false
-    ? `<path d="${d}" fill="${krijt(el.kleur)}" fill-opacity="0.12" stroke="none"/>` : '';
+    ? `<path d="${d}" fill="${krijt(el.kleur)}" fill-opacity="${el.vulling === 'sterk' ? 0.34 : 0.12}" stroke="none"/>` : '';
   return `<path d="${d}" fill="none" stroke="${krijt(el.kleur)}" stroke-width="${el.dikte ?? 3}" stroke-linecap="round" stroke-linejoin="round"/>${vul}`;
 }
 

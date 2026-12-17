@@ -1,0 +1,4317 @@
+{
+  "soort": "bordles",
+  "titel": "Afronden en schatten",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik rond getallen tot 10 000 af op een tiental, een honderdtal of een duizendtal. Daarmee schat ik een som of een verschil. Ik weet dat ≈ \"is ongeveer\" betekent.",
+    "woorden": [
+      {
+        "woord": "afronden",
+        "uitleg": "Een getal vervangen door een rond getal dat er dicht bij ligt. 347 afronden op een tiental geeft 350."
+      },
+      {
+        "woord": "afrondingsregel",
+        "uitleg": "Kijk naar het cijfer rechts van de plaats waarop je afrondt. Is het 0, 1, 2, 3 of 4: naar beneden. Is het 5, 6, 7, 8 of 9: naar boven."
+      },
+      {
+        "woord": "ongeveer (≈)",
+        "uitleg": "Niet precies, maar er dicht bij. Het teken ≈ lees je als \"is ongeveer\": 347 ≈ 350."
+      },
+      {
+        "woord": "schatten",
+        "uitleg": "Snel rekenen met afgeronde getallen. Zo weet je ongeveer hoeveel het wordt."
+      },
+      {
+        "woord": "schatting",
+        "uitleg": "Wat je uitkomt als je schat. Bij 347 + 285 is de schatting 640."
+      },
+      {
+        "woord": "precies",
+        "uitleg": "Helemaal uitgerekend, niet geschat. 347 + 285 is precies 632."
+      },
+      {
+        "woord": "getallenlijn",
+        "uitleg": "Een lijn met de getallen op volgorde, telkens even ver uit elkaar. Zo zie je welk rond getal het dichtst bij ligt."
+      },
+      {
+        "woord": "tiental",
+        "uitleg": "Een groepje van 10. Ronde tientallen zijn bijvoorbeeld 340, 350 en 360."
+      },
+      {
+        "woord": "honderdtal",
+        "uitleg": "Een groepje van 100. Ronde honderdtallen zijn bijvoorbeeld 300, 400 en 500."
+      },
+      {
+        "woord": "duizendtal",
+        "uitleg": "Een groepje van 1 000. Ronde duizendtallen zijn bijvoorbeeld 4 000, 5 000 en 6 000."
+      },
+      {
+        "woord": "som",
+        "uitleg": "Wat je krijgt als je getallen optelt. Bij 347 + 285 is de som 632."
+      },
+      {
+        "woord": "verschil",
+        "uitleg": "Wat je krijgt als je aftrekt. 703 − 296 = 407: het verschil is 407."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Schat de som: rond elk getal af op een honderdtal en tel dan op. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.2.26",
+        "2.2.28"
+      ],
+      "teken": [
+        {
+          "soort": "tekst",
+          "plek": [
+            300,
+            110
+          ],
+          "delen": [
+            {
+              "tekst": "Rond af op een honderdtal."
+            }
+          ],
+          "grootte": 30,
+          "uitlijning": "midden",
+          "id": "i-opdr"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            300,
+            230
+          ],
+          "delen": [
+            {
+              "tekst": "2 340 + 1 480 ≈ "
+            },
+            {
+              "tekst": "3 800",
+              "kleur": "roze"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-zin",
+          "verborgenTot": "instap",
+          "plaatshouder": "2 340 + 1 480 ≈ ?"
+        }
+      ],
+      "invul": {
+        "label": "2 340 + 1 480 ≈",
+        "antwoord": "3800",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "lijn",
+        "soort": "kijk",
+        "titel": "Kijk mee: de getallenlijn",
+        "stappen": [
+          {
+            "id": "l1",
+            "deeldoel": "Teken een getallenlijn",
+            "uitleg": "In de schoolbib staan 347 boeken. De juf zegt: \"Er staan ongeveer 350 boeken.\" Waarom zegt ze 350? Kijk mee. Ik teken een getallenlijn van 340 tot 350. Elk streepje is 1 meer.",
+            "doelen": [
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "In de bib: 347 boeken"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "l-titel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  260
+                ],
+                "naar": [
+                  560,
+                  260
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "l-lijn"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  60,
+                  246
+                ],
+                "naar": [
+                  60,
+                  274
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "l-streep-340"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  310
+                ],
+                "delen": [
+                  {
+                    "tekst": "340"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "l-getal-340"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  108,
+                  250
+                ],
+                "naar": [
+                  108,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-341"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  108,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "341",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-341"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  156,
+                  250
+                ],
+                "naar": [
+                  156,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-342"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  156,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "342",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-342"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  204,
+                  250
+                ],
+                "naar": [
+                  204,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-343"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  204,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "343",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-343"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  252,
+                  250
+                ],
+                "naar": [
+                  252,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-344"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  252,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "344",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-344"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  250
+                ],
+                "naar": [
+                  300,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-345"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "345",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-345"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  348,
+                  250
+                ],
+                "naar": [
+                  348,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-346"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  348,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "346",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-346"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  396,
+                  250
+                ],
+                "naar": [
+                  396,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-347"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  396,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "347",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-347"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  444,
+                  250
+                ],
+                "naar": [
+                  444,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-348"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  444,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "348",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-348"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  492,
+                  250
+                ],
+                "naar": [
+                  492,
+                  270
+                ],
+                "kleur": "blauw",
+                "dikte": 2,
+                "id": "l-streep-349"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  492,
+                  304
+                ],
+                "delen": [
+                  {
+                    "tekst": "349",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 23,
+                "uitlijning": "midden",
+                "id": "l-getal-349"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  540,
+                  246
+                ],
+                "naar": [
+                  540,
+                  274
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "l-streep-350"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  310
+                ],
+                "delen": [
+                  {
+                    "tekst": "350"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "l-getal-350"
+              }
+            ]
+          },
+          {
+            "id": "l2",
+            "deeldoel": "Zoek het getal",
+            "uitleg": "Ik zoek 347 op de getallenlijn. 347 ligt tussen 340 en 350. Dat zijn de twee tientallen vlak bij 347.",
+            "doelen": [
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  396,
+                  128
+                ],
+                "delen": [
+                  {
+                    "tekst": "347",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "l7-wijzer-getal"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  396,
+                  140
+                ],
+                "naar": [
+                  396,
+                  252
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "l7-wijzer"
+              }
+            ],
+            "wijsNaar": [
+              396,
+              260
+            ]
+          },
+          {
+            "id": "l3",
+            "deeldoel": "Tel de sprongetjes",
+            "uitleg": "Welk tiental ligt het dichtst bij? Ik tel de sprongetjes. Van 347 naar 350: 3 sprongetjes. Van 347 terug naar 340: 7 sprongetjes. 350 ligt dus het dichtst bij.",
+            "doelen": [
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    396,
+                    255
+                  ],
+                  [
+                    402,
+                    245.8
+                  ],
+                  [
+                    408,
+                    238
+                  ],
+                  [
+                    414,
+                    232.8
+                  ],
+                  [
+                    420,
+                    231
+                  ],
+                  [
+                    426,
+                    232.8
+                  ],
+                  [
+                    432,
+                    238
+                  ],
+                  [
+                    438,
+                    245.8
+                  ],
+                  [
+                    444,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7r-sprong-347"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    444,
+                    255
+                  ],
+                  [
+                    450,
+                    245.8
+                  ],
+                  [
+                    456,
+                    238
+                  ],
+                  [
+                    462,
+                    232.8
+                  ],
+                  [
+                    468,
+                    231
+                  ],
+                  [
+                    474,
+                    232.8
+                  ],
+                  [
+                    480,
+                    238
+                  ],
+                  [
+                    486,
+                    245.8
+                  ],
+                  [
+                    492,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7r-sprong-348"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    492,
+                    255
+                  ],
+                  [
+                    498,
+                    245.8
+                  ],
+                  [
+                    504,
+                    238
+                  ],
+                  [
+                    510,
+                    232.8
+                  ],
+                  [
+                    516,
+                    231
+                  ],
+                  [
+                    522,
+                    232.8
+                  ],
+                  [
+                    528,
+                    238
+                  ],
+                  [
+                    534,
+                    245.8
+                  ],
+                  [
+                    540,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7r-sprong-349"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    60,
+                    255
+                  ],
+                  [
+                    66,
+                    245.8
+                  ],
+                  [
+                    72,
+                    238
+                  ],
+                  [
+                    78,
+                    232.8
+                  ],
+                  [
+                    84,
+                    231
+                  ],
+                  [
+                    90,
+                    232.8
+                  ],
+                  [
+                    96,
+                    238
+                  ],
+                  [
+                    102,
+                    245.8
+                  ],
+                  [
+                    108,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7l-sprong-340"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    108,
+                    255
+                  ],
+                  [
+                    114,
+                    245.8
+                  ],
+                  [
+                    120,
+                    238
+                  ],
+                  [
+                    126,
+                    232.8
+                  ],
+                  [
+                    132,
+                    231
+                  ],
+                  [
+                    138,
+                    232.8
+                  ],
+                  [
+                    144,
+                    238
+                  ],
+                  [
+                    150,
+                    245.8
+                  ],
+                  [
+                    156,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7l-sprong-341"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    156,
+                    255
+                  ],
+                  [
+                    162,
+                    245.8
+                  ],
+                  [
+                    168,
+                    238
+                  ],
+                  [
+                    174,
+                    232.8
+                  ],
+                  [
+                    180,
+                    231
+                  ],
+                  [
+                    186,
+                    232.8
+                  ],
+                  [
+                    192,
+                    238
+                  ],
+                  [
+                    198,
+                    245.8
+                  ],
+                  [
+                    204,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7l-sprong-342"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    204,
+                    255
+                  ],
+                  [
+                    210,
+                    245.8
+                  ],
+                  [
+                    216,
+                    238
+                  ],
+                  [
+                    222,
+                    232.8
+                  ],
+                  [
+                    228,
+                    231
+                  ],
+                  [
+                    234,
+                    232.8
+                  ],
+                  [
+                    240,
+                    238
+                  ],
+                  [
+                    246,
+                    245.8
+                  ],
+                  [
+                    252,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7l-sprong-343"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    252,
+                    255
+                  ],
+                  [
+                    258,
+                    245.8
+                  ],
+                  [
+                    264,
+                    238
+                  ],
+                  [
+                    270,
+                    232.8
+                  ],
+                  [
+                    276,
+                    231
+                  ],
+                  [
+                    282,
+                    232.8
+                  ],
+                  [
+                    288,
+                    238
+                  ],
+                  [
+                    294,
+                    245.8
+                  ],
+                  [
+                    300,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7l-sprong-344"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    300,
+                    255
+                  ],
+                  [
+                    306,
+                    245.8
+                  ],
+                  [
+                    312,
+                    238
+                  ],
+                  [
+                    318,
+                    232.8
+                  ],
+                  [
+                    324,
+                    231
+                  ],
+                  [
+                    330,
+                    232.8
+                  ],
+                  [
+                    336,
+                    238
+                  ],
+                  [
+                    342,
+                    245.8
+                  ],
+                  [
+                    348,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7l-sprong-345"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    348,
+                    255
+                  ],
+                  [
+                    354,
+                    245.8
+                  ],
+                  [
+                    360,
+                    238
+                  ],
+                  [
+                    366,
+                    232.8
+                  ],
+                  [
+                    372,
+                    231
+                  ],
+                  [
+                    378,
+                    232.8
+                  ],
+                  [
+                    384,
+                    238
+                  ],
+                  [
+                    390,
+                    245.8
+                  ],
+                  [
+                    396,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l7l-sprong-346"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  468,
+                  212
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "l7r-aantal"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  228,
+                  212
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "l7l-aantal"
+              }
+            ],
+            "wijsNaar": [
+              540,
+              300
+            ]
+          },
+          {
+            "id": "l4",
+            "deeldoel": "Schrijf met ≈",
+            "uitleg": "Daarom zegt de juf 350. Je rondt 347 af op een tiental: 347 is ongeveer 350. Dat schrijf je zo: 347 ≈ 350. Het teken ≈ lees je als \"is ongeveer\".",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  540,
+                  300
+                ],
+                "straal": 26,
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "l7-kring"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "347 ≈ "
+                  },
+                  {
+                    "tekst": "350",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 38,
+                "uitlijning": "links",
+                "id": "l7-zin"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  576,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "≈ is ongeveer",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "rechts",
+                "id": "l-teken"
+              }
+            ],
+            "wijsNaar": [
+              120,
+              410
+            ]
+          },
+          {
+            "id": "l5",
+            "deeldoel": "Naar beneden",
+            "uitleg": "Nu 342. Van 342 terug naar 340: 2 sprongetjes. Van 342 naar 350: 8 sprongetjes. 340 ligt het dichtst bij. Dus 342 ≈ 340.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  156,
+                  128
+                ],
+                "delen": [
+                  {
+                    "tekst": "342",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "l2-wijzer-getal",
+                "vervangt": [
+                  "l7-wijzer-getal",
+                  "l7-wijzer",
+                  "l7-kring",
+                  "l7r-aantal",
+                  "l7l-aantal",
+                  "l7r-sprong-347",
+                  "l7r-sprong-348",
+                  "l7r-sprong-349",
+                  "l7l-sprong-340",
+                  "l7l-sprong-341",
+                  "l7l-sprong-342",
+                  "l7l-sprong-343",
+                  "l7l-sprong-344",
+                  "l7l-sprong-345",
+                  "l7l-sprong-346"
+                ]
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  156,
+                  140
+                ],
+                "naar": [
+                  156,
+                  252
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "l2-wijzer"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    60,
+                    255
+                  ],
+                  [
+                    66,
+                    245.8
+                  ],
+                  [
+                    72,
+                    238
+                  ],
+                  [
+                    78,
+                    232.8
+                  ],
+                  [
+                    84,
+                    231
+                  ],
+                  [
+                    90,
+                    232.8
+                  ],
+                  [
+                    96,
+                    238
+                  ],
+                  [
+                    102,
+                    245.8
+                  ],
+                  [
+                    108,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2l-sprong-340"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    108,
+                    255
+                  ],
+                  [
+                    114,
+                    245.8
+                  ],
+                  [
+                    120,
+                    238
+                  ],
+                  [
+                    126,
+                    232.8
+                  ],
+                  [
+                    132,
+                    231
+                  ],
+                  [
+                    138,
+                    232.8
+                  ],
+                  [
+                    144,
+                    238
+                  ],
+                  [
+                    150,
+                    245.8
+                  ],
+                  [
+                    156,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2l-sprong-341"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    156,
+                    255
+                  ],
+                  [
+                    162,
+                    245.8
+                  ],
+                  [
+                    168,
+                    238
+                  ],
+                  [
+                    174,
+                    232.8
+                  ],
+                  [
+                    180,
+                    231
+                  ],
+                  [
+                    186,
+                    232.8
+                  ],
+                  [
+                    192,
+                    238
+                  ],
+                  [
+                    198,
+                    245.8
+                  ],
+                  [
+                    204,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2r-sprong-342"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    204,
+                    255
+                  ],
+                  [
+                    210,
+                    245.8
+                  ],
+                  [
+                    216,
+                    238
+                  ],
+                  [
+                    222,
+                    232.8
+                  ],
+                  [
+                    228,
+                    231
+                  ],
+                  [
+                    234,
+                    232.8
+                  ],
+                  [
+                    240,
+                    238
+                  ],
+                  [
+                    246,
+                    245.8
+                  ],
+                  [
+                    252,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2r-sprong-343"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    252,
+                    255
+                  ],
+                  [
+                    258,
+                    245.8
+                  ],
+                  [
+                    264,
+                    238
+                  ],
+                  [
+                    270,
+                    232.8
+                  ],
+                  [
+                    276,
+                    231
+                  ],
+                  [
+                    282,
+                    232.8
+                  ],
+                  [
+                    288,
+                    238
+                  ],
+                  [
+                    294,
+                    245.8
+                  ],
+                  [
+                    300,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2r-sprong-344"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    300,
+                    255
+                  ],
+                  [
+                    306,
+                    245.8
+                  ],
+                  [
+                    312,
+                    238
+                  ],
+                  [
+                    318,
+                    232.8
+                  ],
+                  [
+                    324,
+                    231
+                  ],
+                  [
+                    330,
+                    232.8
+                  ],
+                  [
+                    336,
+                    238
+                  ],
+                  [
+                    342,
+                    245.8
+                  ],
+                  [
+                    348,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2r-sprong-345"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    348,
+                    255
+                  ],
+                  [
+                    354,
+                    245.8
+                  ],
+                  [
+                    360,
+                    238
+                  ],
+                  [
+                    366,
+                    232.8
+                  ],
+                  [
+                    372,
+                    231
+                  ],
+                  [
+                    378,
+                    232.8
+                  ],
+                  [
+                    384,
+                    238
+                  ],
+                  [
+                    390,
+                    245.8
+                  ],
+                  [
+                    396,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2r-sprong-346"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    396,
+                    255
+                  ],
+                  [
+                    402,
+                    245.8
+                  ],
+                  [
+                    408,
+                    238
+                  ],
+                  [
+                    414,
+                    232.8
+                  ],
+                  [
+                    420,
+                    231
+                  ],
+                  [
+                    426,
+                    232.8
+                  ],
+                  [
+                    432,
+                    238
+                  ],
+                  [
+                    438,
+                    245.8
+                  ],
+                  [
+                    444,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2r-sprong-347"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    444,
+                    255
+                  ],
+                  [
+                    450,
+                    245.8
+                  ],
+                  [
+                    456,
+                    238
+                  ],
+                  [
+                    462,
+                    232.8
+                  ],
+                  [
+                    468,
+                    231
+                  ],
+                  [
+                    474,
+                    232.8
+                  ],
+                  [
+                    480,
+                    238
+                  ],
+                  [
+                    486,
+                    245.8
+                  ],
+                  [
+                    492,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2r-sprong-348"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    492,
+                    255
+                  ],
+                  [
+                    498,
+                    245.8
+                  ],
+                  [
+                    504,
+                    238
+                  ],
+                  [
+                    510,
+                    232.8
+                  ],
+                  [
+                    516,
+                    231
+                  ],
+                  [
+                    522,
+                    232.8
+                  ],
+                  [
+                    528,
+                    238
+                  ],
+                  [
+                    534,
+                    245.8
+                  ],
+                  [
+                    540,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l2r-sprong-349"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  108,
+                  212
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "l2l-aantal"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  348,
+                  212
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "l2r-aantal"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  60,
+                  300
+                ],
+                "straal": 26,
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "l2-kring"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  214,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "342 ≈ "
+                  },
+                  {
+                    "tekst": "340",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 38,
+                "uitlijning": "links",
+                "id": "l2-zin"
+              }
+            ],
+            "wijsNaar": [
+              60,
+              300
+            ]
+          },
+          {
+            "id": "l6",
+            "deeldoel": "Precies in het midden",
+            "uitleg": "En 345? Terug naar 340: 5 sprongetjes. Naar 350: ook 5 sprongetjes. 345 ligt precies in het midden. Dan is de afspraak: je rondt naar boven af. Dus 345 ≈ 350.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  128
+                ],
+                "delen": [
+                  {
+                    "tekst": "345",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden",
+                "id": "l5-wijzer-getal",
+                "vervangt": [
+                  "l2-wijzer-getal",
+                  "l2-wijzer",
+                  "l2-kring",
+                  "l2l-aantal",
+                  "l2r-aantal",
+                  "l2l-sprong-340",
+                  "l2l-sprong-341",
+                  "l2r-sprong-342",
+                  "l2r-sprong-343",
+                  "l2r-sprong-344",
+                  "l2r-sprong-345",
+                  "l2r-sprong-346",
+                  "l2r-sprong-347",
+                  "l2r-sprong-348",
+                  "l2r-sprong-349"
+                ]
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  300,
+                  140
+                ],
+                "naar": [
+                  300,
+                  252
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "l5-wijzer"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    60,
+                    255
+                  ],
+                  [
+                    66,
+                    245.8
+                  ],
+                  [
+                    72,
+                    238
+                  ],
+                  [
+                    78,
+                    232.8
+                  ],
+                  [
+                    84,
+                    231
+                  ],
+                  [
+                    90,
+                    232.8
+                  ],
+                  [
+                    96,
+                    238
+                  ],
+                  [
+                    102,
+                    245.8
+                  ],
+                  [
+                    108,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5l-sprong-340"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    108,
+                    255
+                  ],
+                  [
+                    114,
+                    245.8
+                  ],
+                  [
+                    120,
+                    238
+                  ],
+                  [
+                    126,
+                    232.8
+                  ],
+                  [
+                    132,
+                    231
+                  ],
+                  [
+                    138,
+                    232.8
+                  ],
+                  [
+                    144,
+                    238
+                  ],
+                  [
+                    150,
+                    245.8
+                  ],
+                  [
+                    156,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5l-sprong-341"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    156,
+                    255
+                  ],
+                  [
+                    162,
+                    245.8
+                  ],
+                  [
+                    168,
+                    238
+                  ],
+                  [
+                    174,
+                    232.8
+                  ],
+                  [
+                    180,
+                    231
+                  ],
+                  [
+                    186,
+                    232.8
+                  ],
+                  [
+                    192,
+                    238
+                  ],
+                  [
+                    198,
+                    245.8
+                  ],
+                  [
+                    204,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5l-sprong-342"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    204,
+                    255
+                  ],
+                  [
+                    210,
+                    245.8
+                  ],
+                  [
+                    216,
+                    238
+                  ],
+                  [
+                    222,
+                    232.8
+                  ],
+                  [
+                    228,
+                    231
+                  ],
+                  [
+                    234,
+                    232.8
+                  ],
+                  [
+                    240,
+                    238
+                  ],
+                  [
+                    246,
+                    245.8
+                  ],
+                  [
+                    252,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5l-sprong-343"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    252,
+                    255
+                  ],
+                  [
+                    258,
+                    245.8
+                  ],
+                  [
+                    264,
+                    238
+                  ],
+                  [
+                    270,
+                    232.8
+                  ],
+                  [
+                    276,
+                    231
+                  ],
+                  [
+                    282,
+                    232.8
+                  ],
+                  [
+                    288,
+                    238
+                  ],
+                  [
+                    294,
+                    245.8
+                  ],
+                  [
+                    300,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5l-sprong-344"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    300,
+                    255
+                  ],
+                  [
+                    306,
+                    245.8
+                  ],
+                  [
+                    312,
+                    238
+                  ],
+                  [
+                    318,
+                    232.8
+                  ],
+                  [
+                    324,
+                    231
+                  ],
+                  [
+                    330,
+                    232.8
+                  ],
+                  [
+                    336,
+                    238
+                  ],
+                  [
+                    342,
+                    245.8
+                  ],
+                  [
+                    348,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5r-sprong-345"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    348,
+                    255
+                  ],
+                  [
+                    354,
+                    245.8
+                  ],
+                  [
+                    360,
+                    238
+                  ],
+                  [
+                    366,
+                    232.8
+                  ],
+                  [
+                    372,
+                    231
+                  ],
+                  [
+                    378,
+                    232.8
+                  ],
+                  [
+                    384,
+                    238
+                  ],
+                  [
+                    390,
+                    245.8
+                  ],
+                  [
+                    396,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5r-sprong-346"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    396,
+                    255
+                  ],
+                  [
+                    402,
+                    245.8
+                  ],
+                  [
+                    408,
+                    238
+                  ],
+                  [
+                    414,
+                    232.8
+                  ],
+                  [
+                    420,
+                    231
+                  ],
+                  [
+                    426,
+                    232.8
+                  ],
+                  [
+                    432,
+                    238
+                  ],
+                  [
+                    438,
+                    245.8
+                  ],
+                  [
+                    444,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5r-sprong-347"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    444,
+                    255
+                  ],
+                  [
+                    450,
+                    245.8
+                  ],
+                  [
+                    456,
+                    238
+                  ],
+                  [
+                    462,
+                    232.8
+                  ],
+                  [
+                    468,
+                    231
+                  ],
+                  [
+                    474,
+                    232.8
+                  ],
+                  [
+                    480,
+                    238
+                  ],
+                  [
+                    486,
+                    245.8
+                  ],
+                  [
+                    492,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5r-sprong-348"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    492,
+                    255
+                  ],
+                  [
+                    498,
+                    245.8
+                  ],
+                  [
+                    504,
+                    238
+                  ],
+                  [
+                    510,
+                    232.8
+                  ],
+                  [
+                    516,
+                    231
+                  ],
+                  [
+                    522,
+                    232.8
+                  ],
+                  [
+                    528,
+                    238
+                  ],
+                  [
+                    534,
+                    245.8
+                  ],
+                  [
+                    540,
+                    255
+                  ]
+                ],
+                "kleur": "geel",
+                "gesloten": false,
+                "dikte": 2,
+                "id": "l5r-sprong-349"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  180,
+                  212
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "l5l-aantal"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  420,
+                  212
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "l5r-aantal"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  540,
+                  300
+                ],
+                "straal": 26,
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "l5-kring"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  404,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "345 ≈ "
+                  },
+                  {
+                    "tekst": "350",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 38,
+                "uitlijning": "links",
+                "id": "l5-zin"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              230
+            ]
+          },
+          {
+            "id": "l7",
+            "uitleg": "Even nadenken voor we verder gaan.",
+            "doelen": [
+              "2.2.28"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Waarom rond je 345 af naar 350?",
+              "opties": [
+                {
+                  "tekst": "Omdat 345 dichter bij 350 ligt dan bij 340.",
+                  "uitleg": "Nee. Tel de sprongetjes: 5 naar 340 en 5 naar 350. Het is even ver."
+                },
+                {
+                  "tekst": "Omdat je een getal altijd naar boven afrondt.",
+                  "uitleg": "Nee. 342 rondde je naar beneden af: 342 ≈ 340. Dat ligt dichter bij."
+                },
+                {
+                  "tekst": "Omdat dat de afspraak is als het in het midden ligt.",
+                  "juist": true,
+                  "uitleg": "Juist! 345 ligt even ver van 340 als van 350. Voor dat geval is er een afspraak: naar boven."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: waarom wordt 345 dan 350? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk mee: de regel",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Kijk naar het cijfer rechts",
+            "uitleg": "Een getallenlijn tekenen duurt lang. Het kan sneller, met een regel. We ronden 347 nog eens af op een tiental. Het tiental is de plaats waarop we afronden: de kolom T. Ik kijk naar het cijfer rechts van die plaats. Dat is de 7, bij de eenheden.",
+            "doelen": [
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "k-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  125
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-n-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  125
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-n-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  125
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-n-E"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  430,
+                  110
+                ],
+                "straal": 27,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "k-kring-E"
+              }
+            ],
+            "wijsNaar": [
+              430,
+              110
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "De afrondingsregel",
+            "uitleg": "De regel: is dat cijfer 0, 1, 2, 3 of 4? Dan rond je naar beneden af. Is het 5, 6, 7, 8 of 9? Dan rond je naar boven af.",
+            "doelen": [
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "0, 1, 2, 3, 4: naar beneden",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "k-regel-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  460
+                ],
+                "delen": [
+                  {
+                    "tekst": "5, 6, 7, 8, 9: naar boven",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "k-regel-2"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              440
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Naar boven",
+            "uitleg": "Hier is het een 7: naar boven. Het cijfer van de tientallen wordt één meer: de 4 wordt 5. Alles rechts ervan wordt 0. 347 ≈ 350. Net zoals op de getallenlijn.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  238,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "≈"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "k-t-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-t-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-t-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-t-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  468,
+                  196
+                ],
+                "delen": [
+                  {
+                    "tekst": "tiental",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links",
+                "id": "k-t-label"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              190
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Op een honderdtal",
+            "uitleg": "Nu ronden we 347 af op een honderdtal. Nu kijk ik naar het cijfer rechts van de honderdtallen: de 4, bij de tientallen. 4: naar beneden. Het cijfer van de honderdtallen blijft 3. De tientallen en de eenheden worden 0. 347 ≈ 300.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  370,
+                  110
+                ],
+                "straal": 27,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "k-kring-T",
+                "vervangt": [
+                  "k-kring-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  238,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "≈"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "k-h-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-h-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-h-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "k-h-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  468,
+                  261
+                ],
+                "delen": [
+                  {
+                    "tekst": "honderdtal",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links",
+                "id": "k-h-label"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              110
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Rond elk getal af",
+            "uitleg": "Nu schatten we een som: 347 + 285. Schatten is snel rekenen met afgeronde getallen. Ik rond elk getal af op een tiental. 347 ≈ 350. Bij 285 is het cijfer rechts van de tientallen een 5: naar boven. 285 ≈ 290.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "347 + 285"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "k-som",
+                "vervangt": [
+                  "k-kop-H",
+                  "k-kop-T",
+                  "k-kop-E",
+                  "k-n-H",
+                  "k-n-T",
+                  "k-n-E",
+                  "k-regel-1",
+                  "k-regel-2",
+                  "k-t-is",
+                  "k-t-H",
+                  "k-t-T",
+                  "k-t-E",
+                  "k-t-label",
+                  "k-kring-T",
+                  "k-h-is",
+                  "k-h-H",
+                  "k-h-T",
+                  "k-h-E",
+                  "k-h-label"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  576,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "op een tiental",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "k-rang"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  150
+                ],
+                "delen": [
+                  {
+                    "tekst": "347 ≈ "
+                  },
+                  {
+                    "tekst": "350",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "k-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  215
+                ],
+                "delen": [
+                  {
+                    "tekst": "285 ≈ "
+                  },
+                  {
+                    "tekst": "290",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "k-b"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              200
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Schat de som",
+            "uitleg": "Nu tel ik de afgeronde getallen op: 350 + 290 = 640. Dus 347 + 285 ≈ 640. Reken je het precies uit, dan krijg je 347 + 285 = 632. Dat ligt dicht bij 640.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "350 + 290 = 640",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "k-schat"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  365
+                ],
+                "delen": [
+                  {
+                    "tekst": "347 + 285 ≈ "
+                  },
+                  {
+                    "tekst": "640",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "k-zin"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "Precies: 347 + 285 = 632",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-precies"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              355
+            ]
+          },
+          {
+            "id": "k7",
+            "uitleg": "Denk terug aan de getallenlijn van 340 tot 350.",
+            "doelen": [
+              "2.2.28"
+            ],
+            "teken": [],
+            "waarom": {
+              "vraag": "Waarom kijk je naar het cijfer rechts van de plaats waarop je afrondt?",
+              "modelantwoord": "Dat cijfer zegt hoe ver je al bent naar het volgende ronde getal. Bij 347 is het cijfer van de eenheden een 7. Je bent dus al voorbij het midden tussen 340 en 350. Daarom ligt 350 het dichtst bij. Dat zag je ook aan de sprongetjes."
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Op een tiental",
+            "uitleg": "Een nieuw getal: 4 638. We ronden het af op drie manieren. Ik doe de eerste voor: op een tiental. Ik kijk naar het cijfer rechts van de tientallen: de 8. 8: naar boven. Het cijfer van de tientallen wordt één meer: de 3 wordt 4. 4 638 ≈ 4 640.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "D",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "H",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "T",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "E",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden",
+                "id": "d-kop-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  125
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-n-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  125
+                ],
+                "delen": [
+                  {
+                    "tekst": "6"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-n-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  125
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-n-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  125
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-n-E"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  430,
+                  110
+                ],
+                "straal": 27,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "d-kring-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "≈"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "d-t-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-t-D"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-t-H"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-t-T"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-t-E"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  468,
+                  196
+                ],
+                "delen": [
+                  {
+                    "tekst": "tiental",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links",
+                "id": "d-t-label"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "0, 1, 2, 3, 4: naar beneden",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "d-regel-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  460
+                ],
+                "delen": [
+                  {
+                    "tekst": "5, 6, 7, 8, 9: naar boven",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "d-regel-2"
+              }
+            ],
+            "wijsNaar": [
+              430,
+              110
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Op een honderdtal",
+            "uitleg": "Nu jij. Rond 4 638 af op een honderdtal. Gebruik de regel onderaan het bord.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  370,
+                  110
+                ],
+                "straal": 27,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "d-kring-T",
+                "vervangt": [
+                  "d-kring-E"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "≈"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "d-h-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-h-D",
+                "verborgenTot": "d2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-h-H",
+                "verborgenTot": "d2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-h-T",
+                "verborgenTot": "d2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  265
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-h-E",
+                "verborgenTot": "d2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  468,
+                  261
+                ],
+                "delen": [
+                  {
+                    "tekst": "honderdtal",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links",
+                "id": "d-h-label"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              110
+            ],
+            "invul": {
+              "label": "Rond 4 638 af op een honderdtal. 4 638 ≈",
+              "antwoord": "4600",
+              "hints": [
+                "Naar welk cijfer kijk je? Het staat rechts van de honderdtallen.",
+                "Het is de 3, bij de tientallen. Ga je bij een 3 naar boven of naar beneden?",
+                "Alles rechts van de honderdtallen wordt 0. 4 638 ≈ 4 600."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "4640",
+                  "uitleg": "Je rondde af op een tiental. Op een honderdtal kijk je naar het cijfer rechts van de honderdtallen: de 3."
+                },
+                {
+                  "antwoord": "4700",
+                  "uitleg": "Je rondde naar boven af. Maar het cijfer rechts van de honderdtallen is een 3: naar beneden."
+                },
+                {
+                  "antwoord": "5000",
+                  "uitleg": "Je keek naar het verkeerde cijfer. Op een honderdtal kijk je naar het cijfer rechts van de honderdtallen: de 3."
+                },
+                {
+                  "antwoord": "46",
+                  "uitleg": "Je vergat de nullen. 46 is veel kleiner dan 4 638. Alles rechts van de honderdtallen wordt 0."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf het afgeronde getal op je wisbordje. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Op een duizendtal",
+            "uitleg": "Rond 4 638 nu af op een duizendtal. Nu kijk je naar het cijfer rechts van de duizendtallen: in de kring.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  310,
+                  110
+                ],
+                "straal": 27,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "d-kring-H",
+                "vervangt": [
+                  "d-kring-T"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  178,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "≈"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "d-d-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-d-D",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  310,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-d-H",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-d-T",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  430,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-d-E",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  468,
+                  326
+                ],
+                "delen": [
+                  {
+                    "tekst": "duizendtal",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links",
+                "id": "d-d-label"
+              }
+            ],
+            "wijsNaar": [
+              310,
+              110
+            ],
+            "invul": {
+              "label": "Rond 4 638 af op een duizendtal. 4 638 ≈",
+              "antwoord": "5000",
+              "hints": [
+                "Naar welk cijfer kijk je nu? Het staat rechts van de duizendtallen.",
+                "Het is de 6, bij de honderdtallen. Ga je bij een 6 naar boven of naar beneden?",
+                "Alles rechts van de duizendtallen wordt 0. 4 638 ≈ 5 000."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "4000",
+                  "uitleg": "Je rondde naar beneden af. Maar het cijfer rechts van de duizendtallen is een 6: naar boven."
+                },
+                {
+                  "antwoord": "4600",
+                  "uitleg": "Dat is 4 638 op een honderdtal. Nu rond je af op een duizendtal: kijk naar de 6."
+                },
+                {
+                  "antwoord": "5",
+                  "uitleg": "Je vergat de nullen. Alles rechts van de duizendtallen wordt 0."
+                }
+              ],
+              "naJuist": "Op een tiental, een honderdtal en een duizendtal krijg je drie verschillende getallen."
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Schat een verschil",
+            "uitleg": "Nu schatten we een verschil: 703 − 296. Rond elk getal af op een tiental. Ik doe 703 voor. Het cijfer rechts van de tientallen is een 3: naar beneden. 703 ≈ 700.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schat: 703 − 296"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "e-som",
+                "vervangt": [
+                  "d-kop-D",
+                  "d-kop-H",
+                  "d-kop-T",
+                  "d-kop-E",
+                  "d-n-D",
+                  "d-n-H",
+                  "d-n-T",
+                  "d-n-E",
+                  "d-t-is",
+                  "d-t-D",
+                  "d-t-H",
+                  "d-t-T",
+                  "d-t-E",
+                  "d-t-label",
+                  "d-regel-1",
+                  "d-regel-2",
+                  "d-h-is",
+                  "d-h-D",
+                  "d-h-H",
+                  "d-h-T",
+                  "d-h-E",
+                  "d-h-label",
+                  "d-kring-H",
+                  "d-d-is",
+                  "d-d-D",
+                  "d-d-H",
+                  "d-d-T",
+                  "d-d-E",
+                  "d-d-label"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  576,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "op een tiental",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "e-rang"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  160
+                ],
+                "delen": [
+                  {
+                    "tekst": "703 ≈ "
+                  },
+                  {
+                    "tekst": "700",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "links",
+                "id": "e-a"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              150
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Rond 296 af",
+            "uitleg": "Nu jij: rond 296 af op een tiental. Let goed op!",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  235
+                ],
+                "delen": [
+                  {
+                    "tekst": "296 ≈ "
+                  },
+                  {
+                    "tekst": "300",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "links",
+                "id": "e-b",
+                "verborgenTot": "d5",
+                "plaatshouder": "296 ≈ ?"
+              }
+            ],
+            "invul": {
+              "label": "Rond 296 af op een tiental. 296 ≈",
+              "antwoord": "300",
+              "hints": [
+                "Naar welk cijfer kijk je? Is het 0 tot 4, of 5 tot 9?",
+                "Het is een 6: naar boven. Het cijfer van de tientallen is een 9. Wat is 9 + 1, en past dat in één kolom?",
+                "9 + 1 = 10: 10 tientallen zijn 1 honderdtal. Het cijfer van de honderdtallen wordt 3, de rest 0. 296 ≈ 300."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "290",
+                  "uitleg": "Je rondde naar beneden af. Maar het cijfer rechts van de tientallen is een 6: naar boven."
+                },
+                {
+                  "antwoord": "2100",
+                  "uitleg": "Je schreef 10 bij de tientallen. Maar in één plaats past maar één cijfer. 10 tientallen zijn 1 honderdtal: dat gaat naar de honderdtallen."
+                },
+                {
+                  "antwoord": "30",
+                  "uitleg": "Je vergat een 0. Alleen het cijfer van de eenheden wordt 0: je getal heeft evenveel cijfers als 296."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje: 296 is ongeveer ... Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Reken de schatting",
+            "uitleg": "Ja: 296 ≈ 300. Het cijfer van de tientallen was een 9. Met één erbij wordt het 10, en dat past niet in één kolom: 10 tientallen zijn 1 honderdtal. Zo spring je naar 300. Reken nu met de afgeronde getallen.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  320
+                ],
+                "delen": [
+                  {
+                    "tekst": "700 − 300 = ",
+                    "kleur": "roze"
+                  },
+                  {
+                    "tekst": "400",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "links",
+                "id": "e-schat",
+                "verborgenTot": "d6",
+                "plaatshouder": "700 − 300 = ?"
+              }
+            ],
+            "invul": {
+              "label": "700 − 300 =",
+              "antwoord": "400",
+              "hints": [
+                "Hoeveel honderdtallen zijn 7 honderdtallen min 3 honderdtallen?",
+                "Reken met de cijfers van de honderdtallen: 7 − 3.",
+                "700 − 300 = 400."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "1000",
+                  "uitleg": "Je telde op. Bij een verschil trek je af: 700 − 300."
+                },
+                {
+                  "antwoord": "410",
+                  "uitleg": "Je rekende met 290. Maar 296 rondde je af naar boven: reken 700 − 300."
+                },
+                {
+                  "antwoord": "407",
+                  "uitleg": "Dat is het precieze verschil. Bij een schatting reken je met de afgeronde getallen: 700 − 300."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Vergelijk",
+            "uitleg": "Dus 703 − 296 ≈ 400. Precies is het 703 − 296 = 407. Dat ligt dicht bij 400. Zo helpt een schatting: kom je bij het cijferen 507 uit, dan weet je meteen dat er iets mis is.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  395
+                ],
+                "delen": [
+                  {
+                    "tekst": "703 − 296 ≈ "
+                  },
+                  {
+                    "tekst": "400",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "e-zin"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  460
+                ],
+                "delen": [
+                  {
+                    "tekst": "Precies: 703 − 296 = 407",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-precies"
+              }
+            ],
+            "wijsNaar": [
+              250,
+              450
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "deeldoel": "Lees het werk van Lien",
+            "uitleg": "Lien moest 2 449 afronden op een honderdtal. Lees wat ze op het bord schreef. Zij kwam 2 500 uit.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rondde Lien af:"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "f-titel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "Rond 2 449 af op een honderdtal."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "f-opdr"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "2 449 ≈ 2 450 ≈ 2 500"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "links",
+                "id": "f-lien"
+              }
+            ],
+            "wijsNaar": [
+              240,
+              215
+            ]
+          },
+          {
+            "id": "f2",
+            "uitleg": "Lien maakte één fout.",
+            "doelen": [
+              "2.2.28"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Welke fout maakte Lien?",
+              "opties": [
+                {
+                  "tekst": "Ze vergat de nullen achteraan.",
+                  "uitleg": "Nee. Ze schreef 2 500, met de nullen. De fout zit ergens anders."
+                },
+                {
+                  "tekst": "Ze rondde in twee stappen af.",
+                  "juist": true,
+                  "uitleg": "Juist! Eerst op een tiental, dan op een honderdtal. Rond in één keer af. Op een honderdtal kijk je naar het cijfer rechts van de honderdtallen: de 4. 4: naar beneden."
+                },
+                {
+                  "tekst": "Ze rondde af op een duizendtal.",
+                  "uitleg": "Nee. Op een duizendtal krijg je 2 000. Lien rondde af op een honderdtal, maar in twee stappen."
+                },
+                {
+                  "tekst": "Ze rondde 2 449 naar beneden af.",
+                  "uitleg": "Nee. Lien ging naar boven: van 2 449 naar 2 500. 2 500 is meer dan 2 449."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "Verbeter",
+            "uitleg": "Ik streep het werk van Lien door. Rond nu zelf 2 449 af op een honderdtal. Doe het in één keer.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  32,
+                  216
+                ],
+                "naar": [
+                  410,
+                  216
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "f-weg"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  40,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "2 449 ≈ "
+                  },
+                  {
+                    "tekst": "2 400",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "links",
+                "id": "f-goed",
+                "verborgenTot": "f3",
+                "plaatshouder": "2 449 ≈ ?"
+              }
+            ],
+            "invul": {
+              "label": "Rond 2 449 af op een honderdtal. 2 449 ≈",
+              "antwoord": "2400",
+              "hints": [
+                "Naar welk cijfer kijk je? Het staat rechts van de honderdtallen.",
+                "Het is de 4, bij de tientallen. Ga je bij een 4 naar boven of naar beneden?",
+                "4: naar beneden. Het cijfer van de honderdtallen blijft 4. Alles rechts ervan wordt 0. 2 449 ≈ 2 400."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "2500",
+                  "uitleg": "Dat is de uitkomst van Lien. Je rondde in stappen af. Kijk alleen naar de 4, bij de tientallen."
+                },
+                {
+                  "antwoord": "2450",
+                  "uitleg": "Je rondde af op een tiental. Hier rond je af op een honderdtal."
+                },
+                {
+                  "antwoord": "2000",
+                  "uitleg": "Je rondde af op een duizendtal. Hier rond je af op een honderdtal."
+                },
+                {
+                  "antwoord": "24",
+                  "uitleg": "Je vergat de nullen. Alles rechts van de honderdtallen wordt 0."
+                }
+              ],
+              "naJuist": "Van 2 400 tot 2 449 is 49. Van 2 449 tot 2 500 is 51. 2 400 ligt dus het dichtst bij."
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Rond alleen af",
+            "uitleg": "Nu doe je het helemaal alleen. Rond 996 af op een tiental. Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "Rond af op een tiental."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "a1-opdr"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "996 ≈ "
+                  },
+                  {
+                    "tekst": "1 000",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-zin",
+                "verborgenTot": "a1",
+                "plaatshouder": "996 ≈ ?"
+              }
+            ],
+            "invul": {
+              "label": "Rond 996 af op een tiental. 996 ≈",
+              "antwoord": "1000",
+              "zekerheid": true,
+              "hints": [
+                "Naar welk cijfer kijk je? Het staat rechts van de tientallen.",
+                "Het is een 6: naar boven. 996 ligt tussen 990 en het volgende tiental. Welk tiental is dat?",
+                "Na 990 komt 1 000. 996 ≈ 1 000."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "990",
+                  "uitleg": "Je rondde naar beneden af. Maar het cijfer rechts van de tientallen is een 6: naar boven."
+                },
+                {
+                  "antwoord": "9100",
+                  "uitleg": "Je schreef 10 bij de tientallen. In één plaats past maar één cijfer: 10 tientallen zijn 1 honderdtal. Het gaat verder naar links."
+                },
+                {
+                  "antwoord": "100",
+                  "uitleg": "Je vergat een 0. Alleen het cijfer van de eenheden wordt 0. Je getal is veel kleiner dan 996."
+                }
+              ],
+              "naJuist": "996 ligt tussen 990 en 1 000. 1 000 ligt het dichtst bij."
+            }
+          },
+          {
+            "id": "a2",
+            "deeldoel": "Rond alleen af",
+            "uitleg": "Rond 7 500 af op een duizendtal.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "Rond af op een duizendtal."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "a2-opdr",
+                "vervangt": [
+                  "a1-opdr",
+                  "a1-zin"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "7 500 ≈ "
+                  },
+                  {
+                    "tekst": "8 000",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-zin",
+                "verborgenTot": "a2",
+                "plaatshouder": "7 500 ≈ ?"
+              }
+            ],
+            "invul": {
+              "label": "Rond 7 500 af op een duizendtal. 7 500 ≈",
+              "antwoord": "8000",
+              "zekerheid": true,
+              "hints": [
+                "Naar welk cijfer kijk je? Het staat rechts van de duizendtallen.",
+                "Het is een 5. Wat is de afspraak bij een 5?",
+                "Bij een 5 rond je naar boven af. 7 500 ≈ 8 000."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "7000",
+                  "uitleg": "Je rondde naar beneden af. Maar 7 500 ligt precies in het midden. Wat is de afspraak bij een 5?"
+                },
+                {
+                  "antwoord": "7500",
+                  "uitleg": "7 500 is rond op een honderdtal. Maar op een duizendtal moet alles rechts van de duizendtallen 0 worden."
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "Je vergat de nullen. Alles rechts van de duizendtallen wordt 0."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Schat alleen",
+            "uitleg": "Schat de som 3 400 + 2 780. Rond elk getal af op een honderdtal en tel dan op.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  90
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schat de som. Rond af op een honderdtal."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "a3-opdr",
+                "vervangt": [
+                  "a2-opdr",
+                  "a2-zin"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 400 + 2 780 ≈ "
+                  },
+                  {
+                    "tekst": "6 200",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-zin",
+                "verborgenTot": "a3",
+                "plaatshouder": "3 400 + 2 780 ≈ ?"
+              }
+            ],
+            "invul": {
+              "label": "3 400 + 2 780 ≈",
+              "antwoord": "6200",
+              "zekerheid": true,
+              "hints": [
+                "Rond eerst 3 400 af. Het cijfer rechts van de honderdtallen is een 0.",
+                "3 400 is al rond: het blijft 3 400. Bij 2 780 is het een 8: 2 780 ≈ 2 800.",
+                "3 400 + 2 800 = 6 200."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "6180",
+                  "uitleg": "Dat is de precieze som. Een schatting reken je met de afgeronde getallen: 3 400 + 2 800."
+                },
+                {
+                  "antwoord": "6100",
+                  "uitleg": "Je rondde 2 780 naar beneden af. Het cijfer rechts van de honderdtallen is een 8: naar boven."
+                },
+                {
+                  "antwoord": "6000",
+                  "uitleg": "Je rondde af op een duizendtal. Hier rond je af op een honderdtal."
+                }
+              ],
+              "naJuist": "3 400 was al rond. Dat getal blijft hetzelfde."
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "Ontmasker een fout",
+            "uitleg": "Sam rekende 8 210 − 3 870. Hij kwam 5 340 uit. Klopt dat? Schat eerst het verschil: rond elk getal af op een honderdtal en trek dan af.",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "Sam kwam 5 340 uit."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "a4-sam",
+                "vervangt": [
+                  "a3-opdr",
+                  "a3-zin"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  125
+                ],
+                "delen": [
+                  {
+                    "tekst": "Schat het verschil. Rond af op een honderdtal."
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "a4-opdr"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "8 210 − 3 870 ≈ "
+                  },
+                  {
+                    "tekst": "4 300",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-zin",
+                "verborgenTot": "a4",
+                "plaatshouder": "8 210 − 3 870 ≈ ?"
+              }
+            ],
+            "invul": {
+              "label": "8 210 − 3 870 ≈",
+              "antwoord": "4300",
+              "zekerheid": true,
+              "hints": [
+                "Rond eerst 8 210 af. Het cijfer rechts van de honderdtallen is een 1.",
+                "8 210 ≈ 8 200 en 3 870 ≈ 3 900.",
+                "8 200 − 3 900 = 4 300."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "5340",
+                  "uitleg": "Dat is de uitkomst van Sam. Schat zelf: rond elk getal af op een honderdtal en trek af."
+                },
+                {
+                  "antwoord": "4340",
+                  "uitleg": "Dat is het precieze verschil. Een schatting reken je met de afgeronde getallen: 8 200 − 3 900."
+                },
+                {
+                  "antwoord": "4400",
+                  "uitleg": "Je rondde 3 870 naar beneden af. Het cijfer rechts van de honderdtallen is een 7: naar boven."
+                },
+                {
+                  "antwoord": "4000",
+                  "uitleg": "Je rondde af op een duizendtal. Hier rond je af op een honderdtal."
+                }
+              ],
+              "naJuist": "Sam kwam 5 340 uit. Dat ligt ver van 4 300. Sam rekende dus fout: precies is het 4 340."
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo rond je af en zo schat je. Lees de stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.2.26",
+              "2.2.28"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  66
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Zoek de plaats waarop je afrondt."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-sam",
+                  "a4-opdr",
+                  "a4-zin"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  124
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Kijk naar het cijfer rechts ervan."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  182
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. 0, 1, 2, 3, 4: naar beneden."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  240
+                ],
+                "delen": [
+                  {
+                    "tekst": "5, 6, 7, 8, 9: naar boven."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  298
+                ],
+                "delen": [
+                  {
+                    "tekst": "4. Alles rechts ervan wordt 0."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  356
+                ],
+                "delen": [
+                  {
+                    "tekst": "5. Rond in één keer af, niet in stappen."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-5"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  414
+                ],
+                "delen": [
+                  {
+                    "tekst": "6. Schatten: rond af, reken dan."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  472
+                ],
+                "delen": [
+                  {
+                    "tekst": "≈ lees je als \"is ongeveer\".",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-7"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

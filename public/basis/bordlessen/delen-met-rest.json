@@ -1,0 +1,5341 @@
+{
+  "soort": "bordles",
+  "titel": "Delen met rest",
+  "config": {
+    "standaardSnelheid": "normaal",
+    "leerdoel": "Ik deel getallen tot 100, ook als er iets overblijft. Ik vind het quotiënt en de rest. En ik weet: de rest is altijd kleiner dan de deler.",
+    "woorden": [
+      {
+        "woord": "delen",
+        "uitleg": "Eerlijk verdelen of groepjes maken. 23 : 4 lees je als 23 gedeeld door 4."
+      },
+      {
+        "woord": "deeltal",
+        "uitleg": "Het getal dat je deelt: zoveel heb je. In 23 : 4 is 23 het deeltal."
+      },
+      {
+        "woord": "deler",
+        "uitleg": "Het getal waardoor je deelt. In 23 : 4 is 4 de deler."
+      },
+      {
+        "woord": "quotiënt",
+        "uitleg": "De uitkomst van een deling: zo vaak past de deler in het deeltal. In 23 : 4 = 5 rest 3 is 5 het quotiënt."
+      },
+      {
+        "woord": "rest",
+        "uitleg": "Wat overblijft. In 23 : 4 = 5 rest 3 is 3 de rest. De rest is altijd kleiner dan de deler."
+      },
+      {
+        "woord": "opgaande deling",
+        "uitleg": "Een deling waarbij niets overblijft: de rest is 0. 72 : 9 = 8 gaat op."
+      },
+      {
+        "woord": "niet-opgaande deling",
+        "uitleg": "Een deling waarbij iets overblijft. 23 : 4 = 5 rest 3 gaat niet op."
+      },
+      {
+        "woord": "verdelingsdeling",
+        "uitleg": "Eerlijk verdelen. 23 knikkers over 4 kinderen: hoeveel krijgt elk kind?"
+      },
+      {
+        "woord": "verhoudingsdeling",
+        "uitleg": "Groepjes maken. 23 knikkers in zakjes van 4: hoeveel zakjes?"
+      },
+      {
+        "woord": "tafel",
+        "uitleg": "De tafel van 4 is 4, 8, 12, 16, 20 ... Telkens 4 erbij."
+      },
+      {
+        "woord": "getallenlijn",
+        "uitleg": "Een lijn met de getallen op een rij, van klein naar groot. Je kan erop springen."
+      }
+    ],
+    "instapvraag": {
+      "id": "instap",
+      "uitleg": "Eerst een korte vraag. Reken ze op papier. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.2.12"
+      ],
+      "teken": [
+        {
+          "soort": "tekst",
+          "plek": [
+            120,
+            220
+          ],
+          "delen": [
+            {
+              "tekst": "44"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-a"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            175,
+            220
+          ],
+          "delen": [
+            {
+              "tekst": ":"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-deel"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            220,
+            220
+          ],
+          "delen": [
+            {
+              "tekst": "6"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-b"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            270,
+            220
+          ],
+          "delen": [
+            {
+              "tekst": "="
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-is"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            325,
+            220
+          ],
+          "delen": [
+            {
+              "tekst": "7",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-q",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            395,
+            220
+          ],
+          "delen": [
+            {
+              "tekst": "rest"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-restw"
+        },
+        {
+          "soort": "tekst",
+          "plek": [
+            465,
+            220
+          ],
+          "delen": [
+            {
+              "tekst": "2",
+              "kleur": "groen"
+            }
+          ],
+          "grootte": 46,
+          "uitlijning": "midden",
+          "id": "i-r",
+          "verborgenTot": "instap",
+          "plaatshouder": "?"
+        }
+      ],
+      "invul": {
+        "label": "Wat is de rest bij 44 : 6?",
+        "antwoord": "2",
+        "hints": []
+      }
+    },
+    "fases": [
+      {
+        "id": "knikkers",
+        "soort": "kijk",
+        "titel": "Kijk mee: knikkers",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Eerlijk verdelen",
+            "uitleg": "We gaan delen. Ik heb 23 knikkers. Ik verdeel ze eerlijk over 4 kinderen. Eerlijk wil zeggen: elk kind krijgt even veel. Hoeveel knikkers krijgt elk kind?",
+            "doelen": [
+              "2.2.3"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "23 knikkers, 4 kinderen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-titel"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  70,
+                  105
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  96,
+                  105
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  122,
+                  105
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  148,
+                  105
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  174,
+                  105
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  200,
+                  105
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p5"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  226,
+                  105
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p6"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  252,
+                  105
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p7"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  70,
+                  131
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p8"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  96,
+                  131
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p9"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  122,
+                  131
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p10"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  148,
+                  131
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p11"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  174,
+                  131
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p12"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  200,
+                  131
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p13"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  226,
+                  131
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p14"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  252,
+                  131
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p15"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  70,
+                  157
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p16"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  96,
+                  157
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p17"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  122,
+                  157
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p18"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  148,
+                  157
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p19"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  174,
+                  157
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p20"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  200,
+                  157
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p21"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  226,
+                  157
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-p22"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    40,
+                    225
+                  ],
+                  [
+                    155,
+                    225
+                  ],
+                  [
+                    155,
+                    265
+                  ],
+                  [
+                    40,
+                    265
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "k-bak0"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    175,
+                    225
+                  ],
+                  [
+                    290,
+                    225
+                  ],
+                  [
+                    290,
+                    265
+                  ],
+                  [
+                    175,
+                    265
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "k-bak1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    310,
+                    225
+                  ],
+                  [
+                    425,
+                    225
+                  ],
+                  [
+                    425,
+                    265
+                  ],
+                  [
+                    310,
+                    265
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "k-bak2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    445,
+                    225
+                  ],
+                  [
+                    560,
+                    225
+                  ],
+                  [
+                    560,
+                    265
+                  ],
+                  [
+                    445,
+                    265
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "k-bak3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  97,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "kind 1",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "k-kind0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  232,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "kind 2",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "k-kind1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  367,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "kind 3",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "k-kind2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  502,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "kind 4",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "k-kind3"
+              }
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Rondje per rondje",
+            "uitleg": "Ik deel rondjes uit. Elk kind krijgt 1 knikker, dan nog 1, en nog 1. Na 5 rondjes heeft elk kind 5 knikkers. Dat zijn er samen 5 × 4 = 20. Er liggen nog 3 knikkers. Voor nog een rondje heb ik er 4 nodig: 3 is te weinig. Elk kind krijgt dus 5 knikkers, en er blijven 3 over.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  55,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b0-0",
+                "vervangt": [
+                  "k-p0",
+                  "k-p1",
+                  "k-p2",
+                  "k-p3",
+                  "k-p4",
+                  "k-p5",
+                  "k-p6",
+                  "k-p7",
+                  "k-p8",
+                  "k-p9",
+                  "k-p10",
+                  "k-p11",
+                  "k-p12",
+                  "k-p13",
+                  "k-p14",
+                  "k-p15",
+                  "k-p16",
+                  "k-p17",
+                  "k-p18",
+                  "k-p19"
+                ]
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  190,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b1-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  325,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b2-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  460,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b3-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  76,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b0-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  211,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b1-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  346,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b2-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  481,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b3-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  97,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b0-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  232,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b1-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  367,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b2-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  502,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b3-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  118,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b0-3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  253,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b1-3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  388,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b2-3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  523,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b3-3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  139,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b0-4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  274,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b1-4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  409,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b2-4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  544,
+                  245
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "k-b3-4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    160,
+                    143
+                  ],
+                  [
+                    240,
+                    143
+                  ],
+                  [
+                    240,
+                    171
+                  ],
+                  [
+                    160,
+                    171
+                  ]
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "k-over"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  256,
+                  167
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 over",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-overt"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "Elk kind krijgt 5.",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "k-elk"
+              }
+            ],
+            "wijsNaar": [
+              200,
+              157
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Zakjes van 4",
+            "uitleg": "Nu een ander verhaal, met dezelfde getallen. Weer 23 knikkers. Nu stop ik telkens 4 knikkers in een zakje. Hoeveel zakjes kan ik vullen? Ik tel: 1, 2, 3, 4, 5 zakjes. Dat zijn 20 knikkers. Er blijven 3 over. Voor nog een zakje heb ik er 4 nodig: te weinig.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "23 knikkers, zakjes van 4"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "z-titel",
+                "vervangt": [
+                  "k-titel",
+                  "k-p20",
+                  "k-p21",
+                  "k-p22",
+                  "k-bak0",
+                  "k-bak1",
+                  "k-bak2",
+                  "k-bak3",
+                  "k-kind0",
+                  "k-kind1",
+                  "k-kind2",
+                  "k-kind3",
+                  "k-b0-0",
+                  "k-b1-0",
+                  "k-b2-0",
+                  "k-b3-0",
+                  "k-b0-1",
+                  "k-b1-1",
+                  "k-b2-1",
+                  "k-b3-1",
+                  "k-b0-2",
+                  "k-b1-2",
+                  "k-b2-2",
+                  "k-b3-2",
+                  "k-b0-3",
+                  "k-b1-3",
+                  "k-b2-3",
+                  "k-b3-3",
+                  "k-b0-4",
+                  "k-b1-4",
+                  "k-b2-4",
+                  "k-b3-4",
+                  "k-over",
+                  "k-overt",
+                  "k-elk"
+                ]
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    40,
+                    92
+                  ],
+                  [
+                    102,
+                    92
+                  ],
+                  [
+                    102,
+                    156
+                  ],
+                  [
+                    40,
+                    156
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "z-zak0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  57,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-0-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  85,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-0-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  57,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-0-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  85,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-0-3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    130,
+                    92
+                  ],
+                  [
+                    192,
+                    92
+                  ],
+                  [
+                    192,
+                    156
+                  ],
+                  [
+                    130,
+                    156
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "z-zak1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  147,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-1-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  175,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-1-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  147,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-1-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  175,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-1-3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    220,
+                    92
+                  ],
+                  [
+                    282,
+                    92
+                  ],
+                  [
+                    282,
+                    156
+                  ],
+                  [
+                    220,
+                    156
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "z-zak2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  237,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-2-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  265,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-2-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  237,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-2-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  265,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-2-3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    310,
+                    92
+                  ],
+                  [
+                    372,
+                    92
+                  ],
+                  [
+                    372,
+                    156
+                  ],
+                  [
+                    310,
+                    156
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "z-zak3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  327,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-3-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  355,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-3-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  327,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-3-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  355,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-3-3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    400,
+                    92
+                  ],
+                  [
+                    462,
+                    92
+                  ],
+                  [
+                    462,
+                    156
+                  ],
+                  [
+                    400,
+                    156
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "z-zak4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  417,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-4-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  445,
+                  110
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-4-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  417,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-4-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  445,
+                  138
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-4-3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  490,
+                  124
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-los0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  516,
+                  124
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-los1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  542,
+                  124
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "z-los2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    476,
+                    108
+                  ],
+                  [
+                    556,
+                    108
+                  ],
+                  [
+                    556,
+                    140
+                  ],
+                  [
+                    476,
+                    140
+                  ]
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "z-over"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  251,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "5 zakjes",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "z-zakt"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  516,
+                  200
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 over",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "z-overt"
+              }
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Eén deling",
+            "uitleg": "Twee verhalen, maar dezelfde deling: 23 : 4. Bij het verdelen is 5 wat elk kind krijgt. Bij de zakjes is 5 het aantal zakjes. De 3 is in allebei hetzelfde: de knikkers die overblijven. Dat heet de rest. Ik schrijf: 23 : 4 = 5 rest 3. Of je nu eerlijk verdeelt of groepjes maakt: het is dezelfde deling.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  262
+                ],
+                "delen": [
+                  {
+                    "tekst": "Verdelen: elk kind 5, 3 over"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "z-verd"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  312
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zakjes van 4: 5 zakjes, 3 over"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "z-verh"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "23"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "z-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "z-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "z-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "z-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "z-q"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "z-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "z-r"
+              }
+            ]
+          },
+          {
+            "id": "k5",
+            "uitleg": "Even nadenken voor we verder gaan.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [],
+            "keuze": {
+              "vraag": "Wat is de 3 in het verhaal van de zakjes?",
+              "opties": [
+                {
+                  "tekst": "3 volle zakjes.",
+                  "uitleg": "Nee. Er zijn 5 volle zakjes. De 3 knikkers zitten in geen enkel zakje."
+                },
+                {
+                  "tekst": "3 knikkers zonder zakje.",
+                  "juist": true,
+                  "uitleg": "Juist. Dat is de rest. Voor een vol zakje heb je 4 knikkers nodig, en er zijn er maar 3."
+                },
+                {
+                  "tekst": "3 knikkers in elk zakje.",
+                  "uitleg": "Nee. In elk zakje zitten 4 knikkers. Zo groot is elk zakje."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: wat is de 3? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "tafel",
+        "soort": "kijk",
+        "titel": "Kijk mee: met de tafel",
+        "stappen": [
+          {
+            "id": "n1",
+            "deeldoel": "Spring met de tafel",
+            "uitleg": "Knikkers tekenen duurt lang. Het kan sneller met de tafel van 4. Op de getallenlijn spring ik van 0, telkens 4 verder: 4, 8, 12, 16, 20. Elke sprong is een zakje van 4.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "23 : 4 met de tafel van 4"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-titel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  210
+                ],
+                "naar": [
+                  540,
+                  210
+                ],
+                "dikte": 3,
+                "id": "t-as"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  50,
+                  202
+                ],
+                "naar": [
+                  50,
+                  218
+                ],
+                "dikte": 3,
+                "id": "t-st0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  50,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-get0"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  130,
+                  202
+                ],
+                "naar": [
+                  130,
+                  218
+                ],
+                "dikte": 3,
+                "id": "t-st4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  130,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-get4"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  210,
+                  202
+                ],
+                "naar": [
+                  210,
+                  218
+                ],
+                "dikte": 3,
+                "id": "t-st8"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  210,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-get8"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  290,
+                  202
+                ],
+                "naar": [
+                  290,
+                  218
+                ],
+                "dikte": 3,
+                "id": "t-st12"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  290,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "12"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-get12"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  370,
+                  202
+                ],
+                "naar": [
+                  370,
+                  218
+                ],
+                "dikte": 3,
+                "id": "t-st16"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  370,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "16"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-get16"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  450,
+                  202
+                ],
+                "naar": [
+                  450,
+                  218
+                ],
+                "dikte": 3,
+                "id": "t-st20"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "20"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-get20"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  510,
+                  196
+                ],
+                "naar": [
+                  510,
+                  224
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "t-st23"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  510,
+                  246
+                ],
+                "delen": [
+                  {
+                    "tekst": "23",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-get23"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    50,
+                    206
+                  ],
+                  [
+                    60,
+                    194.6
+                  ],
+                  [
+                    70,
+                    186.5
+                  ],
+                  [
+                    80,
+                    181.6
+                  ],
+                  [
+                    90,
+                    180
+                  ],
+                  [
+                    100,
+                    181.6
+                  ],
+                  [
+                    110,
+                    186.5
+                  ],
+                  [
+                    120,
+                    194.6
+                  ],
+                  [
+                    130,
+                    206
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "t-sp1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  90,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-nr1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    130,
+                    206
+                  ],
+                  [
+                    140,
+                    194.6
+                  ],
+                  [
+                    150,
+                    186.5
+                  ],
+                  [
+                    160,
+                    181.6
+                  ],
+                  [
+                    170,
+                    180
+                  ],
+                  [
+                    180,
+                    181.6
+                  ],
+                  [
+                    190,
+                    186.5
+                  ],
+                  [
+                    200,
+                    194.6
+                  ],
+                  [
+                    210,
+                    206
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "t-sp2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  170,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-nr2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    210,
+                    206
+                  ],
+                  [
+                    220,
+                    194.6
+                  ],
+                  [
+                    230,
+                    186.5
+                  ],
+                  [
+                    240,
+                    181.6
+                  ],
+                  [
+                    250,
+                    180
+                  ],
+                  [
+                    260,
+                    181.6
+                  ],
+                  [
+                    270,
+                    186.5
+                  ],
+                  [
+                    280,
+                    194.6
+                  ],
+                  [
+                    290,
+                    206
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "t-sp3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  250,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-nr3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    290,
+                    206
+                  ],
+                  [
+                    300,
+                    194.6
+                  ],
+                  [
+                    310,
+                    186.5
+                  ],
+                  [
+                    320,
+                    181.6
+                  ],
+                  [
+                    330,
+                    180
+                  ],
+                  [
+                    340,
+                    181.6
+                  ],
+                  [
+                    350,
+                    186.5
+                  ],
+                  [
+                    360,
+                    194.6
+                  ],
+                  [
+                    370,
+                    206
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "t-sp4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  330,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "4",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-nr4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    370,
+                    206
+                  ],
+                  [
+                    380,
+                    194.6
+                  ],
+                  [
+                    390,
+                    186.5
+                  ],
+                  [
+                    400,
+                    181.6
+                  ],
+                  [
+                    410,
+                    180
+                  ],
+                  [
+                    420,
+                    181.6
+                  ],
+                  [
+                    430,
+                    186.5
+                  ],
+                  [
+                    440,
+                    194.6
+                  ],
+                  [
+                    450,
+                    206
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "t-sp5"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  410,
+                  170
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-nr5"
+              }
+            ]
+          },
+          {
+            "id": "n2",
+            "deeldoel": "Te veel",
+            "uitleg": "Nog een sprong is 24. Maar 24 is meer dan 23: dat is te veel. Ik sprong dus 5 keer. Van 20 tot 23 is nog 3: 23 − 20 = 3. Dat stukje is de rest.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    450,
+                    206
+                  ],
+                  [
+                    460,
+                    194.6
+                  ],
+                  [
+                    470,
+                    186.5
+                  ],
+                  [
+                    480,
+                    181.6
+                  ],
+                  [
+                    490,
+                    180
+                  ],
+                  [
+                    500,
+                    181.6
+                  ],
+                  [
+                    510,
+                    186.5
+                  ],
+                  [
+                    520,
+                    194.6
+                  ],
+                  [
+                    530,
+                    206
+                  ]
+                ],
+                "kleur": "roze",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "t-teveel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  490,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "24 is te veel",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "t-teveelt"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  450,
+                  210
+                ],
+                "naar": [
+                  510,
+                  210
+                ],
+                "kleur": "groen",
+                "dikte": 7,
+                "id": "t-rest"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  480,
+                  284
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest 3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "t-restt"
+              }
+            ],
+            "wijsNaar": [
+              480,
+              210
+            ]
+          },
+          {
+            "id": "n3",
+            "deeldoel": "Schrijf de deling",
+            "uitleg": "Nu schrijf ik het op: 23 : 4 = 5 rest 3. 23 is het deeltal: zoveel heb je. 4 is de deler. 5 is het quotiënt: zo vaak past 4 in 23. 3 is de rest: wat overblijft. Blijft er niets over? Dan is de rest 0 en gaat de deling op.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "23"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "t-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "t-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "4"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "t-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "t-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "t-q"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "t-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  370
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "t-r"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  412
+                ],
+                "delen": [
+                  {
+                    "tekst": "deeltal",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-naam-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  412
+                ],
+                "delen": [
+                  {
+                    "tekst": "deler",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-naam-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  412
+                ],
+                "delen": [
+                  {
+                    "tekst": "quotiënt",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-naam-q"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  412
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden",
+                "id": "t-naam-r"
+              }
+            ]
+          },
+          {
+            "id": "n4",
+            "deeldoel": "Controleer",
+            "uitleg": "Ik controleer. 5 zakjes van 4 is 5 × 4 = 20. Ik tel de rest erbij: 20 + 3 = 23. Dat is het deeltal: het klopt. Korter: 5 × 4 + 3 = 23.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  468
+                ],
+                "delen": [
+                  {
+                    "tekst": "Controle: 5 × 4 + 3 = 23",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "t-contr"
+              }
+            ]
+          },
+          {
+            "id": "n5",
+            "deeldoel": "De rest is kleiner",
+            "uitleg": "Kijk naar de rest en de deler. De rest 3 is kleiner dan de deler 4. Dat moet altijd zo zijn. Stel dat ik maar 4 zakjes maak: 4 × 4 = 16. Dan blijven er 23 − 16 = 7 knikkers over. Met 7 knikkers vul ik nog een zakje van 4. Is de rest even groot als de deler of groter? Dan kan er nog een groepje bij.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  220,
+                  355
+                ],
+                "straal": 25,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "t-kring-b"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  465,
+                  355
+                ],
+                "straal": 25,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "t-kring-r"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  570,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "3 is kleiner dan 4",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "rechts",
+                "id": "t-regel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  570,
+                  106
+                ],
+                "delen": [
+                  {
+                    "tekst": "4 zakjes: 23 − 16 = 7 over",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "t-vier"
+              }
+            ]
+          },
+          {
+            "id": "n6",
+            "uitleg": "Kijk nog eens naar de rest en de deler op het bord.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [],
+            "waarom": {
+              "vraag": "Waarom kan de rest bij delen door 4 nooit 4 of meer zijn?",
+              "modelantwoord": "Met 4 knikkers of meer kan je nog een zakje van 4 vullen. Of je kan elk kind nog 1 knikker geven. Dan wordt het quotiënt 1 groter. Daarom is de rest altijd kleiner dan de deler."
+            },
+            "klasmoment": {
+              "opdracht": "Overleg met je buur: waarom? Steek daarna je vinger op."
+            }
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Doe mee",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Vul de doosjes",
+            "uitleg": "Een nieuw verhaal: 17 koekjes. In elk doosje gaan 3 koekjes. Hoeveel doosjes kan je vullen? Ik teken de koekjes en vul de doosjes: telkens 3. De deling is 17 : 3.",
+            "doelen": [
+              "2.2.3"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "17 koekjes, 3 in elk doosje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-titel"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    30,
+                    100
+                  ],
+                  [
+                    102,
+                    100
+                  ],
+                  [
+                    102,
+                    132
+                  ],
+                  [
+                    30,
+                    132
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "d-doos0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  44,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-0-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  66,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-0-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  88,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-0-2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    116,
+                    100
+                  ],
+                  [
+                    188,
+                    100
+                  ],
+                  [
+                    188,
+                    132
+                  ],
+                  [
+                    116,
+                    132
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "d-doos1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  130,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-1-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  152,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-1-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  174,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-1-2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    202,
+                    100
+                  ],
+                  [
+                    274,
+                    100
+                  ],
+                  [
+                    274,
+                    132
+                  ],
+                  [
+                    202,
+                    132
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "d-doos2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  216,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-2-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  238,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-2-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  260,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-2-2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    288,
+                    100
+                  ],
+                  [
+                    360,
+                    100
+                  ],
+                  [
+                    360,
+                    132
+                  ],
+                  [
+                    288,
+                    132
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "d-doos3"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  302,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-3-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  324,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-3-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  346,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-3-2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    374,
+                    100
+                  ],
+                  [
+                    446,
+                    100
+                  ],
+                  [
+                    446,
+                    132
+                  ],
+                  [
+                    374,
+                    132
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "d-doos4"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  388,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-4-0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  410,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-4-1"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  432,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-4-2"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  480,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-los0"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  504,
+                  116
+                ],
+                "straal": 8,
+                "dikte": 3,
+                "id": "d-los1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "17"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "5",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-q",
+                "verborgenTot": "d2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  250
+                ],
+                "delen": [
+                  {
+                    "tekst": "2",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "d-r",
+                "verborgenTot": "d3",
+                "plaatshouder": "?"
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Het quotiënt",
+            "uitleg": "Nu jij. Tel de volle doosjes.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [],
+            "invul": {
+              "label": "Hoeveel volle doosjes zijn er?",
+              "antwoord": "5",
+              "hints": [
+                "Elk blauw kader is een doosje. Hoeveel kaders zie je?",
+                "Tel de kaders één voor één. Tel de losse koekjes niet mee.",
+                "Er zijn 5 volle doosjes. 5 × 3 = 15 koekjes."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "6",
+                  "uitleg": "Voor nog een doosje heb je 3 koekjes nodig. Zoveel losse koekjes zijn er niet. Tel alleen de volle doosjes."
+                },
+                {
+                  "antwoord": "4",
+                  "uitleg": "Je telde te weinig doosjes. Tel elk blauw kader, van links naar rechts."
+                },
+                {
+                  "antwoord": "15",
+                  "uitleg": "Je telde de koekjes in de doosjes. Hier tel je de doosjes zelf: de blauwe kaders."
+                }
+              ],
+              "naJuist": "Het quotiënt is 5."
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf op je wisbordje hoeveel volle doosjes er zijn. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d3",
+            "deeldoel": "De rest",
+            "uitleg": "En de koekjes die overblijven?",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [],
+            "invul": {
+              "label": "Hoeveel koekjes blijven over?",
+              "antwoord": "2",
+              "hints": [
+                "Kijk naar de koekjes buiten de doosjes.",
+                "Tel de koekjes die in geen enkel doosje zitten.",
+                "17 − 15 = 2. De rest is 2."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "5",
+                  "uitleg": "5 is het aantal volle doosjes: het quotiënt. Hier vraag ik hoeveel koekjes overblijven, buiten de doosjes."
+                },
+                {
+                  "antwoord": "1",
+                  "uitleg": "Je rekende met 6 doosjes. Maar een 6de doosje kan je niet vullen. Tel de koekjes buiten de doosjes."
+                },
+                {
+                  "antwoord": "0",
+                  "uitleg": "Er blijven wel koekjes over. Kijk naar de koekjes buiten de doosjes."
+                }
+              ],
+              "naJuist": "17 : 3 = 5 rest 2."
+            }
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Controleer",
+            "uitleg": "Controleer nu zelf. Tel de koekjes in de doosjes en de rest samen. Krijg je 17, dan klopt het.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  360
+                ],
+                "delen": [
+                  {
+                    "tekst": "Controle: 5 × 3 + 2 = 17",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "d-contr",
+                "verborgenTot": "d4",
+                "plaatshouder": "Controle: 5 × 3 + 2 = ?"
+              }
+            ],
+            "invul": {
+              "label": "5 × 3 + 2 =",
+              "antwoord": "17",
+              "hints": [
+                "Hoeveel is 5 × 3?",
+                "Reken eerst 5 × 3. Tel daarna de rest 2 erbij.",
+                "5 × 3 = 15. 15 + 2 = 17. Dat is het deeltal: het klopt."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "15",
+                  "uitleg": "Dat is 5 × 3. Tel de rest 2 er nog bij."
+                },
+                {
+                  "antwoord": "10",
+                  "uitleg": "Je telde 5, 3 en 2 op. Reken eerst 5 × 3, en tel dan 2 erbij."
+                }
+              ],
+              "naJuist": "17 is het deeltal. De deling klopt."
+            }
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Gaat het op?",
+            "uitleg": "Ik leg er nog 1 koekje bij: nu zijn er 18. De losse koekjes vullen samen nog een doosje. Ik schrijf de nieuwe deling. Hoeveel koekjes blijven er nu over?",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "18 koekjes, 3 in elk doosje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "g-titel",
+                "vervangt": [
+                  "d-titel"
+                ]
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  528,
+                  116
+                ],
+                "straal": 8,
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "g-erbij"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    466,
+                    100
+                  ],
+                  [
+                    542,
+                    100
+                  ],
+                  [
+                    542,
+                    132
+                  ],
+                  [
+                    466,
+                    132
+                  ]
+                ],
+                "kleur": "blauw",
+                "dikte": 3,
+                "id": "g-doos"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "18"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "3"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-q"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  440
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "g-r",
+                "verborgenTot": "d5",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Hoeveel koekjes blijven over bij 18 : 3?",
+              "antwoord": "0",
+              "hints": [
+                "Liggen er nog koekjes buiten de doosjes?",
+                "Tel de koekjes die in geen enkel doosje zitten. Typ dat aantal als een getal.",
+                "Er blijft niets over: de rest is 0. De deling gaat op."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "geen",
+                  "uitleg": "Juist gedacht: er blijft niets over. Typ dat als een getal."
+                },
+                {
+                  "antwoord": "niets",
+                  "uitleg": "Juist gedacht: er blijft niets over. Typ dat als een getal."
+                },
+                {
+                  "antwoord": "2",
+                  "uitleg": "Dat was de rest van 17 : 3. Nu kwam er 1 koekje bij. Kijk opnieuw naar de doosjes."
+                },
+                {
+                  "antwoord": "3",
+                  "uitleg": "3 koekjes vullen samen het laatste doosje. Liggen er nog koekjes buiten de doosjes?"
+                },
+                {
+                  "antwoord": "6",
+                  "uitleg": "6 is het aantal volle doosjes: het quotiënt. Hier vraag ik wat overblijft."
+                }
+              ],
+              "naJuist": "18 : 3 = 6 rest 0. De deling gaat op: er is geen rest. Je mag ook 18 : 3 = 6 schrijven."
+            }
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Spring met de tafel",
+            "uitleg": "Een nieuw verhaal: 45 stickers. Ik verdeel ze eerlijk over 7 kinderen. Dat is 45 : 7. Ik deel rondjes uit: elk kind krijgt telkens 1 sticker. Eén rondje is dus 7 stickers: één sprong van 7. Ik spring met de tafel van 7: 7, 14, 21, 28, 35 ... Ga jij verder.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "45 stickers, eerlijk over 7 kinderen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "e-titel",
+                "vervangt": [
+                  "d-doos0",
+                  "d-0-0",
+                  "d-0-1",
+                  "d-0-2",
+                  "d-doos1",
+                  "d-1-0",
+                  "d-1-1",
+                  "d-1-2",
+                  "d-doos2",
+                  "d-2-0",
+                  "d-2-1",
+                  "d-2-2",
+                  "d-doos3",
+                  "d-3-0",
+                  "d-3-1",
+                  "d-3-2",
+                  "d-doos4",
+                  "d-4-0",
+                  "d-4-1",
+                  "d-4-2",
+                  "d-los0",
+                  "d-los1",
+                  "d-a",
+                  "d-deel",
+                  "d-b",
+                  "d-is",
+                  "d-q",
+                  "d-restw",
+                  "d-r",
+                  "d-contr",
+                  "g-titel",
+                  "g-erbij",
+                  "g-doos",
+                  "g-a",
+                  "g-deel",
+                  "g-b",
+                  "g-is",
+                  "g-q",
+                  "g-restw",
+                  "g-r"
+                ]
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  40,
+                  200
+                ],
+                "naar": [
+                  550,
+                  200
+                ],
+                "dikte": 3,
+                "id": "e-as"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  50,
+                  192
+                ],
+                "naar": [
+                  50,
+                  208
+                ],
+                "dikte": 3,
+                "id": "e-st0"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  50,
+                  236
+                ],
+                "delen": [
+                  {
+                    "tekst": "0"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "e-get0"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  500,
+                  186
+                ],
+                "naar": [
+                  500,
+                  238
+                ],
+                "kleur": "geel",
+                "dikte": 3,
+                "id": "e-st45"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  500,
+                  264
+                ],
+                "delen": [
+                  {
+                    "tekst": "45",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "e-get45"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "45"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-q",
+                "verborgenTot": "d7",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  380
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "e-r",
+                "verborgenTot": "d8",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Welk getal van de tafel van 7 ligt net onder 45?",
+              "antwoord": "42",
+              "hints": [
+                "Zeg de tafel van 7 verder: wat komt na 35?",
+                "Tel telkens 7 erbij. Stop bij het laatste getal dat niet meer is dan 45.",
+                "35 + 7 = 42. 42 ligt net onder 45. Nog een sprong is 49: te veel."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "49",
+                  "uitleg": "49 is meer dan 45: dat is te veel. Neem het getal van de tafel net ervoor."
+                },
+                {
+                  "antwoord": "35",
+                  "uitleg": "35 ligt onder 45. Maar je kan nog een sprong van 7 maken zonder voorbij 45 te gaan. Probeer verder."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Schrijf het getal op je wisbordje. Steek je wisbordje omhoog."
+            }
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Het quotiënt",
+            "uitleg": "Ik teken de sprongen tot 42. Tel de sprongen: dat zijn de rondjes.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  120,
+                  192
+                ],
+                "naar": [
+                  120,
+                  208
+                ],
+                "dikte": 3,
+                "id": "e-st7"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  236
+                ],
+                "delen": [
+                  {
+                    "tekst": "7"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "e-get7"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  190,
+                  192
+                ],
+                "naar": [
+                  190,
+                  208
+                ],
+                "dikte": 3,
+                "id": "e-st14"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  190,
+                  236
+                ],
+                "delen": [
+                  {
+                    "tekst": "14"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "e-get14"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  260,
+                  192
+                ],
+                "naar": [
+                  260,
+                  208
+                ],
+                "dikte": 3,
+                "id": "e-st21"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  260,
+                  236
+                ],
+                "delen": [
+                  {
+                    "tekst": "21"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "e-get21"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  330,
+                  192
+                ],
+                "naar": [
+                  330,
+                  208
+                ],
+                "dikte": 3,
+                "id": "e-st28"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  330,
+                  236
+                ],
+                "delen": [
+                  {
+                    "tekst": "28"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "e-get28"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  400,
+                  192
+                ],
+                "naar": [
+                  400,
+                  208
+                ],
+                "dikte": 3,
+                "id": "e-st35"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  236
+                ],
+                "delen": [
+                  {
+                    "tekst": "35"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "e-get35"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  470,
+                  192
+                ],
+                "naar": [
+                  470,
+                  208
+                ],
+                "dikte": 3,
+                "id": "e-st42"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  470,
+                  236
+                ],
+                "delen": [
+                  {
+                    "tekst": "42"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden",
+                "id": "e-get42"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    50,
+                    196
+                  ],
+                  [
+                    58.8,
+                    184.6
+                  ],
+                  [
+                    67.5,
+                    176.5
+                  ],
+                  [
+                    76.2,
+                    171.6
+                  ],
+                  [
+                    85,
+                    170
+                  ],
+                  [
+                    93.8,
+                    171.6
+                  ],
+                  [
+                    102.5,
+                    176.5
+                  ],
+                  [
+                    111.2,
+                    184.6
+                  ],
+                  [
+                    120,
+                    196
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "e-sp1"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    120,
+                    196
+                  ],
+                  [
+                    128.8,
+                    184.6
+                  ],
+                  [
+                    137.5,
+                    176.5
+                  ],
+                  [
+                    146.2,
+                    171.6
+                  ],
+                  [
+                    155,
+                    170
+                  ],
+                  [
+                    163.8,
+                    171.6
+                  ],
+                  [
+                    172.5,
+                    176.5
+                  ],
+                  [
+                    181.2,
+                    184.6
+                  ],
+                  [
+                    190,
+                    196
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "e-sp2"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    190,
+                    196
+                  ],
+                  [
+                    198.8,
+                    184.6
+                  ],
+                  [
+                    207.5,
+                    176.5
+                  ],
+                  [
+                    216.2,
+                    171.6
+                  ],
+                  [
+                    225,
+                    170
+                  ],
+                  [
+                    233.8,
+                    171.6
+                  ],
+                  [
+                    242.5,
+                    176.5
+                  ],
+                  [
+                    251.2,
+                    184.6
+                  ],
+                  [
+                    260,
+                    196
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "e-sp3"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    260,
+                    196
+                  ],
+                  [
+                    268.8,
+                    184.6
+                  ],
+                  [
+                    277.5,
+                    176.5
+                  ],
+                  [
+                    286.2,
+                    171.6
+                  ],
+                  [
+                    295,
+                    170
+                  ],
+                  [
+                    303.8,
+                    171.6
+                  ],
+                  [
+                    312.5,
+                    176.5
+                  ],
+                  [
+                    321.2,
+                    184.6
+                  ],
+                  [
+                    330,
+                    196
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "e-sp4"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    330,
+                    196
+                  ],
+                  [
+                    338.8,
+                    184.6
+                  ],
+                  [
+                    347.5,
+                    176.5
+                  ],
+                  [
+                    356.2,
+                    171.6
+                  ],
+                  [
+                    365,
+                    170
+                  ],
+                  [
+                    373.8,
+                    171.6
+                  ],
+                  [
+                    382.5,
+                    176.5
+                  ],
+                  [
+                    391.2,
+                    184.6
+                  ],
+                  [
+                    400,
+                    196
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "e-sp5"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    400,
+                    196
+                  ],
+                  [
+                    408.8,
+                    184.6
+                  ],
+                  [
+                    417.5,
+                    176.5
+                  ],
+                  [
+                    426.2,
+                    171.6
+                  ],
+                  [
+                    435,
+                    170
+                  ],
+                  [
+                    443.8,
+                    171.6
+                  ],
+                  [
+                    452.5,
+                    176.5
+                  ],
+                  [
+                    461.2,
+                    184.6
+                  ],
+                  [
+                    470,
+                    196
+                  ]
+                ],
+                "kleur": "blauw",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "e-sp6"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    470,
+                    196
+                  ],
+                  [
+                    478.8,
+                    184.6
+                  ],
+                  [
+                    487.5,
+                    176.5
+                  ],
+                  [
+                    496.2,
+                    171.6
+                  ],
+                  [
+                    505,
+                    170
+                  ],
+                  [
+                    513.8,
+                    171.6
+                  ],
+                  [
+                    522.5,
+                    176.5
+                  ],
+                  [
+                    531.2,
+                    184.6
+                  ],
+                  [
+                    540,
+                    196
+                  ]
+                ],
+                "kleur": "roze",
+                "gesloten": false,
+                "dikte": 3,
+                "id": "e-teveel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  540,
+                  192
+                ],
+                "naar": [
+                  540,
+                  208
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "e-st49"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "49 is te veel",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "rechts",
+                "id": "e-teveelt"
+              }
+            ],
+            "invul": {
+              "label": "Hoeveel stickers krijgt elk kind?",
+              "antwoord": "6",
+              "hints": [
+                "Tel de blauwe bogen van 0 tot 42.",
+                "Elke blauwe boog is één rondje. Tel de rondjes.",
+                "6 × 7 = 42. Elk kind krijgt 6 stickers."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "5",
+                  "uitleg": "Je telde een boog te weinig. Tel alle blauwe bogen, van 0 tot 42."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "Je telde de roze boog mee. Die sprong is te veel: tel alleen de blauwe bogen."
+                },
+                {
+                  "antwoord": "42",
+                  "uitleg": "42 is het getal waar je sprongen eindigen. Hoeveel sprongen (rondjes) zijn dat?"
+                },
+                {
+                  "antwoord": "45",
+                  "uitleg": "45 is het aantal stickers. Hoeveel krijgt elk kind? Tel de rondjes."
+                }
+              ]
+            }
+          },
+          {
+            "id": "d8",
+            "deeldoel": "De rest",
+            "uitleg": "Nu de rest.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [],
+            "invul": {
+              "label": "Hoeveel stickers blijven over?",
+              "antwoord": "3",
+              "hints": [
+                "Waar eindigen je sprongen? Hoe ver is het nog tot 45?",
+                "Reken 45 − 42.",
+                "45 − 42 = 3. De rest is 3."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "10",
+                  "uitleg": "Je nam 1 sprong te weinig: 45 − 35 = 10. Met 10 stickers kan je nog een rondje doen. De rest is altijd kleiner dan 7."
+                },
+                {
+                  "antwoord": "4",
+                  "uitleg": "Je rekende 49 − 45 = 4. Maar 49 is te veel. Reken van 42 tot 45."
+                },
+                {
+                  "antwoord": "6",
+                  "uitleg": "6 is wat elk kind krijgt: het quotiënt. Hoeveel stickers blijven over?"
+                },
+                {
+                  "antwoord": "0",
+                  "uitleg": "Er blijven wel stickers over: 45 is geen getal van de tafel van 7."
+                }
+              ],
+              "naJuist": "Controle: 6 × 7 + 3 = 45."
+            }
+          },
+          {
+            "id": "d9",
+            "deeldoel": "Wat is de rest?",
+            "uitleg": "Ik kleur het stukje van 42 tot 45 groen: dat is de rest.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  470,
+                  200
+                ],
+                "naar": [
+                  500,
+                  200
+                ],
+                "kleur": "groen",
+                "dikte": 7,
+                "id": "e-rest"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  485,
+                  318
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest 3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden",
+                "id": "e-restt"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat betekent de rest 3 in dit verhaal?",
+              "opties": [
+                {
+                  "tekst": "Er blijven 3 stickers over.",
+                  "juist": true,
+                  "uitleg": "Juist. Voor nog een rondje heb je 7 stickers nodig. Er zijn er maar 3."
+                },
+                {
+                  "tekst": "Elk kind krijgt 3 stickers.",
+                  "uitleg": "Nee. Elk kind krijgt 6 stickers. Dat is het quotiënt."
+                },
+                {
+                  "tekst": "3 kinderen krijgen geen sticker.",
+                  "uitleg": "Nee. Alle 7 kinderen krijgen 6 stickers. Er blijven 3 stickers over."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Steek je duim op als je het weet. Zeg het daarna zacht aan je buur."
+            }
+          }
+        ]
+      },
+      {
+        "id": "fout",
+        "soort": "fout",
+        "titel": "Zoek de fout",
+        "stappen": [
+          {
+            "id": "f1",
+            "uitleg": "Lotte rekende 38 : 5. Ze sprong met de tafel van 5 tot 30. Kijk wat ze opschreef.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  62
+                ],
+                "delen": [
+                  {
+                    "tekst": "Zo rekende Lotte:"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "links",
+                "id": "f-titel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  130
+                ],
+                "delen": [
+                  {
+                    "tekst": "5, 10, 15, 20, 25, 30"
+                  }
+                ],
+                "grootte": 40,
+                "uitlijning": "links",
+                "id": "f-sprong"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  210
+                ],
+                "delen": [
+                  {
+                    "tekst": "38 : 5 = 6 rest 8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "links",
+                "id": "f-lotte"
+              }
+            ],
+            "keuze": {
+              "vraag": "Welke fout maakte Lotte?",
+              "opties": [
+                {
+                  "tekst": "Ze vergat de rest.",
+                  "uitleg": "Nee. Ze schreef een rest op: 8."
+                },
+                {
+                  "tekst": "Ze sprong voorbij 38.",
+                  "uitleg": "Nee. Ze stopte bij 30. Dat is minder dan 38."
+                },
+                {
+                  "tekst": "Haar rest is groter dan de deler.",
+                  "juist": true,
+                  "uitleg": "Juist! 8 is meer dan 5. Met 8 kan je nog een groepje van 5 maken. Lotte stopte te vroeg: nog een sprong is 35, en dat is niet meer dan 38."
+                },
+                {
+                  "tekst": "Ze verwisselde het quotiënt en de rest.",
+                  "uitleg": "Nee. De 6 is het aantal sprongen van Lotte. Dat staat op de goede plaats. Maar ze sprong te weinig."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Zoek de fout samen met je buur. Steek je vinger op als je ze gevonden hebt."
+            }
+          },
+          {
+            "id": "f2",
+            "deeldoel": "Het quotiënt",
+            "uitleg": "Ik streep het werk van Lotte door. Verbeter het nu zelf.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "lijn",
+                "van": [
+                  20,
+                  190
+                ],
+                "naar": [
+                  345,
+                  190
+                ],
+                "kleur": "roze",
+                "dikte": 3,
+                "id": "f-weg"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "38"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "5"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-q",
+                "verborgenTot": "f2",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "f-r",
+                "verborgenTot": "f3",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Hoeveel keer past 5 in 38?",
+              "antwoord": "7",
+              "hints": [
+                "Spring verder met de tafel van 5: wat komt na 30?",
+                "Spring zo ver als je kan zonder voorbij 38 te gaan. Tel dan alle sprongen.",
+                "Van 0 tot 35 zijn het 7 sprongen: 7 × 5 = 35."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "6",
+                  "uitleg": "Dat deed Lotte: ze stopte te vroeg. Kan je na 30 nog een sprong van 5 maken zonder voorbij 38 te gaan?"
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "8 × 5 = 40. Dat is meer dan 38: te veel."
+                },
+                {
+                  "antwoord": "38",
+                  "uitleg": "38 is het deeltal. Hier zoek je hoeveel keer 5 erin past: tel de sprongen."
+                }
+              ]
+            }
+          },
+          {
+            "id": "f3",
+            "deeldoel": "De rest",
+            "uitleg": "Nu de juiste rest.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [],
+            "invul": {
+              "label": "Wat is de juiste rest?",
+              "antwoord": "3",
+              "hints": [
+                "Je sprong tot 35. Hoeveel is het nog tot 38?",
+                "Reken 38 − 35.",
+                "38 − 35 = 3. 3 is kleiner dan 5: dat klopt."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "8",
+                  "uitleg": "Dat is de rest van Lotte: 38 − 30 = 8. Maar je kan verder springen, tot 35."
+                },
+                {
+                  "antwoord": "2",
+                  "uitleg": "Je rekende 40 − 38 = 2. Maar 40 is te veel. Reken 38 − 35."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "7 is het quotiënt. De rest is wat overblijft na 35."
+                },
+                {
+                  "antwoord": "0",
+                  "uitleg": "Er blijft wel iets over: 38 is geen getal van de tafel van 5."
+                }
+              ],
+              "naJuist": "38 : 5 = 7 rest 3. Controle: 7 × 5 + 3 = 38."
+            }
+          }
+        ]
+      },
+      {
+        "id": "alleen",
+        "soort": "alleen",
+        "titel": "Alleen",
+        "stappen": [
+          {
+            "id": "a1",
+            "deeldoel": "Het quotiënt",
+            "uitleg": "Nu reken je helemaal alleen. Juf heeft 51 stiften. In elk potje steekt ze er 8. Hoeveel volle potjes? Reken op papier. Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "51"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-a"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "8"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "6",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-q",
+                "verborgenTot": "a1",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "3",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a1-r",
+                "verborgenTot": "a2",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Quotiënt van 51 : 8",
+              "antwoord": "6",
+              "zekerheid": true,
+              "hints": [
+                "Spring met de tafel van 8. Hoe ver kom je zonder voorbij 51 te gaan?",
+                "Zeg de tafel van 8 op: 8, 16, 24 ... Stop voor je voorbij 51 gaat. Tel dan je sprongen.",
+                "Tot 48 zijn het 6 sprongen: 6 × 8 = 48. Het quotiënt is 6."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "5",
+                  "uitleg": "Je stopte te vroeg: er kan nog een sprong van 8 bij zonder voorbij 51 te gaan."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "7 × 8 = 56. Dat is meer dan 51: te veel. Tel alleen de sprongen die niet voorbij 51 gaan."
+                },
+                {
+                  "antwoord": "48",
+                  "uitleg": "48 is een getal van de tafel van 8. Hoeveel sprongen van 8 zijn dat?"
+                }
+              ]
+            }
+          },
+          {
+            "id": "a2",
+            "deeldoel": "De rest",
+            "uitleg": "Nu de rest: hoeveel stiften blijven over?",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [],
+            "invul": {
+              "label": "Rest van 51 : 8",
+              "antwoord": "3",
+              "hints": [
+                "Tot waar kwam je met de sprongen?",
+                "Je kwam tot 48. Reken 51 − 48.",
+                "51 − 48 = 3. 3 is kleiner dan 8: dat klopt."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "11",
+                  "uitleg": "Je nam 1 sprong te weinig: 51 − 40 = 11. 11 is meer dan 8: er kan nog een potje bij."
+                },
+                {
+                  "antwoord": "5",
+                  "uitleg": "Je rekende 56 − 51 = 5. Maar 56 is te veel. Reken 51 − 48."
+                },
+                {
+                  "antwoord": "6",
+                  "uitleg": "6 is het quotiënt. De rest is wat overblijft na 48."
+                },
+                {
+                  "antwoord": "0",
+                  "uitleg": "Er blijven wel stiften over: 51 is geen getal van de tafel van 8."
+                }
+              ],
+              "naJuist": "51 : 8 = 6 rest 3. Juf vult 6 potjes, en 3 stiften blijven over."
+            }
+          },
+          {
+            "id": "a3",
+            "deeldoel": "Het quotiënt",
+            "uitleg": "Nog een deling: 19 : 2.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "19"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-a",
+                "vervangt": [
+                  "a1-a",
+                  "a1-deel",
+                  "a1-b",
+                  "a1-is",
+                  "a1-q",
+                  "a1-restw",
+                  "a1-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "2"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-q",
+                "verborgenTot": "a3",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "1",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a2-r",
+                "verborgenTot": "a4",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Quotiënt van 19 : 2",
+              "antwoord": "9",
+              "zekerheid": true,
+              "hints": [
+                "Spring met de tafel van 2. Hoe ver kom je zonder voorbij 19 te gaan?",
+                "Zeg de tafel van 2 op: 2, 4, 6 ... Stop voor je voorbij 19 gaat. Tel dan je sprongen.",
+                "Tot 18 zijn het 9 sprongen: 9 × 2 = 18. Het quotiënt is 9."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "8",
+                  "uitleg": "Je stopte te vroeg: er kan nog een sprong van 2 bij zonder voorbij 19 te gaan."
+                },
+                {
+                  "antwoord": "10",
+                  "uitleg": "10 × 2 = 20. Dat is meer dan 19: te veel. Tel alleen de sprongen die niet voorbij 19 gaan."
+                },
+                {
+                  "antwoord": "18",
+                  "uitleg": "18 is een getal van de tafel van 2. Hoeveel sprongen van 2 zijn dat?"
+                }
+              ]
+            }
+          },
+          {
+            "id": "a4",
+            "deeldoel": "De rest",
+            "uitleg": "Nu de rest.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [],
+            "invul": {
+              "label": "Rest van 19 : 2",
+              "antwoord": "1",
+              "hints": [
+                "Tot waar kwam je met de sprongen?",
+                "Je kwam tot 18. Reken 19 − 18.",
+                "19 − 18 = 1. De rest is 1."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "3",
+                  "uitleg": "Je nam 1 sprong te weinig: 19 − 16 = 3. 3 is meer dan 2: er kan nog een sprong bij."
+                },
+                {
+                  "antwoord": "9",
+                  "uitleg": "9 is het quotiënt. De rest is wat overblijft na 18."
+                },
+                {
+                  "antwoord": "0",
+                  "uitleg": "Er blijft wel iets over: 19 is geen getal van de tafel van 2."
+                }
+              ],
+              "naJuist": "19 : 2 = 9 rest 1. Bij delen door 2 is de rest altijd 0 of 1."
+            }
+          },
+          {
+            "id": "a5",
+            "deeldoel": "Het quotiënt",
+            "uitleg": "Een verhaal: 72 kastanjes, eerlijk verdeeld over 9 kinderen. Hoeveel krijgt elk kind?",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "72"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-a",
+                "vervangt": [
+                  "a2-a",
+                  "a2-deel",
+                  "a2-b",
+                  "a2-is",
+                  "a2-q",
+                  "a2-restw",
+                  "a2-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "9"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "8",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-q",
+                "verborgenTot": "a5",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "0",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a3-r",
+                "verborgenTot": "a6",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Quotiënt van 72 : 9",
+              "antwoord": "8",
+              "zekerheid": true,
+              "hints": [
+                "Spring met de tafel van 9. Hoe ver kom je zonder voorbij 72 te gaan?",
+                "Zeg de tafel van 9 op: 9, 18, 27 ... Stop voor je voorbij 72 gaat. Tel dan je sprongen.",
+                "Dat zijn 8 sprongen: 8 × 9 = 72. Het quotiënt is 8."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "7",
+                  "uitleg": "Je stopte te vroeg: er kan nog een sprong van 9 bij zonder voorbij 72 te gaan."
+                },
+                {
+                  "antwoord": "9",
+                  "uitleg": "9 × 9 = 81. Dat is meer dan 72: te veel. Tel alleen de sprongen die niet voorbij 72 gaan."
+                }
+              ]
+            }
+          },
+          {
+            "id": "a6",
+            "deeldoel": "De rest",
+            "uitleg": "Nu de rest: blijven er kastanjes over?",
+            "doelen": [
+              "2.2.3",
+              "2.2.12"
+            ],
+            "teken": [],
+            "invul": {
+              "label": "Rest van 72 : 9",
+              "antwoord": "0",
+              "hints": [
+                "Kwam je met de sprongen precies op 72?",
+                "Waar eindigen je sprongen? Reken uit hoeveel er nog is tot 72.",
+                "72 − 72 = 0. Er blijft niets over: de rest is 0."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "9",
+                  "uitleg": "Je nam 1 sprong te weinig: 72 − 63 = 9. Met 9 kastanjes kan elk kind er nog 1 krijgen."
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "8 is wat elk kind krijgt: het quotiënt. Blijft er nog iets over?"
+                },
+                {
+                  "antwoord": "geen",
+                  "uitleg": "Juist gedacht: er blijft niets over. Typ dat als een getal."
+                },
+                {
+                  "antwoord": "niets",
+                  "uitleg": "Juist gedacht: er blijft niets over. Typ dat als een getal."
+                }
+              ],
+              "naJuist": "De deling gaat op: er is geen rest. Je mag ook 72 : 9 = 8 schrijven."
+            }
+          },
+          {
+            "id": "a7",
+            "deeldoel": "Het quotiënt",
+            "uitleg": "De laatste deling: 79 : 10.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  120,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "79"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-a",
+                "vervangt": [
+                  "a3-a",
+                  "a3-deel",
+                  "a3-b",
+                  "a3-is",
+                  "a3-q",
+                  "a3-restw",
+                  "a3-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  175,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": ":"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-deel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  220,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "10"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-b"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  270,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "="
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-is"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  325,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "7",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-q",
+                "verborgenTot": "a7",
+                "plaatshouder": "?"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  395,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "rest"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-restw"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  465,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "9",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 46,
+                "uitlijning": "midden",
+                "id": "a4-r",
+                "verborgenTot": "a8",
+                "plaatshouder": "?"
+              }
+            ],
+            "invul": {
+              "label": "Quotiënt van 79 : 10",
+              "antwoord": "7",
+              "zekerheid": true,
+              "hints": [
+                "Spring met de tafel van 10. Hoe ver kom je zonder voorbij 79 te gaan?",
+                "Zeg de tafel van 10 op: 10, 20, 30 ... Stop voor je voorbij 79 gaat. Tel dan je sprongen.",
+                "Tot 70 zijn het 7 sprongen: 7 × 10 = 70. Het quotiënt is 7."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "6",
+                  "uitleg": "Je stopte te vroeg: er kan nog een sprong van 10 bij zonder voorbij 79 te gaan."
+                },
+                {
+                  "antwoord": "8",
+                  "uitleg": "8 × 10 = 80. Dat is meer dan 79: te veel. Tel alleen de sprongen die niet voorbij 79 gaan."
+                },
+                {
+                  "antwoord": "70",
+                  "uitleg": "70 is een getal van de tafel van 10. Hoeveel sprongen van 10 zijn dat?"
+                }
+              ]
+            }
+          },
+          {
+            "id": "a8",
+            "deeldoel": "De rest",
+            "uitleg": "Nu de rest.",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [],
+            "invul": {
+              "label": "Rest van 79 : 10",
+              "antwoord": "9",
+              "hints": [
+                "Tot waar kwam je met de sprongen?",
+                "Je kwam tot 70. Reken 79 − 70.",
+                "79 − 70 = 9. 9 is kleiner dan 10: dat klopt."
+              ],
+              "gekendeFouten": [
+                {
+                  "antwoord": "19",
+                  "uitleg": "Je nam 1 sprong te weinig: 79 − 60 = 19. 19 is meer dan 10: er kan nog een sprong bij."
+                },
+                {
+                  "antwoord": "1",
+                  "uitleg": "Je rekende 80 − 79 = 1. Maar 80 is te veel. Reken 79 − 70."
+                },
+                {
+                  "antwoord": "7",
+                  "uitleg": "7 is het quotiënt. De rest is wat overblijft na 70."
+                },
+                {
+                  "antwoord": "0",
+                  "uitleg": "Er blijft wel iets over: 79 is geen getal van de tafel van 10."
+                }
+              ],
+              "naJuist": "79 : 10 = 7 rest 9. De rest is één minder dan de deler: groter kan ze niet zijn."
+            }
+          },
+          {
+            "id": "t1",
+            "deeldoel": "Terugblik",
+            "uitleg": "Zo deel je met rest. Lees de stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.2.12"
+            ],
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  70
+                ],
+                "delen": [
+                  {
+                    "tekst": "1. Spring met de tafel van de deler."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-0",
+                "vervangt": [
+                  "a4-a",
+                  "a4-deel",
+                  "a4-b",
+                  "a4-is",
+                  "a4-q",
+                  "a4-restw",
+                  "a4-r"
+                ]
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  126
+                ],
+                "delen": [
+                  {
+                    "tekst": "2. Stop voor je voorbij het deeltal springt."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-1"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  182
+                ],
+                "delen": [
+                  {
+                    "tekst": "3. Het aantal sprongen is het quotiënt."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-2"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  238
+                ],
+                "delen": [
+                  {
+                    "tekst": "4. Wat overblijft, is de rest."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-3"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  294
+                ],
+                "delen": [
+                  {
+                    "tekst": "5. De rest is kleiner dan de deler."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-4"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "Is de rest 0? Dan gaat de deling op."
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-5"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  24,
+                  406
+                ],
+                "delen": [
+                  {
+                    "tekst": "6. Controleer:",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-6"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  56,
+                  462
+                ],
+                "delen": [
+                  {
+                    "tekst": "quotiënt × deler + rest = deeltal",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "links",
+                "id": "t-7"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

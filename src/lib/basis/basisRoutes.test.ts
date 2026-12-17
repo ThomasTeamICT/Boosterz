@@ -90,7 +90,7 @@ function alleSchermen(): BasisScherm[] {
   uit.push({ s: 'doel', setId: 'ODS_3408', doelId: '92767' }, { s: 'doel', setId: 'ODS_9999', doelId: '1' });
   uit.push(...goSchermen());
   uit.push(...pakketSchermen());
-  uit.push({ s: 'rondleiding' });
+  uit.push({ s: 'rondleiding' }, { s: 'bordlessen' });
   for (const id of ['cijferend-optellen', 'a', 'les-2', 'a'.repeat(80)]) uit.push({ s: 'bordles', id });
   return uit;
 }
@@ -455,6 +455,15 @@ describe('de losse bordlessen en de rondleiding', () => {
     for (const splat of ['bordles', 'bordles/', 'bordles/a/b', 'bordles/a_b', 'bordles/-a', `bordles/${'a'.repeat(81)}`, 'bordles/%E0%A4%A']) {
       expect(basisRoute(splat, ''), splat).toEqual({ s: 'onbekend' });
     }
+  });
+
+  it('het overzicht van de bordlessen heeft een eigen adres, zonder onderdelen', () => {
+    expect(basisPad({ s: 'bordlessen' })).toBe('/basis/bordlessen');
+    expect(basisRoute('bordlessen', '')).toEqual({ s: 'bordlessen' });
+    expect(basisRoute('bordlessen/', '?x=1')).toEqual({ s: 'bordlessen' });
+    expect(basisRoute('bordlessen/extra', '')).toEqual({ s: 'onbekend' });
+    // een enkele les blijft een les
+    expect(basisRoute('bordles/cijferend-optellen', '')).toEqual({ s: 'bordles', id: 'cijferend-optellen' });
   });
 
   it('de rondleiding heeft geen onderdelen en geen zoekopdracht nodig', () => {

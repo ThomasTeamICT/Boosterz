@@ -1,0 +1,51 @@
+/* ── Het overzicht van de bordlessen wiskunde (src/pages/basis/BordlessenScherm.tsx) ───────────── */
+
+.b-bordlessen {
+  min-width: 0;
+}
+.b-bl-groep {
+  margin: 24px 0 0;
+  min-width: 0;
+}
+.b-bl-groep h2 {
+  margin: 0 0 10px;
+}
+.b-bl-lijst {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.b-bl-les {
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-left: 6px solid var(--lamp);
+  border-radius: var(--radius-m);
+  background: var(--bg-raised);
+  min-width: 0;
+}
+.b-bl-titel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 1.1rem;
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.b-bl-doelen {
+  margin: 0;
+  color: var(--text-soft);
+  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.b-bl-doellink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--brand);
+  font-weight: 600;
+}

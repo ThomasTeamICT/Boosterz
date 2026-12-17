@@ -48,6 +48,7 @@ function navVan(s: BasisScherm): NavSleutel | undefined {
     // De lespagina van een pakket staat bij geen enkel deel van de navigatie; het bord en het kind hebben een eigen schil.
     case 'pakket':
     case 'bordles':
+    case 'bordlessen':
     case 'rondleiding':
     case 'bord':
     case 'oefen':

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { BordlesConfig } from '../types';
-import { antwoordGelijk, gekendeFout, telendeStappen, teltAlsEigenWerk, toetsenbordVoor, uitkomstVan, valideerBordles } from './formaat';
+import { antwoordGelijk, gekendeFout, telendeStappen, teltAlsEigenWerk, toetsenbordVoor, uitkomstVan, valideerBordles, zonderEenheid } from './formaat';
 import { voorbeeldPythagoras } from './voorbeeldPythagoras';
 
 const kopie = (c: BordlesConfig): BordlesConfig => JSON.parse(JSON.stringify(c));
@@ -68,6 +68,34 @@ describe('antwoordGelijk', () => {
   it('vergelijkt tekst zonder hoofdletters en spaties', () => {
     expect(antwoordGelijk('Schuine Zijde', 'schuine zijde')).toBe(true);
     expect(antwoordGelijk('', '0')).toBe(false);
+  });
+});
+
+describe('zonderEenheid', () => {
+  it('laat een eenheid weg wanneer de vraag een getal verwacht', () => {
+    for (const [gegeven, juist] of [['28 m', '28'], ['49 cm²', '49'], ['49cm2', '49'], ['10 euro', '10'], ['€ 10', '10'], ['25 %', '25'], ['7 kinderen', '7'], ['7,5 l', '7,5'], ['3 600 m', '3 600']]) {
+      expect(antwoordGelijk(zonderEenheid(gegeven, juist), juist), gegeven).toBe(true);
+    }
+  });
+  it('maakt van een fout getal geen juist getal', () => {
+    expect(antwoordGelijk(zonderEenheid('30 euro', '10'), '10')).toBe(false);
+    expect(zonderEenheid('30 euro', '10')).toBe('30');
+    expect(antwoordGelijk(zonderEenheid('17/20', '17'), '17')).toBe(false);
+    expect(antwoordGelijk(zonderEenheid('5 rest 3', '5'), '5')).toBe(false);
+    expect(antwoordGelijk(zonderEenheid('2 8', '28'), '28')).toBe(true); // spaties in een getal telden al niet mee
+  });
+  it('leest een punt per drie cijfers als de punt van de duizendtallen bij een geheel getal vanaf 1 000', () => {
+    expect(antwoordGelijk(zonderEenheid('5.000', '5 000'), '5 000')).toBe(true);
+    expect(antwoordGelijk(zonderEenheid('4.300 m', '4300'), '4300')).toBe(true);
+    expect(antwoordGelijk(zonderEenheid('5.000', '5'), '5')).toBe(true); // een klein getal: de punt blijft een komma
+    expect(antwoordGelijk(zonderEenheid('7.5', '7,5'), '7,5')).toBe(true);
+    expect(antwoordGelijk(zonderEenheid('1.25', '1250'), '1250')).toBe(false);
+    expect(antwoordGelijk(zonderEenheid('5.000', '500'), '500')).toBe(false);
+  });
+  it('raakt een antwoord niet aan wanneer de vraag geen getal verwacht', () => {
+    expect(zonderEenheid('schuine zijde', 'schuine zijde')).toBe('schuine zijde');
+    expect(zonderEenheid('3 cm', '3/4')).toBe('3 cm');
+    expect(zonderEenheid('', '5')).toBe('');
   });
 });
 

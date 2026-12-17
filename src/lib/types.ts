@@ -503,7 +503,7 @@ interface BordElementBasis {
 }
 export type BordElement =
   | (BordElementBasis & { soort: 'lijn'; van: BordPunt; naar: BordPunt; dikte?: number })
-  | (BordElementBasis & { soort: 'veelhoek'; punten: BordPunt[]; gesloten?: boolean; vulling?: boolean; dikte?: number })
+  | (BordElementBasis & { soort: 'veelhoek'; punten: BordPunt[]; gesloten?: boolean; /** true kleurt het vlak licht in; 'sterk' duidelijker, bv. voor de gekleurde stukken van een breukstrook. */ vulling?: boolean | 'sterk'; dikte?: number })
   | (BordElementBasis & { soort: 'cirkel'; midden: BordPunt; straal: number; dikte?: number })
   | (BordElementBasis & { soort: 'pijl'; van: BordPunt; naar: BordPunt; dikte?: number })
   | (BordElementBasis & {

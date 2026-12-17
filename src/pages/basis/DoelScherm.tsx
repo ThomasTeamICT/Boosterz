@@ -19,6 +19,7 @@ import { useBasisIndex } from '../../components/basis/useBasisSets';
 import { FoutBericht, LaadBericht } from '../../components/curriculum/LaadStatus';
 import { useSetBestanden } from '../../components/curriculum/samenstellen/useSetBestanden';
 import { basisPad, doelPad } from '../../lib/basis/basisRoutes';
+import { bordlessenBijDoel } from '../../lib/basis/bordlessen';
 import { EINDMOMENTEN, doelenVanSet, samenvoegen, setsVanVak, zelfdeRubriek, type DoelBasis } from '../../lib/basis/doelBasis';
 import { INVOERINGSKALENDER, type Eindmoment, type Schooljaar } from '../../lib/basis/kalender';
 import { basisSet, tweelingSets, type BasisSet } from '../../lib/basis/moment';
@@ -141,10 +142,33 @@ function GoBijDoel({ doel }: DoelDeelProps): ReactNode {
   );
 }
 
+const BORDLES_KOP = 'Bordles bij dit doel';
+
+/** De bordlessen die dit doel dragen, uit het register: geen laden, en geen blok (ook geen kop) als er geen is. */
+function BordlesBijDoel({ doel }: DoelDeelProps): ReactNode {
+  const lessen = bordlessenBijDoel(doel.setId, doel.id);
+  if (lessen.length === 0) return null;
+  return (
+    <section className="b-doeldeel" aria-labelledby="b-bordles-bij-kop">
+      <h2 id="b-bordles-bij-kop">{BORDLES_KOP}</h2>
+      <ul className="b-bordles-bij" role="list">
+        {lessen.map((b) => (
+          <li key={b.id}>
+            <Link to={basisPad({ s: 'bordles', id: b.id })} className="b-lees-meer">
+              {b.titel}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** De delen van de doelpagina, in volgorde. Een latere fase voegt hier een regel aan toe. */
 export const DOEL_DELEN: readonly { id: string; kop: string; Deel: (p: DoelDeelProps) => ReactNode }[] = [
   { id: 'wanneer', kop: 'Wanneer gelden deze doelen?', Deel: Wanneer },
   { id: 'go', kop: GO_KOP, Deel: GoBijDoel },
+  { id: 'bordles', kop: BORDLES_KOP, Deel: BordlesBijDoel },
   { id: 'leerlijn', kop: LEERLIJN_KOP, Deel: Leerlijn },
 ];
 

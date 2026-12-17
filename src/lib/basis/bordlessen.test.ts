@@ -5,10 +5,20 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { alleStappen, valideerBordles } from '../bordles/formaat';
+import { alleStappen, antwoordGelijk, valideerBordles, zonderEenheid } from '../bordles/formaat';
 import type { BordlesConfig } from '../types';
 import { isGeldigAanbodBestand, isGeldigeOnderdeelId, lichtAanbodBordles, type GoAanbodBordles } from './go/aanbod';
-import { BORDLESSEN, bordlesVan, bordlessenVoorLeerjaar, setsVan } from './bordlessen';
+import {
+  BORDLESSEN,
+  bordlesVan,
+  bordlessenBijDoel,
+  bordlessenPerGroep,
+  bordlessenTegelSub,
+  bordlessenVoorLeerjaar,
+  leerjarenLabel,
+  setsVan,
+  type LosseBordles,
+} from './bordlessen';
 import { LEERJAREN_BASIS } from './kalender';
 import { rekenfouten } from './rekencontrole';
 
@@ -69,6 +79,66 @@ describe('het register van de losse bordlessen', () => {
   });
 });
 
+function les(id: string, leerjaren: LosseBordles['leerjaren'], doelen: LosseBordles['doelen'] = [{ set: 'ODS_1', id: '1', code: '1.1' }]): LosseBordles {
+  return { id, titel: id, ondertitel: '', soort: 'bao', leerjaren, doelen, bestand: `${id}.json` };
+}
+
+describe('leerjarenLabel', () => {
+  it('noemt de leerjaren op volgorde, met "en" voor de laatste', () => {
+    expect(leerjarenLabel(['L4', 'L3'])).toBe('3de en 4de leerjaar');
+    expect(leerjarenLabel(['L5', 'L6'])).toBe('5de en 6de leerjaar');
+    expect(leerjarenLabel(['L1'])).toBe('1ste leerjaar');
+    expect(leerjarenLabel(['L3', 'L4', 'L5'])).toBe('3de, 4de en 5de leerjaar');
+    expect(leerjarenLabel(['K1', 'K2'])).toBe('1ste en 2de kleuterklas');
+    expect(leerjarenLabel(['K3', 'L1'])).toBe('3de kleuterklas en 1ste leerjaar');
+    expect(leerjarenLabel([])).toBe('');
+  });
+});
+
+describe('bordlessenPerGroep', () => {
+  it('geeft alleen groepen met lessen, op volgorde van hun eerste leerjaar, de lessen in registervolgorde', () => {
+    const lijst = [les('c', ['L5', 'L6']), les('a', ['L3', 'L4']), les('d', ['L5', 'L6']), les('b', ['L4', 'L3'])];
+    const groepen = bordlessenPerGroep(lijst);
+    expect(groepen.map((g) => g.label)).toEqual(['3de en 4de leerjaar', '5de en 6de leerjaar']);
+    expect(groepen.map((g) => g.lessen.map((l) => l.id))).toEqual([['a', 'b'], ['c', 'd']]);
+    expect(bordlessenPerGroep([])).toEqual([]);
+  });
+
+  it('het echte register: elke les staat in precies één groep, en elke groep heeft lessen', () => {
+    const groepen = bordlessenPerGroep();
+    expect(groepen.flatMap((g) => g.lessen.map((l) => l.id)).sort()).toEqual(BORDLESSEN.map((b) => b.id).sort());
+    for (const g of groepen) {
+      expect(g.lessen.length, g.sleutel).toBeGreaterThan(0);
+      expect(g.label, g.sleutel).toMatch(/leerjaar$/);
+    }
+    expect(new Set(groepen.map((g) => g.sleutel)).size).toBe(groepen.length);
+  });
+});
+
+describe('bordlessenTegelSub', () => {
+  it('telt de lessen, met enkelvoud bij één, en noemt het bereik van de leerjaren', () => {
+    expect(bordlessenTegelSub([les('a', ['L3', 'L4'])])).toBe('1 les op het bord, 3de en 4de leerjaar');
+    expect(bordlessenTegelSub([les('a', ['L3', 'L4']), les('b', ['L5', 'L6'])])).toBe('2 lessen op het bord, 3de tot 6de leerjaar');
+    expect(bordlessenTegelSub([])).toBe('');
+  });
+  it('het echte register: het aantal in de regel is het aantal in het register', () => {
+    const sub = bordlessenTegelSub();
+    expect(sub.startsWith(`${BORDLESSEN.length} ${BORDLESSEN.length === 1 ? 'les' : 'lessen'} op het bord, `)).toBe(true);
+  });
+});
+
+describe('bordlessenBijDoel', () => {
+  it('geeft de lessen die dit doel dragen (zelfde set en nummer), anders niets', () => {
+    expect(bordlessenBijDoel('ODS_3406', '93207').map((b) => b.id)).toContain('cijferend-optellen');
+    expect(bordlessenBijDoel('ODS_3406', '93209').map((b) => b.id)).toContain('cijferend-optellen');
+    expect(bordlessenBijDoel('ODS_3407', '93207')).toEqual([]);
+    expect(bordlessenBijDoel('ODS_3406', '1')).toEqual([]);
+  });
+  it('is het omgekeerde van het register: elk doel van elke les vindt zijn les terug', () => {
+    for (const b of BORDLESSEN) for (const d of b.doelen) expect(bordlessenBijDoel(d.set, d.id).map((x) => x.id), `${b.id} ${d.code}`).toContain(b.id);
+  });
+});
+
 describe('public/basis/bordlessen', () => {
   it('elk bestand in de map staat in het register', () => {
     expect(bestandenInMap.length).toBeGreaterThan(0);
@@ -107,6 +177,21 @@ describe('public/basis/bordlessen', () => {
           expect(c.fases.some((f) => f.soort === soort), `fase ${soort}`).toBe(true);
         }
         expect((c.woorden ?? []).length, 'woorden').toBeGreaterThan(0);
+      });
+
+      it('elke gekende fout kan verschijnen: geen die in de speler als juist telt, geen twee die samenvallen', () => {
+        // De speler leest "28 m" als 28 en "5.000" als 5 000 (zonderEenheid); zo'n gekende fout verschijnt nooit.
+        const dood: string[] = [];
+        for (const { stap } of alleStappen(config())) {
+          const inv = stap.invul;
+          if (!inv) continue;
+          const gelezen = (inv.gekendeFouten ?? []).map((g) => zonderEenheid(g.antwoord, inv.antwoord));
+          gelezen.forEach((g, i) => {
+            if (antwoordGelijk(g, inv.antwoord)) dood.push(`${stap.id}: "${inv.gekendeFouten?.[i].antwoord}" telt als het juiste antwoord`);
+            for (let k = 0; k < i; k++) if (antwoordGelijk(gelezen[k], g)) dood.push(`${stap.id}: "${inv.gekendeFouten?.[k].antwoord}" en "${inv.gekendeFouten?.[i].antwoord}" vallen samen`);
+          });
+        }
+        expect(dood).toEqual([]);
       });
 
       it('elke rekenzin die niet klopt staat bewust in de lijst, en elke zin in de lijst komt echt voor', () => {

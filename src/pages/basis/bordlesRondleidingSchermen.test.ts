@@ -9,13 +9,15 @@ import { StaticRouter } from 'react-router-dom/server';
 import { Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { BordlesTegel, KlaarOmTeGeven } from '../../components/basis/PakketTegel';
-import { BORDLESSEN, bordlesVan, bordlessenVoorLeerjaar } from '../../lib/basis/bordlessen';
+import { BORDLESSEN, bordlesVan, bordlessenBijDoel, bordlessenPerGroep, bordlessenTegelSub, bordlessenVoorLeerjaar } from '../../lib/basis/bordlessen';
 import { basisPad } from '../../lib/basis/basisRoutes';
 import { LEERJAREN_BASIS } from '../../lib/basis/kalender';
 import { HALTES } from '../../lib/basis/rondleiding';
 import type { MinimumdoelenSetBestand } from '../../lib/minimumdoelen';
 import { BasisDeel } from './BasisDeel';
 import { BordlesScherm, DoelenDeel, SpelerDeel } from './BordlesScherm';
+import { BordlessenInhoud, BordlessenScherm } from './BordlessenScherm';
+import { DOEL_DELEN, type DoelDeelProps } from './DoelScherm';
 import { RondleidingScherm } from './RondleidingScherm';
 import { StartInhoud } from './StartScherm';
 
@@ -183,14 +185,81 @@ describe('vindbaar: het blok Klaar om te geven en de startpagina', () => {
     expect(html).toContain('class="b-tegel"');
   });
 
-  it('de startpagina toont de bordlessen bij de tegel van de Lichtkamer en de link naar de rondleiding onder de tegels', () => {
+  it('de startpagina toont één tegel Bordlessen wiskunde (geen tegel per les) na de Lichtkamer, en de link naar de rondleiding onder de tegels', () => {
     const html = inRouter(createElement(StartInhoud, {}));
-    for (const b of BORDLESSEN) expect(html).toContain(`href="/basis/bordles/${b.id}"`);
-    expect(html.indexOf('href="/basis/bordles/cijferend-optellen"')).toBeGreaterThan(html.indexOf('href="/basis/pakket/lichtkamer/einde-4de"'));
-    expect(html.indexOf('href="/basis/bordles/cijferend-optellen"')).toBeLessThan(html.indexOf('href="/basis/go"'));
+    for (const b of BORDLESSEN) expect(html, b.id).not.toContain(`href="/basis/bordles/${b.id}"`);
+    expect(html).toMatch(/<a class="b-tegel" href="\/basis\/bordlessen">/);
+    expect(tekst(html)).toContain(`Bordlessen wiskunde ${bordlessenTegelSub()}`);
+    expect(html.indexOf('href="/basis/bordlessen"')).toBeGreaterThan(html.indexOf('href="/basis/pakket/lichtkamer/einde-4de"'));
+    expect(html.indexOf('href="/basis/bordlessen"')).toBeLessThan(html.indexOf('href="/basis/go"'));
     expect(html).toMatch(/href="\/basis\/rondleiding"[^>]*>Rondleiding in vijf minuten<\/a>/);
     expect(html.indexOf('href="/basis/rondleiding"')).toBeGreaterThan(html.indexOf('href="/basis/go"'));
     expect(tel(html, /<h1[\s>]/g)).toBe(1);
+  });
+});
+
+describe('BordlessenScherm: het overzicht', () => {
+  const html = inRouter(createElement(BordlessenScherm));
+
+  it('heeft één h1, de inleiding en per groep een h2 met een lijst', () => {
+    expect(tel(html, /<h1[\s>]/g)).toBe(1);
+    expect(html).toContain('<h1>Bordlessen wiskunde</h1>');
+    expect(tekst(html)).toContain('Er wordt niets bewaard');
+    expect(tel(html, /<h2[\s>]/g)).toBe(bordlessenPerGroep().length);
+    expect(tel(html, /<main[\s>]/g)).toBe(0);
+  });
+
+  it('elke les is een link naar haar scherm en elke doelcode een link naar het doel, met de vaste zin', () => {
+    for (const b of BORDLESSEN) {
+      expect(html, b.id).toContain(`href="/basis/bordles/${b.id}"`);
+      for (const d of b.doelen) expect(html, `${b.id} ${d.code}`).toContain(`href="/basis/doel/${d.set}/${d.id}"`);
+    }
+    expect(tekst(html)).toMatch(/Bij minimumdoel(en)? [\d.]+( en [\d.]+)?/);
+    expect(tekst(html)).toContain('Bij minimumdoelen 2.2.25 en 2.2.27');
+  });
+
+  it('met een nagebootste lijst: drie doelen krijgen komma en "en", één doel enkelvoud, en een lege lijst een melding', () => {
+    const doel = (n: number) => ({ set: 'ODS_1', id: String(n), code: `1.${n}` });
+    const een = { ...BORDLESSEN[0], id: 'een', titel: 'Een', doelen: [doel(1)] };
+    const drie = { ...BORDLESSEN[0], id: 'drie', titel: 'Drie', doelen: [doel(1), doel(2), doel(3)] };
+    const t = tekst(inRouter(createElement(BordlessenInhoud, { groepen: bordlessenPerGroep([een, drie]) })));
+    expect(t).toContain('Bij minimumdoel 1.1');
+    expect(t.replace(/ ,/g, ',')).toContain('Bij minimumdoelen 1.1, 1.2 en 1.3');
+    expect(tekst(inRouter(createElement(BordlessenInhoud, { groepen: [] })))).toContain('Er staan nog geen bordlessen klaar.');
+  });
+
+  it('in BasisDeel: één main, één h1 en de skiplink', () => {
+    const p = pagina('/basis/bordlessen');
+    expect(tel(p, /<main[\s>]/g)).toBe(1);
+    expect(tel(p, /<h1[\s>]/g)).toBe(1);
+    expect(p).toContain('class="skip-link"');
+  });
+
+  it('het scherm van één les heeft naast "Terug naar de startpagina" een link naar het overzicht', () => {
+    const les = inRouter(createElement(BordlesScherm, { id: 'cijferend-optellen' }));
+    expect(les).toMatch(/href="\/basis\/bordlessen"[^>]*>Alle bordlessen wiskunde</);
+    expect(les).toMatch(/href="\/basis"[^>]*>Terug naar de startpagina</);
+  });
+});
+
+describe('de doelpagina: Bordles bij dit doel', () => {
+  const deel = DOEL_DELEN.find((d) => d.id === 'bordles')!;
+  const toon = (set: string, id: string) =>
+    inRouter(createElement(() => deel.Deel({ doel: { setId: set, id } } as unknown as DoelDeelProps) as ReactElement));
+
+  it('toont een link naar elke les die het doel draagt', () => {
+    for (const b of BORDLESSEN) {
+      for (const d of b.doelen) {
+        const html = toon(d.set, d.id);
+        expect(html, `${b.id} ${d.code}`).toContain('<h2 id="b-bordles-bij-kop">Bordles bij dit doel</h2>');
+        for (const x of bordlessenBijDoel(d.set, d.id)) expect(html).toContain(`href="/basis/bordles/${x.id}"`);
+      }
+    }
+  });
+
+  it('toont niets, ook geen kop, bij een doel zonder bordles', () => {
+    expect(toon('ODS_3406', '1')).toBe('');
+    expect(toon('ODS_9999', '93207')).toBe('');
   });
 });
 

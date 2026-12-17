@@ -63,3 +63,10 @@
     display: none;
   }
 }
+
+/* Twee links naast elkaar boven de kop: terug naar de startpagina en naar het overzicht. */
+.b-bordles .b-aanbod-kop-rij {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
