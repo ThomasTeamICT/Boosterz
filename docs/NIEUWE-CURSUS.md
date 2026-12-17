@@ -22,8 +22,8 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
   aankomen na de wizard (NC-3), praktijk (NC-4) en later een doel toevoegen (NC-5). **De review is klaar en hersteld** (drie reviewers op de
   ingang, één op het venster "Een doel toevoegen", de rechter; § 6.11). De stand per pakket staat in de tabel "Stand van
   zaken"; wat afwijkt en nog openstaat in § 6.7 tot § 6.12. **Bij de eigenaar ligt nog één vraag uit de review (§ 6.11, vraag 2; de
-  eerste en de derde zijn beantwoord), één eigen beslissing om te bevestigen (§ 6.12: wat "Haal weg uit deze richting" doet) en
-  twee keuzes over de AI-cursusbouwer (§ 4.9).** Een cursus voor meer klassen staat sinds 17 december 2026 in de lijsten van
+  eerste en de derde zijn beantwoord) en twee keuzes over de AI-cursusbouwer (§ 4.9).** Wat "Haal weg uit deze richting" doet
+  (alleen die klas), bevestigde de eigenaar op 17 december 2026 (§ 6.12). Een cursus voor meer klassen staat sinds 17 december 2026 in de lijsten van
   elke klas (§ 6.12). Wat hierna kan: voorstel C (één zin) als versneller en de link "Doelen van een ander vak erbij" in de
   stap met de doelen.
 
@@ -105,7 +105,7 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Ingang B: NC-4 (praktijk: de competenties van het beroep) | **Klaar en live** (15 december 2026): de vraag "algemeen vak of praktijk?" bij één klas met beroepskwalificaties, de competenties in stap 3 (`BkKeuze`, lui), het overzicht en het maken via het recept van `maakMetBk`; de zuivere logica in `src/lib/nieuweCursusPraktijk.ts` (22 tests), drie blokken erbij in `tests/nieuwe-cursus.mjs`. Afwijkingen in § 6.9. Nog niet gereviewd | bouwer, hoofdsessie |
 | Ingang B: NC-5 (later een doel toevoegen) | **Kern klaar** (15 december 2026): `src/lib/leerplanUitbreiden.ts` (33 tests; bestaande doelcodes verschuiven nooit, een gedeeld leerplan krijgt eerst een kopie). Het venster "Een doel toevoegen" in de editor (`DoelToevoegen.tsx`, eigen chunk van 15 kB; knop "Doel toevoegen" in de kopbalk naast "Doelendekking") is **klaar en live** (15 december 2026), met een blok in `tests/nieuwe-cursus-aankomen.mjs`. Wat de kern beslist in § 6.9, het venster in § 6.10. Nog niet gereviewd | kernbouwer, bouwer, hoofdsessie |
 | Ingang B: review per invalshoek, rechter, herstel | **Klaar en hersteld** (15 december 2026): drie reviewers (correctheid; toegankelijkheid en taal; opslag, privacy en bundel) op NC-1 tot NC-4 en de kern van NC-5: 31 kandidaten, geen hoge; de rechter bevestigde er 22. De herstellijst is uitgevoerd; het venster van NC-5 kreeg een eigen review (één middelgroot punt, hersteld). Wat hersteld is, wat bleef liggen en de drie vragen voor de eigenaar: § 6.11 | reviewers, rechter, hoofdsessie |
-| Een cursus voor meer klassen bij elke klas | **Klaar en live** (17 december 2026, antwoord van de eigenaar "Toon bij elke klas"): de cursus staat in de lijst van elke richting en klas, "Haal weg uit deze richting" haalt alleen die klas weg, de editor toont "Ook voor: …". Eén reviewer, vijf kleine punten hersteld. Zelf beslist en te bevestigen: § 6.12 | hoofdsessie, reviewer |
+| Een cursus voor meer klassen bij elke klas | **Klaar en live** (17 december 2026, antwoord van de eigenaar "Toon bij elke klas"): de cursus staat in de lijst van elke richting en klas, "Haal weg uit deze richting" haalt alleen die klas weg, de editor toont "Ook voor: …". Eén reviewer, vijf kleine punten hersteld. "Alleen die klas" bevestigd door de eigenaar op 17 december 2026: § 6.12 | hoofdsessie, reviewer |
 | Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
@@ -903,8 +903,8 @@ je klas" opent een venster met de titel "… delen").
    Goed zo?
 3. Een cursus voor meer klassen: moet ze ook in de cursuslijst van de tweede klas staan, en wat doet "Haal weg uit deze
    richting" daar dan: alleen die klas weghalen of de hele doelgroep?
-   **Beantwoord op 17 december 2026: "Toon bij elke klas".** Het tweede deel beantwoordde de eigenaar niet; de hoofdsessie
-   koos "alleen die klas weghalen" (§ 6.12, te bevestigen).
+   **Beantwoord op 17 december 2026: "Toon bij elke klas", en "Haal weg uit deze richting" haalt alleen die klas weg**
+   (§ 6.12).
 
 **Getest:** unittests voor `importStartUitState` zonder leerplan en voor de nieuwe zinnen; in `tests/nieuwe-cursus.mjs` de
 stapnummers en de welkomstbalk zonder klas, de eigen keuze die "Wijzig het vak" overleeft, een ander vak dat eerst de doelen
@@ -948,7 +948,8 @@ de wizard met meer dan één klas) stond tot dan alleen in de lijsten van haar e
   die al bij "Ook voor" staat, dan blijft ze één keer over. Met meer klassen heet "Geen richting" **"Haal alle klassen weg"**.
 - De dekking en de tellingen keken al naar alle klassen (`doelgroepenVan`); lijst, telling en dekking lopen nu gelijk.
 
-**Zelf beslist door de hoofdsessie (de eigenaar kan het terugdraaien):** "Haal weg uit deze richting" haalt **alleen de
+**Beslist** (eerst door de hoofdsessie gekozen, **bevestigd door de eigenaar op 17 december 2026: "Alleen die klas"**):
+"Haal weg uit deze richting" haalt **alleen de
 klas(sen) van die richting** weg; de andere klassen blijven. Valt de eerste klas weg, dan wordt de volgende de eerste en
 blijft het vak. De knop ontbreekt, zoals vroeger, als het leerplan van de cursus haar bij die richting houdt. Reden: wie de
 cursus bij de tweede klas weghaalt, verwacht niet dat ze ook bij de eerste klas verdwijnt.
