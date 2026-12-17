@@ -1,0 +1,22 @@
+{
+  "app": "boosterz",
+  "kind": "go-aanbod",
+  "v": 1,
+  "lesplan": {
+    "code": "LP0001",
+    "sha256": "aa2667d9d0842fbb33d089b16bab9c770cc558ff49571591c7e655088a836c53"
+  },
+  "onderdelen": [
+    {
+      "id": "eerst-in-de-buik",
+      "soort": "uitleg",
+      "titel": "Eerst in de buik, dan geboren",
+      "steunt": {
+        "stappen": [2, 3, 5],
+        "trainen": ["Waar hoort de baby?", "Wie heeft een baby in de buik?"]
+      },
+      "doelen": ["WT.086"],
+      "widget": { "type": "bordles", "bestand": "eerst-in-de-buik.json" }
+    }
+  ]
+}

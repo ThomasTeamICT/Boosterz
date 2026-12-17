@@ -1,0 +1,1200 @@
+{
+  "soort": "bordles",
+  "titel": "Eten en drinken: onze voedingsmiddelen",
+  "config": {
+    "doelgroep": "kleuter",
+    "standaardSnelheid": "traag",
+    "beeldMap": "basis/aanbod/LP0017/beelden/",
+    "leerdoel": "Ik herken verschillende voedingsmiddelen.",
+    "fases": [
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk en luister",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Eten en drinken",
+            "uitleg": "Kijk: een brooddoos en een drinkbeker. In een brooddoos zit iets om te eten. In een drinkbeker zit iets om te drinken. Alles wat mensen eten of drinken, noemen we voedingsmiddelen. Vandaag leren we voedingsmiddelen herkennen.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "id": "titel",
+                "plek": [
+                  300,
+                  45
+                ],
+                "delen": [
+                  {
+                    "tekst": "voedingsmiddelen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "brooddoos",
+                "beeld": "brooddoos",
+                "plek": [
+                  110,
+                  120
+                ],
+                "breedte": 150,
+                "alt": "een brooddoos"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-eten",
+                "plek": [
+                  185,
+                  310
+                ],
+                "delen": [
+                  {
+                    "tekst": "eten",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "drinkbeker",
+                "beeld": "drinkbeker",
+                "plek": [
+                  340,
+                  120
+                ],
+                "breedte": 150,
+                "alt": "een drinkbeker"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-drinken",
+                "plek": [
+                  415,
+                  310
+                ],
+                "delen": [
+                  {
+                    "tekst": "drinken",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              185,
+              195
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Een banaan",
+            "uitleg": "Wat zit er in ons mandje? Ik haal er iets uit. Ik zie iets geels. Het is krom. Ik ruik eraan. Ik denk dat dit een banaan is.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "mandje",
+                "vervangt": [
+                  "brooddoos",
+                  "label-eten",
+                  "drinkbeker",
+                  "label-drinken"
+                ],
+                "beeld": "mandje",
+                "plek": [
+                  15,
+                  190
+                ],
+                "breedte": 130,
+                "alt": "een mandje"
+              },
+              {
+                "soort": "prent",
+                "id": "banaan",
+                "beeld": "banaan",
+                "plek": [
+                  170,
+                  75
+                ],
+                "breedte": 120,
+                "alt": "een banaan"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-banaan",
+                "plek": [
+                  230,
+                  225
+                ],
+                "delen": [
+                  {
+                    "tekst": "banaan",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              230,
+              135
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Een appel",
+            "uitleg": "Ik haal er nog iets uit. Ik zie iets ronds. Het is rood. Ik ruik eraan. Dit is een appel. Een appel kan je eten.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "appel",
+                "beeld": "appel",
+                "plek": [
+                  310,
+                  75
+                ],
+                "breedte": 120,
+                "alt": "een appel"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-appel",
+                "plek": [
+                  370,
+                  225
+                ],
+                "delen": [
+                  {
+                    "tekst": "appel",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              135
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Brood",
+            "uitleg": "Ik haal er nog iets uit. Het is bruin. Ik voel eraan: het is zacht. Ik ruik eraan. Dit is brood. Brood kan je eten.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "brood",
+                "beeld": "brood",
+                "plek": [
+                  450,
+                  75
+                ],
+                "breedte": 120,
+                "alt": "brood"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-brood",
+                "plek": [
+                  510,
+                  225
+                ],
+                "delen": [
+                  {
+                    "tekst": "brood",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              510,
+              135
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Een ei",
+            "uitleg": "Ik haal er nog iets uit. Ik zie iets wits. Ik voel eraan: het is glad. Dit is een ei. Een ei kan je eten.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "ei",
+                "beeld": "ei",
+                "plek": [
+                  170,
+                  255
+                ],
+                "breedte": 120,
+                "alt": "een ei"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-ei",
+                "plek": [
+                  230,
+                  405
+                ],
+                "delen": [
+                  {
+                    "tekst": "ei",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              230,
+              315
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Melk",
+            "uitleg": "Ik haal een glas uit het mandje. Er zit iets wits in. Dit is melk. Melk kan je drinken.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "melk",
+                "beeld": "melk",
+                "plek": [
+                  310,
+                  255
+                ],
+                "breedte": 120,
+                "alt": "een glas melk"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-melk",
+                "plek": [
+                  370,
+                  405
+                ],
+                "delen": [
+                  {
+                    "tekst": "melk",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              370,
+              315
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "Water",
+            "uitleg": "Kijk, nog een glas. Het lijkt op de melk. Maar het is niet wit: je kan erdoorheen kijken. Dit is water. Water kan je drinken.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "water",
+                "beeld": "water",
+                "plek": [
+                  450,
+                  255
+                ],
+                "breedte": 120,
+                "alt": "een glas water"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-water",
+                "plek": [
+                  510,
+                  405
+                ],
+                "delen": [
+                  {
+                    "tekst": "water",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              510,
+              315
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "k8",
+            "deeldoel": "Allemaal voedingsmiddelen",
+            "uitleg": "Kijk: dit hebben we uit ons mandje gehaald. Een banaan, een appel, brood, een ei, melk en water. Het zijn allemaal voedingsmiddelen. Elk voedingsmiddel heeft een eigen naam.",
+            "teken": [],
+            "wijsNaar": [
+              370,
+              235
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Samen doen",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Waar is de melk?",
+            "uitleg": "Ik zeg een naam. Jullie zoeken de prent. Wie vindt de prent van de melk?",
+            "keuze": {
+              "vraag": "Welke prent is de melk?",
+              "opties": [
+                {
+                  "tekst": "Water",
+                  "prent": "water",
+                  "uitleg": "Kijk nog eens. Dit is water. Water is niet wit. Melk is wit."
+                },
+                {
+                  "tekst": "Melk",
+                  "prent": "melk",
+                  "juist": true,
+                  "uitleg": "Ja! Dit is melk. Melk is wit. Melk kan je drinken."
+                },
+                {
+                  "tekst": "Een appel",
+                  "prent": "appel",
+                  "uitleg": "Kijk nog eens. Dit is een appel. Een appel kan je eten. Melk kan je drinken."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs de prent van de melk aan."
+            },
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "d-mandje",
+                "beeld": "mandje",
+                "plek": [
+                  130,
+                  20
+                ],
+                "breedte": 100,
+                "alt": "een mandje"
+              },
+              {
+                "soort": "tekst",
+                "id": "woord-melk",
+                "plek": [
+                  300,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "melk",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 44,
+                "uitlijning": "midden"
+              }
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Eten bij eten, drinken bij drinken",
+            "uitleg": "Kijk: melk kan je drinken. De melk gaat in de blauwe hoepel, bij de drinkbeker. In de oranje hoepel komt wat je kan eten, bij de brooddoos. Zo leggen we samen: eten bij eten, drinken bij drinken.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "id": "hoepel-eten",
+                "midden": [
+                  150,
+                  330
+                ],
+                "straal": 130,
+                "kleur": "oranje"
+              },
+              {
+                "soort": "cirkel",
+                "id": "hoepel-drinken",
+                "midden": [
+                  450,
+                  330
+                ],
+                "straal": 130,
+                "kleur": "blauw"
+              },
+              {
+                "soort": "prent",
+                "id": "d-brooddoos",
+                "beeld": "brooddoos",
+                "plek": [
+                  20,
+                  20
+                ],
+                "breedte": 90,
+                "alt": "een brooddoos"
+              },
+              {
+                "soort": "tekst",
+                "id": "d-eten",
+                "vervangt": [
+                  "woord-melk"
+                ],
+                "plek": [
+                  65,
+                  145
+                ],
+                "delen": [
+                  {
+                    "tekst": "eten",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "d-drinkbeker",
+                "beeld": "drinkbeker",
+                "plek": [
+                  490,
+                  20
+                ],
+                "breedte": 90,
+                "alt": "een drinkbeker"
+              },
+              {
+                "soort": "tekst",
+                "id": "d-drinken",
+                "plek": [
+                  535,
+                  145
+                ],
+                "delen": [
+                  {
+                    "tekst": "drinken",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "h-melk",
+                "beeld": "melk",
+                "plek": [
+                  355,
+                  235
+                ],
+                "breedte": 90,
+                "alt": "een glas melk"
+              }
+            ],
+            "wijsNaar": [
+              400,
+              280
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Eten of drinken?",
+            "uitleg": "Uit het mandje komt iets nieuws. Het is rond en bruin. Ik voel eraan: het is hard. Dit is een koek. Kan je een koek eten of drinken?",
+            "keuze": {
+              "vraag": "Kan je een koek eten of drinken?",
+              "opties": [
+                {
+                  "tekst": "Eten",
+                  "prent": "brooddoos",
+                  "juist": true,
+                  "uitleg": "Ja! Een koek kan je eten. De koek gaat bij de brooddoos."
+                },
+                {
+                  "tekst": "Drinken",
+                  "prent": "drinkbeker",
+                  "uitleg": "Kijk nog eens. Een koek kan je niet drinken. Een koek kan je eten."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de brooddoos of naar de drinkbeker."
+            },
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-koek",
+                "beeld": "koek",
+                "plek": [
+                  250,
+                  15
+                ],
+                "breedte": 110,
+                "alt": "een koek"
+              }
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Bij de brooddoos",
+            "uitleg": "Een koek kan je eten. De koek gaat in de oranje hoepel, bij de brooddoos.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "h-koek",
+                "vervangt": "boven-koek",
+                "beeld": "koek",
+                "plek": [
+                  55,
+                  235
+                ],
+                "breedte": 90,
+                "alt": "een koek"
+              }
+            ],
+            "wijsNaar": [
+              100,
+              280
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Eten of drinken?",
+            "uitleg": "Uit het mandje komt een glas. Je kan erdoorheen kijken. Dit is water. Kan je water eten of drinken?",
+            "keuze": {
+              "vraag": "Kan je water eten of drinken?",
+              "opties": [
+                {
+                  "tekst": "Eten",
+                  "prent": "brooddoos",
+                  "uitleg": "Kijk nog eens. Water kan je niet eten. Water kan je drinken."
+                },
+                {
+                  "tekst": "Drinken",
+                  "prent": "drinkbeker",
+                  "juist": true,
+                  "uitleg": "Ja! Water kan je drinken. Het water gaat bij de drinkbeker."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de brooddoos of naar de drinkbeker."
+            },
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-water",
+                "beeld": "water",
+                "plek": [
+                  250,
+                  15
+                ],
+                "breedte": 110,
+                "alt": "een glas water"
+              }
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Bij de drinkbeker",
+            "uitleg": "Water kan je drinken. Het water gaat in de blauwe hoepel, bij de drinkbeker. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "h-water",
+                "vervangt": "boven-water",
+                "beeld": "water",
+                "plek": [
+                  455,
+                  235
+                ],
+                "breedte": 90,
+                "alt": "een glas water"
+              }
+            ],
+            "wijsNaar": [
+              500,
+              280
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "winkel",
+        "soort": "doe",
+        "titel": "Boodschappen doen",
+        "stappen": [
+          {
+            "id": "b1",
+            "deeldoel": "We spelen winkel",
+            "uitleg": "We spelen winkel. We doen boodschappen. Kijk: hier is ons mandje. Het is nog leeg. In de winkel liggen voedingsmiddelen. Ik zeg wat we nemen.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "id": "winkel-titel",
+                "plek": [
+                  300,
+                  50
+                ],
+                "delen": [
+                  {
+                    "tekst": "winkel",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "w-banaan",
+                "beeld": "banaan",
+                "plek": [
+                  15,
+                  90
+                ],
+                "breedte": 100,
+                "alt": "een banaan"
+              },
+              {
+                "soort": "prent",
+                "id": "w-appel",
+                "beeld": "appel",
+                "plek": [
+                  130,
+                  90
+                ],
+                "breedte": 100,
+                "alt": "een appel"
+              },
+              {
+                "soort": "prent",
+                "id": "w-brood",
+                "beeld": "brood",
+                "plek": [
+                  245,
+                  90
+                ],
+                "breedte": 100,
+                "alt": "brood"
+              },
+              {
+                "soort": "prent",
+                "id": "w-ei",
+                "beeld": "ei",
+                "plek": [
+                  360,
+                  90
+                ],
+                "breedte": 100,
+                "alt": "een ei"
+              },
+              {
+                "soort": "prent",
+                "id": "w-melk",
+                "beeld": "melk",
+                "plek": [
+                  475,
+                  90
+                ],
+                "breedte": 100,
+                "alt": "een glas melk"
+              },
+              {
+                "soort": "veelhoek",
+                "id": "plank",
+                "punten": [
+                  [
+                    10,
+                    200
+                  ],
+                  [
+                    590,
+                    200
+                  ]
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "prent",
+                "id": "b-mandje",
+                "beeld": "mandje",
+                "plek": [
+                  215,
+                  260
+                ],
+                "breedte": 170,
+                "alt": "een mandje"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              345
+            ]
+          },
+          {
+            "id": "b2",
+            "deeldoel": "Wie vindt het brood?",
+            "uitleg": "Wie vindt het brood?",
+            "keuze": {
+              "vraag": "Waar ligt het brood?",
+              "opties": [
+                {
+                  "tekst": "Brood",
+                  "prent": "brood",
+                  "juist": true,
+                  "uitleg": "Ja! Dit is brood. Het brood gaat in het mandje."
+                },
+                {
+                  "tekst": "Een banaan",
+                  "prent": "banaan",
+                  "uitleg": "Kijk nog eens. Dit is een banaan. Een banaan is geel en krom. Dit brood is bruin."
+                },
+                {
+                  "tekst": "Een ei",
+                  "prent": "ei",
+                  "uitleg": "Kijk nog eens. Dit is een ei. Dit ei is wit en glad. Dit brood is bruin en zacht."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs het brood aan."
+            },
+            "teken": [],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "b3",
+            "deeldoel": "Brood in het mandje",
+            "uitleg": "Het brood gaat in het mandje. Zeg het maar samen: brood!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "m-brood",
+                "vervangt": "w-brood",
+                "beeld": "brood",
+                "plek": [
+                  230,
+                  290
+                ],
+                "breedte": 70,
+                "alt": "brood"
+              }
+            ],
+            "wijsNaar": [
+              265,
+              325
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "b4",
+            "deeldoel": "Iets om te drinken",
+            "uitleg": "Neem iets dat je kan drinken. Welke prent kan je drinken?",
+            "keuze": {
+              "vraag": "Wat kan je drinken?",
+              "opties": [
+                {
+                  "tekst": "Een banaan",
+                  "prent": "banaan",
+                  "uitleg": "Kijk nog eens. Een banaan kan je eten. Melk kan je drinken."
+                },
+                {
+                  "tekst": "Een ei",
+                  "prent": "ei",
+                  "uitleg": "Kijk nog eens. Een ei kan je eten. Melk kan je drinken."
+                },
+                {
+                  "tekst": "Melk",
+                  "prent": "melk",
+                  "juist": true,
+                  "uitleg": "Ja! Melk kan je drinken. De melk gaat in het mandje."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs iets aan dat je kan drinken."
+            },
+            "teken": [],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "b5",
+            "deeldoel": "Melk in het mandje",
+            "uitleg": "De melk gaat in het mandje. Zeg het maar samen: melk!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "m-melk",
+                "vervangt": "w-melk",
+                "beeld": "melk",
+                "plek": [
+                  310,
+                  290
+                ],
+                "breedte": 70,
+                "alt": "een glas melk"
+              }
+            ],
+            "wijsNaar": [
+              345,
+              325
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "b6",
+            "deeldoel": "In stukjes",
+            "uitleg": "Kijk: ik heb iets in stukjes gesneden. Welk voedingsmiddel is het? Zoek het in de winkel.",
+            "keuze": {
+              "vraag": "Welk voedingsmiddel is in stukjes gesneden?",
+              "opties": [
+                {
+                  "tekst": "Een banaan",
+                  "prent": "banaan",
+                  "uitleg": "Kijk nog eens. Een banaan is geel. De stukjes zijn rood aan de rand. Het is een appel."
+                },
+                {
+                  "tekst": "Een appel",
+                  "prent": "appel",
+                  "juist": true,
+                  "uitleg": "Ja! Het is een appel, in stukjes. Je ziet nog de schil."
+                },
+                {
+                  "tekst": "Een ei",
+                  "prent": "ei",
+                  "uitleg": "Kijk nog eens. Dit ei is wit en glad. De stukjes zijn rood aan de rand. Het is een appel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: zoek het in de winkel en wijs het aan."
+            },
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "stukjes",
+                "beeld": "appel-stukjes",
+                "plek": [
+                  445,
+                  290
+                ],
+                "breedte": 130,
+                "alt": "een appel in stukjes"
+              }
+            ],
+            "wijsNaar": [
+              510,
+              355
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "b7",
+            "deeldoel": "Het mandje is vol",
+            "uitleg": "Het is een appel. Ook in stukjes is het nog een appel. De appel gaat in het mandje. Kijk: ons mandje is vol. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "m-appel",
+                "vervangt": "w-appel",
+                "beeld": "appel",
+                "plek": [
+                  270,
+                  345
+                ],
+                "breedte": 70,
+                "alt": "een appel"
+              }
+            ],
+            "wijsNaar": [
+              305,
+              380
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "terugblik",
+        "soort": "kijk",
+        "titel": "Wat weten we nu?",
+        "stappen": [
+          {
+            "id": "w1",
+            "deeldoel": "Eten",
+            "uitleg": "Wat weten we nu? Kijk: dit kan je eten. Een banaan, een appel, brood, een ei en een koek.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "brooddoos",
+                "plek": [
+                  95,
+                  20
+                ],
+                "breedte": 110,
+                "alt": "een brooddoos"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  160
+                ],
+                "delen": [
+                  {
+                    "tekst": "eten",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "beeld": "banaan",
+                "plek": [
+                  15,
+                  190
+                ],
+                "breedte": 80,
+                "alt": "een banaan"
+              },
+              {
+                "soort": "prent",
+                "beeld": "appel",
+                "plek": [
+                  105,
+                  190
+                ],
+                "breedte": 80,
+                "alt": "een appel"
+              },
+              {
+                "soort": "prent",
+                "beeld": "brood",
+                "plek": [
+                  195,
+                  190
+                ],
+                "breedte": 80,
+                "alt": "brood"
+              },
+              {
+                "soort": "prent",
+                "beeld": "ei",
+                "plek": [
+                  60,
+                  290
+                ],
+                "breedte": 80,
+                "alt": "een ei"
+              },
+              {
+                "soort": "prent",
+                "beeld": "koek",
+                "plek": [
+                  150,
+                  290
+                ],
+                "breedte": 80,
+                "alt": "een koek"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              75
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "w2",
+            "deeldoel": "Drinken",
+            "uitleg": "En dit kan je drinken: melk en water. Het zijn allemaal voedingsmiddelen. We kennen nu hun echte naam.",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    300,
+                    30
+                  ],
+                  [
+                    300,
+                    390
+                  ]
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "prent",
+                "beeld": "drinkbeker",
+                "plek": [
+                  395,
+                  20
+                ],
+                "breedte": 110,
+                "alt": "een drinkbeker"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  160
+                ],
+                "delen": [
+                  {
+                    "tekst": "drinken",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "beeld": "melk",
+                "plek": [
+                  360,
+                  190
+                ],
+                "breedte": 80,
+                "alt": "een glas melk"
+              },
+              {
+                "soort": "prent",
+                "beeld": "water",
+                "plek": [
+                  460,
+                  190
+                ],
+                "breedte": 80,
+                "alt": "een glas water"
+              }
+            ],
+            "wijsNaar": [
+              450,
+              75
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "w3",
+            "deeldoel": "De benoemronde",
+            "uitleg": "Nu doen we een benoemronde. Kijk, ik wijs iets aan. Wat is dit? Zeg het maar samen. Daarna wijst iedereen om de beurt iets aan en zegt de naam.",
+            "teken": [],
+            "wijsNaar": [
+              145,
+              230
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          },
+          {
+            "id": "w4",
+            "deeldoel": "Wat kan ik?",
+            "uitleg": "Ik herken verschillende voedingsmiddelen. Wijs eens iets aan dat je kan drinken. Wijs nu iets aan dat je kan eten. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  455
+                ],
+                "delen": [
+                  {
+                    "tekst": "Ik herken verschillende voedingsmiddelen.",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              445
+            ],
+            "doelen": [
+              "WT.155"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

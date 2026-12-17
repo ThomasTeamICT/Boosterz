@@ -1,0 +1,1069 @@
+{
+  "soort": "bordles",
+  "titel": "Eerst in de buik, dan geboren",
+  "config": {
+    "doelgroep": "kleuter",
+    "standaardSnelheid": "traag",
+    "beeldMap": "basis/aanbod/LP0001/beelden/",
+    "leerdoel": "Ik herken zwangere vrouwen. Ik weet dat een baby in de buik van de mama groeit. Ik weet dat de baby geboren wordt en daarna verder groeit, buiten de buik van de mama.",
+    "fases": [
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk en luister",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "De baby",
+            "uitleg": "Kijk goed. Dit is een baby. De baby is nog heel klein. De baby slaapt in een bedje.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "bedje",
+                "beeld": "baby-bedje",
+                "plek": [
+                  60,
+                  90
+                ],
+                "breedte": 200,
+                "alt": "een baby in een bedje"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-baby",
+                "plek": [
+                  160,
+                  345
+                ],
+                "delen": [
+                  {
+                    "tekst": "baby",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              160,
+              190
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Wat kan een baby?",
+            "uitleg": "Wat kan een baby al? Kan een baby al rennen? Nee. Kan een baby al een toren bouwen? Nee. Een baby slaapt veel. En een baby drinkt melk.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "drinkt",
+                "beeld": "baby-drinkt",
+                "plek": [
+                  340,
+                  90
+                ],
+                "breedte": 200,
+                "alt": "een baby die drinkt uit de fles"
+              }
+            ],
+            "wijsNaar": [
+              440,
+              190
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Waar was de baby eerst?",
+            "uitleg": "Nu een vraag. Waar was de baby, toen de baby nog niet geboren was? Kijk goed. Hier is een mama met een dikke buik. In de buik groeit een baby.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "buik",
+                "vervangt": [
+                  "bedje",
+                  "label-baby",
+                  "drinkt"
+                ],
+                "beeld": "zwangere-mama",
+                "plek": [
+                  20,
+                  120
+                ],
+                "breedte": 160,
+                "alt": "een baby in de buik van de mama"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-buik",
+                "plek": [
+                  100,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "in de buik",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              100,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "In de buik",
+            "uitleg": "De baby groeit eerst in de buik van de mama. Daar is de baby veilig. Maak met je handen een ronde buik, zoals de mama.",
+            "teken": [],
+            "wijsNaar": [
+              100,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Geboren!",
+            "uitleg": "En dan is het tijd. De baby wordt geboren! Nu is de baby buiten de buik. Klap je handen open: de baby is geboren!",
+            "teken": [
+              {
+                "soort": "pijl",
+                "id": "pijl1",
+                "van": [
+                  185,
+                  200
+                ],
+                "naar": [
+                  215,
+                  200
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "prent",
+                "id": "geboren",
+                "beeld": "baby-geboren",
+                "plek": [
+                  220,
+                  120
+                ],
+                "breedte": 160,
+                "alt": "de baby is geboren"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-geboren",
+                "plek": [
+                  300,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "geboren",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Groeien",
+            "uitleg": "De baby is geboren. Nu groeit de baby verder, buiten de buik. Elke dag drinkt de baby. Elke dag slaapt de baby. En elke dag groeit de baby een beetje. Kijk naar de groene pijl: groeien.",
+            "teken": [
+              {
+                "soort": "pijl",
+                "id": "pijl2",
+                "van": [
+                  385,
+                  200
+                ],
+                "naar": [
+                  415,
+                  200
+                ],
+                "kleur": "groen"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-groeien",
+                "plek": [
+                  400,
+                  95
+                ],
+                "delen": [
+                  {
+                    "tekst": "groeien",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              400,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "Een peuter",
+            "uitleg": "Kijk, de baby is gegroeid. Nu is het geen baby meer. Nu is het een peuter. Een peuter kan al veel. Een peuter kan spelen en een toren bouwen.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "peuter",
+                "beeld": "peuter-speelt",
+                "plek": [
+                  420,
+                  120
+                ],
+                "breedte": 160,
+                "alt": "een peuter die speelt"
+              },
+              {
+                "soort": "tekst",
+                "id": "label-peuter",
+                "plek": [
+                  500,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "peuter",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              500,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "k8",
+            "deeldoel": "Eerst in de buik, dan geboren",
+            "uitleg": "Kijk naar de pijlen. Eerst groeit de baby in de buik van de mama. Dan wordt de baby geboren. Daarna groeit de baby verder, buiten de buik. Doe maar mee. Maak een ronde buik. Klap je handen open. Steek je handen hoog in de lucht!",
+            "teken": [],
+            "wijsNaar": [
+              100,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Samen doen",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Wat komt eerst?",
+            "uitleg": "We leggen twee prenten samen. Kijk: twee plaatsen en een pijl. Wat komt eerst?",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "id": "vak1",
+                "punten": [
+                  [
+                    60,
+                    140
+                  ],
+                  [
+                    260,
+                    140
+                  ],
+                  [
+                    260,
+                    340
+                  ],
+                  [
+                    60,
+                    340
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "pijl",
+                "id": "pijl-vak",
+                "van": [
+                  270,
+                  240
+                ],
+                "naar": [
+                  330,
+                  240
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "veelhoek",
+                "id": "vak2",
+                "punten": [
+                  [
+                    340,
+                    140
+                  ],
+                  [
+                    540,
+                    140
+                  ],
+                  [
+                    540,
+                    340
+                  ],
+                  [
+                    340,
+                    340
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat komt eerst: de baby in de buik, of de baby die geboren is?",
+              "opties": [
+                {
+                  "tekst": "De baby die geboren is",
+                  "prent": "baby-geboren",
+                  "uitleg": "Kijk nog eens. Eerst groeit de baby in de buik van de mama. Daarna wordt de baby geboren."
+                },
+                {
+                  "tekst": "De baby in de buik",
+                  "prent": "zwangere-mama",
+                  "juist": true,
+                  "uitleg": "Ja! Eerst groeit de baby in de buik van de mama. Die prent komt vooraan."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wat eerst komt."
+            },
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Eerst en daarna",
+            "uitleg": "Eerst groeit de baby in de buik van de mama. Daarna is de baby geboren. Zeg het maar samen: de baby groeit in de buik. De baby is geboren!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "kaart1",
+                "beeld": "zwangere-mama",
+                "plek": [
+                  75,
+                  155
+                ],
+                "breedte": 170,
+                "alt": "een baby in de buik van de mama"
+              },
+              {
+                "soort": "prent",
+                "id": "kaart2",
+                "beeld": "baby-geboren",
+                "plek": [
+                  355,
+                  155
+                ],
+                "breedte": 170,
+                "alt": "de baby is geboren"
+              }
+            ],
+            "wijsNaar": [
+              160,
+              240
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Twee matjes",
+            "uitleg": "Kijk, twee matjes. Op het gele matje ligt een baby. Op het groene matje speelt een peuter. Nu komt er elke keer iets bij. Hoort het bij de kleine baby, of bij de grote peuter?",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "id": "mat-baby",
+                "vervangt": [
+                  "vak1",
+                  "pijl-vak",
+                  "vak2",
+                  "kaart1",
+                  "kaart2"
+                ],
+                "punten": [
+                  [
+                    30,
+                    215
+                  ],
+                  [
+                    280,
+                    215
+                  ],
+                  [
+                    280,
+                    470
+                  ],
+                  [
+                    30,
+                    470
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "geel"
+              },
+              {
+                "soort": "prent",
+                "beeld": "baby-bedje",
+                "plek": [
+                  45,
+                  260
+                ],
+                "breedte": 90,
+                "alt": "een baby in een bedje"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  155,
+                  255
+                ],
+                "delen": [
+                  {
+                    "tekst": "baby",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    320,
+                    215
+                  ],
+                  [
+                    570,
+                    215
+                  ],
+                  [
+                    570,
+                    470
+                  ],
+                  [
+                    320,
+                    470
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "groen"
+              },
+              {
+                "soort": "prent",
+                "beeld": "peuter-speelt",
+                "plek": [
+                  335,
+                  260
+                ],
+                "breedte": 90,
+                "alt": "een peuter die speelt"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  445,
+                  255
+                ],
+                "delen": [
+                  {
+                    "tekst": "peuter",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              90,
+              305
+            ]
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Baby of peuter?",
+            "uitleg": "Kijk, een rompertje. Het rompertje is heel klein. Zo klein!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-romp",
+                "beeld": "rompertje",
+                "plek": [
+                  225,
+                  15
+                ],
+                "breedte": 150,
+                "alt": "een klein rompertje"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wie past in het kleine rompertje: de baby of de peuter?",
+              "opties": [
+                {
+                  "tekst": "De baby",
+                  "prent": "baby-bedje",
+                  "juist": true,
+                  "uitleg": "Ja! Het rompertje is heel klein. De baby is ook nog heel klein. Het rompertje gaat op het gele matje, bij de baby."
+                },
+                {
+                  "tekst": "De peuter",
+                  "prent": "peuter-speelt",
+                  "uitleg": "Kijk nog eens. De peuter is al groot. Het kleine rompertje past de peuter niet meer. Het rompertje past de baby."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar het matje waar het rompertje op moet."
+            },
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Op het gele matje",
+            "uitleg": "Het rompertje gaat op het gele matje, bij de baby. Zeg het maar samen: de baby is nog klein!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "mat-romp",
+                "vervangt": "boven-romp",
+                "beeld": "rompertje",
+                "plek": [
+                  160,
+                  330
+                ],
+                "breedte": 110,
+                "alt": "een klein rompertje"
+              }
+            ],
+            "wijsNaar": [
+              215,
+              385
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Baby of peuter?",
+            "uitleg": "Kijk, blokken. Met de blokken kan je een toren bouwen.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-blok",
+                "beeld": "blokken",
+                "plek": [
+                  225,
+                  15
+                ],
+                "breedte": 150,
+                "alt": "een toren van blokken"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wie kan al een toren bouwen: de baby of de peuter?",
+              "opties": [
+                {
+                  "tekst": "De baby",
+                  "prent": "baby-bedje",
+                  "uitleg": "Kijk nog eens. Een baby kan nog geen toren bouwen. De peuter kan dat al. De blokken gaan bij de peuter."
+                },
+                {
+                  "tekst": "De peuter",
+                  "prent": "peuter-speelt",
+                  "juist": true,
+                  "uitleg": "Ja! De peuter kan al een toren bouwen. De blokken gaan op het groene matje, bij de peuter."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar het matje waar de blokken op moeten."
+            },
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "d7",
+            "deeldoel": "Op het groene matje",
+            "uitleg": "De blokken gaan op het groene matje, bij de peuter. Zeg het maar samen: de peuter bouwt met blokken! De baby is nog klein. De baby groeit, en wordt een peuter. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "mat-blok",
+                "vervangt": "boven-blok",
+                "beeld": "blokken",
+                "plek": [
+                  450,
+                  330
+                ],
+                "breedte": 110,
+                "alt": "een toren van blokken"
+              }
+            ],
+            "wijsNaar": [
+              505,
+              385
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "waar",
+        "soort": "doe",
+        "titel": "Waar hoort de baby?",
+        "stappen": [
+          {
+            "id": "r1",
+            "deeldoel": "Twee hoepels",
+            "uitleg": "Kijk, twee hoepels. In de oranje hoepel gaan de baby's die nog in de buik zijn. In de groene hoepel gaan de baby's die al geboren zijn. Zij zijn buiten de buik.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "id": "hoepel-buik",
+                "midden": [
+                  150,
+                  335
+                ],
+                "straal": 135,
+                "kleur": "oranje"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  192
+                ],
+                "delen": [
+                  {
+                    "tekst": "in de buik",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  450,
+                  335
+                ],
+                "straal": 135,
+                "kleur": "groen"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  455,
+                  192
+                ],
+                "delen": [
+                  {
+                    "tekst": "buiten de buik",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              335
+            ]
+          },
+          {
+            "id": "r2",
+            "deeldoel": "Waar is de baby?",
+            "uitleg": "Kijk, een baby. De baby drinkt uit de fles.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "boven-drinkt",
+                "beeld": "baby-drinkt",
+                "plek": [
+                  225,
+                  10
+                ],
+                "breedte": 150,
+                "alt": "een baby die drinkt uit de fles"
+              }
+            ],
+            "keuze": {
+              "vraag": "Waar is deze baby: in de buik, of buiten de buik?",
+              "opties": [
+                {
+                  "tekst": "In de buik",
+                  "prent": "zwangere-mama",
+                  "uitleg": "Kijk nog eens. Deze baby ligt niet in een buik. Deze baby is al geboren. Deze baby is buiten de buik."
+                },
+                {
+                  "tekst": "Buiten de buik",
+                  "prent": "baby-geboren",
+                  "juist": true,
+                  "uitleg": "Ja! Deze baby is al geboren. De baby is buiten de buik. De prent gaat in de groene hoepel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de hoepel waar de baby in moet."
+            },
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "r3",
+            "deeldoel": "In de groene hoepel",
+            "uitleg": "De baby is geboren. De baby is buiten de buik. De prent gaat in de groene hoepel.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "hoepel-drinkt",
+                "vervangt": "boven-drinkt",
+                "beeld": "baby-drinkt",
+                "plek": [
+                  395,
+                  280
+                ],
+                "breedte": 110,
+                "alt": "een baby die drinkt uit de fles"
+              }
+            ],
+            "wijsNaar": [
+              450,
+              335
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "r4",
+            "deeldoel": "Wie heeft een baby in de buik?",
+            "uitleg": "Nu zoeken we een baby die nog niet geboren is. Die baby is nog in de buik. Kijk goed naar de prenten.",
+            "teken": [],
+            "keuze": {
+              "vraag": "Wie heeft een baby in de buik?",
+              "opties": [
+                {
+                  "tekst": "Een man",
+                  "prent": "man",
+                  "uitleg": "Kijk nog eens. In de buik van deze man groeit geen baby. In de buik van de vrouw met de dikke buik groeit een baby."
+                },
+                {
+                  "tekst": "Een vrouw met een dikke buik",
+                  "prent": "zwangere-vrouw",
+                  "juist": true,
+                  "uitleg": "Ja! De vrouw heeft een dikke buik. In haar buik groeit een baby."
+                },
+                {
+                  "tekst": "Een vrouw zonder dikke buik",
+                  "prent": "vrouw",
+                  "uitleg": "Kijk nog eens. Bij deze vrouw zie je geen dikke buik. In de buik van de vrouw met de dikke buik groeit een baby."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wie een baby in de buik heeft."
+            },
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "r5",
+            "deeldoel": "Zwanger",
+            "uitleg": "In de buik van deze vrouw groeit een baby. De baby is nog niet geboren. Daarom gaat de vrouw met de dikke buik in de oranje hoepel. We zeggen: de vrouw is zwanger.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "zwangere-vrouw",
+                "plek": [
+                  95,
+                  280
+                ],
+                "breedte": 110,
+                "alt": "een vrouw met een dikke buik"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              335
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "r6",
+            "deeldoel": "Waar groeit de baby?",
+            "uitleg": "Kijk naar de hoepels. In de oranje hoepel is de baby nog in de buik. In de groene hoepel is de baby al geboren. Nog één vraag.",
+            "teken": [],
+            "keuze": {
+              "vraag": "Waar groeit de baby, als de baby nog niet geboren is?",
+              "opties": [
+                {
+                  "tekst": "In de buik van de mama",
+                  "prent": "zwangere-mama",
+                  "juist": true,
+                  "uitleg": "Ja! Een baby groeit eerst in de buik van de mama. Daarna wordt de baby geboren. Goed gedaan!"
+                },
+                {
+                  "tekst": "In een bedje",
+                  "prent": "baby-bedje",
+                  "uitleg": "Kijk nog eens. In een bedje slaapt een baby die al geboren is. Een baby die nog niet geboren is, groeit in de buik van de mama."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: denk je 'in de buik'? Maak dan een ronde buik. Denk je 'in een bedje'? Leg dan je hoofd op je handen, alsof je slaapt."
+            },
+            "doelen": [
+              "WT.086"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "terugblik",
+        "soort": "kijk",
+        "titel": "Wat weten we nu?",
+        "stappen": [
+          {
+            "id": "w1",
+            "deeldoel": "In de buik",
+            "uitleg": "Wat weten we nu? Een baby groeit eerst in de buik van de mama. Maak met je handen een ronde buik, zoals de mama.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "zwangere-mama",
+                "plek": [
+                  20,
+                  120
+                ],
+                "breedte": 160,
+                "alt": "een baby in de buik van de mama"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  100,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "in de buik",
+                    "kleur": "oranje"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              100,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "w2",
+            "deeldoel": "Geboren",
+            "uitleg": "Dan wordt de baby geboren. Nu leeft de baby buiten de buik. Klap je handen open: de baby is geboren!",
+            "teken": [
+              {
+                "soort": "pijl",
+                "van": [
+                  185,
+                  200
+                ],
+                "naar": [
+                  215,
+                  200
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "prent",
+                "beeld": "baby-geboren",
+                "plek": [
+                  220,
+                  120
+                ],
+                "breedte": 160,
+                "alt": "de baby is geboren"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "geboren",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "w3",
+            "deeldoel": "Groeien",
+            "uitleg": "Daarna groeit de baby verder, buiten de buik. Kijk, de baby wordt een peuter. Steek je handen hoog in de lucht: groeien!",
+            "teken": [
+              {
+                "soort": "pijl",
+                "van": [
+                  385,
+                  200
+                ],
+                "naar": [
+                  415,
+                  200
+                ],
+                "kleur": "groen"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  400,
+                  95
+                ],
+                "delen": [
+                  {
+                    "tekst": "groeien",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "beeld": "peuter-speelt",
+                "plek": [
+                  420,
+                  120
+                ],
+                "breedte": 160,
+                "alt": "een peuter die speelt"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  500,
+                  330
+                ],
+                "delen": [
+                  {
+                    "tekst": "peuter",
+                    "kleur": "groen"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              500,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          },
+          {
+            "id": "w4",
+            "deeldoel": "Wat kan ik?",
+            "uitleg": "Wijs eens de baby in de buik aan. Waar groeit de baby eerst? Zeg het maar samen: in de buik van de mama! Goed gedaan!",
+            "teken": [],
+            "wijsNaar": [
+              100,
+              200
+            ],
+            "doelen": [
+              "WT.086"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

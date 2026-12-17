@@ -1,0 +1,1230 @@
+{
+  "soort": "bordles",
+  "titel": "Onderzoeken met je zintuigen",
+  "config": {
+    "doelgroep": "kleuter",
+    "standaardSnelheid": "traag",
+    "beeldMap": "basis/aanbod/LP0014b/beelden/",
+    "leerdoel": "Ik weet dat ik met mijn ogen kan zien, met mijn oren kan horen, met mijn neus kan ruiken, met mijn tong kan proeven en met mijn huid kan voelen. Ik duid ze aan. Ik herken bloed.",
+    "fases": [
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk en luister",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Wat zit in de doos?",
+            "uitleg": "Kijk, een doos. Wat zit erin? Ik weet het nog niet. Ik schud de doos. Rammel, rammel! Ik hoor iets. Ik denk: er zit iets in. Wat zou het zijn?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "doos",
+                "beeld": "doos",
+                "plek": [
+                  100,
+                  110
+                ],
+                "breedte": 170,
+                "alt": "een doos"
+              }
+            ],
+            "wijsNaar": [
+              185,
+              195
+            ],
+            "doelen": [
+              "WT.235"
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Blokken!",
+            "uitleg": "Ik maak de doos open. Kijk, blokken! Mijn idee klopte. Eerst hoorde ik iets met mijn oren. Daarna zag ik de blokken met mijn ogen.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "blokken",
+                "beeld": "blokken",
+                "plek": [
+                  340,
+                  110
+                ],
+                "breedte": 170,
+                "alt": "blokken"
+              }
+            ],
+            "wijsNaar": [
+              425,
+              195
+            ],
+            "doelen": [
+              "WT.229"
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Vijf zintuigen",
+            "uitleg": "Kijk, het gezicht van een kind. Ons lichaam helpt ons onderzoeken. Vandaag onderzoeken we vijf zintuigen: zien, horen, ruiken, proeven en voelen.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "gezicht",
+                "vervangt": [
+                  "doos",
+                  "blokken"
+                ],
+                "beeld": "gezicht",
+                "plek": [
+                  20,
+                  30
+                ],
+                "breedte": 250,
+                "alt": "het gezicht van een kind"
+              }
+            ],
+            "wijsNaar": [
+              145,
+              155
+            ],
+            "doelen": [
+              "WT.229"
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "Zien",
+            "uitleg": "Hier zijn de ogen van het kind. Ik zie met mijn ogen. Ik zie een rode bal. De bal is rond. Wijs je ogen maar aan.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-oog",
+                "beeld": "oog",
+                "plek": [
+                  25,
+                  340
+                ],
+                "breedte": 90,
+                "alt": "oog"
+              },
+              {
+                "soort": "tekst",
+                "id": "w-oog",
+                "plek": [
+                  70,
+                  465
+                ],
+                "delen": [
+                  {
+                    "tekst": "zien",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "voorwerp-bal",
+                "beeld": "bal",
+                "plek": [
+                  330,
+                  40
+                ],
+                "breedte": 170,
+                "alt": "een rode bal"
+              }
+            ],
+            "wijsNaar": [
+              110,
+              130
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "Horen",
+            "uitleg": "Hier is het oor van het kind. Ik hoor met mijn oren. Ik hoor een belletje. Ting, ting! Wijs je oren maar aan.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-oor",
+                "beeld": "oor",
+                "plek": [
+                  140,
+                  340
+                ],
+                "breedte": 90,
+                "alt": "oor"
+              },
+              {
+                "soort": "tekst",
+                "id": "w-oor",
+                "plek": [
+                  185,
+                  465
+                ],
+                "delen": [
+                  {
+                    "tekst": "horen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "voorwerp-bel",
+                "vervangt": "voorwerp-bal",
+                "beeld": "belletje",
+                "plek": [
+                  330,
+                  40
+                ],
+                "breedte": 170,
+                "alt": "een belletje"
+              }
+            ],
+            "wijsNaar": [
+              38,
+              150
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Ruiken",
+            "uitleg": "Hier is de neus van het kind. Ik ruik met mijn neus. Ik ruik aan een citroen. Een sterke geur! We ruiken niet allemaal precies hetzelfde. Dat kan. Wijs je neus maar aan.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-neus",
+                "beeld": "neus",
+                "plek": [
+                  255,
+                  340
+                ],
+                "breedte": 90,
+                "alt": "neus"
+              },
+              {
+                "soort": "tekst",
+                "id": "w-neus",
+                "plek": [
+                  300,
+                  465
+                ],
+                "delen": [
+                  {
+                    "tekst": "ruiken",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "voorwerp-citroen",
+                "vervangt": "voorwerp-bel",
+                "beeld": "citroen",
+                "plek": [
+                  330,
+                  40
+                ],
+                "breedte": 170,
+                "alt": "een citroen"
+              }
+            ],
+            "wijsNaar": [
+              145,
+              170
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "Proeven",
+            "uitleg": "Hier is de mond van het kind. In de mond zit de tong. Ik proef met mijn tong. Ik proef een hapje banaan. Het is zoet. Wijs je mond maar aan.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-tong",
+                "beeld": "tong",
+                "plek": [
+                  370,
+                  340
+                ],
+                "breedte": 90,
+                "alt": "tong"
+              },
+              {
+                "soort": "tekst",
+                "id": "w-tong",
+                "plek": [
+                  415,
+                  465
+                ],
+                "delen": [
+                  {
+                    "tekst": "proeven",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "voorwerp-banaan",
+                "vervangt": "voorwerp-citroen",
+                "beeld": "banaan",
+                "plek": [
+                  330,
+                  40
+                ],
+                "breedte": 170,
+                "alt": "een banaan"
+              }
+            ],
+            "wijsNaar": [
+              145,
+              210
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "k8",
+            "deeldoel": "Voelen",
+            "uitleg": "Hier is de wang van het kind. Op de wang zit huid. Ik voel met mijn huid. Ik voel aan de teddybeer: hij is zacht. Ik voel hem met mijn hand, en ook met mijn wang.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-huid",
+                "beeld": "huid",
+                "plek": [
+                  485,
+                  340
+                ],
+                "breedte": 90,
+                "alt": "huid"
+              },
+              {
+                "soort": "tekst",
+                "id": "w-huid",
+                "plek": [
+                  530,
+                  465
+                ],
+                "delen": [
+                  {
+                    "tekst": "voelen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "id": "voorwerp-teddy",
+                "vervangt": "voorwerp-banaan",
+                "beeld": "teddybeer",
+                "plek": [
+                  330,
+                  40
+                ],
+                "breedte": 170,
+                "alt": "een teddybeer"
+              }
+            ],
+            "wijsNaar": [
+              190,
+              185
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "k9",
+            "deeldoel": "Huid overal",
+            "uitleg": "Mijn huid zit over mijn hele lichaam. Op mijn handen, op mijn armen en op mijn wangen. Ik voel dus niet alleen met mijn handen. Voel maar eens aan je arm.",
+            "teken": [],
+            "wijsNaar": [
+              530,
+              385
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          },
+          {
+            "id": "k10",
+            "deeldoel": "Bloed",
+            "uitleg": "Kijk, een druppel bloed. Bloed is rood. Bloed zit binnen in ons lichaam. Onze huid beschermt ons lichaam. Als je een klein wondje of een prikje hebt, zie je soms een beetje bloed.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "voorwerp-bloed",
+                "vervangt": "voorwerp-teddy",
+                "beeld": "bloeddruppel",
+                "plek": [
+                  330,
+                  40
+                ],
+                "breedte": 170,
+                "alt": "een druppel bloed"
+              },
+              {
+                "soort": "tekst",
+                "id": "w-bloed",
+                "plek": [
+                  415,
+                  260
+                ],
+                "delen": [
+                  {
+                    "tekst": "bloed",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              415,
+              125
+            ],
+            "doelen": [
+              "WT.216"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Welk zintuig heb je nodig?",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Een rode bal",
+            "uitleg": "We spelen een raadspel. Ik vertel wat ik wil weten. Jullie zoeken wat ik nodig heb. Kijk, een bal.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "d-bal",
+                "beeld": "bal",
+                "plek": [
+                  10,
+                  60
+                ],
+                "breedte": 100,
+                "alt": "een rode bal"
+              }
+            ],
+            "keuze": {
+              "vraag": "Ik wil weten welke kleur de bal heeft. Wat heb ik nodig?",
+              "opties": [
+                {
+                  "tekst": "Mijn tong",
+                  "prent": "tong",
+                  "uitleg": "Denk nog eens. Met mijn tong proef ik. De kleur van de bal zie ik met mijn ogen."
+                },
+                {
+                  "tekst": "Mijn ogen",
+                  "prent": "oog",
+                  "juist": true,
+                  "uitleg": "Ja! Ik zie met mijn ogen. Met mijn ogen zie ik dat de bal rood is."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs je ogen aan."
+            },
+            "wijsNaar": [
+              60,
+              110
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Een belletje",
+            "uitleg": "Kijk, een belletje.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "d-bel",
+                "beeld": "belletje",
+                "plek": [
+                  128,
+                  60
+                ],
+                "breedte": 100,
+                "alt": "een belletje"
+              }
+            ],
+            "keuze": {
+              "vraag": "Ik wil weten welk geluid het belletje maakt. Wat heb ik nodig?",
+              "opties": [
+                {
+                  "tekst": "Mijn oren",
+                  "prent": "oor",
+                  "juist": true,
+                  "uitleg": "Ja! Ik hoor met mijn oren. Zo hoor ik het belletje."
+                },
+                {
+                  "tekst": "Mijn neus",
+                  "prent": "neus",
+                  "uitleg": "Denk nog eens. Met mijn neus ruik ik. Het belletje hoor ik met mijn oren."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs je oren aan."
+            },
+            "wijsNaar": [
+              178,
+              110
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Een citroen",
+            "uitleg": "Kijk, een citroen.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "d-citroen",
+                "beeld": "citroen",
+                "plek": [
+                  246,
+                  60
+                ],
+                "breedte": 100,
+                "alt": "een citroen"
+              }
+            ],
+            "keuze": {
+              "vraag": "Ik wil weten hoe de citroen ruikt. Wat heb ik nodig?",
+              "opties": [
+                {
+                  "tekst": "Mijn ogen",
+                  "prent": "oog",
+                  "uitleg": "Denk nog eens. Met mijn ogen zie ik. De citroen ruik ik met mijn neus."
+                },
+                {
+                  "tekst": "Mijn neus",
+                  "prent": "neus",
+                  "juist": true,
+                  "uitleg": "Ja! Ik ruik met mijn neus. Zo ruik ik de citroen."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs je neus aan."
+            },
+            "wijsNaar": [
+              296,
+              110
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Een teddybeer",
+            "uitleg": "Kijk, een teddybeer.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "d-teddy",
+                "beeld": "teddybeer",
+                "plek": [
+                  364,
+                  60
+                ],
+                "breedte": 100,
+                "alt": "een teddybeer"
+              }
+            ],
+            "keuze": {
+              "vraag": "Ik wil weten of de teddybeer zacht is. Wat heb ik nodig?",
+              "opties": [
+                {
+                  "tekst": "Mijn huid",
+                  "prent": "huid",
+                  "juist": true,
+                  "uitleg": "Ja! Ik voel met mijn huid. Zo voel ik dat de teddybeer zacht is."
+                },
+                {
+                  "tekst": "Mijn neus",
+                  "prent": "neus",
+                  "uitleg": "Denk nog eens. Met mijn neus ruik ik. Of de teddybeer zacht is, voel ik met mijn huid."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs je huid aan."
+            },
+            "wijsNaar": [
+              414,
+              110
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Een banaan",
+            "uitleg": "Kijk, een banaan.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "d-banaan",
+                "beeld": "banaan",
+                "plek": [
+                  482,
+                  60
+                ],
+                "breedte": 100,
+                "alt": "een banaan"
+              }
+            ],
+            "keuze": {
+              "vraag": "Ik wil weten hoe de banaan smaakt. Wat heb ik nodig?",
+              "opties": [
+                {
+                  "tekst": "Mijn ogen",
+                  "prent": "oog",
+                  "uitleg": "Denk nog eens. Met mijn ogen zie ik. De banaan proef ik met mijn tong."
+                },
+                {
+                  "tekst": "Mijn tong",
+                  "prent": "tong",
+                  "juist": true,
+                  "uitleg": "Ja! Ik proef met mijn tong. Zo proef ik de banaan."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: steek je tong even uit."
+            },
+            "wijsNaar": [
+              532,
+              110
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Wat heb ik nodig?",
+            "uitleg": "Kijk naar het bord. De kleur van de bal zie ik met mijn ogen. Het geluid van het belletje hoor ik met mijn oren. De geur van de citroen ruik ik met mijn neus. Of de teddybeer zacht is, voel ik met mijn huid. De smaak van de banaan proef ik met mijn tong. Goed gedaan!",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "oog",
+                "plek": [
+                  10,
+                  210
+                ],
+                "breedte": 100,
+                "alt": "oog"
+              },
+              {
+                "soort": "prent",
+                "beeld": "oor",
+                "plek": [
+                  128,
+                  210
+                ],
+                "breedte": 100,
+                "alt": "oor"
+              },
+              {
+                "soort": "prent",
+                "beeld": "neus",
+                "plek": [
+                  246,
+                  210
+                ],
+                "breedte": 100,
+                "alt": "neus"
+              },
+              {
+                "soort": "prent",
+                "beeld": "huid",
+                "plek": [
+                  364,
+                  210
+                ],
+                "breedte": 100,
+                "alt": "huid"
+              },
+              {
+                "soort": "prent",
+                "beeld": "tong",
+                "plek": [
+                  482,
+                  210
+                ],
+                "breedte": 100,
+                "alt": "tong"
+              }
+            ],
+            "wijsNaar": [
+              60,
+              260
+            ],
+            "doelen": [
+              "WT.229"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "onderzoek",
+        "soort": "doe",
+        "titel": "Samen onderzoeken",
+        "stappen": [
+          {
+            "id": "o1",
+            "deeldoel": "Rood of geel?",
+            "uitleg": "Nu onderzoeken we met onze ogen. Kijk goed naar de bal en de blokken.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "o-bal",
+                "beeld": "bal",
+                "plek": [
+                  90,
+                  120
+                ],
+                "breedte": 170,
+                "alt": "een bal"
+              },
+              {
+                "soort": "prent",
+                "id": "o-blokken",
+                "beeld": "blokken",
+                "plek": [
+                  340,
+                  120
+                ],
+                "breedte": 170,
+                "alt": "blokken"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat is rood: de bal of de blokken?",
+              "opties": [
+                {
+                  "tekst": "De blokken",
+                  "prent": "blokken",
+                  "uitleg": "Kijk nog eens. De blokken zijn geel. De bal is rood."
+                },
+                {
+                  "tekst": "De bal",
+                  "prent": "bal",
+                  "juist": true,
+                  "uitleg": "Ja! De bal is rood. De blokken zijn geel. Dat zie ik met mijn ogen."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wat rood is."
+            },
+            "doelen": [
+              "WT.229",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "o2",
+            "deeldoel": "Zacht of hard?",
+            "uitleg": "Kijk, een teddybeer en een kei. Denk eens: hoe voelen ze?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "o-teddy",
+                "vervangt": [
+                  "o-bal",
+                  "o-blokken"
+                ],
+                "beeld": "teddybeer",
+                "plek": [
+                  90,
+                  120
+                ],
+                "breedte": 170,
+                "alt": "een teddybeer"
+              },
+              {
+                "soort": "prent",
+                "id": "o-kei",
+                "beeld": "steen",
+                "plek": [
+                  340,
+                  120
+                ],
+                "breedte": 170,
+                "alt": "een kei"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat voelt zacht: de teddybeer of de kei?",
+              "opties": [
+                {
+                  "tekst": "De teddybeer",
+                  "prent": "teddybeer",
+                  "juist": true,
+                  "uitleg": "Ja! De teddybeer voelt zacht. De kei voelt hard en glad. Dat voel ik met mijn huid."
+                },
+                {
+                  "tekst": "De kei",
+                  "prent": "steen",
+                  "uitleg": "Denk nog eens. De kei voelt hard en glad. De teddybeer voelt zacht."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar wat zacht voelt."
+            },
+            "doelen": [
+              "WT.229",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "o3",
+            "deeldoel": "De voeldoos",
+            "uitleg": "Dit is een voeldoos. Er zit iets in. Ik kijk niet in de doos. Ik steek mijn hand erin en voel, met mijn huid. Ik voel iets ruws. Het is niet zacht.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "o-doos",
+                "vervangt": [
+                  "o-teddy",
+                  "o-kei"
+                ],
+                "beeld": "doos",
+                "plek": [
+                  215,
+                  60
+                ],
+                "breedte": 170,
+                "alt": "een doos"
+              },
+              {
+                "soort": "prent",
+                "id": "o-huid",
+                "beeld": "huid",
+                "plek": [
+                  60,
+                  300
+                ],
+                "breedte": 110,
+                "alt": "huid"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              145
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "o4",
+            "deeldoel": "Snuffelen",
+            "uitleg": "Nu snuffel ik met mijn neus. Het ruikt een beetje naar hout. Wat zit er in de doos?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "o-neus",
+                "beeld": "neus",
+                "plek": [
+                  430,
+                  300
+                ],
+                "breedte": 110,
+                "alt": "neus"
+              }
+            ],
+            "keuze": {
+              "vraag": "Wat zit er in de doos: een teddybeer of een dennenappel?",
+              "opties": [
+                {
+                  "tekst": "Een teddybeer",
+                  "prent": "teddybeer",
+                  "uitleg": "Denk nog eens. Een teddybeer voelt zacht. Wat in de doos zit, voelt ruw en ruikt naar hout. Ik denk: een dennenappel."
+                },
+                {
+                  "tekst": "Een dennenappel",
+                  "prent": "dennenappel",
+                  "juist": true,
+                  "uitleg": "Ja! Het voelt ruw en het ruikt naar hout. Ik denk ook: een dennenappel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: zeg 'Ik denk dat...' en wijs naar wat in de doos zit."
+            },
+            "wijsNaar": [
+              485,
+              355
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "o5",
+            "deeldoel": "Een dennenappel",
+            "uitleg": "Ik maak de doos open. Kijk, een dennenappel! Ons idee klopte. Eerst voelde ik met mijn huid. Dan snuffelde ik met mijn neus. Nu zie ik het met mijn ogen.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "o-dennenappel",
+                "vervangt": "o-doos",
+                "beeld": "dennenappel",
+                "plek": [
+                  215,
+                  60
+                ],
+                "breedte": 170,
+                "alt": "een dennenappel"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              145
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "o6",
+            "deeldoel": "Welke druppel?",
+            "uitleg": "Kijk, twee druppels. Een rode druppel en een blauwe druppel.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "o-rood",
+                "vervangt": [
+                  "o-dennenappel",
+                  "o-huid",
+                  "o-neus"
+                ],
+                "beeld": "bloeddruppel",
+                "plek": [
+                  90,
+                  120
+                ],
+                "breedte": 170,
+                "alt": "een rode druppel"
+              },
+              {
+                "soort": "prent",
+                "id": "o-blauw",
+                "beeld": "waterdruppel",
+                "plek": [
+                  340,
+                  120
+                ],
+                "breedte": 170,
+                "alt": "een blauwe druppel"
+              }
+            ],
+            "keuze": {
+              "vraag": "Welke druppel is bloed?",
+              "opties": [
+                {
+                  "tekst": "De rode druppel",
+                  "prent": "bloeddruppel",
+                  "juist": true,
+                  "uitleg": "Ja! Bloed is rood. De rode druppel is bloed. Bloed zit binnen in ons lichaam."
+                },
+                {
+                  "tekst": "De blauwe druppel",
+                  "prent": "waterdruppel",
+                  "uitleg": "Kijk nog eens. Bloed is rood. De blauwe druppel is water. De rode druppel is bloed."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs naar de druppel bloed."
+            },
+            "doelen": [
+              "WT.216"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "terugblik",
+        "soort": "kijk",
+        "titel": "Wat weten we nu?",
+        "stappen": [
+          {
+            "id": "w1",
+            "deeldoel": "Zien en horen",
+            "uitleg": "Wat weten we nu? Met mijn ogen zie ik kleuren en vormen. Met mijn oren hoor ik geluiden. Soms luid, soms stil.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "oog",
+                "plek": [
+                  60,
+                  30
+                ],
+                "breedte": 110,
+                "alt": "oog"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  115,
+                  175
+                ],
+                "delen": [
+                  {
+                    "tekst": "zien",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "beeld": "oor",
+                "plek": [
+                  245,
+                  30
+                ],
+                "breedte": 110,
+                "alt": "oor"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  175
+                ],
+                "delen": [
+                  {
+                    "tekst": "horen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              115,
+              85
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "w2",
+            "deeldoel": "Ruiken en proeven",
+            "uitleg": "Met mijn neus ruik ik geuren. Met mijn tong proef ik smaken, zoals zoet of zuur.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "neus",
+                "plek": [
+                  430,
+                  30
+                ],
+                "breedte": 110,
+                "alt": "neus"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  485,
+                  175
+                ],
+                "delen": [
+                  {
+                    "tekst": "ruiken",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "beeld": "tong",
+                "plek": [
+                  60,
+                  250
+                ],
+                "breedte": 110,
+                "alt": "tong"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  115,
+                  395
+                ],
+                "delen": [
+                  {
+                    "tekst": "proeven",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              485,
+              85
+            ],
+            "doelen": [
+              "WT.229",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "w3",
+            "deeldoel": "Voelen en bloed",
+            "uitleg": "Met mijn huid voel ik of iets zacht, hard, glad of ruw is. Mijn huid zit over mijn hele lichaam. Mijn huid beschermt mijn lichaam. Bij een wondje zie je soms een beetje bloed. Bloed is rood.",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "huid",
+                "plek": [
+                  245,
+                  250
+                ],
+                "breedte": 110,
+                "alt": "huid"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  395
+                ],
+                "delen": [
+                  {
+                    "tekst": "voelen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "prent",
+                "beeld": "bloeddruppel",
+                "plek": [
+                  430,
+                  250
+                ],
+                "breedte": 110,
+                "alt": "een druppel bloed"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  485,
+                  395
+                ],
+                "delen": [
+                  {
+                    "tekst": "bloed",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              300,
+              305
+            ],
+            "doelen": [
+              "WT.216",
+              "WT.229",
+              "WT.235"
+            ]
+          },
+          {
+            "id": "w4",
+            "deeldoel": "Wijs aan!",
+            "uitleg": "Wijs aan! Ik luister naar het belletje: wijs je oren aan. Ik ruik aan een sinaasappel: wijs je neus aan. Ik voel aan het zand: wijs je huid aan.",
+            "teken": [],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          },
+          {
+            "id": "w5",
+            "deeldoel": "Nog eens: wijs aan!",
+            "uitleg": "Ik proef een koekje: wijs je mond aan. Ik kijk naar een prent: wijs je ogen aan. Goed gedaan, onderzoekers!",
+            "teken": [],
+            "doelen": [
+              "WT.229",
+              "WT.232"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

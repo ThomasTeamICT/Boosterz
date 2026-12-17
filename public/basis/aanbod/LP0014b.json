@@ -1,0 +1,34 @@
+{
+  "app": "boosterz",
+  "kind": "go-aanbod",
+  "v": 1,
+  "lesplan": {
+    "code": "LP0014b",
+    "sha256": "8be26b54e0780a9a911f63e1c315dee17d3fbb1c314c8521423054819a29dc5f"
+  },
+  "onderdelen": [
+    {
+      "id": "zintuigen-onderzoeken",
+      "soort": "uitleg",
+      "titel": "Onderzoeken met je zintuigen",
+      "steunt": {
+        "stappen": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "doelen": [
+        "WT.216",
+        "WT.229",
+        "WT.232",
+        "WT.235"
+      ],
+      "widget": {
+        "type": "bordles",
+        "bestand": "zintuigen-onderzoeken.json"
+      }
+    }
+  ]
+}

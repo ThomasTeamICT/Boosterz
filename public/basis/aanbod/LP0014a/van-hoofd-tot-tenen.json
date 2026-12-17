@@ -1,0 +1,2069 @@
+{
+  "soort": "bordles",
+  "titel": "Van mijn hoofd tot mijn tenen",
+  "config": {
+    "doelgroep": "kleuter",
+    "standaardSnelheid": "traag",
+    "beeldMap": "basis/aanbod/LP0014a/beelden/",
+    "leerdoel": "Ik herken delen van mijn lichaam. Ik weet waarvoor mijn mond, mijn ogen, mijn oren en mijn neus dienen. Ik weet dat mijn lichaam kan buigen, strekken en draaien. Ik weet dat ik kan ademen.",
+    "fases": [
+      {
+        "id": "kijk",
+        "soort": "kijk",
+        "titel": "Kijk en luister",
+        "stappen": [
+          {
+            "id": "k1",
+            "deeldoel": "Vuile handen",
+            "uitleg": "Kijk, deze handen zijn vuil. Wat moeten we nu doen? Wassen! Vandaag wassen we ons, van ons hoofd tot onze tenen. Welke lichaamsdelen wassen we elke dag?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-vuil",
+                "beeld": "vuile-handen",
+                "plek": [
+                  40,
+                  90
+                ],
+                "breedte": 210,
+                "alt": "vuile handen"
+              },
+              {
+                "soort": "tekst",
+                "id": "t-handen",
+                "plek": [
+                  145,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "handen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 34,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              145,
+              195
+            ],
+            "doelen": [
+              "WT.176"
+            ]
+          },
+          {
+            "id": "k2",
+            "deeldoel": "Het washandje",
+            "uitleg": "Dit is een washandje. Ik neem het washandje vast met mijn hand. Met mijn hand neem ik iets vast. Wijs je hand eens aan.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-washand",
+                "beeld": "washandje",
+                "plek": [
+                  350,
+                  90
+                ],
+                "breedte": 210,
+                "alt": "een washandje"
+              }
+            ],
+            "wijsNaar": [
+              455,
+              195
+            ],
+            "doelen": [
+              "WT.176",
+              "WT.177"
+            ]
+          },
+          {
+            "id": "k3",
+            "deeldoel": "Het hoofd en het haar",
+            "uitleg": "Ik teken een hoofd. Dit is het hoofd. Bovenop het hoofd groeit het haar. Wijs je hoofd eens aan. Voel eens bovenop je hoofd.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "id": "c-hoofd",
+                "vervangt": [
+                  "p-vuil",
+                  "t-handen",
+                  "p-washand"
+                ],
+                "midden": [
+                  300,
+                  250
+                ],
+                "straal": 160,
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  240,
+                  102
+                ],
+                "naar": [
+                  230,
+                  64
+                ],
+                "kleur": "geel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  270,
+                  93
+                ],
+                "naar": [
+                  265,
+                  55
+                ],
+                "kleur": "geel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  300,
+                  90
+                ],
+                "naar": [
+                  300,
+                  52
+                ],
+                "kleur": "geel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  330,
+                  93
+                ],
+                "naar": [
+                  335,
+                  55
+                ],
+                "kleur": "geel"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  360,
+                  102
+                ],
+                "naar": [
+                  370,
+                  64
+                ],
+                "kleur": "geel"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  40
+                ],
+                "delen": [
+                  {
+                    "tekst": "haar",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  140
+                ],
+                "delen": [
+                  {
+                    "tekst": "hoofd",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  90,
+                  140
+                ],
+                "naar": [
+                  159,
+                  174
+                ],
+                "kleur": "wit",
+                "dikte": 2
+              }
+            ],
+            "wijsNaar": [
+              300,
+              250
+            ],
+            "doelen": [
+              "WT.176"
+            ]
+          },
+          {
+            "id": "k4",
+            "deeldoel": "De wangen en de lippen",
+            "uitleg": "Vooraan op het hoofd zit het gezicht. We wassen het gezicht. We wassen de wangen. En we wassen de lippen. Wijs je wangen eens aan.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  215,
+                  285
+                ],
+                "straal": 24,
+                "kleur": "roze"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  385,
+                  285
+                ],
+                "straal": 24,
+                "kleur": "roze"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    245,
+                    315
+                  ],
+                  [
+                    272,
+                    305
+                  ],
+                  [
+                    300,
+                    309
+                  ],
+                  [
+                    328,
+                    305
+                  ],
+                  [
+                    355,
+                    315
+                  ],
+                  [
+                    330,
+                    350
+                  ],
+                  [
+                    300,
+                    357
+                  ],
+                  [
+                    270,
+                    350
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "roze"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "wang",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  88,
+                  292
+                ],
+                "naar": [
+                  191,
+                  287
+                ],
+                "kleur": "roze",
+                "dikte": 2
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  340
+                ],
+                "delen": [
+                  {
+                    "tekst": "lip",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  522,
+                  333
+                ],
+                "naar": [
+                  346,
+                  330
+                ],
+                "kleur": "roze",
+                "dikte": 2
+              }
+            ],
+            "wijsNaar": [
+              215,
+              285
+            ],
+            "doelen": [
+              "WT.176"
+            ]
+          },
+          {
+            "id": "k5",
+            "deeldoel": "De tanden en de tong",
+            "uitleg": "Doe je mond eens open. Kijk, in de mond zitten de tanden. En de tong.",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    265,
+                    317
+                  ],
+                  [
+                    335,
+                    317
+                  ],
+                  [
+                    333,
+                    329
+                  ],
+                  [
+                    267,
+                    329
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    282,
+                    350
+                  ],
+                  [
+                    285,
+                    339
+                  ],
+                  [
+                    300,
+                    336
+                  ],
+                  [
+                    315,
+                    339
+                  ],
+                  [
+                    318,
+                    350
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "roze"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  395
+                ],
+                "delen": [
+                  {
+                    "tekst": "tand",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  512,
+                  385
+                ],
+                "naar": [
+                  336,
+                  325
+                ],
+                "kleur": "wit",
+                "dikte": 2
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  365
+                ],
+                "delen": [
+                  {
+                    "tekst": "tong",
+                    "kleur": "roze"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  88,
+                  357
+                ],
+                "naar": [
+                  284,
+                  345
+                ],
+                "kleur": "roze",
+                "dikte": 2
+              }
+            ],
+            "wijsNaar": [
+              300,
+              323
+            ],
+            "doelen": [
+              "WT.176"
+            ]
+          },
+          {
+            "id": "k6",
+            "deeldoel": "Wat doet de mond?",
+            "uitleg": "Met de mond doen we veel. Met mijn mond eet ik, drink ik en praat ik. Met mijn tanden bijt ik. En met mijn tong proef ik. De tong zit in de mond.",
+            "teken": [],
+            "wijsNaar": [
+              300,
+              330
+            ],
+            "doelen": [
+              "WT.177"
+            ]
+          },
+          {
+            "id": "k7",
+            "deeldoel": "De ogen",
+            "uitleg": "Dit zijn de ogen. Met mijn ogen kijk ik. Als ik slaap, doe ik mijn ogen dicht. Doe je ogen eens dicht. En nu weer open!",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  245,
+                  200
+                ],
+                "straal": 20,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  355,
+                  200
+                ],
+                "straal": 20,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  245,
+                  200
+                ],
+                "straal": 6,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  355,
+                  200
+                ],
+                "straal": 6,
+                "kleur": "wit"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  540,
+                  178
+                ],
+                "delen": [
+                  {
+                    "tekst": "oog",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  515,
+                  172
+                ],
+                "naar": [
+                  376,
+                  196
+                ],
+                "kleur": "wit",
+                "dikte": 2
+              }
+            ],
+            "wijsNaar": [
+              245,
+              200
+            ],
+            "doelen": [
+              "WT.176",
+              "WT.177"
+            ]
+          },
+          {
+            "id": "k8",
+            "deeldoel": "De oren",
+            "uitleg": "Dit zijn de oren. Met mijn oren hoor ik. We wassen ook achter de oren. Wijs je oren eens aan.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "midden": [
+                  140,
+                  250
+                ],
+                "straal": 24,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "midden": [
+                  460,
+                  250
+                ],
+                "straal": 24,
+                "kleur": "wit"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  252
+                ],
+                "delen": [
+                  {
+                    "tekst": "oor",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  82,
+                  245
+                ],
+                "naar": [
+                  115,
+                  248
+                ],
+                "kleur": "wit",
+                "dikte": 2
+              }
+            ],
+            "wijsNaar": [
+              140,
+              250
+            ],
+            "doelen": [
+              "WT.176",
+              "WT.177"
+            ]
+          },
+          {
+            "id": "k9",
+            "deeldoel": "De neus",
+            "uitleg": "Dit is de neus. Met mijn neus ruik ik. En met mijn neus adem ik.",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "punten": [
+                  [
+                    300,
+                    215
+                  ],
+                  [
+                    285,
+                    268
+                  ],
+                  [
+                    315,
+                    268
+                  ]
+                ],
+                "gesloten": false,
+                "kleur": "wit"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  60,
+                  208
+                ],
+                "delen": [
+                  {
+                    "tekst": "neus",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "lijn",
+                "van": [
+                  90,
+                  203
+                ],
+                "naar": [
+                  288,
+                  250
+                ],
+                "kleur": "wit",
+                "dikte": 2
+              }
+            ],
+            "wijsNaar": [
+              300,
+              245
+            ],
+            "doelen": [
+              "WT.176",
+              "WT.177"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "doe",
+        "soort": "doe",
+        "titel": "Waarmee doe je dat?",
+        "stappen": [
+          {
+            "id": "d1",
+            "deeldoel": "Waarmee hoor je?",
+            "uitleg": "Kijk, een belletje. Tingeling! Het belletje rinkelt.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-bel",
+                "beeld": "belletje",
+                "plek": [
+                  200,
+                  20
+                ],
+                "breedte": 200,
+                "alt": "een belletje"
+              }
+            ],
+            "keuze": {
+              "vraag": "Waarmee hoor je het belletje: met je neus of met je oren?",
+              "opties": [
+                {
+                  "tekst": "Met je neus",
+                  "prent": "neus",
+                  "uitleg": "Denk nog eens. Met je neus ruik je. Het belletje hoor je met je oren."
+                },
+                {
+                  "tekst": "Met je oren",
+                  "prent": "oor",
+                  "juist": true,
+                  "uitleg": "Ja! Met je oren hoor je. Je hoort het belletje met je oren."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs aan waarmee je het belletje hoort."
+            },
+            "wijsNaar": [
+              300,
+              120
+            ],
+            "doelen": [
+              "WT.177",
+              "WT.184"
+            ]
+          },
+          {
+            "id": "d2",
+            "deeldoel": "Waarmee ruik je?",
+            "uitleg": "Kijk, een bloem. We ruiken eens aan de bloem. Mmm!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-bloem",
+                "vervangt": "p-bel",
+                "beeld": "bloem",
+                "plek": [
+                  200,
+                  20
+                ],
+                "breedte": 200,
+                "alt": "een bloem"
+              }
+            ],
+            "keuze": {
+              "vraag": "Waarmee ruik je aan de bloem: met je neus of met je ogen?",
+              "opties": [
+                {
+                  "tekst": "Met je neus",
+                  "prent": "neus",
+                  "juist": true,
+                  "uitleg": "Ja! Met je neus ruik je. Je ruikt aan de bloem met je neus."
+                },
+                {
+                  "tekst": "Met je ogen",
+                  "prent": "ogen",
+                  "uitleg": "Denk nog eens. Met je ogen kijk je naar de bloem. Ruiken doe je met je neus."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs aan waarmee je ruikt."
+            },
+            "wijsNaar": [
+              300,
+              120
+            ],
+            "doelen": [
+              "WT.177",
+              "WT.184"
+            ]
+          },
+          {
+            "id": "d3",
+            "deeldoel": "Waarmee kijk je?",
+            "uitleg": "Wat een mooie bloem!",
+            "teken": [],
+            "keuze": {
+              "vraag": "Waarmee kijk je naar de bloem: met je mond of met je ogen?",
+              "opties": [
+                {
+                  "tekst": "Met je mond",
+                  "prent": "mond",
+                  "uitleg": "Denk nog eens. Met je mond eet je en praat je. Kijken doe je met je ogen."
+                },
+                {
+                  "tekst": "Met je ogen",
+                  "prent": "ogen",
+                  "juist": true,
+                  "uitleg": "Ja! Met je ogen kijk je. Je kijkt naar de bloem met je ogen."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs aan waarmee je kijkt."
+            },
+            "wijsNaar": [
+              300,
+              120
+            ],
+            "doelen": [
+              "WT.177",
+              "WT.184"
+            ]
+          },
+          {
+            "id": "d4",
+            "deeldoel": "Waarmee neem je iets vast?",
+            "uitleg": "Kijk, het washandje. Hiermee kunnen we ons wassen.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-washand2",
+                "vervangt": "p-bloem",
+                "beeld": "washandje",
+                "plek": [
+                  200,
+                  20
+                ],
+                "breedte": 200,
+                "alt": "een washandje"
+              }
+            ],
+            "keuze": {
+              "vraag": "Waarmee neem je het washandje vast: met je hand of met je oren?",
+              "opties": [
+                {
+                  "tekst": "Met je hand",
+                  "prent": "hand",
+                  "juist": true,
+                  "uitleg": "Ja! Met je hand neem je het washandje vast."
+                },
+                {
+                  "tekst": "Met je oren",
+                  "prent": "oor",
+                  "uitleg": "Denk nog eens. Met je oren hoor je. Met je hand neem je iets vast."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: toon waarmee je het washandje vastneemt."
+            },
+            "wijsNaar": [
+              300,
+              120
+            ],
+            "doelen": [
+              "WT.177",
+              "WT.184"
+            ]
+          },
+          {
+            "id": "d5",
+            "deeldoel": "Waarmee eet je?",
+            "uitleg": "Kijk, een appel. Hap!",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-appel",
+                "vervangt": "p-washand2",
+                "beeld": "appel",
+                "plek": [
+                  200,
+                  20
+                ],
+                "breedte": 200,
+                "alt": "een appel"
+              }
+            ],
+            "keuze": {
+              "vraag": "Waarmee eet je de appel: met je neus of met je mond?",
+              "opties": [
+                {
+                  "tekst": "Met je neus",
+                  "prent": "neus",
+                  "uitleg": "Denk nog eens. Met je neus ruik je aan de appel. Eten doe je met je mond."
+                },
+                {
+                  "tekst": "Met je mond",
+                  "prent": "mond",
+                  "juist": true,
+                  "uitleg": "Ja! Met je mond eet je. Met je tanden bijt je in de appel."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs aan waarmee je eet."
+            },
+            "wijsNaar": [
+              300,
+              120
+            ],
+            "doelen": [
+              "WT.177",
+              "WT.184"
+            ]
+          },
+          {
+            "id": "d6",
+            "deeldoel": "Samen helpen",
+            "uitleg": "Als je een appel eet, helpen veel lichaamsdelen mee. Kijk: met je hand neem je de appel vast. Met je tanden bijt je. Met je mond eet je. Met je mond kan je ook drinken en praten. En met je tong proef je.",
+            "teken": [
+              {
+                "soort": "pijl",
+                "van": [
+                  230,
+                  225
+                ],
+                "naar": [
+                  140,
+                  268
+                ],
+                "kleur": "geel"
+              },
+              {
+                "soort": "prent",
+                "beeld": "hand",
+                "plek": [
+                  40,
+                  270
+                ],
+                "breedte": 150,
+                "alt": "een hand"
+              },
+              {
+                "soort": "pijl",
+                "van": [
+                  370,
+                  225
+                ],
+                "naar": [
+                  460,
+                  268
+                ],
+                "kleur": "geel"
+              },
+              {
+                "soort": "prent",
+                "beeld": "mond",
+                "plek": [
+                  410,
+                  270
+                ],
+                "breedte": 150,
+                "alt": "een mond"
+              }
+            ],
+            "wijsNaar": [
+              115,
+              345
+            ],
+            "doelen": [
+              "WT.176",
+              "WT.177"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lichaam",
+        "soort": "doe",
+        "titel": "Van je hoofd tot je tenen",
+        "stappen": [
+          {
+            "id": "b1",
+            "deeldoel": "Het hele lichaam",
+            "uitleg": "Ik teken een heel kind, van het hoofd tot de tenen. Kijk: de armen, de benen en de voeten. Aan de voeten zitten de tenen. In het midden is de buik. Aan de achterkant zit de rug: die zie je niet op de tekening. Leg je hand op je buik. En nu op je rug.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "id": "l-hoofd",
+                "midden": [
+                  260,
+                  75
+                ],
+                "straal": 42,
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "id": "l-nek",
+                "van": [
+                  260,
+                  117
+                ],
+                "naar": [
+                  260,
+                  132
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "veelhoek",
+                "id": "l-romp",
+                "punten": [
+                  [
+                    215,
+                    132
+                  ],
+                  [
+                    305,
+                    132
+                  ],
+                  [
+                    305,
+                    290
+                  ],
+                  [
+                    215,
+                    290
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "id": "l-arm1",
+                "van": [
+                  215,
+                  140
+                ],
+                "naar": [
+                  160,
+                  270
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "id": "l-hand1",
+                "midden": [
+                  155,
+                  283
+                ],
+                "straal": 13,
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "id": "l-arm2",
+                "van": [
+                  305,
+                  140
+                ],
+                "naar": [
+                  360,
+                  270
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "id": "l-hand2",
+                "midden": [
+                  365,
+                  283
+                ],
+                "straal": 13,
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "id": "l-been1",
+                "van": [
+                  238,
+                  290
+                ],
+                "naar": [
+                  232,
+                  375
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "id": "l-been2",
+                "van": [
+                  232,
+                  375
+                ],
+                "naar": [
+                  226,
+                  452
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "id": "l-been3",
+                "van": [
+                  282,
+                  290
+                ],
+                "naar": [
+                  288,
+                  375
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "id": "l-been4",
+                "van": [
+                  288,
+                  375
+                ],
+                "naar": [
+                  294,
+                  452
+                ],
+                "kleur": "wit"
+              },
+              {
+                "soort": "veelhoek",
+                "id": "l-voet1",
+                "punten": [
+                  [
+                    228,
+                    452
+                  ],
+                  [
+                    228,
+                    470
+                  ],
+                  [
+                    190,
+                    470
+                  ],
+                  [
+                    194,
+                    452
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "veelhoek",
+                "id": "l-voet2",
+                "punten": [
+                  [
+                    292,
+                    452
+                  ],
+                  [
+                    292,
+                    470
+                  ],
+                  [
+                    330,
+                    470
+                  ],
+                  [
+                    326,
+                    452
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "id": "l-teen1",
+                "midden": [
+                  184,
+                  455
+                ],
+                "straal": 4,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "id": "l-teen2",
+                "midden": [
+                  182,
+                  463
+                ],
+                "straal": 4,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "id": "l-teen3",
+                "midden": [
+                  184,
+                  471
+                ],
+                "straal": 4,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "id": "l-teen4",
+                "midden": [
+                  336,
+                  455
+                ],
+                "straal": 4,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "id": "l-teen5",
+                "midden": [
+                  338,
+                  463
+                ],
+                "straal": 4,
+                "kleur": "wit"
+              },
+              {
+                "soort": "cirkel",
+                "id": "l-teen6",
+                "midden": [
+                  336,
+                  471
+                ],
+                "straal": 4,
+                "kleur": "wit"
+              },
+              {
+                "soort": "tekst",
+                "id": "l-buik",
+                "plek": [
+                  260,
+                  220
+                ],
+                "delen": [
+                  {
+                    "tekst": "buik",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 28,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "id": "l-armen",
+                "plek": [
+                  110,
+                  205
+                ],
+                "delen": [
+                  {
+                    "tekst": "armen",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "id": "l-benen",
+                "plek": [
+                  165,
+                  410
+                ],
+                "delen": [
+                  {
+                    "tekst": "benen",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "id": "l-voeten",
+                "plek": [
+                  350,
+                  470
+                ],
+                "delen": [
+                  {
+                    "tekst": "voeten",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "links"
+              },
+              {
+                "soort": "tekst",
+                "id": "l-tenen",
+                "plek": [
+                  125,
+                  470
+                ],
+                "delen": [
+                  {
+                    "tekst": "tenen",
+                    "kleur": "wit"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              260,
+              210
+            ],
+            "doelen": [
+              "WT.176"
+            ]
+          },
+          {
+            "id": "b2",
+            "deeldoel": "De schouders en de knieën",
+            "uitleg": "We wassen de schouders, bovenaan de arm. En de knieën, halfweg de benen. Wijs je schouders eens aan. En nu je knieën.",
+            "teken": [
+              {
+                "soort": "cirkel",
+                "id": "m-s1",
+                "midden": [
+                  215,
+                  138
+                ],
+                "straal": 9,
+                "kleur": "geel"
+              },
+              {
+                "soort": "cirkel",
+                "id": "m-s2",
+                "midden": [
+                  305,
+                  138
+                ],
+                "straal": 9,
+                "kleur": "geel"
+              },
+              {
+                "soort": "cirkel",
+                "id": "m-k1",
+                "midden": [
+                  232,
+                  375
+                ],
+                "straal": 9,
+                "kleur": "geel"
+              },
+              {
+                "soort": "cirkel",
+                "id": "m-k2",
+                "midden": [
+                  288,
+                  375
+                ],
+                "straal": 9,
+                "kleur": "geel"
+              },
+              {
+                "soort": "tekst",
+                "id": "l-schouder",
+                "plek": [
+                  340,
+                  128
+                ],
+                "delen": [
+                  {
+                    "tekst": "schouder",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links"
+              },
+              {
+                "soort": "tekst",
+                "id": "l-knie",
+                "plek": [
+                  316,
+                  388
+                ],
+                "delen": [
+                  {
+                    "tekst": "knie",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 26,
+                "uitlijning": "links"
+              }
+            ],
+            "wijsNaar": [
+              215,
+              138
+            ],
+            "doelen": [
+              "WT.176"
+            ]
+          },
+          {
+            "id": "b3",
+            "deeldoel": "De vingers, de pink en de duim",
+            "uitleg": "Ik teken een hand. Op de hand zitten vingers. Kijk, de kleinste vinger is de pink. En de dikke vinger is de duim. Toon je vingers eens. Waar is je pink? En je duim?",
+            "teken": [
+              {
+                "soort": "veelhoek",
+                "id": "g-palm",
+                "punten": [
+                  [
+                    430,
+                    330
+                  ],
+                  [
+                    510,
+                    330
+                  ],
+                  [
+                    510,
+                    410
+                  ],
+                  [
+                    430,
+                    410
+                  ]
+                ],
+                "gesloten": true,
+                "kleur": "wit"
+              },
+              {
+                "soort": "lijn",
+                "id": "g-pink",
+                "van": [
+                  438,
+                  330
+                ],
+                "naar": [
+                  438,
+                  294
+                ],
+                "kleur": "wit",
+                "dikte": 7
+              },
+              {
+                "soort": "lijn",
+                "id": "g-ring",
+                "van": [
+                  457,
+                  330
+                ],
+                "naar": [
+                  457,
+                  274
+                ],
+                "kleur": "wit",
+                "dikte": 9
+              },
+              {
+                "soort": "lijn",
+                "id": "g-midden",
+                "van": [
+                  476,
+                  330
+                ],
+                "naar": [
+                  476,
+                  266
+                ],
+                "kleur": "wit",
+                "dikte": 9
+              },
+              {
+                "soort": "lijn",
+                "id": "g-wijs",
+                "van": [
+                  495,
+                  330
+                ],
+                "naar": [
+                  495,
+                  276
+                ],
+                "kleur": "wit",
+                "dikte": 9
+              },
+              {
+                "soort": "lijn",
+                "id": "g-duim",
+                "van": [
+                  510,
+                  385
+                ],
+                "naar": [
+                  543,
+                  352
+                ],
+                "kleur": "wit",
+                "dikte": 13
+              },
+              {
+                "soort": "tekst",
+                "id": "g-vingers",
+                "plek": [
+                  467,
+                  252
+                ],
+                "delen": [
+                  {
+                    "tekst": "vingers",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "id": "g-tpink",
+                "plek": [
+                  430,
+                  300
+                ],
+                "delen": [
+                  {
+                    "tekst": "pink",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "rechts"
+              },
+              {
+                "soort": "tekst",
+                "id": "g-tduim",
+                "plek": [
+                  553,
+                  334
+                ],
+                "delen": [
+                  {
+                    "tekst": "duim",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              438,
+              300
+            ],
+            "doelen": [
+              "WT.176"
+            ]
+          },
+          {
+            "id": "b4",
+            "deeldoel": "Buigen",
+            "uitleg": "Ons lichaam kan bewegen. Kijk, dit kind buigt de knieën. Buig jij ook je knieën. En nu strek je de benen weer: ze worden recht. Doe mee zoals het voor jou lukt.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-buig",
+                "vervangt": [
+                  "l-hoofd",
+                  "l-nek",
+                  "l-romp",
+                  "l-arm1",
+                  "l-hand1",
+                  "l-arm2",
+                  "l-hand2",
+                  "l-been1",
+                  "l-been2",
+                  "l-been3",
+                  "l-been4",
+                  "l-voet1",
+                  "l-voet2",
+                  "l-teen1",
+                  "l-teen2",
+                  "l-teen3",
+                  "l-teen4",
+                  "l-teen5",
+                  "l-teen6",
+                  "l-buik",
+                  "l-armen",
+                  "l-benen",
+                  "l-voeten",
+                  "l-tenen",
+                  "m-s1",
+                  "m-s2",
+                  "m-k1",
+                  "m-k2",
+                  "l-schouder",
+                  "l-knie",
+                  "g-palm",
+                  "g-pink",
+                  "g-ring",
+                  "g-midden",
+                  "g-wijs",
+                  "g-duim",
+                  "g-vingers",
+                  "g-tpink",
+                  "g-tduim"
+                ],
+                "beeld": "knie-buigen",
+                "plek": [
+                  40,
+                  60
+                ],
+                "breedte": 220,
+                "alt": "een kind buigt de knieën"
+              },
+              {
+                "soort": "tekst",
+                "id": "t-buig",
+                "plek": [
+                  150,
+                  340
+                ],
+                "delen": [
+                  {
+                    "tekst": "buigen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 32,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              170
+            ],
+            "doelen": [
+              "WT.190"
+            ]
+          },
+          {
+            "id": "b5",
+            "deeldoel": "Strekken",
+            "uitleg": "Kijk, hier is nog een kind. Wat doet dit kind?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-strek",
+                "beeld": "arm-strekken",
+                "plek": [
+                  340,
+                  60
+                ],
+                "breedte": 220,
+                "alt": "een kind beweegt"
+              }
+            ],
+            "keuze": {
+              "vraag": "Buigt het kind de knieën, of strekt het de armen?",
+              "opties": [
+                {
+                  "tekst": "De knieën buigen",
+                  "prent": "knie-buigen",
+                  "uitleg": "Kijk nog eens. Dit kind buigt de knieën niet. Het steekt de armen hoog in de lucht. Het strekt de armen."
+                },
+                {
+                  "tekst": "De armen strekken",
+                  "prent": "arm-strekken",
+                  "juist": true,
+                  "uitleg": "Ja! Het kind strekt de armen, hoog in de lucht. Strek jij ook je armen."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: doe het kind na."
+            },
+            "wijsNaar": [
+              450,
+              170
+            ],
+            "doelen": [
+              "WT.190"
+            ]
+          },
+          {
+            "id": "b6",
+            "deeldoel": "Draaien",
+            "uitleg": "Kijk naar dit kind. Wat doet het?",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-draai",
+                "vervangt": [
+                  "p-buig",
+                  "t-buig",
+                  "p-strek"
+                ],
+                "beeld": "hoofd-draaien",
+                "plek": [
+                  190,
+                  60
+                ],
+                "breedte": 220,
+                "alt": "een kind beweegt"
+              }
+            ],
+            "keuze": {
+              "vraag": "Draait het kind het hoofd, of strekt het de armen?",
+              "opties": [
+                {
+                  "tekst": "Het hoofd draaien",
+                  "prent": "hoofd-draaien",
+                  "juist": true,
+                  "uitleg": "Ja! Het kind draait het hoofd opzij. Draai jij ook je hoofd: opzij, en weer terug."
+                },
+                {
+                  "tekst": "De armen strekken",
+                  "prent": "arm-strekken",
+                  "uitleg": "Kijk nog eens. De armen van dit kind hangen naar beneden. Het draait het hoofd opzij."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: doe het kind na."
+            },
+            "wijsNaar": [
+              300,
+              170
+            ],
+            "doelen": [
+              "WT.190"
+            ]
+          },
+          {
+            "id": "b7",
+            "deeldoel": "Ademen",
+            "uitleg": "Kijk, dit kind ademt. Leg jij ook je handen op je buik, of op je borst. Adem diep in. En weer uit. Voel je je buik bewegen? Je buik wordt bol, en gaat weer terug.",
+            "teken": [
+              {
+                "soort": "prent",
+                "id": "p-adem",
+                "vervangt": "p-draai",
+                "beeld": "kind-ademt",
+                "plek": [
+                  190,
+                  60
+                ],
+                "breedte": 220,
+                "alt": "een kind ademt"
+              }
+            ],
+            "keuze": {
+              "vraag": "Waarmee adem je in: met je oren of met je neus?",
+              "opties": [
+                {
+                  "tekst": "Met je oren",
+                  "prent": "oor",
+                  "uitleg": "Denk nog eens. Met je oren hoor je. Je ademt in door je neus."
+                },
+                {
+                  "tekst": "Met je neus",
+                  "prent": "neus",
+                  "juist": true,
+                  "uitleg": "Ja! Je ademt in door je neus. Je kan ook ademen door je mond."
+                }
+              ]
+            },
+            "klasmoment": {
+              "opdracht": "Iedereen: wijs aan waarmee je inademt."
+            },
+            "wijsNaar": [
+              300,
+              170
+            ],
+            "doelen": [
+              "WT.177",
+              "WT.205"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "terugblik",
+        "soort": "kijk",
+        "titel": "Wat weten we nu?",
+        "stappen": [
+          {
+            "id": "w1",
+            "deeldoel": "Wijs aan!",
+            "uitleg": "Wat weten we nu? We spelen: wijs aan! Wijs je ogen aan. Wijs je oren aan. Wijs je neus aan. En je mond. En je hand. Waar zijn je knieën?",
+            "teken": [
+              {
+                "soort": "prent",
+                "beeld": "ogen",
+                "plek": [
+                  20,
+                  80
+                ],
+                "breedte": 105,
+                "alt": "ogen"
+              },
+              {
+                "soort": "prent",
+                "beeld": "oor",
+                "plek": [
+                  135,
+                  80
+                ],
+                "breedte": 105,
+                "alt": "een oor"
+              },
+              {
+                "soort": "prent",
+                "beeld": "neus",
+                "plek": [
+                  250,
+                  80
+                ],
+                "breedte": 105,
+                "alt": "een neus"
+              },
+              {
+                "soort": "prent",
+                "beeld": "mond",
+                "plek": [
+                  365,
+                  80
+                ],
+                "breedte": 105,
+                "alt": "een mond"
+              },
+              {
+                "soort": "prent",
+                "beeld": "hand",
+                "plek": [
+                  480,
+                  80
+                ],
+                "breedte": 105,
+                "alt": "een hand"
+              }
+            ],
+            "wijsNaar": [
+              72,
+              132
+            ],
+            "doelen": [
+              "WT.176",
+              "WT.184"
+            ]
+          },
+          {
+            "id": "w2",
+            "deeldoel": "Wat doe ik ermee?",
+            "uitleg": "Met mijn ogen kijk ik. Met mijn oren hoor ik. Met mijn neus ruik ik en adem ik. Met mijn mond eet ik, drink ik en praat ik. Met mijn hand neem ik iets vast.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  72,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "kijken",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  187,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "horen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  302,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "ruiken",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  302,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "ademen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  417,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "eten",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  417,
+                  258
+                ],
+                "delen": [
+                  {
+                    "tekst": "drinken",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  417,
+                  286
+                ],
+                "delen": [
+                  {
+                    "tekst": "praten",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  532,
+                  230
+                ],
+                "delen": [
+                  {
+                    "tekst": "vastnemen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 24,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              72,
+              132
+            ],
+            "doelen": [
+              "WT.177"
+            ]
+          },
+          {
+            "id": "w3",
+            "deeldoel": "Bewegen en ademen",
+            "uitleg": "Buig je knieën en raak je tenen aan! Strek je armen, hoog in de lucht. Draai je hoofd en toon je wangen! Adem in, en laat je buik bol worden. Ons lichaam kan bewegen. En we kunnen ademen.",
+            "teken": [
+              {
+                "soort": "tekst",
+                "plek": [
+                  150,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "buigen",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "strekken",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  450,
+                  350
+                ],
+                "delen": [
+                  {
+                    "tekst": "draaien",
+                    "kleur": "geel"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              },
+              {
+                "soort": "tekst",
+                "plek": [
+                  300,
+                  420
+                ],
+                "delen": [
+                  {
+                    "tekst": "ademen",
+                    "kleur": "blauw"
+                  }
+                ],
+                "grootte": 30,
+                "uitlijning": "midden"
+              }
+            ],
+            "wijsNaar": [
+              150,
+              340
+            ],
+            "doelen": [
+              "WT.190",
+              "WT.205"
+            ]
+          },
+          {
+            "id": "w4",
+            "deeldoel": "Wat weet ik nu?",
+            "uitleg": "Weet je het nog? We wassen ons, van ons hoofd tot onze tenen. Welke lichaamsdelen gebruiken we als we ons wassen? Vertel het maar, of wijs ze aan. Goed gedaan!",
+            "teken": [],
+            "doelen": [
+              "WT.176"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "app": "boosterz",
+  "kind": "go-aanbod",
+  "v": 1,
+  "lesplan": {
+    "code": "LP0017",
+    "sha256": "829e5f0ad89c24bf8995e632e275f2dbfdd344569fbf175790413ed3836f6eac"
+  },
+  "onderdelen": [
+    {
+      "id": "eten-en-drinken",
+      "soort": "uitleg",
+      "titel": "Eten en drinken: onze voedingsmiddelen",
+      "steunt": {
+        "stappen": [2, 3, 4, 5]
+      },
+      "doelen": ["WT.155"],
+      "widget": { "type": "bordles", "bestand": "eten-en-drinken.json" }
+    }
+  ]
+}
