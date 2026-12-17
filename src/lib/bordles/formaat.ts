@@ -195,7 +195,12 @@ export function antwoordGelijk(gegeven: string, juist: string): boolean {
 export function zonderEenheid(gegeven: string, juist: string): string {
   const j = String(juist ?? '').trim();
   if (!/^[-+]?\d[\d\s.,]*$/.test(j)) return gegeven;
-  const m = /^\s*(?:€\s*)?([-+]?\d[\d\s.,]*?)\s*(?:[a-zA-Z€%°]+\.?[23²³]?)?\s*$/.exec(String(gegeven ?? ''));
+  // Eerst de lengte: een antwoord met een eenheid is kort, en zo kan geplakte tekst het scherm nooit laten haperen.
+  const g = String(gegeven ?? '').trim();
+  if (g.length > 40) return gegeven;
+  // Het getal is cijfers met telkens één spatie, punt of komma ertussen. Een 2 of 3 hoort alleen bij een eenheid
+  // op meter ("cm2", "m³"): zo blijft "12e3" (twaalfduizend) fout bij 12, en "5 r2" fout bij 5.
+  const m = /^(?:€\s*)?([-+]?\d+(?:[\s.,]\d+)*)\s*(?:[a-zA-Z]*m[23²³]|[a-zA-Z€%°]+\.?)?$/.exec(g);
   if (!m) return gegeven;
   const getal = m[1];
   return /^\d[\d\s]{3,}$/.test(j) && /^\d{1,3}(\.\d{3})+$/.test(getal) ? getal.replace(/\./g, '') : getal;

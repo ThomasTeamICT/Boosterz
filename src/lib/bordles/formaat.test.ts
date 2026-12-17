@@ -83,6 +83,20 @@ describe('zonderEenheid', () => {
     expect(antwoordGelijk(zonderEenheid('17/20', '17'), '17')).toBe(false);
     expect(antwoordGelijk(zonderEenheid('5 rest 3', '5'), '5')).toBe(false);
     expect(antwoordGelijk(zonderEenheid('2 8', '28'), '28')).toBe(true); // spaties in een getal telden al niet mee
+    // een 2 of 3 hoort alleen bij een eenheid op meter: "12e3" is twaalfduizend, "5 r2" is vijf rest twee
+    for (const [gegeven, juist] of [['12e3', '12'], ['12e2', '12'], ['5 r2', '5'], ['3 m 2', '3'], ['4 m4', '4'], ['m', '5'], ['5 !', '5']]) {
+      expect(antwoordGelijk(zonderEenheid(gegeven, juist), juist), gegeven).toBe(false);
+    }
+    for (const [gegeven, juist] of [['12 m2', '12'], ['8 dm³', '8'], ['28 m.', '28'], ['-5 m', '-5'], ['  28 m  ', '28']]) {
+      expect(antwoordGelijk(zonderEenheid(gegeven, juist), juist), gegeven).toBe(true);
+    }
+  });
+  it('blijft snel bij lange geplakte invoer', () => {
+    const lang = `5${' '.repeat(20000)}!`;
+    const start = Date.now();
+    expect(zonderEenheid(lang, '5')).toBe(lang);
+    expect(zonderEenheid(`5${' 1'.repeat(15)} m`, '5')).toBe('5 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1');
+    expect(Date.now() - start).toBeLessThan(200);
   });
   it('leest een punt per drie cijfers als de punt van de duizendtallen bij een geheel getal vanaf 1 000', () => {
     expect(antwoordGelijk(zonderEenheid('5.000', '5 000'), '5 000')).toBe(true);

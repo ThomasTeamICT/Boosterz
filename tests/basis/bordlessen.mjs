@@ -267,7 +267,7 @@ if (!ALLEEN) {
   check(`elke les staat op het overzicht (${losse.length} bestanden, ${idsOpPagina.length} lessen)`, losse.every((l) => idsOpPagina.includes(l.id)), `ontbreekt: ${losse.filter((l) => !idsOpPagina.includes(l.id)).map((l) => l.id).join(', ')}`);
   check('elke les op het overzicht heeft een bestand', idsOpPagina.every((id) => losse.some((l) => l.id === id)), `zonder bestand: ${idsOpPagina.filter((id) => !losse.some((l) => l.id === id)).join(', ')}`);
   check('elke les heeft "Bij minimumdoel(en) ..." met minstens één doelcode die een link is',
-    (await page.locator('.b-bl-les').evaluateAll((li) => li.every((x) => /^Bij minimumdoelen? \d/.test(x.querySelector('.b-bl-doelen')?.textContent ?? '') && x.querySelectorAll('.b-bl-doelen a').length > 0))));
+    (await page.locator('.b-bl-les').evaluateAll((li) => li.every((x) => /^Bij minimumdoel(en)? \d/.test(x.querySelector('.b-bl-doelen')?.textContent ?? '') && x.querySelectorAll('.b-bl-doelen a').length > 0))));
   const doelhrefs = await page.locator('.b-bl-doellink').evaluateAll((a) => a.map((x) => x.getAttribute('href')));
   check(`elke doelcode is een link naar een doelpagina (${doelhrefs.length} links)`, doelhrefs.length > 0 && doelhrefs.every((h) => /#?\/?basis\/doel\/ODS_\d+\/\d+$/.test(h ?? '')));
 
