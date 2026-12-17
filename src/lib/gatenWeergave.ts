@@ -6,7 +6,7 @@
 // bestand mee met de weergave "Minimumdoelen". Nooit een set-id, groepnummer of competentiecode in een tekst.
 
 import { enkelOfMeer } from './dekkingWeergave';
-import { jaarTekst } from './doelgroep';
+import { doelgroepVoorCursus, doelgroepenVan, jaarTekst } from './doelgroep';
 
 // ── Kleine hulpen ───────────────────────────────────────────────────────────
 
@@ -91,6 +91,19 @@ export const CURSUS_LEGEND = 'Welke cursus?';
 /** De meta van een cursus in de lijst: "4de jaar" of "hele graad" (een cursus zonder jaar geldt voor de hele graad). */
 export function cursusJaarTekst(jaar: number | undefined): string {
   return jaar !== undefined && jaarTekst(jaar) !== '' ? jaarTekst(jaar) : 'hele graad';
+}
+
+/**
+ * De meta van een cursus in de lijst van een richting: het jaar van elke klas van de cursus in die richting ("3de jaar" of
+ * "3de jaar, 4de jaar"). Een cursus voor meer klassen staat bij elk van haar richtingen (docs/NIEUWE-CURSUS.md § 6.12), dus
+ * het jaar van haar eerste klas is niet altijd het jaar in deze richting. Zonder klas in deze richting: zoals `cursusJaarTekst`.
+ */
+export function cursusJarenTekst(doelgroep: unknown, groep: string, soort: 'so' | 'buso'): string {
+  const dg = doelgroepVoorCursus(doelgroep);
+  const klassen = doelgroepenVan(dg).filter((k) => k.groep === groep && k.soort === soort);
+  if (klassen.length === 0) return cursusJaarTekst(dg?.jaar);
+  const jaren = [...new Set(klassen.map((k) => (k.jaar !== undefined ? jaarTekst(k.jaar) : '')).filter(Boolean))];
+  return jaren.length > 0 ? jaren.join(', ') : 'hele graad';
 }
 
 /** Hoeveel van de gekozen doelen in het leerplan van de cursus staan: "17 van de 21 gekozen doelen staan in haar leerplan". */

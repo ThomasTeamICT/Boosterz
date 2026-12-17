@@ -10,7 +10,8 @@ import { cursussenVoorRichting } from './dekkingMinimumdoelen';
 import {
   doelgroepenVan, doelgroepVoorCursus, doelgroepVoorKlas, doelgroepVoorLeerplan, MAX_OOK, sanitizeDoelgroep, type Doelgroep,
 } from './doelgroep';
-import { cursussenVoorToewijzen, klassenVoorToewijzen, pastBijKlas } from './doelgroepGebruik';
+import { cursussenVoorToewijzen, klassenBijRichting, klassenVoorToewijzen, passendeKlassen, pastBijKlas, zonderRichting } from './doelgroepGebruik';
+import { cursussenVanRichting } from './klasRichtingWeergave';
 import { richtingInfo } from './richtingKader';
 import { mijnRichtingen } from './richtingOverzicht';
 import { bevestigRichting } from './richtingVenster';
@@ -161,13 +162,89 @@ describe('pastBijKlas en toewijzen met meer klassen', () => {
 // ── cursusBijRichting (richtingWeergave.ts) ─────────────────────────────────
 
 describe('cursusBijRichting met meer klassen', () => {
-  it('"Haal weg" kan niet: het zou ook de andere klassen wissen', () => {
-    expect(cursusBijRichting({ doelgroep: TWEE }, undefined, B1)).toStrictEqual({ eigen: true, viaLeerplan: false, kanWeghalen: false });
+  it('"Haal weg" kan: alleen de klassen van die richting vallen weg (`zonderRichting`)', () => {
+    expect(cursusBijRichting({ doelgroep: TWEE }, undefined, B1)).toStrictEqual({ eigen: true, viaLeerplan: false, kanWeghalen: true });
+    expect(cursusBijRichting({ doelgroep: TWEE }, undefined, B2)).toStrictEqual({ eigen: true, viaLeerplan: false, kanWeghalen: true });
+    // Het leerplan van de wizard hoort bij de eerste klas: daar houdt het leerplan de cursus bij de richting.
+    expect(cursusBijRichting({ doelgroep: TWEE }, { doelgroep: B1 }, B1).kanWeghalen).toBe(false);
+    expect(cursusBijRichting({ doelgroep: TWEE }, { doelgroep: B1 }, B2).kanWeghalen).toBe(true);
   });
 
   it('één klas: zoals vroeger', () => {
     expect(cursusBijRichting({ doelgroep: B1 }, undefined, B1)).toStrictEqual({ eigen: true, viaLeerplan: false, kanWeghalen: true });
     expect(cursusBijRichting({}, { doelgroep: B1 }, B1)).toStrictEqual({ eigen: false, viaLeerplan: true, kanWeghalen: false });
+  });
+});
+
+// ── Een cursus voor meer klassen in de lijsten van elke richting (docs/NIEUWE-CURSUS.md § 6.12) ──
+
+describe('klassenBijRichting', () => {
+  it('geeft de klassen van de cursus in die richting: ook een klas uit `ook`', () => {
+    expect(klassenBijRichting(cursus('c', TWEE), [], 'G-0308', 'so').map((k) => k.jaar)).toStrictEqual([1]);
+    expect(klassenBijRichting(cursus('c', TWEE), [], 'G-0355', 'so')).toStrictEqual([B2]);
+    expect(klassenBijRichting(cursus('c', TWEE), [], 'G-0393', 'so')).toStrictEqual([]);
+    expect(klassenBijRichting(cursus('c', TWEE), [], 'G-0355', 'buso')).toStrictEqual([]);
+  });
+
+  it('twee jaren van dezelfde richting: allebei', () => {
+    const c = cursus('c', { ...ONTHAAL5, ook: [ONTHAAL6, B1] });
+    expect(klassenBijRichting(c, [], 'G-0393', 'so').map((k) => k.jaar)).toStrictEqual([5, 6]);
+  });
+
+  it('zonder eigen doelgroep telt het leerplan, en zonder beide niets', () => {
+    const lp = { id: 'lp', doelgroep: ONTHAAL5 };
+    expect(klassenBijRichting(cursus('c', undefined, { curriculumId: 'lp' }), [lp], 'G-0393', 'so')).toHaveLength(1);
+    // Een eigen doelgroep gaat voor: het leerplan van een andere richting brengt de cursus daar niet.
+    expect(klassenBijRichting(cursus('c', B1, { curriculumId: 'lp' }), [lp], 'G-0393', 'so')).toStrictEqual([]);
+    expect(klassenBijRichting(cursus('c'), [], 'G-0393', 'so')).toStrictEqual([]);
+  });
+});
+
+describe('cursussenVanRichting met meer klassen', () => {
+  it('een cursus voor twee klassen staat bij allebei de richtingen, en één keer', () => {
+    const lijst = [cursus('t', TWEE), cursus('o', { ...ONTHAAL5, ook: [ONTHAAL6] }), cursus('z')];
+    expect(cursussenVanRichting(lijst, [], 'G-0308', 'so').map((c) => c.id)).toStrictEqual(['t']);
+    expect(cursussenVanRichting(lijst, [], 'G-0355', 'so').map((c) => c.id)).toStrictEqual(['t']);
+    expect(cursussenVanRichting(lijst, [], 'G-0393', 'so').map((c) => c.id)).toStrictEqual(['o']);
+  });
+});
+
+describe('zonderRichting', () => {
+  it('haalt alleen de klas van die richting weg; de andere blijven', () => {
+    expect(zonderRichting(TWEE, 'G-0355', 'so')).toStrictEqual({ ...B1, vak: 'wiskunde' });
+    const drie: Doelgroep = { ...B1, vak: 'wiskunde', ook: [B2, ONTHAAL5] };
+    expect(zonderRichting(drie, 'G-0355', 'so')).toStrictEqual({ ...B1, vak: 'wiskunde', ook: [ONTHAAL5] });
+  });
+
+  it('valt de eerste klas weg, dan wordt de volgende de eerste en blijft het vak', () => {
+    expect(zonderRichting(TWEE, 'G-0308', 'so')).toStrictEqual({ ...B2, vak: 'wiskunde' });
+    const drie: Doelgroep = { ...B1, vak: 'wiskunde', ook: [B2, ONTHAAL5] };
+    expect(zonderRichting(drie, 'G-0308', 'so')).toStrictEqual({ ...B2, vak: 'wiskunde', ook: [ONTHAAL5] });
+  });
+
+  it('twee jaren van dezelfde richting gaan samen weg', () => {
+    expect(zonderRichting({ ...ONTHAAL5, ook: [ONTHAAL6, B1] }, 'G-0393', 'so')).toStrictEqual(B1);
+  });
+
+  it('blijft er geen klas over (of is de doelgroep ongeldig), dan undefined', () => {
+    expect(zonderRichting(B1, 'G-0308', 'so')).toBeUndefined();
+    expect(zonderRichting({ ...ONTHAAL5, ook: [ONTHAAL6] }, 'G-0393', 'so')).toBeUndefined();
+    expect(zonderRichting(undefined, 'G-0308', 'so')).toBeUndefined();
+    expect(zonderRichting({ groep: 'kapot' }, 'G-0308', 'so')).toBeUndefined();
+  });
+
+  it('een andere richting of een ander soort onderwijs verandert niets; kadervelden komen nooit op een cursus', () => {
+    expect(zonderRichting(TWEE, 'G-0393', 'so')).toStrictEqual(doelgroepVoorCursus(TWEE));
+    expect(zonderRichting(TWEE, 'G-0355', 'buso')).toStrictEqual(doelgroepVoorCursus(TWEE));
+    expect(zonderRichting({ ...TWEE, kader: 'a'.repeat(64), volgtKader: true }, 'G-0355', 'so')).toStrictEqual({ ...B1, vak: 'wiskunde' });
+  });
+});
+
+describe('passendeKlassen', () => {
+  it('geeft de klas van de cursus die bij de klas past, ook uit `ook`', () => {
+    expect(passendeKlassen(B2, TWEE)).toStrictEqual([B2]);
+    expect(passendeKlassen(ONTHAAL6, { ...ONTHAAL5, ook: [ONTHAAL6] }).map((k) => k.jaar)).toStrictEqual([6]);
+    expect(passendeKlassen(ONTHAAL5, B1)).toStrictEqual([]);
   });
 });
 

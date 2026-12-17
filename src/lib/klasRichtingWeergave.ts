@@ -9,7 +9,7 @@
 import type { Course } from './courseTypes';
 import type { Curriculum } from './curriculumTypes';
 import { doelgroepTekst, jaarTekst, type Doelgroep } from './doelgroep';
-import { doelgroepVanCursus } from './doelgroepGebruik';
+import { klassenBijRichting } from './doelgroepGebruik';
 
 // ── Kleine hulpen ───────────────────────────────────────────────────────────
 
@@ -166,10 +166,8 @@ export function cursussenVanRichting(
   groep: string,
   soort: 'so' | 'buso',
 ): Course[] {
-  return courses.filter((c) => {
-    const d = doelgroepVanCursus(c, curricula);
-    return d !== undefined && d.groep === groep && d.soort === soort;
-  });
+  // Een cursus voor meer klassen telt bij elke richting waar één van haar klassen bij hoort.
+  return courses.filter((c) => klassenBijRichting(c, curricula, groep, soort).length > 0);
 }
 
 /**

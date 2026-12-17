@@ -183,6 +183,34 @@ console.log('(b) twee klassen');
   await sleep(400);
   const c = (await cursussen(p)).find((x) => x.doelgroep);
   check('(b) de cursus draagt doelgroep.ook met de tweede klas', c?.doelgroep?.groep === 'G-0307' && Array.isArray(c.doelgroep.ook) && c.doelgroep.ook.length === 1 && c.doelgroep.ook[0].groep === 'G-0193');
+  // De cursus staat in de cursuslijst van elke klas: ook op de richtingpagina van de tweede klas, met het jaar van die klas.
+  await go('/#/cursussen/richtingen/G-0193?jaar=3');
+  const lijstB = p.locator('section[aria-labelledby="ri-cursussen-kop"]');
+  const rijB = lijstB.locator('.ri-item', { hasText: c.title });
+  await rijB.waitFor({ timeout: 20000 }).catch(() => {});
+  check('(b) de cursus staat onder "Cursussen voor deze richting" van de tweede klas, met "3de jaar"', (await rijB.count()) === 1 && /3de jaar/.test(await rijB.innerText().catch(() => '')));
+  // In de editor staat de tweede klas bij de studierichting.
+  await go(`/#/cursus/bewerk/${c.id}`);
+  await p.getByRole('button', { name: 'Instellingen' }).click();
+  const ookB = p.locator('.rc-ook li');
+  await ookB.first().waitFor({ timeout: 8000 }).catch(() => {});
+  check('(b) de editor toont "Ook voor: Natuurwetenschappen · 3de jaar" met "Haal weg"', (await ookB.count()) === 1 && /Ook voor: Natuurwetenschappen · 3de jaar/.test(await ookB.first().innerText().catch(() => ''))
+    && (await ookB.getByRole('button', { name: /^Haal weg/ }).count()) === 1);
+  check('(b) met meer klassen heet "Geen richting" in de editor "Haal alle klassen weg"',
+    (await p.getByRole('button', { name: 'Haal alle klassen weg' }).count()) === 1 && (await p.getByRole('button', { name: 'Geen richting' }).count()) === 0);
+  // De kaart op de cursuspagina zegt dat er nog een klas is.
+  await go('/#/cursussen');
+  const kaartB = p.locator(`#cursus-${c.id} .rc-doelgroep`);
+  await kaartB.waitFor({ timeout: 15000 }).catch(() => {});
+  check('(b) de kaart op de cursuspagina zegt "en 1 andere klas"', /en 1 andere klas$/.test((await kaartB.innerText().catch(() => '')).trim()));
+  // "Haal weg uit deze richting" haalt alleen die klas weg: de eerste klas blijft.
+  await go('/#/cursussen/richtingen/G-0193?jaar=3');
+  await rijB.waitFor({ timeout: 20000 }).catch(() => {});
+  await rijB.getByRole('button', { name: /^Haal weg uit deze richting/ }).click();
+  await sleep(500);
+  const na = (await cursussen(p)).find((x) => x.id === c.id);
+  check('(b) "Haal weg uit deze richting" haalt alleen de tweede klas weg: de eerste klas en het vak blijven',
+    (await rijB.count()) === 0 && na?.doelgroep?.groep === 'G-0307' && na.doelgroep.ook === undefined && na.doelgroep.vak === c.doelgroep.vak && na.curriculumId === c.curriculumId);
   await ctx.close();
 }
 

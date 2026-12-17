@@ -18,7 +18,7 @@ import type { Course } from '../../lib/courseTypes';
 import type { Curriculum } from '../../lib/curriculumTypes';
 import { bkTitelsVanLeerplan, FOUT_LADEN_DEKKING, richtingLinkNaar } from '../../lib/dekkingWeergave';
 import type { Doelgroep } from '../../lib/doelgroep';
-import { cursussenVoorToewijzen, doelgroepVanCursus } from '../../lib/doelgroepGebruik';
+import { cursussenVoorToewijzen, doelgroepVanCursus, passendeKlassen } from '../../lib/doelgroepGebruik';
 import {
   CURSUSSEN_VOOR_RICHTING_KOP,
   DEKKING_BEZIG,
@@ -68,9 +68,13 @@ export function KlasRichting({ doelgroep, courses, curricula, inKlas, onToewijze
     const leerplannen = new Map(curricula.map((l) => [l.id, l]));
     return new Map(passend.map((course) => {
       const leerplan = course.curriculumId ? leerplannen.get(course.curriculumId) : undefined;
-      return [course.id, cursusMeta(doelgroepVanCursus(course, curricula), bkTitelsVanLeerplan(leerplan))] as const;
+      // Bij een cursus voor meer klassen: het jaar van de klas die bij deze klas past (eerst hetzelfde jaar), niet dat van haar eerste klas.
+      const van = doelgroepVanCursus(course, curricula);
+      const past = van ? passendeKlassen(doelgroep, van) : [];
+      const klas = past.find((k) => k.jaar === doelgroep.jaar) ?? past[0] ?? van;
+      return [course.id, cursusMeta(klas, bkTitelsVanLeerplan(leerplan))] as const;
     }));
-  }, [passend, curricula]);
+  }, [passend, curricula, doelgroep]);
 
   useEffect(() => {
     if (focusCursus) lijst.current?.querySelector<HTMLElement>(`a[data-cursus="${CSS.escape(focusCursus.id)}"]`)?.focus();

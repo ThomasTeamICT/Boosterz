@@ -3,7 +3,9 @@
 // van de richting hangen.
 //
 // Een cursus hoort bij een richting via haar eigen doelgroep, of anders via de doelgroep van haar leerplan
-// (`doelgroepVanCursus`). Bewaren gebeurt altijd met `saveCourseGuarded`: nooit iets overschrijven wat je niet zag.
+// (`doelgroepVanCursus`). Een cursus voor meer klassen staat bij elke richting waar één van haar klassen bij hoort
+// (`klassenBijRichting`); "Haal weg uit deze richting" haalt dan alleen die klassen weg. Bewaren gebeurt altijd met
+// `saveCourseGuarded`: nooit iets overschrijven wat je niet zag.
 
 import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -16,6 +18,7 @@ import { deleteCurriculum, saveCurriculum } from '../../lib/curriculum';
 import { BK_CURSUS_VOLGT_BK } from '../../lib/bkWeergave';
 import { buitenJaarTekst, cursusRegel } from '../../lib/dekkingWeergave';
 import { jaarTekst } from '../../lib/doelgroep';
+import { klassenBijRichting, zonderRichting } from '../../lib/doelgroepGebruik';
 import { passendeCodes } from '../../lib/richtingCursus';
 import { cursusBijRichting } from '../../lib/richtingWeergave';
 import { volgtBkCompetenties, type DekkingGegevens, type TelMee } from './useRichtingDekking';
@@ -67,11 +70,12 @@ export function RichtingCursussen({ info, keuze, kader, indexSets, curricula, co
   const rijen = useMemo(
     () => courses
       .map((course) => {
-        const doelgroep = doelgroepVanCursus(course, curricula);
+        // De klassen van de cursus in deze richting: meestal één, soms meer (twee jaren van dezelfde richting).
+        const klassen = klassenBijRichting(course, curricula, info.groep.nummer, soort);
         const leerplan = course.curriculumId ? curricula.find((l) => l.id === course.curriculumId) : undefined;
-        return { course, doelgroep, leerplan, plaats: cursusBijRichting(course, leerplan, doelgroep) };
+        return { course, klassen, vak: doelgroepVanCursus(course, curricula)?.vak, leerplan, plaats: cursusBijRichting(course, leerplan, klassen[0]) };
       })
-      .filter((r) => r.doelgroep?.groep === info.groep.nummer && r.doelgroep.soort === soort)
+      .filter((r) => r.klassen.length > 0)
       .sort((a, b) => a.course.title.localeCompare(b.course.title, 'nl') || (a.course.id < b.course.id ? -1 : 1)),
     [courses, curricula, info.groep.nummer, soort],
   );
@@ -83,8 +87,11 @@ export function RichtingCursussen({ info, keuze, kader, indexSets, curricula, co
 
   const haalWeg = (course: Course) => {
     setFout(null);
+    // Alleen de klassen van deze richting gaan weg: een cursus voor meer klassen houdt haar andere klassen.
+    const rest = zonderRichting(course.doelgroep, info.groep.nummer, soort);
     const zonder: Course = { ...course };
-    delete zonder.doelgroep;
+    if (rest) zonder.doelgroep = rest;
+    else delete zonder.doelgroep;
     const r = saveCourseGuarded(zonder, course.updatedAt);
     if (!r.ok) {
       meld(course.id, r);
@@ -139,10 +146,12 @@ export function RichtingCursussen({ info, keuze, kader, indexSets, curricula, co
         <p className="ri-leeg">Nog geen cursussen voor deze richting.</p>
       ) : (
         <ul className="ri-items">
-          {rijen.map(({ course, doelgroep, leerplan, plaats }) => {
+          {rijen.map(({ course, klassen, vak, leerplan, plaats }) => {
+            // Elk jaar van de cursus in deze richting: "3de jaar" of "3de jaar, 4de jaar"; zonder jaar "Hele graad".
+            const jaren = [...new Set(klassen.map((k) => (k.jaar !== undefined ? jaarTekst(k.jaar) : k.graad !== undefined ? 'Hele graad' : '')).filter(Boolean))];
             const meta = [
-              doelgroep?.jaar !== undefined ? jaarTekst(doelgroep.jaar) : doelgroep?.graad !== undefined ? 'Hele graad' : '',
-              doelgroep?.vak ?? '',
+              jaren.join(', '),
+              vak ?? '',
               leerplan ? `Leerplan: ${leerplan.title}` : course.curriculumId ? 'Het leerplan staat niet op dit toestel' : 'Geen leerplan',
             ].filter(Boolean).join(' · ');
             const leerplanOntbreekt = course.curriculumId !== undefined && leerplan === undefined;
@@ -154,7 +163,7 @@ export function RichtingCursussen({ info, keuze, kader, indexSets, curricula, co
             // ze telt wel mee in "Competenties van de beroepskwalificaties", verderop op de pagina. Dat blok telt dezelfde cursussen
             // als de minimumdoelen (ook per jaar) en alleen leerplannen met competenties (`volgtBkCompetenties`): de zin verwijst dus
             // alleen naar het blok voor een cursus die er ook staat.
-            const volgtBk = metBk && !buitenJaar && !buitenTelJaar(doelgroep?.jaar) && volgtBkCompetenties(leerplan) && uitkomst?.telt !== true;
+            const volgtBk = metBk && !buitenJaar && !klassen.every((k) => buitenTelJaar(k.jaar)) && volgtBkCompetenties(leerplan) && uitkomst?.telt !== true;
             const telt: { hoofd: string; extra?: string } | undefined = volgtBk
               ? { hoofd: BK_CURSUS_VOLGT_BK }
               : uitkomst ? cursusRegel(uitkomst) : dekking?.telJaar !== undefined ? { hoofd: buitenJaarTekst(dekking.telJaar) } : undefined;

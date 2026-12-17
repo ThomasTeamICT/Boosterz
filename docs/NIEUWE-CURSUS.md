@@ -21,9 +21,11 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
 - **Ingang B:** alle vijf de pakketten zijn klaar en live: de kern (NC-1), het scherm (NC-2, `#/cursussen/nieuw`), het
   aankomen na de wizard (NC-3), praktijk (NC-4) en later een doel toevoegen (NC-5). **De review is klaar en hersteld** (drie reviewers op de
   ingang, één op het venster "Een doel toevoegen", de rechter; § 6.11). De stand per pakket staat in de tabel "Stand van
-  zaken"; wat afwijkt en nog openstaat in § 6.7 tot § 6.11. **Bij de eigenaar liggen nog twee vragen uit de review (§ 6.11; de eerste is beantwoord) en
-  twee keuzes over de AI-cursusbouwer (§ 4.9).** Wat hierna kan: voorstel C (één zin) als versneller, de link "Doelen van een
-  ander vak erbij" in de stap met de doelen, en een cursus voor meer klassen in de lijsten van elke klas (C6 in § 6.11).
+  zaken"; wat afwijkt en nog openstaat in § 6.7 tot § 6.12. **Bij de eigenaar ligt nog één vraag uit de review (§ 6.11, vraag 2; de
+  eerste en de derde zijn beantwoord), één eigen beslissing om te bevestigen (§ 6.12: wat "Haal weg uit deze richting" doet) en
+  twee keuzes over de AI-cursusbouwer (§ 4.9).** Een cursus voor meer klassen staat sinds 17 december 2026 in de lijsten van
+  elke klas (§ 6.12). Wat hierna kan: voorstel C (één zin) als versneller en de link "Doelen van een ander vak erbij" in de
+  stap met de doelen.
 
 ### Waar we staan
 
@@ -102,7 +104,8 @@ een ondertitel uit Word naar de ondertitel van de cursus (nu wordt tekst tussen 
 | Ingang B: NC-3 (aankomen: Word of pdf met klas en doelen, welkom en "Geef aan je klas" in de editor, Gevorderd op de cursuspagina) | **Klaar en live** (15 december 2026): `ImportPage.tsx` leest de klas, de doelen en de titel van de wizard; de editor heeft altijd de knop "Geef aan je klas" en één keer de welkomstbalk (`nieuwWelkom.ts`, `NieuwWelkom.tsx`); de cursuspagina heeft "Nieuwe cursus" als hoofdknop en een rij "Gevorderd:". Browsertest `tests/nieuwe-cursus-aankomen.mjs`. Afwijkingen in § 6.8. Nog niet gereviewd | bouwer, hoofdsessie |
 | Ingang B: NC-4 (praktijk: de competenties van het beroep) | **Klaar en live** (15 december 2026): de vraag "algemeen vak of praktijk?" bij één klas met beroepskwalificaties, de competenties in stap 3 (`BkKeuze`, lui), het overzicht en het maken via het recept van `maakMetBk`; de zuivere logica in `src/lib/nieuweCursusPraktijk.ts` (22 tests), drie blokken erbij in `tests/nieuwe-cursus.mjs`. Afwijkingen in § 6.9. Nog niet gereviewd | bouwer, hoofdsessie |
 | Ingang B: NC-5 (later een doel toevoegen) | **Kern klaar** (15 december 2026): `src/lib/leerplanUitbreiden.ts` (33 tests; bestaande doelcodes verschuiven nooit, een gedeeld leerplan krijgt eerst een kopie). Het venster "Een doel toevoegen" in de editor (`DoelToevoegen.tsx`, eigen chunk van 15 kB; knop "Doel toevoegen" in de kopbalk naast "Doelendekking") is **klaar en live** (15 december 2026), met een blok in `tests/nieuwe-cursus-aankomen.mjs`. Wat de kern beslist in § 6.9, het venster in § 6.10. Nog niet gereviewd | kernbouwer, bouwer, hoofdsessie |
-| Ingang B: review per invalshoek, rechter, herstel | **Klaar en hersteld** (15 december 2026): drie reviewers (correctheid; toegankelijkheid en taal; opslag, privacy en bundel) op NC-1 tot NC-4 en de kern van NC-5: 31 kandidaten, geen hoge; de rechter bevestigde er 22. De herstellijst is uitgevoerd op "Ook voor: …" in de editor na; het venster van NC-5 kreeg een eigen review (één middelgroot punt, hersteld). Wat hersteld is, wat bleef liggen en de drie vragen voor de eigenaar: § 6.11 | reviewers, rechter, hoofdsessie |
+| Ingang B: review per invalshoek, rechter, herstel | **Klaar en hersteld** (15 december 2026): drie reviewers (correctheid; toegankelijkheid en taal; opslag, privacy en bundel) op NC-1 tot NC-4 en de kern van NC-5: 31 kandidaten, geen hoge; de rechter bevestigde er 22. De herstellijst is uitgevoerd; het venster van NC-5 kreeg een eigen review (één middelgroot punt, hersteld). Wat hersteld is, wat bleef liggen en de drie vragen voor de eigenaar: § 6.11 | reviewers, rechter, hoofdsessie |
+| Een cursus voor meer klassen bij elke klas | **Klaar en live** (17 december 2026, antwoord van de eigenaar "Toon bij elke klas"): de cursus staat in de lijst van elke richting en klas, "Haal weg uit deze richting" haalt alleen die klas weg, de editor toont "Ook voor: …". Eén reviewer, vijf kleine punten hersteld. Zelf beslist en te bevestigen: § 6.12 | hoofdsessie, reviewer |
 | Review van CB-1 | **Klaar en hersteld** (15 december 2026): twee reviewers, de rechter bevestigde tien punten (één middelgroot, negen klein); alle tien hersteld in `src/lib/aiBouw.ts`, elk met een unittest (81 tests) | reviewers, rechter, hoofdsessie |
 | AI-cursusbouwer in etappes: ontwerp | **Klaar** (15 december 2026): § 4 | hoofdsessie |
 | AI-cursusbouwer in etappes: CB-1 (logica met tests) | **Klaar** (15 december 2026): `src/lib/aiBouw.ts` met 70 unittests, de vlaggen `afgekapt` en `verbinding` op `AIError`. Nog door geen scherm gebruikt | kernbouwer |
@@ -885,12 +888,10 @@ er 4 al gekend. De nummers hieronder zijn die van de reviewers.
 
 Ook aangepast, klein: zonder klas zegt de startvorm "Met een lege opbouw" niet meer "met je doelen erbij".
 
-**Niet hersteld uit de lijst:** "Ook voor: …" in de editor (O5). Het chunk van de editor staat op 80,3 van 81 kB; dit hoort
-samen met C6 opgelost (zie hieronder).
+**Later hersteld uit de lijst:** "Ook voor: …" in de editor (O5), samen met C6, op 17 december 2026: § 6.12.
 
 **Bewust laten liggen** (laag, of afhankelijk van een beslissing): C2 scenario C (de browserknop Vooruit na een andere klas);
-C6 (een cursus voor meer klassen staat alleen in de lijsten van de eerste klas; samen met `RichtingCursussen` oplossen via
-`doelgroepenVan`); C8 ("Terug" lijkt dood bij een leeg vak na "Wijzig"); O2 en O3 (gelijke titels en tweelingen in de lijst
+C6 (een cursus voor meer klassen stond alleen in de lijsten van de eerste klas: **opgelost op 17 december 2026, § 6.12**); C8 ("Terug" lijkt dood bij een leeg vak na "Wijzig"); O2 en O3 (gelijke titels en tweelingen in de lijst
 Leerplannen; hoort bij het uitgestelde opruimen van leerplannen); T3, T4, T7 (afhankelijk van de schermlezer); T15 ("Geef aan
 je klas" opent een venster met de titel "… delen").
 
@@ -902,6 +903,8 @@ je klas" opent een venster met de titel "… delen").
    Goed zo?
 3. Een cursus voor meer klassen: moet ze ook in de cursuslijst van de tweede klas staan, en wat doet "Haal weg uit deze
    richting" daar dan: alleen die klas weghalen of de hele doelgroep?
+   **Beantwoord op 17 december 2026: "Toon bij elke klas".** Het tweede deel beantwoordde de eigenaar niet; de hoofdsessie
+   koos "alleen die klas weghalen" (§ 6.12, te bevestigen).
 
 **Getest:** unittests voor `importStartUitState` zonder leerplan en voor de nieuwe zinnen; in `tests/nieuwe-cursus.mjs` de
 stapnummers en de welkomstbalk zonder klas, de eigen keuze die "Wijzig het vak" overleeft, een ander vak dat eerst de doelen
@@ -925,3 +928,49 @@ de punten na in de code). Geen hoge punten. Hersteld:
 Laten liggen: Escape of een klik naast het venster sluit zonder vraag, ook met aangevinkte doelen (zo werkt elk venster van
 de app; hoort bij de open keuze over "klik naast het venster" in § 4.9), en aangevinkte doelen die door de zoekopdracht
 verborgen zijn, tellen mee zonder dat de teller zegt dat ze verborgen zijn.
+
+### 6.12 Een cursus voor meer klassen staat bij elke klas (17 december 2026)
+
+De eigenaar antwoordde op vraag 3 van § 6.11: **"Toon bij elke klas."** Een cursus voor meer klassen (`doelgroep.ook`, uit
+de wizard met meer dan één klas) stond tot dan alleen in de lijsten van haar eerste klas.
+
+**Wat er nu gebeurt:**
+
+- **Richtingpagina** ("Cursussen voor deze richting", `RichtingCursussen.tsx`): de cursus staat bij elke richting uit haar
+  doelgroep, met het jaar van haar klas in die richting ("3de jaar", of "3de jaar, 4de jaar" als ze er twee jaren heeft).
+- **Klaspagina** (`KlasRichting.tsx`, `cursussenVanRichting` in `klasRichtingWeergave.ts`): hetzelfde, met het jaar van de
+  klas die bij deze klas past.
+- **De vensters "Gaten dichten"** (minimumdoelen en beroepskwalificaties): de regel onder de titel toont het jaar van de
+  cursus in deze richting, niet dat van haar eerste klas (`cursusJarenTekst` in `gatenWeergave.ts`).
+- **De kaart op de cursuspagina:** "… en 1 andere klas" of "… en 2 andere klassen" achter de eerste klas.
+- **De editor**, Instellingen, blokje "Studierichting": per andere klas een regel "Ook voor: …" met "Haal weg" (met een
+  melding "… hoort niet meer bij deze cursus."). "Wijzig" verandert de eerste klas en laat de andere staan; kies je een klas
+  die al bij "Ook voor" staat, dan blijft ze één keer over. Met meer klassen heet "Geen richting" **"Haal alle klassen weg"**.
+- De dekking en de tellingen keken al naar alle klassen (`doelgroepenVan`); lijst, telling en dekking lopen nu gelijk.
+
+**Zelf beslist door de hoofdsessie (de eigenaar kan het terugdraaien):** "Haal weg uit deze richting" haalt **alleen de
+klas(sen) van die richting** weg; de andere klassen blijven. Valt de eerste klas weg, dan wordt de volgende de eerste en
+blijft het vak. De knop ontbreekt, zoals vroeger, als het leerplan van de cursus haar bij die richting houdt. Reden: wie de
+cursus bij de tweede klas weghaalt, verwacht niet dat ze ook bij de eerste klas verdwijnt.
+
+**Waar de code staat:** `klassenBijRichting`, `zonderRichting` en `passendeKlassen` in `src/lib/doelgroepGebruik.ts`;
+`cursusBijRichting` (`kanWeghalen`) in `richtingWeergave.ts`; het blokje "Studierichting" is verhuisd naar een eigen, lui
+geladen bestand `src/components/course/RichtingSetting.tsx` (3 kB), omdat de editor anders over zijn budget ging (81,1 van
+81 kB; nu 79,2 kB). Laadt dat stukje niet (offline), dan staat er "De studierichting kon niet geladen worden. Controleer je
+verbinding en herlaad de pagina." en blijft de rest van de instellingen werken.
+
+**Review** (één reviewer, correctheid en toegankelijkheid; de hoofdsessie las de punten na): geen hoge punten. Hersteld: de
+foutmelding raadde "open de instellingen opnieuw" aan terwijl alleen herladen helpt; het jaar in de vensters "Gaten
+dichten"; de kaart op de cursuspagina; de naam van "Geen richting" met meer klassen; een melding na "Haal weg". **Laten
+liggen:** in de 1ste graad telt de dekking een cursus uit een andere groep van dezelfde stroom mee, terwijl de lijst alleen
+exact dezelfde groep toont (bestond al voor de eerste klas); "Naar de richting" in de dekkingsschermen van een cursus
+(`MinimumdoelenDekking.tsx`, `BkCursusDekking.tsx`) wijst alleen naar de eerste klas; het blokje "Studierichting" verschijnt
+een fractie later dan de rest van de instellingen.
+
+**Getest:** unittests in `doelgroepOok.test.ts` (`klassenBijRichting`, `zonderRichting`, `passendeKlassen`, `kanWeghalen`,
+`cursussenVanRichting` met meer klassen) en `gatenWeergave.test.ts` (`cursusJarenTekst`); in `tests/nieuwe-cursus.mjs` blok
+(b): de cursus staat op de richtingpagina van de tweede klas met "3de jaar", de editor toont "Ook voor: …" met "Haal weg"
+en "Haal alle klassen weg", de kaart zegt "en 1 andere klas", en "Haal weg uit deze richting" laat de eerste klas, het vak
+en het leerplan staan. **Niet in een browser getest:** "Haal weg" bij "Ook voor" en "Wijzig" met meer klassen in de editor,
+de klaspagina met een cursus voor meer klassen, de vensters "Gaten dichten" met zo'n cursus, het stukje dat offline niet
+laadt, een schermlezer.

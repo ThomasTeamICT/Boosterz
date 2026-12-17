@@ -50,7 +50,7 @@ import {
   WAAR_LEGEND,
   WAAR_NIEUW,
   cursusGemaaktToast,
-  cursusJaarTekst,
+  cursusJarenTekst,
   foutBijBestaandeCursus,
   geplandInCursusToast,
   nietNagekekenFout,
@@ -308,7 +308,7 @@ export function GatenVenster({ info, keuze, gegevens, onClose, onGepland }: Gate
                           />
                           <span className="gt-cursus-tekst">
                             <span className="gt-cursus-titel">{c.course.title || 'Cursus zonder titel'}</span>
-                            <span className="gt-cursus-meta">{cursusJaarTekst(c.course.doelgroep?.jaar)} · {passendTekst(c.passend, n)}</span>
+                            <span className="gt-cursus-meta">{cursusJarenTekst(c.course.doelgroep, info.groep.nummer, keuze.soort)} · {passendTekst(c.passend, n)}</span>
                           </span>
                         </label>
                       </li>

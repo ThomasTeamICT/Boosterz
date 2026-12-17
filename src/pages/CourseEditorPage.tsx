@@ -9,7 +9,7 @@
 // eerlijk "Niet bewaard" bij een volle opslag, en pdf-bestanden pas opruimen
 // na een geslaagde bewaring.
 
-import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ComponentType } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom';
 import { Blocks, ExternalLink } from 'lucide-react';
 import type { Course, CourseBlock, CourseBlockType, CourseChapter, CourseSection } from '../lib/courseTypes';
@@ -22,7 +22,6 @@ import { hasUnresolvedMedia, onMediaChange } from '../lib/mediaStore';
 import { deletePdf } from '../lib/pdfStore';
 import { onStorageNotice } from '../lib/storageHealth';
 import { getCurricula, getCurriculum } from '../lib/curriculum';
-import { doelgroepTekst, sanitizeDoelgroep } from '../lib/doelgroep';
 import { werkDoelenKadertjeBij } from '../lib/doelenKadertje';
 import { hasAIKey } from '../lib/ai';
 import { neemWelkom } from '../lib/nieuwWelkom';
@@ -38,15 +37,14 @@ import {
 } from '../components/course/editorSync';
 import { GoalCodeInput } from '../components/curriculum/GoalCodeInput';
 import { GoalCoverage } from '../components/course/GoalCoverage';
+import { LuiGrens } from '../components/nieuwecursus/LuiGrens';
 import type { DoelToevoegenUitkomst } from '../components/course/DoelToevoegen';
-import type { RichtingKiezerModalProps } from '../components/richting/RichtingKiezerModal';
 import type { OptimizePreset } from '../lib/aiCourse';
 import {
   AddIcon, AIIcon, BackIcon, CheckIcon, CourseIcon, DeleteIcon, DownloadIcon, DuplicateIcon, GoalIcon, InfoIcon,
   MoveDownIcon, MoveUpIcon, PreviewIcon, PrintIcon, ResultsIcon, RetryIcon, SettingsIcon, ShareIcon, WarningIcon,
 } from '../components/icons';
 import '../styles/cursus.css';
-import '../styles/richtingcursus.css';
 
 // Het AI-venster is een eigen chunk: pas geladen als de leerkracht het opent. We laden het eerst los in (`laadAiVenster`):
 // lukt dat niet (de verbinding viel weg), dan blijft de editor staan met een melding, in plaats van een foutpagina.
@@ -64,6 +62,10 @@ const DoelToevoegen = lazy(() => laadDoelVenster().then((m) => ({ default: m.Doe
 const DOEL_VENSTER_LAADT_NIET = 'Het venster kon niet geladen worden. Controleer je verbinding en probeer het opnieuw.';
 const laadWelkom = () => import('../components/course/NieuwWelkom');
 const NieuwWelkom = lazy(() => laadWelkom().then((m) => ({ default: m.NieuwWelkom })));
+
+// Het blokje "Studierichting" in de instellingen is ook een eigen chunk (met zijn css), zodat de editor klein blijft: het
+// laadt pas als het venster "Instellingen" opengaat. Lukt dat niet (offline), dan staat er een zin in de plaats.
+const RichtingSetting = lazy(() => import('../components/course/RichtingSetting').then((m) => ({ default: m.RichtingSetting })));
 
 /** De echte opslag achter de bewaarmotor. */
 const COURSE_STORE: DraftStore = {
@@ -1242,7 +1244,11 @@ function CourseSettingsModal({
         />
       </Field>
       <CurriculumSetting course={course} onChange={set} />
-      <RichtingSetting course={course} onChange={set} onKiezerOpen={setKiezerOpen} />
+      <LuiGrens fout={<p className="hint" role="status">De studierichting kon niet geladen worden. Controleer je verbinding en herlaad de pagina.</p>}>
+        <Suspense fallback={null}>
+          <RichtingSetting course={course} onChange={set} onKiezerOpen={setKiezerOpen} />
+        </Suspense>
+      </LuiGrens>
       <CheckRow
         checked={course.settings.requireName}
         onChange={(v) => setSettings({ requireName: v })}
@@ -1254,74 +1260,6 @@ function CourseSettingsModal({
         label="Voortgangsbalk zichtbaar voor de leerling"
       />
     </Modal>
-  );
-}
-
-// ── Studierichting van de cursus ────────────────────────────────────────────
-
-/**
- * De studierichting (en het jaar) van de cursus: zo telt ze mee in de dekking per studierichting. Het venster om een
- * richting te kiezen wordt pas geladen als je erom vraagt, zodat de cursuseditor klein blijft; lukt het laden niet
- * (offline), dan blijft de editor gewoon werken.
- */
-function RichtingSetting({
-  course, onChange, onKiezerOpen,
-}: {
-  course: Course;
-  onChange: (patch: Partial<Course>) => void;
-  onKiezerOpen: (open: boolean) => void;
-}) {
-  const toast = useToast();
-  const [Kiezer, setKiezer] = useState<ComponentType<RichtingKiezerModalProps> | null>(null);
-  const [open, setOpen] = useState(false);
-  const [laadt, setLaadt] = useState(false);
-  const kiesRef = useRef<HTMLButtonElement>(null);
-  const dg = sanitizeDoelgroep(course.doelgroep);
-
-  const zet = (waarde: boolean) => {
-    setOpen(waarde);
-    onKiezerOpen(waarde);
-  };
-  const openKiezer = () => {
-    if (laadt) return;
-    if (Kiezer) { zet(true); return; }
-    setLaadt(true);
-    import('../components/richting/RichtingKiezerModal').then(
-      (m) => { setKiezer(() => m.RichtingKiezerModal); setLaadt(false); zet(true); },
-      () => { setLaadt(false); toast('De lijst met studierichtingen kon niet geladen worden. Controleer je verbinding en herlaad de pagina.', 'err'); },
-    );
-  };
-
-  return (
-    <>
-      <Field label="Studierichting" hint="Zo telt de cursus mee in de dekking per studierichting.">
-        <div className="rc-instelling" role="group" aria-label="Studierichting van deze cursus">
-          <p className="rc-waarde">{dg ? doelgroepTekst(dg) : 'Nog geen studierichting gekozen.'}</p>
-          <div className="rc-instelling-knoppen">
-            <button ref={kiesRef} type="button" className="btn btn-sm btn-ghost" onClick={openKiezer} aria-busy={laadt || undefined}>
-              {dg ? 'Wijzig' : 'Kies een richting'}{dg && <span className="sr-only"> de studierichting</span>}
-            </button>
-            {dg && (
-              <button
-                type="button" className="btn btn-sm btn-quiet"
-                // De knop verdwijnt: de focus gaat naar "Kies een richting", anders is ze kwijt.
-                onClick={() => { onChange({ doelgroep: undefined }); setTimeout(() => kiesRef.current?.focus(), 0); }}
-              >
-                Geen richting
-              </button>
-            )}
-          </div>
-        </div>
-      </Field>
-      {open && Kiezer && (
-        <Kiezer
-          titel="Studierichting van deze cursus"
-          huidig={dg}
-          onKies={(d) => { onChange({ doelgroep: d }); zet(false); }}
-          onClose={() => zet(false)}
-        />
-      )}
-    </>
   );
 }
 

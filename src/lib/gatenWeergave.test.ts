@@ -32,6 +32,7 @@ import {
   andereOpenTekst,
   cursusGemaaktToast,
   cursusJaarTekst,
+  cursusJarenTekst,
   doelRegelTekst,
   editorKnopTekst,
   editorRegel,
@@ -133,6 +134,18 @@ describe('de lijst met cursussen', () => {
     expect(cursusJaarTekst(4)).toBe('4de jaar');
     expect(cursusJaarTekst(undefined)).toBe('hele graad');
     expect(cursusJaarTekst(0)).toBe('hele graad');
+  });
+
+  it('cursusJarenTekst: het jaar van de cursus in deze richting, ook als die klas niet de eerste is', () => {
+    const eerste = { groep: 'G-0001', naam: 'Eerste richting', soort: 'so', graad: 2, jaar: 3 };
+    const tweede = { groep: 'G-0002', naam: 'Tweede richting', soort: 'so', graad: 3, jaar: 5 };
+    const cursus = { ...eerste, ook: [tweede, { ...eerste, jaar: 4 }] };
+    expect(cursusJarenTekst(cursus, 'G-0001', 'so')).toBe('3de jaar, 4de jaar');
+    expect(cursusJarenTekst(cursus, 'G-0002', 'so')).toBe('5de jaar');
+    // Geen klas in deze richting (bv. alleen via het leerplan): zoals vroeger het jaar van de eerste klas, of de hele graad.
+    expect(cursusJarenTekst(cursus, 'G-0003', 'so')).toBe('3de jaar');
+    expect(cursusJarenTekst(undefined, 'G-0001', 'so')).toBe('hele graad');
+    expect(cursusJarenTekst({ groep: 'G-0001', naam: 'Eerste richting', soort: 'so', graad: 2 }, 'G-0001', 'so')).toBe('hele graad');
   });
 
   it('hoeveel gekozen doelen in het leerplan staan: meervoud, enkelvoud en één gekozen doel', () => {

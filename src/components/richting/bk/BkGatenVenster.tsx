@@ -70,7 +70,7 @@ import {
   WAAR_BESTAAND,
   WAAR_LEGEND,
   WAAR_NIEUW,
-  cursusJaarTekst,
+  cursusJarenTekst,
   telJaarTekst,
 } from '../../../lib/gatenWeergave';
 import type { RichtingBk } from '../../../lib/richtingBk';
@@ -448,7 +448,7 @@ export function BkGatenVenster({ info, keuze, gegevens, onClose, onGepland }: Bk
                             />
                             <span className="gt-cursus-tekst">
                               <span className="gt-cursus-titel">{c.course.title || 'Cursus zonder titel'}</span>
-                              <span className="gt-cursus-meta">{cursusJaarTekst(c.course.doelgroep?.jaar)} · {bkPassendTekst(c.passend, n)}</span>
+                              <span className="gt-cursus-meta">{cursusJarenTekst(c.course.doelgroep, info.groep.nummer, keuze.soort)} · {bkPassendTekst(c.passend, n)}</span>
                             </span>
                           </label>
                         </li>

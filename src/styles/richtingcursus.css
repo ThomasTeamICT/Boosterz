@@ -161,6 +161,10 @@
 /* Studierichting in de cursusinstellingen */
 .rc-instelling { display: grid; gap: 8px; justify-items: start; min-width: 0; }
 .rc-waarde { margin: 0; min-width: 0; overflow-wrap: break-word; }
+/* De andere klassen van een cursus voor meer klassen ("Ook voor: …"), elk met "Haal weg". */
+.rc-ook { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-width: 0; }
+.rc-ook > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; }
+.rc-ook > li > span { min-width: 0; overflow-wrap: break-word; }
 .rc-instelling-knoppen { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Studierichting op een cursuskaart */
@@ -182,7 +186,7 @@
   /* De link naar de AI-instellingen staat in een zin: ze krijgt ook een tikdoel van 44 px. */
   .rc-keuze-zin a { display: inline-flex; align-items: center; min-height: 44px; }
   .rc .select { min-height: 44px; }
-  .rc-instelling-knoppen .btn { min-height: 44px; }
+  .rc-instelling-knoppen .btn, .rc-ook .btn { min-height: 44px; }
   .rc-bk-groep { padding-left: 8px; padding-right: 8px; }
   .rc-richtingen { max-height: min(46vh, 22rem); }
   .rc-meer .btn { min-height: 44px; }

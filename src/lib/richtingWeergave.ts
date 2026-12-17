@@ -189,9 +189,9 @@ export interface CursusBijRichting {
   /** Haar leerplan hoort bij dezelfde richting (zelfde groep en soort onderwijs): de cursus hoort er ook via dat leerplan. */
   viaLeerplan: boolean;
   /**
-   * "Haal weg uit deze richting" werkt echt: de cursus heeft een eigen doelgroep voor één klas en haar leerplan houdt haar
-   * niet bij de richting. Een cursus voor meer klassen (`Doelgroep.ook`) niet: "Haal weg" wist de hele doelgroep, en dus ook
-   * haar klassen in andere richtingen.
+   * "Haal weg uit deze richting" werkt echt: de cursus heeft een eigen doelgroep en haar leerplan houdt haar niet bij de
+   * richting. Bij een cursus voor meer klassen (`Doelgroep.ook`) vallen alleen de klassen van deze richting weg
+   * (`zonderRichting` in doelgroepGebruik.ts); haar klassen in andere richtingen blijven.
    */
   kanWeghalen: boolean;
 }
@@ -210,7 +210,8 @@ export function cursusBijRichting(
   const klassen = doelgroepenVan(course.doelgroep as Doelgroep | undefined);
   const eigen = klassen.length > 0;
   const viaLeerplan = leerplan !== undefined && zelfdeRichting(doelgroepVoorLeerplan(leerplan.doelgroep), richting);
-  return { eigen, viaLeerplan, kanWeghalen: eigen && !viaLeerplan && klassen.length === 1 };
+  // Bij meer klassen haalt "Haal weg" alleen de klassen van deze richting weg (`zonderRichting`); de andere blijven.
+  return { eigen, viaLeerplan, kanWeghalen: eigen && !viaLeerplan };
 }
 
 // ── Leerplannen in een lijst ────────────────────────────────────────────────

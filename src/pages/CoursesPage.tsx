@@ -442,7 +442,10 @@ export function CoursesPage() {
             const dg = sanitizeDoelgroep(course.doelgroep);
             const richting = dg ? doelgroepTekst(dg) : '';
             // Een cursus uit de richtingenhulp heet vaak al zo: dan hoort de regel niet nog eens onder de titel.
-            const toonRichting = richting !== '' && richting !== course.title.trim();
+            // Een cursus voor meer klassen: "… en 2 andere klassen" erbij, zodat de kaart niet doet alsof er maar één klas is.
+            const ook = dg?.ook?.length ?? 0;
+            const ookTekst = ook > 0 ? ` en ${ook} andere ${ook === 1 ? 'klas' : 'klassen'}` : '';
+            const toonRichting = richting !== '' && (richting !== course.title.trim() || ook > 0);
             const bouw = standen.get(course.id);
             const bouwTelling = bouw ? bouwSamenvatting(bouw) : null;
             return (
@@ -456,7 +459,7 @@ export function CoursesPage() {
                       {toonRichting && (
                         <p className="rc-doelgroep">
                           <RichtingIcon size={14} />
-                          <span><span className="sr-only">Studierichting: </span>{richting}</span>
+                          <span><span className="sr-only">Studierichting: </span>{richting}{ookTekst}</span>
                         </p>
                       )}
                     </div>
