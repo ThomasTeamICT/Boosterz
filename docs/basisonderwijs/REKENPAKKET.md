@@ -12,10 +12,11 @@ Er zijn geen prenten nodig en niets van de eigenaar. De eerste les ("Cijferend o
 | Ontwerp (dit document): lessenlijst, lesrecept, controles | **Klaar** (17 december 2026) | hoofdsessie |
 | RP-1: formaat en controles (codes van minimumdoelen per stap, tekst na een juist antwoord, dekking per doel, rekencontrole) | **Klaar** (17 december 2026): `src/lib/basis/rekencontrole.ts` leest 45 rekenzinnen in de bestaande les en alle 45 kloppen; `invul.naJuist`; de registertest rekent niet meer op één les | bouwer |
 | RP-2: bordkijker `tools/basis/bordlessen/toon.mjs` (elke bordstand als beeld, met controle op overlap en op de rand) | **Klaar** (17 december 2026); uitleg in `tools/basis/bordlessen/LEESMIJ.md`. Werkt ook voor de kleuterlessen in `public/basis/aanbod/` | bouwer |
-| RP-3: proefles "Cijferend aftrekken: lenen", met de gedeelde bouwstenen `tools/basis/bordlessen/bord.py` | bezig | inhoudschrijver, nakijker |
-| RP-4: de tien andere lessen | wacht op RP-3 | inhoudschrijvers, nakijkers, rechter |
-| RP-5: overzichtspagina `#/basis/bordlessen`, één tegel op de startpagina, "Bordles bij dit doel" op de doelpagina, browsertest `tests/basis/bordlessen.mjs` | wacht | bouwer |
-| RP-6: eindcontrole, kwaliteitspoort, uitrol, documenten | wacht | hoofdsessie |
+| RP-3: proefles "Cijferend aftrekken: lenen", met de gedeelde bouwstenen `tools/basis/bordlessen/bord.py` | **Klaar en online** (17 december 2026): 31 stappen, nagekeken (geen rekenfout), de punten van de nakijker verwerkt | inhoudschrijver, nakijker |
+| RP-4: de tien andere lessen | **Klaar en online** (17 december 2026). Elke les: een generator die alle sommen narekent (`tools/basis/bordlessen/maak/<id>.py`), een verantwoording (`tools/basis/bordlessen/<id>.md`, met een deel "Na de nakijkronde"), nagerekend en gelezen door een nakijker. Geen enkele nakijker vond een foute som, sleutel of afleider; wel 7 tot 14 punten per les over didactiek, taal en het bord, en die zijn verwerkt. Een rechter was niet nodig: geen punt bleef een twijfelgeval | inhoudschrijvers, nakijkers |
+| RP-5: overzichtspagina `#/basis/bordlessen`, één tegel op de startpagina, "Bordles bij dit doel" op de doelpagina, browsertest `tests/basis/bordlessen.mjs` | **Klaar en online** (17 december 2026). De browsertest doorloopt elke losse bordles en elke kleuterles als leerling tot het einde (`BORDLES_ALLEEN=<id>` voor één les, `BORDLES_BEELDEN=<map>` voor beelden) | bouwer |
+| RP-6: eindcontrole, kwaliteitspoort, uitrol, documenten | **Klaar** (17 december 2026): § 6 | hoofdsessie |
+| Uitproberen in een klas | **Wacht**: geen enkele les is al met kinderen of op een echt digibord of een echte tablet geprobeerd | eigenaar |
 
 ## 1. De lessen
 
@@ -135,4 +136,51 @@ gaan naar de `rechter`, de hoofdsessie verwerkt de bevestigde punten.
 | De elf nieuwe lessen van § 1 | Procedures, zonder prenten, bij de grote lijnen van "Bewerkingen" | Een les uit het register en de map halen |
 | De lessen van het 4de leerjaar staan ook bij het 3de, die van het 6de ook bij het 5de | De sets beschrijven het einde van het 4de en het 6de; de leerstof wordt in de twee jaren ervoor opgebouwd. Zo deed de eerste les het ook | `leerjaren` in het register |
 | Notatie voor lenen en voor de staartdeling (§ 2) | De meest gebruikte vorm in Vlaamse methodes; scholen verschillen | De generator van de les aanpassen en opnieuw draaien |
+| De speler aanvaardt een eenheid bij een getal en de punt van de duizendtallen (§ 6) | Een kind dat juist rekent, verliest geen poging aan de schrijfwijze | `zonderEenheid` niet meer aanroepen in `src/widgets/bordles.tsx` |
+| Sterke vulling als optie in het lesformaat (§ 6) | Gekleurde stukken van een breukstrook moeten te tellen zijn | `vulling: true` in de generator van de les |
 | Eerst vier kleuterlessen, dan het rekenpakket | Antwoord op de vraag van de eigenaar "eerst alles voor de kleuters of per thema?": per doelgroep afwerken. De kleuterlessen wachten op prenten, het rekenpakket op niets | n.v.t. |
+
+## 6. Wat er staat (17 december 2026) en wat de nakijkronde opleverde
+
+Twaalf lessen staan online, te vinden via de tegel "Bordlessen wiskunde" op de startpagina van het basisdeel
+(`#/basis/bordlessen`), bij "Klaar om te geven" op de pagina van het leerjaar, en op de pagina van elk minimumdoel dat een les
+draagt ("Bordles bij dit doel").
+
+| Les | Stappen | Vragen (invullen, kiezen, waarom) | Opmerking |
+|---|---|---|---|
+| Cijferend optellen: onthouden | 31 + instap | 11, 3, 0 | bestond al (9 december 2026) |
+| Cijferend aftrekken: lenen | 31 + instap | 13, 2, 1 | de proefles; controleren met de optelling (2.2.29) |
+| Delen met rest | 32 + instap | 17, 3, 1 | quotiënt en rest in aparte stappen; één opgaande deling in Doe mee |
+| Maal en gedeeld door 10, 100 en 1 000 | 28 + instap | 12, 1, 1 | de cijfers schuiven in de positietabel; "je plakt geen 0 achteraan" |
+| Afronden en schatten | 29 + instap | 9, 2, 1 | de rekencontrole van de app slaat zinnen met ≈ over; de generator rekent ze zelf na |
+| Een breuk van een getal nemen | 28 + instap | 11, 2, 1 | eerst delen door de noemer, dan maal de teller |
+| Gelijknamige breuken optellen en aftrekken | 29 + instap | 12, 1, 1 | één som groter dan 1 geheel; er wordt niet vereenvoudigd |
+| Omtrek en oppervlakte van een rechthoek | 28 + instap | 10, 3, 1 | met twee L-vormen |
+| Cijferend vermenigvuldigen | 30 + instap | 12, 2, 1 | eerst splitsen, dan onder elkaar; tweede rij "eerst een 0" |
+| Cijferend delen | 33 + instap | 14, 2, 1 | staartdeling, deeltal links; de leerling controleert één keer zelf met de vermenigvuldiging (2.2.23) |
+| Ongelijknamige breuken optellen en aftrekken | 31 + instap | 13, 2, 1 | kleinste gemeenschappelijke noemer via de tafels |
+| Een procent van een getal nemen | 28 + instap | 11, 2, 1 | via 1 % en via de vermenigvuldigingsfactor |
+
+Wat de nakijkronde veranderde, buiten de lessen zelf:
+
+- **De speler** (`zonderEenheid` in `src/lib/bordles/formaat.ts`, gebruikt in `src/widgets/bordles.tsx`): een getal met een
+  eenheid erbij ("28 m", "49 cm²", "10 euro") telt als het getal wanneer de vraag een getal verwacht, en een punt per drie
+  cijfers telt als de punt van de duizendtallen wanneer het juiste antwoord een geheel getal vanaf 1 000 is ("5.000" is
+  vijfduizend). Vroeger verloor een kind dat juist rekende daar een poging mee. De gekende fouten "typ het getal zonder punt"
+  zijn daarom uit alle lessen gehaald, ook uit "Cijferend optellen".
+- **Het lesformaat**: een veelhoek mag `vulling: 'sterk'` hebben (34 % dekkend in plaats van 12 %), voor gekleurde stukken die
+  het kind moet kunnen tellen (breukstroken). Met de gewone vulling was het verschil tussen 11 en 12 gekleurde stukjes niet te
+  zien.
+- **Een nieuwe test** in `src/lib/basis/bordlessen.test.ts`: geen les heeft een gekende fout die in de speler als het juiste
+  antwoord telt, en geen twee gekende fouten in één stap vallen samen (dan verschijnt de tweede uitleg nooit).
+- **Regels die elke schrijver kreeg** en die voor nieuwe lessen blijven gelden: een uitleg bij een gekende fout en hint 1 en 2
+  geven nooit het antwoord weg, ook niet dat van de volgende vraag; bij een keuzevraag zijn de opties ongeveer even lang en
+  even gebouwd (de juiste optie is niet de langste en niet de enige met een reden); een plaatshouder op het bord toont niet
+  hoeveel cijfers het antwoord heeft.
+- **Het register** is compact geschreven (één regel per les), omdat het bij elke pagina van het basisdeel geladen wordt en
+  het chunk `BasisDeel` anders boven zijn budget van 80 kB kwam (nu 79,5 kB). Komen er veel lessen bij, dan hoort het register
+  in een eigen chunk.
+
+Wat niet getest is: geen enkele les is met kinderen geprobeerd, en niets is op een echt digibord, een echte tablet of met een
+schermlezer bekeken. De notatie (lenen, de staartdeling met het deeltal links, "eerst een 0" op de tweede rij) is de meest
+gebruikte vorm, maar scholen verschillen; een school die het anders schrijft, vraagt een aanpassing in de generator van die les.

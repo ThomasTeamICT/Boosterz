@@ -44,8 +44,10 @@ als haar lesplannen er allemaal in zitten; een thema over de leeftijden heen (de
   "Onderzoeken met je zintuigen" (`#/basis/aanbod/LP0014b/zintuigen-onderzoeken`) en "Eten en drinken: onze voedingsmiddelen"
   (`#/basis/aanbod/LP0017/eten-en-drinken`). Elk van de acht ingelezen lesplannen heeft nu een les. Ze werken zonder prenten
   (het bord schrijft het woord in krijt); de 44 prenten liggen bij de eigenaar. De stand per les staat in `docs/UITLEGVORMEN.md`.
-- **Het rekenpakket voor het lager** (twaalf bordlessen wiskunde bij de minimumdoelen): ontwerp en stand in
-  `docs/basisonderwijs/REKENPAKKET.md`.
+- **Het rekenpakket voor het lager** (twaalf bordlessen wiskunde bij de minimumdoelen): klaar en online sinds 17 december 2026
+  op `#/basis/bordlessen` (acht lessen voor het 3de en 4de leerjaar, vier voor het 5de en 6de). Er zijn geen prenten nodig.
+  Ontwerp, de lessen en wat de nakijkronde opleverde in `docs/basisonderwijs/REKENPAKKET.md`. Geen enkele les is al met
+  kinderen of op een echt toestel geprobeerd.
 
 ## Zelf beslist
 
@@ -60,6 +62,10 @@ als haar lesplannen er allemaal in zitten; een thema over de leeftijden heen (de
 | Eerst de kleuters afwerken, dan het lager (17 december 2026) | Zie hierboven: per doelgroep, niet per thema | Niets terug te draaien: het is een volgorde |
 | De les bij LP0001 "Nieuw leven bij de mens" zegt altijd "de baby", nooit "jij", en gaat niet verder dan het lesplan | Een kind dat geadopteerd is, in een pleeggezin woont of twee papa's heeft, valt zo buiten geen enkele zin; over hoe een baby ontstaat of geboren wordt zegt de les niets | De zinnen aanpassen in `public/basis/aanbod/LP0001/eerst-in-de-buik.json` |
 | De nieuwe lessen delen prenten waar het kan (`appel` en `banaan` van LP0017, `belletje`, `oor` en `neus` van LP0014b) | Vijf prenten minder te maken | In de beeldenlijst van de les die hergebruikt een eigen prent vragen |
+| Het rekenpakket telt twaalf lessen, gekozen door de hoofdsessie (17 december 2026): procedures uit "Bewerkingen", met twee uitstappen (breuken, meten) | Het soort leerstof waar de bordles voor dient, zonder prenten | Een les uit het register (`src/lib/basis/bordlessen.ts`) en uit `public/basis/bordlessen/` halen |
+| De startpagina toont één tegel "Bordlessen wiskunde" in plaats van een tegel per les | Twaalf tegels overspoelen de startpagina; het overzicht groepeert ze per leerjaar | `StartScherm.tsx`: de tegels per les terugzetten |
+| De speler telt een getal met een eenheid ("28 m") en de punt van de duizendtallen ("5.000") als juist | Een kind dat juist rekent, verliest geen poging aan de schrijfwijze; geldt ook voor de bordles in het secundair | `zonderEenheid` niet meer aanroepen in `src/widgets/bordles.tsx` |
+| De notatie in de rekenlessen: lenen met een doorgestreept cijfer en een kleine 1, de staartdeling met het deeltal links, "eerst een 0" op de tweede rij van een vermenigvuldiging | De meest gebruikte vorm in Vlaamse methodes; scholen verschillen | De generator van de les aanpassen en opnieuw draaien |
 | De rondleiding is een gewone pagina met negen haltes, zonder opslag en zonder eigen item in de navigatie | Ze dient om te tonen, niet om les mee te geven | De link op de startpagina weghalen |
 | De Lichtkamer voor kleuters heet 'Lichtkamer: poppenhuis' en die voor het 5de en 6de 'Lichtkamer: lichtlabo'; ze gingen meteen online met een tegel, vóór de eigenaar het uitzicht goedkeurde | De namen komen uit het prototype; zo ging het ook bij het 4de leerjaar | De titels in `src/lib/basis/pakketten.ts`; de tegels weghalen laat de adressen werken zonder ingang |
 | De kleuterhoek bewaart niets, ook niet zolang het tabblad open is; 'Opnieuw (ander kind)' en herladen wissen alles | Een gedeeld toestel zonder naam: anders ziet het volgende kind het werk van het vorige | In `useKindBewijs` de kleuters dezelfde spiegel geven als het 6de |

@@ -107,7 +107,9 @@ is): 0 fouten. Alle 32 bordstanden zijn opnieuw getekend en nagekeken (geen over
 4. **Wat de leerling intypt in Doe mee is het cijfer onder de streep** van één kolom, niet de kolomsom; zo vraagt elke stap één
    ding. Het onthouden cijfer schrijft de leerkracht daarna op. Typt een kind het onthouden cijfer in, dan zegt de gerichte
    uitleg dat ook (d3 "1", d8 "1"; bij d7 is het juiste cijfer zelf 1).
-5. **Een punt in het antwoord.** Kinderen schrijven duizendtallen soms met een punt (8.241). De speler leest dat als 8,241;
+5. **Een punt in het antwoord.** (Achterhaald sinds 17 december 2026: de speler leest "8.241" nu als 8 241 wanneer het
+   antwoord een geheel getal vanaf 1 000 is, en de vier gekende fouten met een punt zijn uit de les gehaald.) Oorspronkelijk:
+   kinderen schrijven duizendtallen soms met een punt (8.241). De speler las dat als 8,241;
    daarom is het getal met punt een gekende fout met de uitleg om het zonder punt te typen. Een spatie mag wel: "8 241" telt als
    juist.
 6. **Eén foutvoorbeeld** (onthouden vergeten). De twee andere typische fouten (het hele getal onder de streep schrijven,
