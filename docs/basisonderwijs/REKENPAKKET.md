@@ -167,7 +167,10 @@ Wat de nakijkronde veranderde, buiten de lessen zelf:
   eenheid erbij ("28 m", "49 cm²", "10 euro") telt als het getal wanneer de vraag een getal verwacht, en een punt per drie
   cijfers telt als de punt van de duizendtallen wanneer het juiste antwoord een geheel getal vanaf 1 000 is ("5.000" is
   vijfduizend). Vroeger verloor een kind dat juist rekende daar een poging mee. De gekende fouten "typ het getal zonder punt"
-  zijn daarom uit alle lessen gehaald, ook uit "Cijferend optellen".
+  zijn daarom uit alle lessen gehaald, ook uit "Cijferend optellen". Een review van de code maakte de functie strenger en
+  sneller: een 2 of 3 hoort alleen bij een eenheid op meter ("cm2", "m³"), dus "12e3" telt niet als 12 en "5 r2" niet als 5,
+  en invoer van meer dan 40 tekens wordt niet ontleed (lange geplakte tekst liet de pagina anders haperen). Wat blijft zoals
+  het al was: "1.500" telt als juist bij een verwacht antwoord "1,5" (de punt is dan een komma).
 - **Het lesformaat**: een veelhoek mag `vulling: 'sterk'` hebben (34 % dekkend in plaats van 12 %), voor gekleurde stukken die
   het kind moet kunnen tellen (breukstroken). Met de gewone vulling was het verschil tussen 11 en 12 gekleurde stukjes niet te
   zien.
