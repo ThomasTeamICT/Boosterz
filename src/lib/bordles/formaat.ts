@@ -90,6 +90,11 @@ export function valideerBordles(cfg: BordlesConfig): Fout[] {
         if (!o.uitleg?.trim()) fout(`${pad}.keuze.opties[${i}]`, 'Elke optie heeft uitleg nodig: waarom ze klopt of niet.');
       });
     }
+    if (stap.invul && stap.invul.naJuist !== undefined) {
+      const n = String(stap.invul.naJuist);
+      if (!n.trim()) fout(`${pad}.invul`, 'De tekst na een juist antwoord is leeg: laat ze weg of schrijf een zin.');
+      else if (n.length > 160) fout(`${pad}.invul`, `De tekst na een juist antwoord is te lang (${n.length} tekens, hoogstens 160).`);
+    }
     if (stap.waarom) {
       if (!stap.waarom.vraag?.trim()) fout(`${pad}.waarom`, 'De waaromvraag is leeg.');
       if (!stap.waarom.modelantwoord?.trim()) fout(`${pad}.waarom`, 'De waaromvraag heeft een modelantwoord nodig.');
@@ -100,7 +105,9 @@ export function valideerBordles(cfg: BordlesConfig): Fout[] {
       if (o.prent !== undefined && !cfg.beeldMap) fout(`${pad}.keuze`, 'Een les met prenten heeft een beeldMap nodig.');
     }
     for (const d of stap.doelen ?? []) {
-      if (!/^[A-Z]{1,4}\.\d{3}[a-z]?$/.test(d)) fout(`${pad}.doelen`, `"${d}" is geen code van een leerplandoel (bv. WT.028).`);
+      if (!/^[A-Z]{1,4}\.\d{3}[a-z]?$/.test(d) && !/^\d{1,2}\.\d{1,2}\.\d{1,3}$/.test(d)) {
+        fout(`${pad}.doelen`, `"${d}" is geen code van een leerplandoel (bv. WT.028) of van een minimumdoel (bv. 2.2.27).`);
+      }
     }
     if (stap.wijsNaar && (!punt(stap.wijsNaar) || !opBord(stap.wijsNaar))) {
       fout(`${pad}.wijsNaar`, 'De hand wijst naar een punt buiten het bord.');

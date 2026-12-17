@@ -100,3 +100,43 @@ describe('resultaten', () => {
     expect(toetsenbordVoor('12 cm')).toBe('text');
   });
 });
+
+describe('doelen per stap en tekst na een juist antwoord', () => {
+  const metDoelen = (doelen: string[]): BordlesConfig => {
+    const c = kopie(voorbeeldPythagoras());
+    c.fases[0].stappen[0].doelen = doelen;
+    return c;
+  };
+  it('aanvaardt een code van een leerplandoel van het GO! en een code van een minimumdoel', () => {
+    expect(valideerBordles(metDoelen(['WT.028', '2.2.27', '2.2.25', '1.12.103']))).toEqual([]);
+  });
+  it('weigert een code die geen van beide is, met een melding die beide noemt', () => {
+    for (const slecht of ['2.2', '2.2.27.1', '123.2.3', '2.2.1234', 'wt.028', '2,2,27', 'abc', '']) {
+      const f = valideerBordles(metDoelen([slecht])).filter((x) => x.pad.endsWith('.doelen'));
+      expect(f, slecht).toHaveLength(1);
+      expect(f[0].melding).toMatch(/leerplandoel/);
+      expect(f[0].melding).toMatch(/minimumdoel/);
+    }
+  });
+
+  const metNaJuist = (naJuist: string): BordlesConfig => {
+    const c = kopie(voorbeeldPythagoras());
+    const stap = c.fases.flatMap((f) => f.stappen).find((s) => s.invul)!;
+    stap.invul!.naJuist = naJuist;
+    return c;
+  };
+  it('aanvaardt een korte tekst na een juist antwoord, ook van precies 160 tekens', () => {
+    expect(valideerBordles(metNaJuist('Je onthoudt niet in elke kolom.'))).toEqual([]);
+    expect(valideerBordles(metNaJuist('a'.repeat(160)))).toEqual([]);
+  });
+  it('weigert een lege tekst, alleen spaties en meer dan 160 tekens', () => {
+    for (const slecht of ['', '   ', 'a'.repeat(161)]) {
+      const f = valideerBordles(metNaJuist(slecht)).filter((x) => x.pad.endsWith('.invul'));
+      expect(f, JSON.stringify(slecht.slice(0, 5))).toHaveLength(1);
+      expect(f[0].melding).toMatch(/juist antwoord/);
+    }
+  });
+  it('zonder naJuist is er geen fout', () => {
+    expect(valideerBordles(voorbeeldPythagoras())).toEqual([]);
+  });
+});

@@ -9,7 +9,7 @@ import { StaticRouter } from 'react-router-dom/server';
 import { Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { BordlesTegel, KlaarOmTeGeven } from '../../components/basis/PakketTegel';
-import { BORDLESSEN, bordlesVan } from '../../lib/basis/bordlessen';
+import { BORDLESSEN, bordlesVan, bordlessenVoorLeerjaar } from '../../lib/basis/bordlessen';
 import { basisPad } from '../../lib/basis/basisRoutes';
 import { LEERJAREN_BASIS } from '../../lib/basis/kalender';
 import { HALTES } from '../../lib/basis/rondleiding';
@@ -141,16 +141,18 @@ describe('vindbaar: het blok Klaar om te geven en de startpagina', () => {
       expect(html).toContain('href="/basis/pakket/lichtkamer/einde-4de"');
       expect(html).toContain('href="/basis/bordles/cijferend-optellen"');
       expect(tekst(html)).toContain('Cijferend optellen: onthouden wiskunde, 3de en 4de leerjaar');
-      expect(tel(html, /class="b-tegel"/g)).toBe(2);
+      // Eén tegel voor het pakket en één per bordles van dit leerjaar (het register groeit).
+      expect(tel(html, /class="b-tegel"/g)).toBe(1 + bordlessenVoorLeerjaar('bao', lj).length);
+      for (const b of bordlessenVoorLeerjaar('bao', lj)) expect(html, `${b.id} bij ${lj}`).toContain(`href="/basis/bordles/${b.id}"`);
     }
   });
 
-  it('LM-7: K3, L5 en L6 tonen hun eigen Lichtkamer, zonder bordles; L3 en L4 houden alleen het schaduwtheater en de bordles', () => {
+  it('LM-7: K3, L5 en L6 tonen hun eigen Lichtkamer (plus de bordlessen van hun leerjaar); L3 en L4 houden alleen het schaduwtheater en de bordlessen', () => {
     const verwacht = { K3: 'einde-kleuter', L5: 'einde-6de', L6: 'einde-6de' } as const;
     for (const [lj, slug] of Object.entries(verwacht) as ['K3' | 'L5' | 'L6', string][]) {
       const html = klaarBlok('bao', lj);
       expect(html, lj).toContain(`href="/basis/pakket/lichtkamer/${slug}"`);
-      expect(tel(html, /class="b-tegel"/g), lj).toBe(1);
+      expect(tel(html, /class="b-tegel"/g), lj).toBe(1 + bordlessenVoorLeerjaar('bao', lj).length);
       expect(html, lj).not.toContain('/basis/pakket/lichtkamer/einde-4de');
     }
     for (const lj of ['L3', 'L4'] as const) {
@@ -171,7 +173,7 @@ describe('vindbaar: het blok Klaar om te geven en de startpagina', () => {
 
   it('zonder pakket én zonder bordles voor het leerjaar verandert de pagina niet: niets', () => {
     // Sinds LM-7 hebben ook K3, L5 en L6 een pakket (poppenhuis, lichtlabo).
-    for (const lj of LEERJAREN_BASIS.filter((l) => !['K3', 'L3', 'L4', 'L5', 'L6'].includes(l))) expect(klaarBlok('bao', lj), lj).toBe('');
+    for (const lj of LEERJAREN_BASIS.filter((l) => !['K3', 'L3', 'L4', 'L5', 'L6'].includes(l) && bordlessenVoorLeerjaar('bao', l).length === 0)) expect(klaarBlok('bao', lj), lj).toBe('');
     expect(klaarBlok('bubao', 'L3')).toBe('');
   });
 

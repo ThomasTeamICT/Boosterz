@@ -45,6 +45,9 @@
     "instapvraag": {
       "id": "instap",
       "uitleg": "Eerst een korte vraag. Reken ze op papier. Kan je dit al? Dan mag je meteen alleen oefenen.",
+      "doelen": [
+        "2.2.27"
+      ],
       "teken": [
         {
           "soort": "tekst",
@@ -283,6 +286,9 @@
             "id": "b1",
             "deeldoel": "Leg de getallen",
             "uitleg": "We rekenen 347 + 285. Eerst met blokjes. Een plaat is een honderdtal. Een staaf is een tiental. Een klein blokje is een eenheid. Bovenaan ligt 347: 3 platen, 4 staven en 7 blokjes. Daaronder ligt 285.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [
               {
                 "soort": "lijn",
@@ -961,6 +967,9 @@
             "id": "b2",
             "deeldoel": "Tel de eenheden",
             "uitleg": "Ik begin rechts, bij de eenheden. Ik leg alle blokjes samen. 7 blokjes en 5 blokjes: dat zijn er 12.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [
               {
                 "soort": "veelhoek",
@@ -1248,6 +1257,9 @@
             "id": "b3",
             "deeldoel": "Wissel in",
             "uitleg": "In één kolom passen hoogstens 9 blokjes. 12 is te veel. 10 blokjes zijn even veel als 1 staaf, dus ruil ik 10 blokjes voor 1 staaf. Die staaf gaat naar de tientallen. Er blijven 2 blokjes over. Ik schrijf 2.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [
               {
                 "soort": "veelhoek",
@@ -1323,6 +1335,9 @@
             "id": "b4",
             "deeldoel": "Tel de tientallen",
             "uitleg": "De 10 blokjes zijn weg: we ruilden ze. Nu de tientallen. 4 staven en 8 staven: dat zijn er 12. Met de staaf die we kregen, zijn het er 13.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [
               {
                 "soort": "lijn",
@@ -1516,6 +1531,9 @@
             "id": "b5",
             "deeldoel": "Wissel weer in",
             "uitleg": "10 staven zijn even veel als 1 plaat. Dus ruil ik 10 staven voor 1 plaat. Die plaat gaat naar de honderdtallen. Er blijven 3 staven over. Ik schrijf 3.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [
               {
                 "soort": "veelhoek",
@@ -1602,6 +1620,9 @@
             "id": "b6",
             "deeldoel": "Tel de honderdtallen",
             "uitleg": "Nu de honderdtallen. 3 platen en 2 platen: dat zijn er 5. Met de plaat die we kregen, zijn het er 6. Ik schrijf 6. Dus 347 + 285 = 632.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [
               {
                 "soort": "veelhoek",
@@ -1778,6 +1799,9 @@
           {
             "id": "b7",
             "uitleg": "Even nadenken voor we verder gaan.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [],
             "keuze": {
               "vraag": "Waarom ruil je 10 blokjes voor 1 staaf?",
@@ -1812,6 +1836,9 @@
             "id": "k1",
             "deeldoel": "Schat eerst",
             "uitleg": "Nu rekenen we 347 + 285 met cijfers. Eerst schat ik. 347 is ongeveer 350. 285 is ongeveer 290. 350 + 290 = 640. De uitkomst is dus ongeveer 640.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -1848,6 +1875,9 @@
             "id": "k2",
             "deeldoel": "Schrijf onder elkaar",
             "uitleg": "Ik schrijf de getallen onder elkaar. Eenheden onder eenheden. Tientallen onder tientallen. Honderdtallen onder honderdtallen. Het plusteken staat links. Eronder trek ik een streep.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2021,6 +2051,10 @@
             "id": "k3",
             "deeldoel": "Tel de eenheden",
             "uitleg": "Ik begin rechts, bij de eenheden. 7 + 5 = 12. Twaalf past niet in één kolom. 12 is 1 tiental en 2 eenheden. Ik schrijf 2 onder de eenheden. Het tiental onthoud ik. Daarom schrijf ik een kleine 1 boven de tientallen.",
+            "doelen": [
+              "2.2.25",
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2064,6 +2098,10 @@
             "id": "k4",
             "deeldoel": "Tel de tientallen",
             "uitleg": "Nu de tientallen. 4 + 8 = 12. De 1 die ik onthield, tel ik erbij: 13. 13 tientallen is 1 honderdtal en 3 tientallen. Ik schrijf 3. Het honderdtal onthoud ik: een kleine 1 boven de honderdtallen.",
+            "doelen": [
+              "2.2.25",
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2103,6 +2141,9 @@
             "id": "k5",
             "deeldoel": "Tel de honderdtallen",
             "uitleg": "Nu de honderdtallen. 3 + 2 = 5. De 1 die ik onthield, tel ik erbij: 6. Ik schrijf 6. De uitkomst is 632.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2126,6 +2167,9 @@
             "id": "k6",
             "deeldoel": "Controleer met je schatting",
             "uitleg": "Ik schatte ongeveer 640. 632 ligt daar dicht bij. Mijn uitkomst kan dus kloppen. Kwam ik 532 of 1 232 uit, dan rekende ik opnieuw.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2147,6 +2191,9 @@
           {
             "id": "k7",
             "uitleg": "Kijk nog eens naar de kleine 1 boven de tientallen.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [],
             "wijsNaar": [
               370,
@@ -2182,6 +2229,9 @@
             "id": "d1",
             "deeldoel": "Schrijf onder elkaar",
             "uitleg": "Een nieuwe som: 468 + 57. Let op: 57 heeft twee cijfers. De 7 is het cijfer van de eenheden, de 5 dat van de tientallen. Zet de 7 onder de 8 en de 5 onder de 6. Onderaan staat mijn schatting: 470 + 60 = 530.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2375,6 +2425,9 @@
             "id": "d2",
             "deeldoel": "Tel de eenheden",
             "uitleg": "De eenheden doe ik nog voor. 8 + 7 = 15. Ik schrijf 5 en onthoud 1 tiental. De kleine 1 staat boven de tientallen.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2414,6 +2467,9 @@
             "id": "d3",
             "deeldoel": "Tel de tientallen",
             "uitleg": "Nu jij. Tel de tientallen. Kijk ook naar de kleine 1 erboven.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2465,6 +2521,9 @@
             "id": "d4",
             "deeldoel": "Tel de honderdtallen",
             "uitleg": "Nu de honderdtallen. Bij de tientallen onthield je 1 honderdtal: ik schrijf de kleine 1 boven de honderdtallen. Onder de 4 staat niets: 57 heeft geen honderdtallen.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2543,6 +2602,9 @@
             "id": "d5",
             "deeldoel": "Schat eerst",
             "uitleg": "Nu een som met vier cijfers: 2 736 + 1 582. Eerst schatten. 2 736 is ongeveer 2 700. 1 582 is ongeveer 1 600. Reken de schatting uit.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2626,6 +2688,9 @@
             "id": "d6",
             "deeldoel": "Schrijf onder elkaar en tel de eenheden",
             "uitleg": "Ik schrijf de getallen onder elkaar. Nu zijn er ook duizendtallen: D. Ik begin bij de eenheden. 6 + 2 = 8. Er is niets te onthouden: 8 past in één kolom.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2861,6 +2926,9 @@
             "id": "d7",
             "deeldoel": "Tel de tientallen",
             "uitleg": "Nu jij: de tientallen. Kijk goed: staat er een kleine 1 boven de tientallen?",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2912,6 +2980,9 @@
             "id": "d8",
             "deeldoel": "Tel de honderdtallen",
             "uitleg": "Je onthoudt 1 honderdtal: de kleine 1 staat nu boven de honderdtallen. Nu de honderdtallen.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -2983,6 +3054,9 @@
             "id": "d9",
             "deeldoel": "Tel de duizendtallen",
             "uitleg": "Je onthoudt 1 duizendtal: de kleine 1 staat boven de duizendtallen. Nu de laatste kolom.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -3063,6 +3137,9 @@
           {
             "id": "f1",
             "uitleg": "Mila rekende 405 + 238. Lees haar som op het bord. Zij kwam 633 uit.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -3296,6 +3373,9 @@
           {
             "id": "f2",
             "uitleg": "Mila maakte één fout.",
+            "doelen": [
+              "2.2.25"
+            ],
             "teken": [],
             "keuze": {
               "vraag": "Welke fout maakte Mila?",
@@ -3327,6 +3407,9 @@
             "id": "f3",
             "deeldoel": "Verbeter de som",
             "uitleg": "Ik schrijf de vergeten 1 klein boven de tientallen. Ik streep de uitkomst van Mila door. Reken nu zelf de juiste uitkomst.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "lijn",
@@ -3443,6 +3526,9 @@
             "id": "a1",
             "deeldoel": "Reken alleen",
             "uitleg": "Nu reken je helemaal alleen. Schrijf de som op papier en reken kolom per kolom. Kies eerst hoe zeker je bent.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -3754,6 +3840,9 @@
             "id": "a2",
             "deeldoel": "Reken alleen",
             "uitleg": "Nog een som. Kijk goed per kolom.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -4055,6 +4144,9 @@
             "id": "a3",
             "deeldoel": "Reken alleen",
             "uitleg": "In de vorige som onthield je maar één keer: 3 + 5 + 1 = 9 past in één kolom. Je onthoudt dus niet in elke kolom. Nu de volgende som. Reken door tot de laatste kolom.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -4358,6 +4450,9 @@
             "id": "a4",
             "deeldoel": "Reken alleen",
             "uitleg": "De laatste som. Let op: 96 heeft maar twee cijfers. En er staat een 0 in 3 508.",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",
@@ -4665,6 +4760,9 @@
             "id": "t1",
             "deeldoel": "Terugblik",
             "uitleg": "Zo tel je onder elkaar op. Lees de vijf stappen nog eens. Kan je ze zeggen zonder te kijken?",
+            "doelen": [
+              "2.2.27"
+            ],
             "teken": [
               {
                 "soort": "tekst",

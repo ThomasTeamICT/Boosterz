@@ -311,9 +311,9 @@ export function BordlesPlayer({ widget, preview, timeUp, onComplete }: PlayerPro
     const z = v.pogingen === 0 ? zeker : v.zeker;
     if (antwoordGelijk(antwoord, inv.antwoord)) {
       // Zekerheid: juist maar gegokt is wankele kennis; dat zeggen we eerlijk.
-      let extra = '';
-      if (inv.zekerheid && v.pogingen === 0 && z === 'gok') extra = ' Je gokte, maar het klopt. Overloop de stappen nog eens, dan wordt het zeker.';
-      else if (inv.zekerheid && v.pogingen === 0 && z === 'twijfel') extra = ' Je twijfelde, maar je aanpak klopt.';
+      let extra = inv.naJuist?.trim() ? ` ${inv.naJuist.trim()}` : '';
+      if (inv.zekerheid && v.pogingen === 0 && z === 'gok') extra += ' Je gokte, maar het klopt. Overloop de stappen nog eens, dan wordt het zeker.';
+      else if (inv.zekerheid && v.pogingen === 0 && z === 'twijfel') extra += ' Je twijfelde, maar je aanpak klopt.';
       wijzig(stap.id, (o) => ({ ...o, opgelost: true, zeker: z, antwoordTekst: antwoord, feedback: { tekst: `Juist!${extra}`, goed: true } }));
       if (isInstap) setInstapUitslag(v.pogingen === 0 ? 'juist' : 'fout');
       naOplossen(stap.id);

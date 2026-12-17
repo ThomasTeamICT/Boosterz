@@ -5,14 +5,17 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { valideerBordles } from '../bordles/formaat';
+import { alleStappen, valideerBordles } from '../bordles/formaat';
+import type { BordlesConfig } from '../types';
 import { isGeldigAanbodBestand, isGeldigeOnderdeelId, lichtAanbodBordles, type GoAanbodBordles } from './go/aanbod';
 import { BORDLESSEN, bordlesVan, bordlessenVoorLeerjaar, setsVan } from './bordlessen';
 import { LEERJAREN_BASIS } from './kalender';
+import { rekenfouten } from './rekencontrole';
 
 const PUBLIC = fileURLToPath(new URL('../../../public/', import.meta.url));
 const MAP = join(PUBLIC, 'basis', 'bordlessen');
 const SETS = join(PUBLIC, 'leerplannen', 'minimumdoelen');
+const LIJSTEN = fileURLToPath(new URL('../../../tools/basis/bordlessen/', import.meta.url));
 const lees = (pad: string): unknown => JSON.parse(readFileSync(pad, 'utf8'));
 
 const bestandenInMap = existsSync(MAP) ? readdirSync(MAP).filter((n) => n.endsWith('.json')).sort() : [];
@@ -54,11 +57,15 @@ describe('het register van de losse bordlessen', () => {
     expect(bordlesVan('__proto__')).toBeUndefined();
   });
 
-  it('bordlessenVoorLeerjaar: L3 en L4 in het gewoon onderwijs, de rest niet', () => {
-    expect(bordlessenVoorLeerjaar('bao', 'L3').map((b) => b.id)).toEqual(['cijferend-optellen']);
-    expect(bordlessenVoorLeerjaar('bao', 'L4').map((b) => b.id)).toEqual(['cijferend-optellen']);
-    for (const lj of LEERJAREN_BASIS.filter((l) => l !== 'L3' && l !== 'L4')) expect(bordlessenVoorLeerjaar('bao', lj), lj).toEqual([]);
-    for (const lj of LEERJAREN_BASIS) expect(bordlessenVoorLeerjaar('bubao', lj), lj).toEqual([]);
+  it('bordlessenVoorLeerjaar: elke les staat op de pagina van elk van haar leerjaren en nergens anders, het buitengewoon onderwijs krijgt niets', () => {
+    for (const lj of LEERJAREN_BASIS) {
+      const verwacht = BORDLESSEN.filter((b) => b.leerjaren.includes(lj)).map((b) => b.id);
+      expect(bordlessenVoorLeerjaar('bao', lj).map((b) => b.id), lj).toEqual(verwacht);
+      for (const b of BORDLESSEN) {
+        expect(bordlessenVoorLeerjaar('bao', lj).some((x) => x.id === b.id), `${b.id} bij ${lj}`).toBe(b.leerjaren.includes(lj));
+      }
+      expect(bordlessenVoorLeerjaar('bubao', lj), lj).toEqual([]);
+    }
   });
 });
 
@@ -75,6 +82,44 @@ describe('public/basis/bordlessen', () => {
       const les = lees(pad);
       expect(lichtAanbodBordles(les)).toEqual([]);
       expect(valideerBordles((les as GoAanbodBordles).config).map((f) => `${f.pad}: ${f.melding}`)).toEqual([]);
+    });
+
+    describe('inhoud en rekenwerk', () => {
+      const config = (): BordlesConfig => (lees(join(MAP, b.bestand)) as GoAanbodBordles).config;
+
+      it('elke doelcode in een stap hoort bij de les en elk doel van de les staat in minstens één stap', () => {
+        const codes = new Set(b.doelen.map((d) => d.code));
+        const gebruikt = new Set<string>();
+        for (const { stap } of alleStappen(config())) {
+          for (const d of stap.doelen ?? []) {
+            expect(codes.has(d), `stap ${stap.id} noemt ${d}, dat geen doel van de les is`).toBe(true);
+            gebruikt.add(d);
+          }
+        }
+        for (const code of codes) expect(gebruikt.has(code), `geen enkele stap noemt doel ${code}`).toBe(true);
+      });
+
+      it('heeft een leerdoel, een instapvraag, de vier soorten fases en minstens één woord', () => {
+        const c = config();
+        expect(c.leerdoel?.trim(), 'leerdoel').toBeTruthy();
+        expect(c.instapvraag, 'instapvraag').toBeDefined();
+        for (const soort of ['kijk', 'doe', 'fout', 'alleen'] as const) {
+          expect(c.fases.some((f) => f.soort === soort), `fase ${soort}`).toBe(true);
+        }
+        expect((c.woorden ?? []).length, 'woorden').toBeGreaterThan(0);
+      });
+
+      it('elke rekenzin die niet klopt staat bewust in de lijst, en elke zin in de lijst komt echt voor', () => {
+        const pad = join(LIJSTEN, `${b.id}.bewust-fout.json`);
+        const bewust = existsSync(pad) ? (lees(pad) as string[]) : [];
+        expect(Array.isArray(bewust) && bewust.every((z) => typeof z === 'string'), 'de lijst is een JSON-lijst van strings').toBe(true);
+        const gevonden = rekenfouten(config());
+        const ongewenst = gevonden.filter((f) => !bewust.includes(f.zin)).map((f) => `${f.pad}: ${f.zin}${f.verwacht ? ` (moet ${f.verwacht} zijn)` : ''}`);
+        expect(ongewenst, 'rekenzinnen die niet kloppen en niet bewust fout zijn').toEqual([]);
+        const gevondenZinnen = new Set(gevonden.map((f) => f.zin));
+        const verdwenen = bewust.filter((z) => !gevondenZinnen.has(z));
+        expect(verdwenen, 'zinnen in de lijst die niet meer als foute rekenzin in de les staan').toEqual([]);
+      });
     });
 
     it.each(b.doelen.map((d) => [`${d.set}/${d.id}`, d] as const))('doel %s bestaat in zijn set', (_naam, d) => {

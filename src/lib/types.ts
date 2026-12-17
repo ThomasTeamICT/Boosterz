@@ -551,6 +551,8 @@ export interface BordlesStap {
     gekendeFouten?: { antwoord: string; uitleg: string }[];
     /** Vraag 'zeker, twijfel, gok' vóór het controleren. */
     zekerheid?: boolean;
+    /** Korte zin (hoogstens 160 tekens) die na "Juist!" komt, bv. "Je onthoudt niet in elke kolom." */
+    naJuist?: string;
   };
   /** Meerkeuze: zoek de fout, of een waaromvraag. */
   keuze?: { vraag?: string; opties: BordlesKeuzeOptie[] };
@@ -560,7 +562,10 @@ export interface BordlesStap {
   klasmoment?: { opdracht: string };
   /** De hand wijst hierheen nadat de stap getekend is. */
   wijsNaar?: BordPunt;
-  /** Leerplandoelen (codes, bv. 'WT.028') die deze stap behandelt; nodig in het aanbod bij een lesplan. */
+  /**
+   * Doelen die deze stap behandelt: codes van leerplandoelen van het GO! ('WT.028', nodig in het aanbod bij een lesplan)
+   * of van minimumdoelen ('2.2.27', bij een les uit het register van de losse bordlessen).
+   */
   doelen?: string[];
 }
 
