@@ -21,7 +21,7 @@ De eigenaar parkeerde het werk op 15 oktober 2026 om financiële redenen en gaf 
 - **Ingang B:** alle vijf de pakketten zijn klaar en live: de kern (NC-1), het scherm (NC-2, `#/cursussen/nieuw`), het
   aankomen na de wizard (NC-3), praktijk (NC-4) en later een doel toevoegen (NC-5). **De review is klaar en hersteld** (drie reviewers op de
   ingang, één op het venster "Een doel toevoegen", de rechter; § 6.11). De stand per pakket staat in de tabel "Stand van
-  zaken"; wat afwijkt en nog openstaat in § 6.7 tot § 6.11. **Bij de eigenaar liggen drie vragen uit de review (§ 6.11) en
+  zaken"; wat afwijkt en nog openstaat in § 6.7 tot § 6.11. **Bij de eigenaar liggen nog twee vragen uit de review (§ 6.11; de eerste is beantwoord) en
   twee keuzes over de AI-cursusbouwer (§ 4.9).** Wat hierna kan: voorstel C (één zin) als versneller, de link "Doelen van een
   ander vak erbij" in de stap met de doelen, en een cursus voor meer klassen in de lijsten van elke klas (C6 in § 6.11).
 
@@ -871,7 +871,7 @@ er 4 al gekend. De nummers hieronder zijn die van de reviewers.
 |---|---|---|
 | C2 | Een eigen keuze van doelen verdween stil: "Wijzig het vak", iets typen en terugzetten wiste de keuze en "Verder" sloeg de doelen over | Bij het openen van een stap onthoudt de pagina ook de keuze. Zijn klas en vak bij "Verder" dezelfde als bij het openen, dan komt de keuze terug; zijn ze anders, dan eerst de doelen opnieuw (zoals al was). Ook voor competenties |
 | C4 (Word) | Met een klas maar zonder doelen beloofde de beginstap "je klas gaat mee", maar klas en titel gingen niet mee | Ze gaan nu echt mee: `importStartUitState` aanvaardt een start zonder leerplan als er een geldige klas is, en de importpagina meldt "Je klas gaat mee". Zonder klas staat er alleen "Je kiest zo meteen je bestand." |
-| C4 (AI) | Na de start met de AI-cursusbouwer bleef de wizard "Je was bezig met …" tonen | De keuzes worden gewist bij de overdracht: de bouwer heeft zijn eigen "Verder bouwen". **Zelf beslist; de eigenaar kan het terugdraaien** |
+| C4 (AI) | Na de start met de AI-cursusbouwer bleef de wizard "Je was bezig met …" tonen | De keuzes worden gewist bij de overdracht: de bouwer heeft zijn eigen "Verder bouwen". **Goedgekeurd door de eigenaar op 17 december 2026** |
 | T9 | De welkomstbalk beloofde "je doelen staan er al bij" bij een cursus zonder doelen | Zonder leerplan: "Je cursus staat klaar. Vul de secties in. Klaar? Klik op 'Geef aan je klas'." |
 | T11 | "In de volgende stap kies je zelf" klopte niet (die link bestaat nog niet) | "We vonden geen doelen die 'x' noemen. Pas je vak aan, of ga verder zonder doelen." |
 | T6 | De uitklappers hadden geen pijltje | Een eigen pijltje dat draait bij het openen (het patroon van `beroepskwalificaties.css`) |
@@ -897,6 +897,7 @@ je klas" opent een venster met de titel "… delen").
 **Vragen voor de eigenaar:**
 
 1. Na een start met de AI-cursusbouwer worden de keuzes van de wizard nu gewist. Goed zo, of moeten ze blijven staan?
+   **Beantwoord op 17 december 2026: wissen is goed.**
 2. Word of pdf met een klas maar zonder doelen: de klas en de titel gaan nu mee naar de cursus (een kleine wijziging van § 6.6).
    Goed zo?
 3. Een cursus voor meer klassen: moet ze ook in de cursuslijst van de tweede klas staan, en wat doet "Haal weg uit deze
